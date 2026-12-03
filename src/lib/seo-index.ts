@@ -1,8 +1,18 @@
 /**
- * Core flagship tool slugs included in sitemap.xml and marked indexable.
- * Focusing crawl budget on ~29 high-intent tools + hubs + guides + blog posts
- * prevents Google from holding 190+ thin/niche utility URLs in
- * "Discovered – currently not indexed".
+ * Duplicate or internal utility slugs that should remain `noindex, follow`
+ * and be excluded from sitemap.xml.
+ */
+export const NOINDEX_TOOL_SLUGS = new Set<string>([
+  "pdf-to-word-2",
+  "word-to-pdf-2",
+  "image-to-pdf-image",
+  "recent-tools",
+  "command-palette",
+]);
+
+/**
+ * High-priority flagship tool slugs given priority 0.8 in sitemap.xml
+ * (all other indexable tools receive priority 0.7).
  */
 export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   // Flagship PDF tools
@@ -41,4 +51,31 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "text-to-pdf",
   "p2p-text",
   "side-by-side-diff",
+  "word-counter",
+  "markdown-editor",
+  // Flagship Business tools
+  "qr-generator",
+  "invoice-generator",
+  "receipt-generator",
+  "quote-generator",
+  "profit-margin",
+  "salary-calculator",
+  "roi-calculator",
+  "vat-calculator",
+  // Flagship Developer tools
+  "json-formatter",
+  "regex-tester",
+  "diff-checker",
+  "uuid-generator",
+  "base64",
+  "jwt-decoder",
+  "hash-generator",
+  "url-encoder",
+  "timestamp-converter",
+  "color-tools",
+  "contrast-checker",
+  "sql-formatter",
+  "yaml-json",
+  "cron-helper",
+  "subnet-calculator",
 ]);

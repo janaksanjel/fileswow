@@ -5,7 +5,7 @@ import { absoluteUrl, toolUrl, categoryUrl, jsonLdProps } from "@/lib/site";
 import { getToolGuide, getToolFaq } from "@/lib/content";
 import { getBlogPostForTool } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
-import { CORE_INDEXED_TOOL_SLUGS } from "@/lib/seo-index";
+import { NOINDEX_TOOL_SLUGS } from "@/lib/seo-index";
 import { ToolClient } from "./tool-client";
 
 interface ToolPageProps {
@@ -105,6 +105,88 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Add Blank Page to PDF Online Free",
     desc: "Insert blank pages into your PDF document at any position online for free. Perfect for duplex printing, chapter breaks, or notes. No upload.",
   },
+  // Business flagships
+  "qr-generator": {
+    title: "Free QR Code Generator (PNG & SVG)",
+    desc: "Generate custom QR codes for URLs, Wi-Fi, text, and contacts online free. Export crisp PNG or scalable SVG right in your browser.",
+  },
+  "invoice-generator": {
+    title: "Free Invoice Generator — PDF With Tax",
+    desc: "Create professional PDF invoices with line items, tax, and discounts online free. Instant watermark-free PDF download in your browser.",
+  },
+  "receipt-generator": {
+    title: "Free Receipt Generator — Printable PDF",
+    desc: "Create clean payment receipts with itemized charges and notes online free. Export printable PDF receipts privately in your browser.",
+  },
+  "profit-margin": {
+    title: "Profit Margin & Markup Calculator Free",
+    desc: "Calculate gross profit margin, markup percentage, and net profit from cost and selling price instantly in your browser.",
+  },
+  "salary-calculator": {
+    title: "Hourly to Annual Salary Calculator Free",
+    desc: "Convert hourly, daily, weekly, biweekly, monthly, and annual salary rates instantly online for free.",
+  },
+  // Developer flagships
+  "json-formatter": {
+    title: "JSON Formatter & Validator Online Free",
+    desc: "Beautify, format, and validate JSON with custom indentation online free. Runs 100% locally in your browser with zero server upload.",
+  },
+  "regex-tester": {
+    title: "Regex Tester & Debugger Online Free",
+    desc: "Test JavaScript regular expressions with live match highlighting, capture groups, flags, and replace preview online free.",
+  },
+  "diff-checker": {
+    title: "Diff Checker — Compare Text & Code Free",
+    desc: "Compare two text, JSON, or code blocks side by side to highlight added and removed lines online free in your browser.",
+  },
+  "uuid-generator": {
+    title: "UUID v4 & v7 Generator Online Free",
+    desc: "Generate cryptographically random UUID v4 and time-ordered UUID v7 identifiers in bulk online free in your browser.",
+  },
+  "base64": {
+    title: "Base64 Encoder & Data URL Tool Free",
+    desc: "Encode UTF-8 text into standard or URL-safe Base64 strings and data URLs online free in your browser.",
+  },
+  "jwt-decoder": {
+    title: "JWT Decoder & HMAC Verifier Online Free",
+    desc: "Decode JWT headers, claims, and expiration timestamps locally and verify HS256/HS384/HS512 signatures in your browser.",
+  },
+  "hash-generator": {
+    title: "SHA-256 & HMAC Hash Generator Free",
+    desc: "Generate SHA-1, SHA-256, SHA-384, SHA-512, and HMAC cryptographic hashes using Web Crypto right in your browser.",
+  },
+  "url-encoder": {
+    title: "URL Encoder & Percent-Encoding Tool Free",
+    desc: "Percent-encode URLs, query parameters, and form payloads online free directly in your browser.",
+  },
+  "timestamp-converter": {
+    title: "Unix Timestamp & ISO 8601 Converter",
+    desc: "Convert between Unix epoch timestamps (seconds or ms), ISO 8601 dates, UTC, and local time online free.",
+  },
+  "color-tools": {
+    title: "Color Picker — HEX, RGB, HSL & HSV",
+    desc: "Pick colors and convert between HEX, RGB, HSL, and HSV formats with one-click copy online free in your browser.",
+  },
+  "contrast-checker": {
+    title: "WCAG Color Contrast Checker Online Free",
+    desc: "Check WCAG 2.1 AA and AAA contrast ratios for foreground and background colors online free in your browser.",
+  },
+  "sql-formatter": {
+    title: "SQL Formatter & Beautifier Online Free",
+    desc: "Format messy SQL queries with uppercase keywords and clean clause indentation online free in your browser.",
+  },
+  "yaml-json": {
+    title: "YAML to JSON & JSON to YAML Converter",
+    desc: "Convert bidirectionally between YAML and JSON online free while preserving nested objects, arrays, and types.",
+  },
+  "cron-helper": {
+    title: "Cron Expression Parser & Schedule Helper",
+    desc: "Parse 5-field cron expressions into plain English and preview upcoming run times online free in your browser.",
+  },
+  "subnet-calculator": {
+    title: "IPv4 Subnet & CIDR Calculator Online Free",
+    desc: "Calculate network address, broadcast, subnet mask, and usable host range from any IPv4 CIDR block online free.",
+  },
 };
 
 const DUPLICATE_CANONICALS: Record<string, string> = {
@@ -112,14 +194,6 @@ const DUPLICATE_CANONICALS: Record<string, string> = {
   "word-to-pdf-2": "/tools/word-to-pdf",
   "image-to-pdf-image": "/tools/images-to-pdf",
 };
-
-const NOINDEX_TOOL_SLUGS = new Set([
-  "pdf-to-word-2",
-  "word-to-pdf-2",
-  "image-to-pdf-image",
-  "recent-tools",
-  "command-palette",
-]);
 
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -135,6 +209,10 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       ? "Image"
       : tool.category === "text"
       ? "Text"
+      : tool.category === "business"
+      ? "Business"
+      : tool.category === "developer"
+      ? "Developer"
       : "Cross-format";
 
   // SEO: keep final titles ≤ 60 chars. The root layout's title template
@@ -167,10 +245,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const canonicalUrl = DUPLICATE_CANONICALS[slug]
     ? absoluteUrl(DUPLICATE_CANONICALS[slug])
     : toolUrl(tool.slug);
-  const shouldNoindex =
-    NOINDEX_TOOL_SLUGS.has(slug) ||
-    tool.tier === 3 ||
-    !CORE_INDEXED_TOOL_SLUGS.has(slug);
+  const shouldNoindex = NOINDEX_TOOL_SLUGS.has(slug);
 
   return {
     title,
@@ -211,14 +286,33 @@ export default async function ToolPage({ params }: ToolPageProps) {
   if (!tool) notFound();
 
   const relatedTools = getRelatedTools(tool);
-  const categoryLabel = tool.category === "pdf" ? "PDF Tools" : tool.category === "word" ? "Word Tools" : tool.category === "image" ? "Image Tools" : tool.category === "text" ? "Text Tools" : "Tools";
+  const categoryLabel =
+    tool.category === "pdf"
+      ? "PDF Tools"
+      : tool.category === "word"
+      ? "Word Tools"
+      : tool.category === "image"
+      ? "Image Tools"
+      : tool.category === "text"
+      ? "Text Tools"
+      : tool.category === "business"
+      ? "Business Tools"
+      : tool.category === "developer"
+      ? "Developer Tools"
+      : "Tools";
+  const applicationCategory =
+    tool.category === "developer"
+      ? "DeveloperApplication"
+      : tool.category === "business"
+      ? "BusinessApplication"
+      : "UtilitiesApplication";
 
   // SoftwareApplication schema (factual properties only — no fabricated ratings)
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: `FilesWow — ${tool.name}`,
-    applicationCategory: "UtilitiesApplication",
+    applicationCategory,
     operatingSystem: "All modern browsers (Windows, macOS, Linux, iOS, Android)",
     description: tool.description,
     url: toolUrl(tool.slug),

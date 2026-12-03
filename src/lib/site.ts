@@ -16,7 +16,7 @@ export const SITE_NAME = "FilesWow.com";
 export const TOOL_COUNT = ALL_TOOLS.length;
 
 export const SITE_DESCRIPTION =
-  `${TOOL_COUNT} free PDF, Word, and image tools. Merge, split, compress, convert, edit, and transform documents — entirely in your browser. No upload required. 100% private.`;
+  `${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools. Merge, split, compress, convert, format, and calculate — entirely in your browser. No upload required. 100% private.`;
 
 /** Build an absolute URL from a path starting with "/" */
 export function absoluteUrl(path: string): string {

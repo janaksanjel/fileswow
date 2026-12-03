@@ -38,11 +38,11 @@ const OG_IMAGE = absoluteUrl("/opengraph-image");
 
 export const metadata: Metadata = {
   title: {
-    default: "FilesWow.com — Free PDF, Word & Image Tools Online",
+    default: "FilesWow.com — Free PDF, Word, Image, Business & Developer Tools",
     template: "%s | FilesWow.com",
   },
   description:
-    `${TOOL_COUNT} free PDF, Word, and image tools. Merge, split, compress, convert, edit, and transform documents — entirely in your browser. No upload required. 100% private.`,
+    `${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools. Merge, split, compress, convert, format, and calculate — entirely in your browser. No upload required. 100% private.`,
   keywords: [
     "free PDF tools",
     "online PDF editor",
@@ -61,6 +61,11 @@ export const metadata: Metadata = {
     "PDF watermark free online",
     "OCR PDF free browser",
     "remove background image free",
+    "free invoice generator",
+    "QR code generator SVG",
+    "JSON formatter online",
+    "regex tester online",
+    "JWT decoder online",
     "FilesWow",
     "FilesWow.com",
     "fileswow free tools",
