@@ -3803,6 +3803,87 @@ const businessTools: ToolDef[] = [
     howItWorks: ['Enter a numeric amount and select currency.', 'Copy the formatted words for cheques or legal documents.'],
     faq: [],
   },
+  // ── 50 Additional Business Tools ──────────────────────────────────────
+  ...((): ToolDef[] => {
+    const biz = (
+      slug: string,
+      name: string,
+      description: string,
+      subCategory: SubCategory,
+      engine = 'native JS',
+      relatedSlugs: string[] = []
+    ): ToolDef => ({
+      slug,
+      name,
+      description,
+      category: 'business',
+      subCategory,
+      tier: 1,
+      engine,
+      icon: slug,
+      relatedSlugs,
+      howItWorks: [`Open ${name}.`, 'Enter your details or numbers.', 'Preview live and copy or download the result.'],
+      faq: [],
+    });
+
+    return [
+      // Documents (12)
+      biz('delivery-note', 'Delivery Note Generator', 'Printable PDF delivery confirmation note with item quantities and sign-off.', 'documents', 'jsPDF', ['packing-slip', 'invoice-generator']),
+      biz('debit-note', 'Debit Note Generator', 'Issue a formal PDF debit note for billing adjustments or returns.', 'documents', 'jsPDF', ['credit-note', 'invoice-generator']),
+      biz('sales-order', 'Sales Order Generator', 'Create itemized PDF sales orders with order number and delivery date.', 'documents', 'jsPDF', ['purchase-order', 'quote-generator']),
+      biz('work-order', 'Work Order Generator', 'Generate service or maintenance PDF work orders with tasks, labor and parts.', 'documents', 'jsPDF', ['invoice-generator', 'quote-generator']),
+      biz('service-agreement', 'Service Agreement Generator', 'Printable PDF client service contract with scope, fees and signature blocks.', 'documents', 'jsPDF', ['nda-generator', 'quote-generator']),
+      biz('nda-generator', 'NDA Generator', 'Generate a Mutual or One-Way Non-Disclosure Agreement as a printable PDF.', 'documents', 'jsPDF', ['service-agreement', 'employment-offer-letter']),
+      biz('employment-offer-letter', 'Job Offer Letter Generator', 'Create a formal PDF employment offer letter with role, salary and start date.', 'documents', 'jsPDF', ['nda-generator', 'pay-stub-generator']),
+      biz('pay-stub-generator', 'Pay Stub Generator', 'Generate itemized employee PDF pay stubs with gross pay, deductions and net pay.', 'documents', 'jsPDF', ['salary-calculator', 'gross-net-pay']),
+      biz('mileage-log', 'Mileage Expense Log', 'Printable PDF business mileage log with trip dates, distance, rate and total.', 'documents', 'jsPDF', ['expense-report', 'invoice-hours']),
+      biz('rent-receipt', 'Rent Receipt Generator', 'Create printable PDF rent payment receipts for tenants and landlords.', 'documents', 'jsPDF', ['receipt-generator', 'donation-receipt']),
+      biz('donation-receipt', 'Donation Receipt Generator', 'Issue printable PDF charitable tax donation receipts with donor details.', 'documents', 'jsPDF', ['receipt-generator', 'rent-receipt']),
+      biz('meeting-minutes', 'Meeting Minutes Generator', 'Create structured PDF meeting minutes with attendees, decisions and action items.', 'documents', 'jsPDF', ['service-agreement', 'work-order']),
+
+      // Finance & SaaS Calculators (20)
+      biz('compound-interest', 'Compound Interest Calculator', 'Project investment growth with compounding frequency and monthly contributions.', 'finance', 'native JS', ['simple-interest', 'cagr-calculator']),
+      biz('loan-emi-calculator', 'Loan & EMI Calculator', 'Calculate monthly loan EMI, total interest and total repayment.', 'finance', 'native JS', ['mortgage-calculator', 'compound-interest']),
+      biz('discount-calculator', 'Discount & Sale Price Calculator', 'Find sale price, exact savings and optional tax after percentage discounts.', 'finance', 'native JS', ['profit-margin', 'markup-calculator']),
+      biz('sales-tax-calculator', 'Sales Tax Calculator', 'Add sales tax or reverse-calculate pre-tax price from a tax-inclusive total.', 'finance', 'native JS', ['vat-calculator', 'gst-calculator']),
+      biz('gst-calculator', 'GST Calculator (Add / Remove)', 'Compute exclusive or inclusive GST with CGST/SGST split.', 'finance', 'native JS', ['vat-calculator', 'sales-tax-calculator']),
+      biz('cagr-calculator', 'CAGR Calculator', 'Calculate Compound Annual Growth Rate between beginning and ending values.', 'finance', 'native JS', ['roi-calculator', 'compound-interest']),
+      biz('payback-period', 'Payback Period Calculator', 'Calculate how many years and months an investment takes to pay back.', 'finance', 'native JS', ['roi-calculator', 'break-even-calculator']),
+      biz('cac-calculator', 'CAC Calculator', 'Calculate Customer Acquisition Cost from sales and marketing spend.', 'finance', 'native JS', ['ltv-calculator', 'roas-calculator']),
+      biz('ltv-calculator', 'Customer LTV Calculator', 'Estimate Customer Lifetime Value and LTV:CAC ratio from ARPU and churn.', 'finance', 'native JS', ['cac-calculator', 'churn-rate-calculator']),
+      biz('churn-rate-calculator', 'Churn & Retention Calculator', 'Measure monthly and annualized customer churn and retention rates.', 'finance', 'native JS', ['ltv-calculator', 'mrr-arr-calculator']),
+      biz('mrr-arr-calculator', 'MRR & ARR Calculator', 'Calculate Monthly Recurring Revenue, ARR and net new MRR.', 'finance', 'native JS', ['churn-rate-calculator', 'revenue-calculator']),
+      biz('burn-rate-calculator', 'Startup Burn Rate & Runway', 'Calculate net monthly burn rate and remaining months of cash runway.', 'finance', 'native JS', ['mrr-arr-calculator', 'break-even-calculator']),
+      biz('gross-net-pay', 'Gross to Net Paycheck Calculator', 'Estimate net take-home pay after taxes and pre-tax deductions.', 'finance', 'native JS', ['salary-calculator', 'pay-stub-generator']),
+      biz('overtime-calculator', 'Overtime Pay Calculator', 'Calculate regular pay, 1.5x/2x overtime pay and total gross earnings.', 'finance', 'native JS', ['salary-calculator', 'gross-net-pay']),
+      biz('tip-split-calculator', 'Tip & Bill Split Calculator', 'Calculate tip amount, grand total and per-person split.', 'finance', 'native JS', ['discount-calculator', 'commission-calculator']),
+      biz('currency-margin', 'FX Markup & Fee Calculator', 'Compare bank or provider exchange rates against mid-market to spot hidden fees.', 'finance', 'native JS', ['stripe-fee-calculator', 'profit-margin']),
+      biz('unit-price-calculator', 'Unit Price & Bulk Comparator', 'Compare two pack sizes and prices to find the better unit cost.', 'finance', 'native JS', ['discount-calculator', 'markup-calculator']),
+      biz('inventory-turnover', 'Inventory Turnover & DIO', 'Calculate inventory turnover ratio and Days Inventory Outstanding.', 'finance', 'native JS', ['reorder-point', 'ebitda-calculator']),
+      biz('reorder-point', 'Reorder Point & Safety Stock', 'Calculate exact inventory reorder point from daily demand and lead time.', 'finance', 'native JS', ['inventory-turnover', 'break-even-calculator']),
+      biz('ebitda-calculator', 'EBITDA & Margin Calculator', 'Compute operating profit, EBITDA and EBITDA margin percentage.', 'finance', 'native JS', ['profit-margin', 'revenue-calculator']),
+
+      // Marketing, QR & Business Utilities (18)
+      biz('email-signature', 'Email Signature Generator', 'Build a clean HTML email signature with live preview and one-click copy.', 'marketing', 'native JS', ['business-card-maker', 'vcard-qr']),
+      biz('privacy-policy-generator', 'Privacy Policy Generator', 'Generate a website or app Privacy Policy with cookies and analytics clauses.', 'utility', 'native JS', ['terms-generator', 'refund-policy-generator']),
+      biz('terms-generator', 'Terms & Conditions Generator', 'Generate customizable Terms of Service for websites, SaaS and stores.', 'utility', 'native JS', ['privacy-policy-generator', 'refund-policy-generator']),
+      biz('refund-policy-generator', 'Return & Refund Policy Generator', 'Create a clear e-commerce return window and refund policy.', 'utility', 'native JS', ['terms-generator', 'privacy-policy-generator']),
+      biz('invoice-number-generator', 'Invoice & Batch ID Generator', 'Generate sequential invoice numbers or batch IDs with custom prefix and padding.', 'utility', 'native JS', ['sku-generator', 'invoice-generator']),
+      biz('sku-generator', 'Product SKU Generator', 'Generate structured e-commerce SKUs from category, brand, item and variant.', 'utility', 'native JS', ['invoice-number-generator', 'barcode-generator']),
+      biz('business-card-maker', 'Printable Business Card Maker', 'Design a business card live on canvas and download high-resolution PNG.', 'marketing', 'Canvas', ['vcard-qr', 'email-signature']),
+      biz('wifi-qr-card', 'Wi-Fi QR Poster Generator', 'Create a printable Wi-Fi guest card with network name, password and QR code.', 'marketing', 'qrcode', ['qr-generator', 'upi-qr-generator']),
+      biz('upi-qr-generator', 'Payment / UPI QR Generator', 'Generate a scannable UPI payment QR code with VPA, amount and note.', 'marketing', 'qrcode', ['qr-generator', 'wifi-qr-card']),
+      biz('whatsapp-link-generator', 'WhatsApp Link & QR Generator', 'Create a click-to-chat wa.me link with pre-filled message and QR code.', 'marketing', 'qrcode', ['qr-generator', 'sms-qr-generator']),
+      biz('mailto-link-generator', 'Mailto Link & QR Generator', 'Build pre-filled mailto: links with To, CC, Subject, Body and QR code.', 'marketing', 'qrcode', ['whatsapp-link-generator', 'email-signature']),
+      biz('sms-qr-generator', 'SMS Link & QR Generator', 'Generate pre-filled sms: links and QR codes for customer support or promos.', 'marketing', 'qrcode', ['whatsapp-link-generator', 'qr-generator']),
+      biz('calendar-ics-generator', 'Calendar Event (.ICS) Generator', 'Create downloadable .ics calendar invites for Google, Outlook and Apple Calendar.', 'utility', 'native JS', ['meeting-minutes', 'working-days-calculator']),
+      biz('ab-test-calculator', 'A/B Test Significance Calculator', 'Calculate conversion rates, lift %, z-score and statistical significance.', 'marketing', 'native JS', ['conversion-rate', 'ctr-calculator']),
+      biz('email-subject-checker', 'Email Subject Line Tester', 'Check subject length, mobile preview, personalization and spam trigger words.', 'marketing', 'native JS', ['ctr-calculator', 'ab-test-calculator']),
+      biz('ebay-etsy-fee-calculator', 'Marketplace Fee & Net Profit', 'Calculate net profit and margin after marketplace, shipping and payment fees.', 'finance', 'native JS', ['stripe-fee-calculator', 'profit-margin']),
+      biz('stripe-fee-calculator', 'Payment Processing Fee Calculator', 'Calculate Stripe/PayPal fees or reverse-calculate the gross charge amount.', 'finance', 'native JS', ['ebay-etsy-fee-calculator', 'currency-margin']),
+      biz('working-days-calculator', 'Business Working Days Calculator', 'Count business days excluding weekends/holidays or add N working days.', 'utility', 'native JS', ['calendar-ics-generator', 'invoice-hours']),
+    ];
+  })(),
 ];
 
 // ─── Developer Tools (106) ─────────────────────────────────────────

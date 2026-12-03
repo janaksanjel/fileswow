@@ -14,7 +14,19 @@ export type BusinessDocKind =
   | "invoice-hours"
   | "purchase-order"
   | "proforma-invoice"
-  | "credit-note";
+  | "credit-note"
+  | "delivery-note"
+  | "debit-note"
+  | "sales-order"
+  | "work-order"
+  | "service-agreement"
+  | "nda-generator"
+  | "employment-offer-letter"
+  | "pay-stub-generator"
+  | "mileage-log"
+  | "rent-receipt"
+  | "donation-receipt"
+  | "meeting-minutes";
 
 interface LineItem {
   id: string;
@@ -137,6 +149,129 @@ const DOC_META: Record<
     qtyLabel: "Qty",
     rateLabel: "Credit",
     defaultNote: "Credit applied toward future invoices or refund.",
+  },
+  "delivery-note": {
+    heading: "DELIVERY NOTE",
+    prefix: "DN-",
+    fromLabel: "Sender / Warehouse",
+    toLabel: "Delivered To",
+    date2Label: "Delivery Date",
+    qtyLabel: "Qty",
+    rateLabel: "Weight (kg)",
+    hidePrices: true,
+    defaultNote: "Received in good condition. Recipient signature: _______________________",
+  },
+  "debit-note": {
+    heading: "DEBIT NOTE",
+    prefix: "DBN-",
+    fromLabel: "Issued By",
+    toLabel: "Debit To",
+    date2Label: "Ref. Invoice Date",
+    qtyLabel: "Qty",
+    rateLabel: "Debit Amount",
+    defaultNote: "Debit adjustment issued for returned goods or billing correction.",
+  },
+  "sales-order": {
+    heading: "SALES ORDER",
+    prefix: "SO-",
+    fromLabel: "Seller / Company",
+    toLabel: "Customer",
+    date2Label: "Requested Delivery",
+    qtyLabel: "Qty",
+    rateLabel: "Unit Price",
+    defaultNote: "Order confirmed. Please reference this Sales Order number on all inquiries.",
+  },
+  "work-order": {
+    heading: "WORK ORDER",
+    prefix: "WO-",
+    fromLabel: "Service Provider",
+    toLabel: "Client / Site",
+    date2Label: "Completion Date",
+    qtyLabel: "Hours / Qty",
+    rateLabel: "Rate",
+    defaultNote: "Work authorized by client. All labor and materials itemized above.",
+  },
+  "service-agreement": {
+    heading: "SERVICE AGREEMENT",
+    prefix: "SA-",
+    fromLabel: "Service Provider",
+    toLabel: "Client",
+    date2Label: "Effective Until",
+    qtyLabel: "Units / Phase",
+    rateLabel: "Fee",
+    defaultNote: "Both parties agree to the scope, deliverables, and payment terms above.\n\nProvider Signature: ___________________   Client Signature: ___________________",
+  },
+  "nda-generator": {
+    heading: "NON-DISCLOSURE AGREEMENT",
+    prefix: "NDA-",
+    fromLabel: "Disclosing Party",
+    toLabel: "Receiving Party",
+    date2Label: "Term End Date",
+    qtyLabel: "Clause #",
+    rateLabel: "Confidentiality Term (Yrs)",
+    hidePrices: true,
+    defaultNote: "Receiving Party agrees to keep all proprietary, financial, and technical information strictly confidential.\n\nDisclosing Signature: _________________   Receiving Signature: _________________",
+  },
+  "employment-offer-letter": {
+    heading: "EMPLOYMENT OFFER LETTER",
+    prefix: "OFFER-",
+    fromLabel: "Employer / HR",
+    toLabel: "Candidate",
+    date2Label: "Start Date",
+    qtyLabel: "Months / Units",
+    rateLabel: "Compensation",
+    defaultNote: "We are pleased to offer you the position outlined above. Please sign and return by the start date.\n\nEmployer Signature: ___________________   Candidate Acceptance: ___________________",
+  },
+  "pay-stub-generator": {
+    heading: "EARNINGS STATEMENT (PAY STUB)",
+    prefix: "PAY-",
+    fromLabel: "Employer",
+    toLabel: "Employee",
+    date2Label: "Pay Period End",
+    qtyLabel: "Hours / Units",
+    rateLabel: "Rate / Amount",
+    defaultNote: "Use negative rates for tax withholdings or deductions. Net total reflects take-home pay.",
+  },
+  "mileage-log": {
+    heading: "MILEAGE EXPENSE LOG",
+    prefix: "MIL-",
+    fromLabel: "Driver / Employee",
+    toLabel: "Department / Approver",
+    date2Label: "Period End",
+    qtyLabel: "Miles / km",
+    rateLabel: "Rate / Mile",
+    defaultNote: "Business mileage log submitted for reimbursement at the agreed per-mile rate.",
+  },
+  "rent-receipt": {
+    heading: "RENT RECEIPT",
+    prefix: "RENT-",
+    fromLabel: "Landlord / Property Manager",
+    toLabel: "Tenant",
+    date2Label: "Rental Period End",
+    qtyLabel: "Months",
+    rateLabel: "Rent Amount",
+    defaultNote: "Rent payment received in full for the property and period listed above.",
+  },
+  "donation-receipt": {
+    heading: "CHARITABLE DONATION RECEIPT",
+    prefix: "DON-",
+    fromLabel: "Organization (Nonprofit)",
+    toLabel: "Donor",
+    date2Label: "Tax Year / Date",
+    qtyLabel: "Qty",
+    rateLabel: "Contribution",
+    defaultNote: "No goods or services were provided in exchange for this charitable contribution. Keep for tax records.",
+  },
+  "meeting-minutes": {
+    heading: "MEETING MINUTES",
+    prefix: "MIN-",
+    fromLabel: "Organizer / Chair",
+    toLabel: "Attendees / Team",
+    date2Label: "Next Meeting",
+    qtyLabel: "Item #",
+    rateLabel: "Owner / Priority",
+    hidePrices: true,
+    defaultNote: "Key decisions, action items, and owners recorded above.",
   },
 };
 

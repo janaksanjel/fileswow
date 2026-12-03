@@ -19,7 +19,29 @@ export type BusinessCalcKind =
   | "freelance-rate-calculator"
   | "simple-interest"
   | "vat-calculator"
-  | "mortgage-calculator";
+  | "mortgage-calculator"
+  | "compound-interest"
+  | "loan-emi-calculator"
+  | "discount-calculator"
+  | "sales-tax-calculator"
+  | "gst-calculator"
+  | "cagr-calculator"
+  | "payback-period"
+  | "cac-calculator"
+  | "ltv-calculator"
+  | "churn-rate-calculator"
+  | "mrr-arr-calculator"
+  | "burn-rate-calculator"
+  | "gross-net-pay"
+  | "overtime-calculator"
+  | "tip-split-calculator"
+  | "currency-margin"
+  | "unit-price-calculator"
+  | "inventory-turnover"
+  | "reorder-point"
+  | "ebitda-calculator"
+  | "ebay-etsy-fee-calculator"
+  | "stripe-fee-calculator";
 
 interface KpiItem {
   label: string;
@@ -83,6 +105,43 @@ export function BusinessCalculator({
         return 100;
       case "mortgage-calculator":
         return 350000;
+      case "compound-interest":
+      case "loan-emi-calculator":
+      case "cagr-calculator":
+        return 10000;
+      case "discount-calculator":
+      case "sales-tax-calculator":
+      case "gst-calculator":
+      case "tip-split-calculator":
+        return 120;
+      case "payback-period":
+      case "burn-rate-calculator":
+        return 50000;
+      case "cac-calculator":
+      case "mrr-arr-calculator":
+        return 15000;
+      case "ltv-calculator":
+        return 99;
+      case "churn-rate-calculator":
+        return 400;
+      case "gross-net-pay":
+        return 6000;
+      case "overtime-calculator":
+        return 30;
+      case "currency-margin":
+        return 1.085;
+      case "unit-price-calculator":
+        return 12.99;
+      case "inventory-turnover":
+        return 180000;
+      case "reorder-point":
+        return 25;
+      case "ebitda-calculator":
+        return 500000;
+      case "ebay-etsy-fee-calculator":
+        return 65;
+      case "stripe-fee-calculator":
+        return 100;
     }
   });
 
@@ -120,6 +179,50 @@ export function BusinessCalculator({
         return 13;
       case "mortgage-calculator":
         return 6.25;
+      case "compound-interest":
+        return 8;
+      case "loan-emi-calculator":
+        return 9.5;
+      case "discount-calculator":
+        return 25;
+      case "sales-tax-calculator":
+        return 8.25;
+      case "gst-calculator":
+        return 18;
+      case "cagr-calculator":
+        return 22500;
+      case "payback-period":
+        return 12500;
+      case "cac-calculator":
+        return 60;
+      case "ltv-calculator":
+        return 80;
+      case "churn-rate-calculator":
+        return 14;
+      case "mrr-arr-calculator":
+        return 2500;
+      case "burn-rate-calculator":
+        return 8000;
+      case "gross-net-pay":
+        return 22;
+      case "overtime-calculator":
+        return 40;
+      case "tip-split-calculator":
+        return 18;
+      case "currency-margin":
+        return 1.045;
+      case "unit-price-calculator":
+        return 500;
+      case "inventory-turnover":
+        return 32000;
+      case "reorder-point":
+        return 14;
+      case "ebitda-calculator":
+        return 340000;
+      case "ebay-etsy-fee-calculator":
+        return 18;
+      case "stripe-fee-calculator":
+        return 2.9;
     }
   });
 
@@ -141,6 +244,40 @@ export function BusinessCalculator({
         return 3;
       case "mortgage-calculator":
         return 30;
+      case "compound-interest":
+        return 10;
+      case "loan-emi-calculator":
+        return 36;
+      case "discount-calculator":
+        return 8;
+      case "cagr-calculator":
+        return 5;
+      case "ltv-calculator":
+        return 3.5;
+      case "mrr-arr-calculator":
+        return 1200;
+      case "burn-rate-calculator":
+        return 14500;
+      case "gross-net-pay":
+        return 500;
+      case "overtime-calculator":
+        return 8;
+      case "tip-split-calculator":
+        return 4;
+      case "currency-margin":
+        return 10000;
+      case "unit-price-calculator":
+        return 21.99;
+      case "inventory-turnover":
+        return 28000;
+      case "reorder-point":
+        return 5;
+      case "ebitda-calculator":
+        return 25000;
+      case "ebay-etsy-fee-calculator":
+        return 13.25;
+      case "stripe-fee-calculator":
+        return 0.3;
       default:
         return 0;
     }
@@ -148,6 +285,10 @@ export function BusinessCalculator({
 
   const [d, setD] = useState<number>(() => {
     if (kind === "freelance-rate-calculator") return 220;
+    if (kind === "compound-interest") return 200;
+    if (kind === "overtime-calculator") return 1.5;
+    if (kind === "unit-price-calculator") return 1000;
+    if (kind === "ebay-etsy-fee-calculator") return 8;
     return 0;
   });
 
@@ -448,6 +589,346 @@ export function BusinessCalculator({
           rows,
         };
       }
+      case "compound-interest": {
+        const principal = a;
+        const rate = b / 100;
+        const years = Math.min(60, Math.max(1, Math.round(c)));
+        const monthlyContrib = d;
+        let bal = principal;
+        let totalContrib = principal;
+        const rows: Array<{ col1: string; col2: string; col3: string }> = [];
+        const mr = rate / 12;
+        for (let y = 1; y <= years; y++) {
+          for (let m = 0; m < 12; m++) {
+            bal = bal * (1 + mr) + monthlyContrib;
+            totalContrib += monthlyContrib;
+          }
+          rows.push({
+            col1: `Year ${y}`,
+            col2: fmtMoney(totalContrib),
+            col3: fmtMoney(bal),
+          });
+        }
+        const interest = bal - totalContrib;
+        return {
+          kpis: [
+            { label: "Future Value", value: fmtMoney(bal), accent: true },
+            { label: "Total Contributions", value: fmtMoney(totalContrib) },
+            { label: "Total Interest Earned", value: fmtMoney(interest) },
+          ],
+          headers: ["Year", "Principal + Contrib", "Balance"],
+          rows,
+        };
+      }
+      case "loan-emi-calculator": {
+        const principal = a;
+        const r = b / 100 / 12;
+        const months = Math.max(1, Math.round(c));
+        const emi =
+          r === 0
+            ? principal / months
+            : (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+        const total = emi * months;
+        const interest = total - principal;
+        return {
+          kpis: [
+            { label: "Monthly EMI", value: fmtMoney(emi), accent: true },
+            { label: "Total Interest", value: fmtMoney(interest) },
+            { label: "Total Repayment", value: fmtMoney(total) },
+          ],
+        };
+      }
+      case "discount-calculator": {
+        const orig = a;
+        const discPct = b;
+        const taxPct = c;
+        const saved = orig * (discPct / 100);
+        const afterDisc = orig - saved;
+        const tax = afterDisc * (taxPct / 100);
+        const finalPrice = afterDisc + tax;
+        return {
+          kpis: [
+            { label: "Final Price", value: fmtMoney(finalPrice), accent: true },
+            { label: "You Save", value: fmtMoney(saved) },
+            { label: "Sale Price (Pre-Tax)", value: fmtMoney(afterDisc) },
+          ],
+        };
+      }
+      case "sales-tax-calculator":
+      case "gst-calculator": {
+        const amount = a;
+        const rate = b;
+        if (mode === "add") {
+          const tax = amount * (rate / 100);
+          const gross = amount + tax;
+          return {
+            kpis: [
+              { label: "Total (Tax Included)", value: fmtMoney(gross), accent: true },
+              { label: kind === "gst-calculator" ? "GST Amount" : "Tax Amount", value: fmtMoney(tax) },
+              { label: kind === "gst-calculator" ? "CGST / SGST (50/50)" : "Pre-Tax Price", value: kind === "gst-calculator" ? `${fmtMoney(tax / 2)} each` : fmtMoney(amount) },
+            ],
+          };
+        }
+        const net = amount / (1 + rate / 100);
+        const tax = amount - net;
+        return {
+          kpis: [
+            { label: "Pre-Tax Price", value: fmtMoney(net), accent: true },
+            { label: kind === "gst-calculator" ? "GST Amount" : "Tax Amount", value: fmtMoney(tax) },
+            { label: kind === "gst-calculator" ? "CGST / SGST (50/50)" : "Gross Total", value: kind === "gst-calculator" ? `${fmtMoney(tax / 2)} each` : fmtMoney(amount) },
+          ],
+        };
+      }
+      case "cagr-calculator": {
+        const begin = a;
+        const end = b;
+        const years = Math.max(0.01, c);
+        const cagr = begin > 0 && end > 0 ? (Math.pow(end / begin, 1 / years) - 1) * 100 : 0;
+        const absGrowth = begin > 0 ? ((end - begin) / begin) * 100 : 0;
+        return {
+          kpis: [
+            { label: "CAGR", value: fmtPct(cagr), accent: true },
+            { label: "Total Growth", value: fmtPct(absGrowth) },
+            { label: "Net Gain", value: fmtMoney(end - begin) },
+          ],
+        };
+      }
+      case "payback-period": {
+        const inv = a;
+        const annualCf = b;
+        const years = annualCf > 0 ? inv / annualCf : 0;
+        const wholeYears = Math.floor(years);
+        const remMonths = Math.round((years - wholeYears) * 12);
+        return {
+          kpis: [
+            { label: "Payback Period", value: annualCf > 0 ? `${wholeYears}y ${remMonths}m` : "N/A", accent: true },
+            { label: "Exact Years", value: fmtNum(years, 2) },
+            { label: "Annual Return %", value: inv > 0 ? fmtPct((annualCf / inv) * 100) : "0%" },
+          ],
+        };
+      }
+      case "cac-calculator": {
+        const spend = a;
+        const customers = b;
+        const cac = customers > 0 ? spend / customers : 0;
+        return {
+          kpis: [
+            { label: "Customer Acquisition Cost", value: fmtMoney(cac), accent: true },
+            { label: "Customers Acquired", value: fmtNum(customers, 0) },
+            { label: "Total Spend", value: fmtMoney(spend) },
+          ],
+        };
+      }
+      case "ltv-calculator": {
+        const arpu = a;
+        const margin = b / 100;
+        const churn = c / 100;
+        const ltv = churn > 0 ? (arpu * margin) / churn : 0;
+        const lifespanMonths = churn > 0 ? 1 / churn : 0;
+        return {
+          kpis: [
+            { label: "Customer LTV", value: fmtMoney(ltv), accent: true },
+            { label: "Avg Lifespan (Months)", value: fmtNum(lifespanMonths, 1) },
+            { label: "Monthly Gross Profit", value: fmtMoney(arpu * margin) },
+          ],
+        };
+      }
+      case "churn-rate-calculator": {
+        const startCust = a;
+        const lostCust = b;
+        const monthlyChurn = startCust > 0 ? (lostCust / startCust) * 100 : 0;
+        const retention = Math.max(0, 100 - monthlyChurn);
+        const annualChurn = (1 - Math.pow(1 - monthlyChurn / 100, 12)) * 100;
+        return {
+          kpis: [
+            { label: "Monthly Churn Rate", value: fmtPct(monthlyChurn), accent: true },
+            { label: "Retention Rate", value: fmtPct(retention) },
+            { label: "Implied Annual Churn", value: fmtPct(annualChurn) },
+          ],
+        };
+      }
+      case "mrr-arr-calculator": {
+        const baseMrr = a;
+        const newMrr = b;
+        const churnedMrr = c;
+        const netNew = newMrr - churnedMrr;
+        const endingMrr = baseMrr + netNew;
+        const arr = endingMrr * 12;
+        return {
+          kpis: [
+            { label: "Ending MRR", value: fmtMoney(endingMrr), accent: true },
+            { label: "Annualized Run Rate (ARR)", value: fmtMoney(arr) },
+            { label: "Net New MRR", value: fmtMoney(netNew) },
+          ],
+        };
+      }
+      case "burn-rate-calculator": {
+        const cash = a;
+        const monthlyRev = b;
+        const monthlyExp = c;
+        const netBurn = monthlyExp - monthlyRev;
+        const runway = netBurn > 0 ? cash / netBurn : Infinity;
+        return {
+          kpis: [
+            { label: "Net Monthly Burn", value: fmtMoney(netBurn), accent: true },
+            { label: "Cash Runway", value: Number.isFinite(runway) ? `${fmtNum(runway, 1)} months` : "Cash-Flow Positive" },
+            { label: "Gross Burn", value: fmtMoney(monthlyExp) },
+          ],
+        };
+      }
+      case "gross-net-pay": {
+        const gross = a;
+        const taxPct = b;
+        const preTax = c;
+        const taxable = Math.max(0, gross - preTax);
+        const tax = taxable * (taxPct / 100);
+        const net = gross - preTax - tax;
+        return {
+          kpis: [
+            { label: "Net Take-Home Pay", value: fmtMoney(net), accent: true },
+            { label: "Estimated Tax", value: fmtMoney(tax) },
+            { label: "Annualized Net Pay", value: fmtMoney(net * 12) },
+          ],
+        };
+      }
+      case "overtime-calculator": {
+        const rate = a;
+        const regHours = b;
+        const otHours = c;
+        const mult = d || 1.5;
+        const regPay = rate * regHours;
+        const otPay = rate * mult * otHours;
+        const total = regPay + otPay;
+        return {
+          kpis: [
+            { label: "Total Gross Pay", value: fmtMoney(total), accent: true },
+            { label: "Regular Pay", value: fmtMoney(regPay) },
+            { label: "Overtime Pay", value: fmtMoney(otPay) },
+          ],
+        };
+      }
+      case "tip-split-calculator": {
+        const bill = a;
+        const tipPct = b;
+        const people = Math.max(1, Math.round(c));
+        const tip = bill * (tipPct / 100);
+        const total = bill + tip;
+        const perPerson = total / people;
+        return {
+          kpis: [
+            { label: "Per Person Total", value: fmtMoney(perPerson), accent: true },
+            { label: "Tip Amount", value: fmtMoney(tip) },
+            { label: "Grand Total", value: fmtMoney(total) },
+          ],
+        };
+      }
+      case "currency-margin": {
+        const midRate = a;
+        const offeredRate = b;
+        const amount = c;
+        const spreadPct = midRate > 0 ? ((midRate - offeredRate) / midRate) * 100 : 0;
+        const fairConverted = amount * midRate;
+        const actualConverted = amount * offeredRate;
+        const hiddenFee = fairConverted - actualConverted;
+        return {
+          kpis: [
+            { label: "Hidden FX Markup", value: fmtPct(spreadPct), accent: true },
+            { label: "FX Cost on Transfer", value: fmtNum(hiddenFee, 2) },
+            { label: "You Receive", value: fmtNum(actualConverted, 2) },
+          ],
+        };
+      }
+      case "unit-price-calculator": {
+        const p1 = a;
+        const q1 = b;
+        const p2 = c;
+        const q2 = d;
+        const u1 = q1 > 0 ? p1 / q1 : 0;
+        const u2 = q2 > 0 ? p2 / q2 : 0;
+        const winner = u1 > 0 && u2 > 0 ? (u1 < u2 ? "Option A is cheaper" : u2 < u1 ? "Option B is cheaper" : "Equal unit price") : "Enter quantities";
+        return {
+          kpis: [
+            { label: "Best Value", value: winner, accent: true },
+            { label: "Option A / Unit", value: `$${fmtNum(u1, 4)}` },
+            { label: "Option B / Unit", value: `$${fmtNum(u2, 4)}` },
+          ],
+        };
+      }
+      case "inventory-turnover": {
+        const cogs = a;
+        const beginInv = b;
+        const endInv = c;
+        const avgInv = (beginInv + endInv) / 2;
+        const turnover = avgInv > 0 ? cogs / avgInv : 0;
+        const dio = turnover > 0 ? 365 / turnover : 0;
+        return {
+          kpis: [
+            { label: "Inventory Turnover", value: `${fmtNum(turnover, 2)}x`, accent: true },
+            { label: "Days Inventory (DIO)", value: `${fmtNum(dio, 1)} days` },
+            { label: "Average Inventory", value: fmtMoney(avgInv) },
+          ],
+        };
+      }
+      case "reorder-point": {
+        const dailySales = a;
+        const leadDays = b;
+        const safetyDays = c;
+        const safetyStock = dailySales * safetyDays;
+        const rop = dailySales * leadDays + safetyStock;
+        return {
+          kpis: [
+            { label: "Reorder Point (Units)", value: fmtNum(Math.ceil(rop), 0), accent: true },
+            { label: "Lead Time Demand", value: fmtNum(Math.ceil(dailySales * leadDays), 0) },
+            { label: "Safety Stock", value: fmtNum(Math.ceil(safetyStock), 0) },
+          ],
+        };
+      }
+      case "ebitda-calculator": {
+        const rev = a;
+        const opEx = b;
+        const da = c;
+        const operatingIncome = rev - opEx;
+        const ebitda = operatingIncome + da;
+        const margin = rev > 0 ? (ebitda / rev) * 100 : 0;
+        return {
+          kpis: [
+            { label: "EBITDA", value: fmtMoney(ebitda), accent: true },
+            { label: "EBITDA Margin", value: fmtPct(margin) },
+            { label: "Operating Profit (EBIT)", value: fmtMoney(operatingIncome) },
+          ],
+        };
+      }
+      case "ebay-etsy-fee-calculator": {
+        const sale = a;
+        const cogs = b;
+        const feePct = c;
+        const shipping = d;
+        const fees = sale * (feePct / 100);
+        const netProfit = sale - cogs - fees - shipping;
+        const margin = sale > 0 ? (netProfit / sale) * 100 : 0;
+        return {
+          kpis: [
+            { label: "Net Profit", value: fmtMoney(netProfit), accent: true },
+            { label: "Platform Fees", value: fmtMoney(fees) },
+            { label: "Net Margin", value: fmtPct(margin) },
+          ],
+        };
+      }
+      case "stripe-fee-calculator": {
+        const targetAmount = a;
+        const pct = b / 100;
+        const fixed = c;
+        const standardFee = targetAmount * pct + fixed;
+        const netAfterFee = targetAmount - standardFee;
+        const grossToCharge = pct < 1 ? (targetAmount + fixed) / (1 - pct) : targetAmount;
+        return {
+          kpis: [
+            { label: "Processing Fee", value: fmtMoney(standardFee), accent: true },
+            { label: "You Net (If Charging Input)", value: fmtMoney(netAfterFee) },
+            { label: "Charge to Net Exact Input", value: fmtMoney(grossToCharge) },
+          ],
+        };
+      }
     }
   }, [kind, a, b, c, d, mode, salaryPeriod]);
 
@@ -485,13 +966,56 @@ export function BusinessCalculator({
         return { l1: "Amount ($)", l2: "Tax Rate (%)" };
       case "mortgage-calculator":
         return { l1: "Loan Amount ($)", l2: "Interest Rate (%)", l3: "Loan Term (Years)" };
+      case "compound-interest":
+        return { l1: "Initial Principal ($)", l2: "Annual Rate (%)", l3: "Years", l4: "Monthly Deposit ($)" };
+      case "loan-emi-calculator":
+        return { l1: "Loan Principal ($)", l2: "Annual Interest (%)", l3: "Tenure (Months)" };
+      case "discount-calculator":
+        return { l1: "Original Price ($)", l2: "Discount (%)", l3: "Sales Tax (%)" };
+      case "sales-tax-calculator":
+      case "gst-calculator":
+        return { l1: "Amount ($)", l2: "Tax Rate (%)" };
+      case "cagr-calculator":
+        return { l1: "Beginning Value ($)", l2: "Ending Value ($)", l3: "Years" };
+      case "payback-period":
+        return { l1: "Initial Investment ($)", l2: "Annual Cash Inflow ($)" };
+      case "cac-calculator":
+        return { l1: "Sales & Marketing Spend ($)", l2: "New Customers Acquired" };
+      case "ltv-calculator":
+        return { l1: "Monthly ARPU ($)", l2: "Gross Margin (%)", l3: "Monthly Churn (%)" };
+      case "churn-rate-calculator":
+        return { l1: "Customers at Start", l2: "Customers Lost" };
+      case "mrr-arr-calculator":
+        return { l1: "Starting MRR ($)", l2: "New + Expansion MRR ($)", l3: "Churned MRR ($)" };
+      case "burn-rate-calculator":
+        return { l1: "Cash Balance ($)", l2: "Monthly Revenue ($)", l3: "Monthly Expenses ($)" };
+      case "gross-net-pay":
+        return { l1: "Monthly Gross Pay ($)", l2: "Effective Tax Rate (%)", l3: "Pre-Tax Deductions ($)" };
+      case "overtime-calculator":
+        return { l1: "Hourly Rate ($)", l2: "Regular Hours", l3: "Overtime Hours", l4: "Overtime Multiplier" };
+      case "tip-split-calculator":
+        return { l1: "Bill Amount ($)", l2: "Tip (%)", l3: "Split Between (People)" };
+      case "currency-margin":
+        return { l1: "Mid-Market Rate", l2: "Provider Rate", l3: "Transfer Amount" };
+      case "unit-price-calculator":
+        return { l1: "Option A Price ($)", l2: "Option A Units/g", l3: "Option B Price ($)", l4: "Option B Units/g" };
+      case "inventory-turnover":
+        return { l1: "Annual COGS ($)", l2: "Beginning Inventory ($)", l3: "Ending Inventory ($)" };
+      case "reorder-point":
+        return { l1: "Avg Daily Sales (Units)", l2: "Supplier Lead Time (Days)", l3: "Safety Stock (Days)" };
+      case "ebitda-calculator":
+        return { l1: "Revenue ($)", l2: "Operating Expenses ($)", l3: "Depreciation & Amort. ($)" };
+      case "ebay-etsy-fee-calculator":
+        return { l1: "Sale Price ($)", l2: "Item Cost / COGS ($)", l3: "Platform + Payment Fee (%)", l4: "Shipping Cost ($)" };
+      case "stripe-fee-calculator":
+        return { l1: "Amount ($)", l2: "Processing Fee (%)", l3: "Fixed Fee ($)" };
     }
   }, [kind]);
 
   return (
     <div className="space-y-6">
-      {/* Mode switchers for VAT & Salary */}
-      {kind === "vat-calculator" && (
+      {/* Mode switchers for Tax & Salary */}
+      {(kind === "vat-calculator" || kind === "sales-tax-calculator" || kind === "gst-calculator") && (
         <div className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="group">
           <button
             type="button"
