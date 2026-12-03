@@ -85,6 +85,18 @@ const SIDEBAR_CATEGORIES: Array<{
       { slug: "universal-converter", name: "Universal Converter" },
     ],
   },
+  {
+    category: "business",
+    label: "Business",
+    href: "/business-tools",
+    tools: [
+      { slug: "invoice-generator", name: "Invoice Generator" },
+      { slug: "receipt-generator", name: "Receipt Generator" },
+      { slug: "qr-generator", name: "QR Code Generator" },
+      { slug: "profit-margin", name: "Profit Margin Calculator" },
+      { slug: "salary-calculator", name: "Hourly ↔ Annual Salary" },
+    ],
+  },
 ];
 
 function CategoryIcon({ category }: { category: ToolCategory }) {
@@ -115,12 +127,19 @@ function CategoryIcon({ category }: { category: ToolCategory }) {
       </svg>
     );
   }
+  if (category === "business") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="7" width="20" height="14" rx="2" />
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      </svg>
+    );
+  }
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="4" y1="6" x2="20" y2="6" />
-      <line x1="4" y1="10" x2="20" y2="10" />
-      <line x1="4" y1="14" x2="16" y2="14" />
-      <line x1="4" y1="18" x2="12" y2="18" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+      <line x1="5" y1="5" x2="19" y2="5" />
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="9" y1="19" x2="15" y2="19" />
     </svg>
   );
 }
@@ -204,7 +223,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ? "image"
           : pathname.startsWith("/text-tools")
             ? "text"
-            : null;
+            : pathname.startsWith("/business-tools")
+              ? "business"
+              : null;
 
   // All category menus start collapsed; only the single clicked category opens.
   const [openCategory, setOpenCategory] = useState<string | null>(null);

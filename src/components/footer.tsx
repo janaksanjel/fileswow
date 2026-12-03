@@ -24,6 +24,7 @@ export function Footer() {
     [t("footer.wordTools"), "/word-tools"],
     [t("footer.imageTools"), "/image-tools"],
     [t("footer.textTools"), "/text-tools"],
+    ["Business Tools", "/business-tools"],
     [t("footer.transfer"), "/transfer"],
     [t("footer.allTools"), "/search"],
   ];

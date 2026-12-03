@@ -12,18 +12,18 @@ import { BLOG_POSTS } from "@/lib/blog";
 import {
   subscribeUsage,
   getTopToolsSnapshot,
+  getRecentToolsSnapshot,
   getEmptyToolsSnapshot,
   hasPersonalHistorySnapshot,
   POPULAR_DEFAULT_SLUGS,
 } from "@/lib/usage";
 
-/* Category-to-category navigation lives in the header mega-menu and footer;
-   the hub page itself stays focused on ONE shelf (no switcher pills). */
 const CATEGORY_NAMES: Record<ToolCategory, string> = {
   pdf: "PDF",
   word: "Word",
   image: "Image",
   text: "Text",
+  business: "Business",
   cross: "Cross-Format",
 };
 
@@ -56,6 +56,12 @@ const CATEGORY_GLYPHS: Record<ToolCategory, React.ReactNode> = {
       <line x1="4" y1="10" x2="20" y2="10" />
       <line x1="4" y1="14" x2="16" y2="14" />
       <line x1="4" y1="18" x2="12" y2="18" />
+    </>
+  ),
+  business: (
+    <>
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
     </>
   ),
   cross: (
@@ -164,6 +170,24 @@ const CATEGORY_EDITORIAL: Record<ToolCategory, CategoryEditorial> = {
       },
     ],
   },
+  business: {
+    title: "About FilesWow Business Tools",
+    description: "Client-side invoice, receipt, quote, QR code, and finance/marketing calculator suite.",
+    paragraphs: [
+      "FilesWow Business Tools gives freelancers, founders, and teams instant PDF document generators (invoices, receipts, quotes, purchase orders, packing slips, credit notes) alongside profit margin, break-even, ROI, ROAS, salary, VAT, and mortgage calculators — all running locally in your browser.",
+      "Because nothing is uploaded to any server, sensitive client billing details, tax numbers, and financial projections stay strictly on your device.",
+    ],
+    faq: [
+      {
+        q: "Are generated PDF invoices and receipts watermark-free?",
+        a: "Yes. Every PDF invoice, receipt, quote, and purchase order exports cleanly with zero watermarks and zero limits.",
+      },
+      {
+        q: "Is my business or financial data stored on a server?",
+        a: "No. All calculations and PDF generation happen directly in your browser.",
+      },
+    ],
+  },
   cross: {
     title: "About FilesWow Cross-Format Tools",
     description: "Convert and transfer documents across different document and image file types.",
@@ -202,6 +226,13 @@ export function CategoryHubClient({
   useReveal(rootRef);
 
   const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState<"recommended" | "popular" | "recent" | "az">("recommended");
+
+  const recentTools = useSyncExternalStore(
+    subscribeUsage,
+    getRecentToolsSnapshot,
+    getEmptyToolsSnapshot
+  );
 
   // Search within this category — flat results replace the grouped sections.
   const q = query.trim().toLowerCase();
@@ -274,6 +305,32 @@ export function CategoryHubClient({
       tools: tools.filter((t) => t.subCategory === subCat),
     }))
     .filter((s) => s.tools.length > 0);
+
+  const sortedFlatTools = useMemo(() => {
+    if (sortBy === "recommended") return null;
+    if (sortBy === "az") {
+      return [...tools].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortBy === "recent") {
+      const rank = new Map(recentTools.map((t, i) => [t.slug, i]));
+      return [...tools].sort((a, b) => {
+        const ra = rank.get(a.slug) ?? 9999;
+        const rb = rank.get(b.slug) ?? 9999;
+        return ra - rb;
+      });
+    }
+    // popular
+    const popRank = new Map(POPULAR_DEFAULT_SLUGS.map((s, i) => [s, i]));
+    const topRank = new Map(topTools.map((t, i) => [t.slug, i]));
+    return [...tools].sort((a, b) => {
+      const ta = topRank.get(a.slug) ?? 9999;
+      const tb = topRank.get(b.slug) ?? 9999;
+      if (ta !== tb) return ta - tb;
+      const pa = popRank.get(a.slug) ?? 9999;
+      const pb = popRank.get(b.slug) ?? 9999;
+      return pa - pb;
+    });
+  }, [sortBy, tools, recentTools, topTools]);
 
   return (
     <div ref={rootRef}>
@@ -372,7 +429,41 @@ export function CategoryHubClient({
       </nav>
 
       {/* ─── Content ─────────────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        {/* Sort Toolbar */}
+        {results === null && (
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-border-strong">
+            <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-text-secondary">
+              ALL {categoryName.toUpperCase()} TOOLS ({tools.length})
+            </span>
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="group" aria-label="Sort tools">
+              <span className="px-2 font-mono text-[11px] font-bold uppercase text-text-tertiary">Sort</span>
+              {(
+                [
+                  ["recommended", "Recommended"],
+                  ["popular", "Popular"],
+                  ["recent", "Recently used"],
+                  ["az", "A–Z"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={sortBy === id}
+                  onClick={() => setSortBy(id)}
+                  className={`px-2.5 py-1 rounded-xs font-mono text-[11.5px] font-bold transition-colors cursor-pointer ${
+                    sortBy === id
+                      ? "bg-text-primary text-bg-surface"
+                      : "text-text-secondary hover:text-text-primary"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Search results replace the grouped sections */}
         {results !== null ? (
           <section aria-label="Search results">
@@ -406,6 +497,14 @@ export function CategoryHubClient({
                 </p>
               </div>
             )}
+          </section>
+        ) : sortedFlatTools !== null ? (
+          <section aria-label="Sorted tools" className="mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {sortedFlatTools.map((tool, i) => (
+                <ToolCard key={tool.slug} tool={tool} index={i} />
+              ))}
+            </div>
           </section>
         ) : (
           <>

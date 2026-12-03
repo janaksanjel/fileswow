@@ -159,7 +159,7 @@ export function ToolClient({ tool, relatedTools, guide, faq, relatedPost, relate
 
       {/* Dynamic tool UI — remounts on retry so the tool starts clean */}
       <ToolStepProvider>
-        <AutoToolStepBar />
+        {tool.category !== "business" && (tool.category !== "text" || tool.slug === "image-to-ascii") && <AutoToolStepBar />}
         {hasToolComponent(tool.slug) ? (
           <AutoToolFinalOutput onResetTool={handleRetry}>
             <ToolRenderer

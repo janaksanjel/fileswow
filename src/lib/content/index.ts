@@ -15,6 +15,7 @@ import WORD_GUIDES from "./word-cross";
 import IMAGE_GUIDES_A from "./image-a";
 import IMAGE_GUIDES_B from "./image-b";
 import TEXT_GUIDES from "./text-tools";
+import BUSINESS_GUIDES from "./business";
 
 export type { ToolGuide, ToolGuideMap } from "./types";
 
@@ -25,6 +26,7 @@ export const TOOL_GUIDES: ToolGuideMap = {
   ...IMAGE_GUIDES_A,
   ...IMAGE_GUIDES_B,
   ...TEXT_GUIDES,
+  ...BUSINESS_GUIDES,
 };
 
 /** Look up the editorial content for a tool by slug. Returns null if absent. */

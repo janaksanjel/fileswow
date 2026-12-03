@@ -73,6 +73,8 @@ export function ToolShell({
       ? "/word-tools"
       : tool.category === "text"
       ? "/text-tools"
+      : tool.category === "business"
+      ? "/business-tools"
       : "/image-tools";
   const categoryLabel =
     tool.category === "pdf"
@@ -81,6 +83,8 @@ export function ToolShell({
       ? "Word Tools"
       : tool.category === "text"
       ? "Text Tools"
+      : tool.category === "business"
+      ? "Business Tools"
       : "Image Tools";
 
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;

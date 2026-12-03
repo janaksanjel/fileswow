@@ -2005,25 +2005,307 @@ const icons: Record<string, (props: { size: number; className: string }) => JSX.
     </svg>
   ),
 
+  // ─── Business Tools (30) ────────────────────────────
+  "qr-generator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="15" height="15" rx="2" fill="#111111" />
+      <rect x="10" y="10" width="7" height="7" rx="1" fill="#fff" />
+      <rect x="27" y="6" width="15" height="15" rx="2" fill="#DC2626" />
+      <rect x="31" y="10" width="7" height="7" rx="1" fill="#fff" />
+      <rect x="6" y="27" width="15" height="15" rx="2" fill="#2563EB" />
+      <rect x="10" y="31" width="7" height="7" rx="1" fill="#fff" />
+      <rect x="27" y="27" width="6" height="6" rx="1" fill="#111111" />
+      <rect x="36" y="27" width="6" height="6" rx="1" fill="#F59E0B" />
+      <rect x="27" y="36" width="6" height="6" rx="1" fill="#10B981" />
+      <rect x="36" y="36" width="6" height="6" rx="1" fill="#111111" />
+    </svg>
+  ),
+  "vcard-qr": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="4" y="10" width="40" height="28" rx="4" fill="#0EA5E9" />
+      <circle cx="15" cy="21" r="4.5" fill="#fff" />
+      <path d="M9 32c0-3.5 2.7-6 6-6s6 2.5 6 6" fill="#BAE6FD" />
+      <rect x="26" y="16" width="12" height="12" rx="2" fill="#111111" />
+      <rect x="29" y="19" width="6" height="6" rx="1" fill="#FACC15" />
+    </svg>
+  ),
+  "invoice-generator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#DC2626" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#FEE2E2" />
+      <rect x="15" y="13" width="12" height="3" rx="1" fill="#DC2626" />
+      <rect x="15" y="20" width="18" height="2" rx="1" fill="#991B1B" opacity="0.5" />
+      <rect x="15" y="25" width="14" height="2" rx="1" fill="#991B1B" opacity="0.4" />
+      <circle cx="30" cy="33" r="5" fill="#16A34A" />
+      <path d="M30 30v6M28 32h4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  "receipt-generator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <path d="M10 6h28v36l-4.5-3-4.5 3-5-3-5 3-4.5-3L10 42V6z" fill="#10B981" />
+      <rect x="14" y="11" width="20" height="22" rx="2" fill="#D1FAE5" />
+      <rect x="17" y="15" width="14" height="2.5" rx="1" fill="#047857" />
+      <rect x="17" y="20" width="10" height="2" rx="1" fill="#047857" opacity="0.6" />
+      <rect x="17" y="25" width="14" height="2.5" rx="1" fill="#F59E0B" />
+    </svg>
+  ),
+  "quote-generator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#2563EB" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#DBEAFE" />
+      <rect x="15" y="13" width="16" height="2.5" rx="1" fill="#1D4ED8" />
+      <rect x="15" y="19" width="12" height="2" rx="1" fill="#1D4ED8" opacity="0.5" />
+      <circle cx="29" cy="31" r="6" fill="#F59E0B" />
+      <path d="M29 28v3l2 2" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ),
+  "bill-generator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="6" width="32" height="36" rx="4" fill="#F97316" />
+      <rect x="12" y="10" width="24" height="28" rx="2" fill="#FFEDD5" />
+      <rect x="16" y="15" width="16" height="3" rx="1" fill="#EA580C" />
+      <rect x="16" y="21" width="12" height="2" rx="1" fill="#9A3412" opacity="0.5" />
+      <rect x="16" y="27" width="16" height="3" rx="1" fill="#16A34A" />
+    </svg>
+  ),
+  "expense-report": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#8B5CF6" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#EDE9FE" />
+      <rect x="16" y="26" width="4" height="9" rx="1" fill="#EF4444" />
+      <rect x="22" y="21" width="4" height="14" rx="1" fill="#F59E0B" />
+      <rect x="28" y="16" width="4" height="19" rx="1" fill="#10B981" />
+    </svg>
+  ),
+  "packing-slip": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="14" width="36" height="28" rx="4" fill="#D97706" />
+      <path d="M6 16l6-8h24l6 8H6z" fill="#FBBF24" />
+      <rect x="20" y="14" width="8" height="12" fill="#FEF3C7" />
+      <rect x="12" y="30" width="14" height="4" rx="1" fill="#fff" opacity="0.85" />
+    </svg>
+  ),
+  "invoice-hours": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="28" height="36" rx="4" fill="#0891B2" />
+      <rect x="12" y="8" width="20" height="28" rx="2" fill="#CFFAFE" />
+      <circle cx="32" cy="32" r="10" fill="#F59E0B" />
+      <path d="M32 27v5l3.5 2" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  ),
+  "purchase-order": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#059669" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#D1FAE5" />
+      <path d="M17 24l4 4 10-10" fill="none" stroke="#059669" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  "proforma-invoice": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#4F46E5" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#E0E7FF" />
+      <rect x="16" y="14" width="16" height="3" rx="1" fill="#4F46E5" />
+      <rect x="16" y="21" width="12" height="2.5" rx="1" fill="#6366F1" opacity="0.6" />
+      <rect x="16" y="28" width="16" height="4" rx="1" fill="#F59E0B" />
+    </svg>
+  ),
+  "credit-note": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="4" width="32" height="40" rx="4" fill="#E11D48" />
+      <rect x="12" y="8" width="24" height="32" rx="2" fill="#FFE4E6" />
+      <line x1="17" y1="24" x2="31" y2="24" stroke="#E11D48" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  ),
+  "profit-margin": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#16A34A" />
+      <path d="M12 32l8-8 6 5 10-12" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M30 17h6v6" fill="none" stroke="#FDE047" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  "markup-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#EA580C" />
+      <path d="M24 34V14m-7 7l7-7 7 7" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  "break-even-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#2563EB" />
+      <line x1="12" y1="32" x2="36" y2="16" stroke="#FDE047" strokeWidth="3" strokeLinecap="round" />
+      <line x1="12" y1="16" x2="36" y2="32" stroke="#93C5FD" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="24" cy="24" r="4" fill="#EF4444" />
+    </svg>
+  ),
+  "revenue-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#0D9488" />
+      <rect x="12" y="26" width="6" height="10" rx="1" fill="#99F6E4" />
+      <rect x="21" y="20" width="6" height="16" rx="1" fill="#5EEAD4" />
+      <rect x="30" y="13" width="6" height="23" rx="1" fill="#FDE047" />
+    </svg>
+  ),
+  "commission-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <circle cx="24" cy="24" r="18" fill="#7C3AED" />
+      <circle cx="18" cy="18" r="3" fill="#FDE047" />
+      <circle cx="30" cy="30" r="3" fill="#FDE047" />
+      <line x1="30" y1="18" x2="18" y2="30" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  ),
+  "salary-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="10" width="36" height="28" rx="4" fill="#15803D" />
+      <rect x="10" y="14" width="28" height="20" rx="2" fill="#DCFCE7" />
+      <circle cx="24" cy="24" r="6" fill="#16A34A" />
+      <path d="M24 20v8M22 22h4M22 26h4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  "roi-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <circle cx="24" cy="24" r="18" fill="#DC2626" />
+      <circle cx="24" cy="24" r="11" fill="#fff" />
+      <circle cx="24" cy="24" r="5" fill="#DC2626" />
+    </svg>
+  ),
+  "roas-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#DB2777" />
+      <path d="M14 28l7-7 5 5 8-9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="34" cy="17" r="3" fill="#FDE047" />
+    </svg>
+  ),
+  "conversion-rate": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <path d="M8 10h32l-12 14v12l-8 4V24L8 10z" fill="#0284C7" />
+      <rect x="14" y="13" width="20" height="3" rx="1" fill="#BAE6FD" />
+    </svg>
+  ),
+  "ctr-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#4338CA" />
+      <path d="M18 14l14 10-7 2 3 8-4 2-3-8-5 4V14z" fill="#FDE047" />
+    </svg>
+  ),
+  "cpm-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#0369A1" />
+      <ellipse cx="24" cy="24" rx="12" ry="7" fill="#fff" />
+      <circle cx="24" cy="24" r="4" fill="#0284C7" />
+    </svg>
+  ),
+  "cpc-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#B45309" />
+      <circle cx="24" cy="24" r="10" fill="#FEF3C7" />
+      <path d="M24 18v12M20 21h8M20 27h8" stroke="#B45309" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  ),
+  "freelance-rate-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="12" width="36" height="24" rx="3" fill="#1D4ED8" />
+      <rect x="10" y="16" width="28" height="16" rx="2" fill="#93C5FD" />
+      <rect x="18" y="36" width="12" height="4" rx="1" fill="#1E3A8A" />
+    </svg>
+  ),
+  "utm-builder": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill="#0F766E" />
+      <path d="M18 28l-4 4a5 5 0 0 1-7-7l4-4M30 20l4-4a5 5 0 0 1 7 7l-4 4" fill="none" stroke="#99F6E4" strokeWidth="3" strokeLinecap="round" />
+      <line x1="19" y1="29" x2="29" y2="19" stroke="#FDE047" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  ),
+  "simple-interest": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <circle cx="24" cy="24" r="18" fill="#059669" />
+      <path d="M24 14v20M19 19c0-2.5 2.2-4 5-4s5 1.5 5 4-2 3.5-5 4-5 1.5-5 4 2.2 4 5 4 5-1.5 5-4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  ),
+  "vat-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="8" y="6" width="32" height="36" rx="4" fill="#DC2626" />
+      <rect x="12" y="10" width="24" height="8" rx="2" fill="#FEE2E2" />
+      <circle cx="16" cy="25" r="2.5" fill="#fff" />
+      <circle cx="24" cy="25" r="2.5" fill="#fff" />
+      <circle cx="32" cy="25" r="2.5" fill="#FDE047" />
+      <circle cx="16" cy="33" r="2.5" fill="#fff" />
+      <circle cx="24" cy="33" r="2.5" fill="#fff" />
+      <circle cx="32" cy="33" r="2.5" fill="#FDE047" />
+    </svg>
+  ),
+  "mortgage-calculator": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <path d="M24 6L6 22h5v18h26V22h5L24 6z" fill="#2563EB" />
+      <rect x="19" y="26" width="10" height="14" rx="1" fill="#FDE047" />
+    </svg>
+  ),
+  "amount-in-words": ({ size, className }) => (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="4" y="12" width="40" height="24" rx="3" fill="#047857" />
+      <rect x="8" y="16" width="32" height="16" rx="1" fill="#ECFDF5" />
+      <rect x="12" y="20" width="18" height="2.5" rx="1" fill="#047857" />
+      <rect x="12" y="25" width="24" height="2.5" rx="1" fill="#F59E0B" />
+    </svg>
+  ),
+
 };
 
-// Fallback icon for unknown names
-const fallbackIcon = ({ size, className }: { size: number; className: string }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
-    <rect x="8" y="4" width="32" height="40" rx="4" fill="#6B7280" />
-    <rect x="12" y="8" width="24" height="32" rx="2" fill="#D1D5DB" />
-    <rect x="16" y="14" width="16" height="2" rx="1" fill="#6B7280" opacity="0.5" />
-    <rect x="16" y="19" width="12" height="2" rx="1" fill="#6B7280" opacity="0.4" />
-    <rect x="16" y="24" width="14" height="2" rx="1" fill="#6B7280" opacity="0.3" />
-  </svg>
-);
+const PALETTE_PAIRS: Array<[string, string, string]> = [
+  ["#2563EB", "#DBEAFE", "T"],
+  ["#DC2626", "#FEE2E2", "Aa"],
+  ["#059669", "#D1FAE5", "#"],
+  ["#7C3AED", "#EDE9FE", "§"],
+  ["#D97706", "#FEF3C7", "¶"],
+  ["#0891B2", "#CFFAFE", "≡"],
+  ["#DB2777", "#FCE7F3", "✦"],
+];
+
+// Colorful deterministic icon for any tool slug without a bespoke entry
+const fallbackIcon = ({ name, size, className }: { name: string; size: number; className: string }) => {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  const [bg, fg, glyph] = PALETTE_PAIRS[h % PALETTE_PAIRS.length];
+  const label =
+    name.includes("markdown")
+      ? "M↓"
+      : name.includes("diff")
+        ? "±"
+        : name.includes("encrypt") || name.includes("decrypt")
+          ? "🔒"
+          : name.includes("extract")
+            ? "↗"
+            : name.includes("counter") || name.includes("reading") || name.includes("analyzer")
+              ? "123"
+              : name.includes("case") || name.includes("slug")
+                ? "Aa"
+                : glyph;
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className}>
+      <rect x="6" y="6" width="36" height="36" rx="5" fill={bg} />
+      <rect x="10" y="10" width="28" height="28" rx="3" fill={fg} opacity="0.22" />
+      <text
+        x="24"
+        y="30"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontSize={label.length >= 3 ? "14" : "18"}
+        fontWeight="700"
+        fontFamily="monospace"
+      >
+        {label}
+      </text>
+    </svg>
+  );
+};
 
 export function ToolIcon({ name, size = 18, className = "" }: IconProps) {
-  const iconFn = icons[name] || fallbackIcon;
-  return iconFn({ size, className });
+  const iconFn = icons[name];
+  if (iconFn) return iconFn({ size, className });
+  return fallbackIcon({ name, size, className });
 }
 
 export function SectionIcon({ name, size = 16, className = "" }: IconProps) {
-  const iconFn = icons[name] || fallbackIcon;
-  return iconFn({ size, className });
+  const iconFn = icons[name];
+  if (iconFn) return iconFn({ size, className });
+  return fallbackIcon({ name, size, className });
 }

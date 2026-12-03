@@ -261,6 +261,13 @@ const HERO_CATEGORIES = [
     desc: "Diff, format, OCR & P2P utilities",
     dotClass: "bg-[var(--cat-text)]",
   },
+  {
+    href: "/business-tools",
+    label: "Business",
+    count: CATEGORY_COUNTS.business,
+    desc: "Invoices, QR codes & finance calculators",
+    dotClass: "bg-[var(--cat-business)]",
+  },
 ];
 
 function StudioHero() {
