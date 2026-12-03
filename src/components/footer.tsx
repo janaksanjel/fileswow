@@ -1,12 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { BLOG_POSTS } from "@/lib/blog";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { ALL_TOOLS } from "@/lib/catalog";
-import { DEFAULT_HEADER_THEME, getToolGradient } from "@/lib/tool-theme";
 
 const POPULAR_TOOLS: Array<[string, string]> = [
   ["Merge PDF", "/tools/merge-pdf"],
@@ -20,13 +17,7 @@ const POPULAR_TOOLS: Array<[string, string]> = [
 
 export function Footer() {
   const { t } = useI18n();
-  const pathname = usePathname();
   const year = new Date().getFullYear();
-
-  const activeTool = pathname.startsWith("/tools/")
-    ? ALL_TOOLS.find((tool) => tool.slug === pathname.slice("/tools/".length).split("/")[0])
-    : undefined;
-  const footerTheme = activeTool ? getToolGradient(activeTool.slug) : DEFAULT_HEADER_THEME;
 
   const categoryLinks: Array<[string, string]> = [
     [t("footer.pdfTools"), "/pdf-tools"],
@@ -47,24 +38,23 @@ export function Footer() {
   ];
 
   return (
-    <footer
-      className="border-t border-white/15 text-white/85 transition-all duration-300"
-      style={{ background: footerTheme.gradient }}
-    >
+    <footer className="border-t-2 border-border-strong bg-bg-warm text-text-secondary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-8">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
           {/* Brand + language */}
-          <div className="lg:w-[260px] shrink-0">
-            <Link href="/" className="inline-flex items-center group" aria-label="FilesWow.com — Home">
+          <div className="lg:w-[270px] shrink-0">
+            <Link href="/" className="inline-flex items-center hover:opacity-85 transition-opacity" aria-label="FilesWow.com — Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/headerlogo-dark.png" alt="FilesWow" width={190} height={50} className="h-10 w-auto object-contain" />
+              <img src="/headerlogo-sm.png" alt="FilesWow" width={160} height={42} className="logo-light h-8 w-auto object-contain" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/headerlogo-dark.png" alt="FilesWow" width={160} height={42} className="logo-dark h-8 w-auto object-contain" />
             </Link>
-            <p className="mt-3 text-[13px] leading-relaxed text-white/80 max-w-xs">
+            <p className="mt-3 text-[13px] leading-relaxed text-text-secondary max-w-xs">
               {t("footer.tagline")}
             </p>
 
             <div className="mt-5">
-              <LanguageSwitcher onGradient />
+              <LanguageSwitcher />
             </div>
           </div>
 
@@ -87,12 +77,12 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="order-2 sm:order-1 text-[12.5px] text-white/70">
-            &copy; {year} FilesWow.com — {t("footer.rights")}
+        <div className="mt-12 pt-6 border-t-2 border-border-strong flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="order-2 sm:order-1 font-mono text-[12px] text-text-secondary">
+            &copy; {year} FILESWOW.COM — {t("footer.rights")}
           </p>
-          <span className="order-1 sm:order-2 inline-flex items-center gap-2 text-[12px] font-medium text-white/90 px-3 py-1 rounded-full bg-white/15 border border-white/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+          <span className="order-1 sm:order-2 inline-flex items-center gap-2 font-mono text-[11.5px] font-bold uppercase tracking-wider text-text-primary px-3 py-1 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]">
+            <span className="w-2 h-2 bg-success inline-block" aria-hidden="true" />
             {t("footer.systems")}
           </span>
         </div>
@@ -110,7 +100,7 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={heading}>
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/65 mb-3.5">
+      <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-text-primary mb-3.5 pb-1.5 border-b border-border-strong">
         {heading}
       </h3>
       <ul className="space-y-2">
@@ -118,7 +108,7 @@ function FooterColumn({
           <li key={href}>
             <Link
               href={href}
-              className="text-[13px] text-white/85 hover:text-white transition-colors"
+              className="text-[13px] font-medium text-text-secondary hover:text-accent hover:underline underline-offset-2 transition-colors"
             >
               {label}
             </Link>

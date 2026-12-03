@@ -278,7 +278,7 @@ export function CategoryHubClient({
   return (
     <div ref={rootRef}>
       {/* ─── Page header ─────────────────────────────────────────── */}
-      <section className="bg-bg-warm border-b border-border-base pt-6 sm:pt-8 pb-6">
+      <section className="bg-bg-surface border-b-2 border-border-strong pt-6 sm:pt-8 pb-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs font-medium text-text-tertiary mb-4" aria-label="Breadcrumb">
@@ -292,13 +292,13 @@ export function CategoryHubClient({
           </nav>
 
           <div className="flex items-start gap-3.5 sm:gap-4">
-            <span className={`hidden sm:flex w-11 h-11 rounded-xl items-center justify-center shrink-0 mt-0.5 ${tile}`}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <span className={`hidden sm:flex w-12 h-12 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] items-center justify-center shrink-0 mt-0.5 ${tile}`}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
                 {CATEGORY_GLYPHS[category]}
               </svg>
             </span>
             <div className="min-w-0">
-              <h1 className="heading-lg text-text-primary mb-1">{title}</h1>
+              <h1 className="text-[clamp(1.75rem,3.5vw,2.4rem)] font-bold tracking-[-0.03em] text-text-primary mb-1">{title}</h1>
               <p className="text-[14px] text-text-secondary max-w-2xl">{subtitle}</p>
               <p className="mt-2 text-[12px] font-medium text-text-tertiary">
                 <span className="text-accent-ink font-semibold">{count} {count === 1 ? "tool" : "tools"}</span>
@@ -330,7 +330,7 @@ export function CategoryHubClient({
       {/* ─── Sticky sub-nav: group jump links + search ───────────── */}
       <nav
         aria-label="Sections"
-        className="sticky top-14 z-20 bg-bg-surface/90 backdrop-blur-xl border-b border-border-base"
+        className="sticky top-16 z-20 bg-bg-warm border-b-2 border-border-strong"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-3 min-h-12 py-1.5">
           <div className="flex-1 flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

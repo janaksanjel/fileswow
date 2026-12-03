@@ -8,6 +8,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { searchTools, type SearchResult } from "@/lib/search";
 import { ALL_TOOLS } from "@/lib/catalog";
+import { ToolIcon } from "@/components/icon";
+import { categoryTile } from "@/lib/category-style";
 
 export function SearchClient() {
   const router = useRouter();
@@ -54,7 +56,7 @@ export function SearchClient() {
   return (
     <div>
       <div className="relative max-w-2xl">
-        <div className="flex items-center gap-3 px-4 sm:px-5 h-14 bg-bg-surface border border-border-strong rounded-2xl shadow-md transition-all duration-200 focus-within:border-accent/60 focus-within:ring-4 focus-within:ring-accent/10">
+        <div className="flex items-center gap-3 px-4 sm:px-5 h-14 bg-bg-input border-2 border-border-strong rounded-xs shadow-[4px_4px_0px_var(--shadow-color)] transition-all duration-150 focus-within:border-accent">
           <svg
             width="18"
             height="18"
@@ -121,27 +123,39 @@ export function SearchClient() {
               : `No tools matching “${query.trim()}” — try fewer words, or browse the A–Z index below.`}
           </p>
         )}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {results.map((result, i) => (
             <li key={result.tool.slug}>
               <button
+                type="button"
                 onClick={() => open(result)}
                 onMouseEnter={() => setSelectedIdx(i)}
-                className={`w-full text-left card p-4 transition-colors ${
-                  i === selectedIdx ? "border-accent/60" : ""
+                className={`group w-full text-left flex items-start gap-3.5 p-4 rounded-xs bg-bg-surface border-2 transition-all cursor-pointer ${
+                  i === selectedIdx
+                    ? "border-accent shadow-[5px_5px_0px_var(--accent)] -translate-x-[1.5px] -translate-y-[1.5px]"
+                    : "border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[5px_5px_0px_var(--shadow-color)]"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[14px] font-bold text-text-primary">
-                    {result.tool.name}
-                  </span>
-                  <span className="text-[9.5px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide bg-accent-subtle text-accent shrink-0">
-                    {result.matchType}
-                  </span>
+                <span
+                  className={`w-12 h-12 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${categoryTile(
+                    result.tool.category
+                  )}`}
+                >
+                  <ToolIcon name={result.tool.slug} size={26} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[14.5px] font-semibold text-text-primary truncate">
+                      {result.tool.name}
+                    </span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-medium uppercase bg-bg-elevated text-text-tertiary border border-border-base shrink-0">
+                      {result.tool.category}
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] leading-snug text-text-secondary line-clamp-2">
+                    {result.tool.description}
+                  </p>
                 </div>
-                <p className="text-[12.5px] leading-relaxed text-text-secondary line-clamp-2">
-                  {result.tool.description}
-                </p>
               </button>
             </li>
           ))}

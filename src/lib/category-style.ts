@@ -2,11 +2,11 @@
 // Kept in one place so cards, tool shells, and hub pages stay consistent.
 
 export const CATEGORY_TILE: Record<string, string> = {
-  pdf: "bg-cat-pdf/10 text-cat-pdf ring-cat-pdf/20",
-  word: "bg-cat-word/10 text-cat-word ring-cat-word/20",
-  image: "bg-cat-image/10 text-cat-image ring-cat-image/20",
-  text: "bg-cat-text/10 text-cat-text ring-cat-text/20",
-  cross: "bg-bg-elevated text-text-secondary ring-border-strong",
+  pdf: "bg-cat-pdf/12 text-cat-pdf",
+  word: "bg-cat-word/12 text-cat-word",
+  image: "bg-cat-image/12 text-cat-image",
+  text: "bg-cat-text/10 text-cat-text",
+  cross: "bg-bg-warm text-text-primary",
 };
 
 export const CATEGORY_TEXT: Record<string, string> = {

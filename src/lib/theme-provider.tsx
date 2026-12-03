@@ -11,18 +11,23 @@ import {
 import { flushSync } from "react-dom";
 
 type Theme = "dark" | "light";
+export type ThemeMode = "light" | "dark" | "system";
 type Origin = { x: number; y: number };
 
 interface ThemeContextValue {
   theme: Theme;
+  mode: ThemeMode;
   toggle: (origin?: Origin) => void;
   set: (t: Theme, origin?: Origin) => void;
+  setMode: (m: ThemeMode, origin?: Origin) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
+  mode: "light",
   toggle: () => {},
   set: () => {},
+  setMode: () => {},
 });
 
 export function useTheme() {
@@ -47,24 +52,45 @@ const REVEAL_DURATION_MS = 550;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
+  const [mode, setModeState] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
   const themeRef = useRef<Theme>("light");
 
   // Read stored preference or system preference on mount
   useEffect(() => {
     queueMicrotask(() => {
-      const stored = localStorage.getItem("theme") as Theme | null;
-      if (stored) {
-        setTheme(stored);
-      } else if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ) {
-        setTheme("dark");
+      const storedMode = localStorage.getItem("theme-mode") as ThemeMode | null;
+      const storedTheme = localStorage.getItem("theme") as Theme | null;
+      if (storedMode === "system") {
+        setModeState("system");
+        const sysDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+        setTheme(sysDark ? "dark" : "light");
+      } else if (storedTheme === "dark" || storedTheme === "light") {
+        setModeState(storedTheme);
+        setTheme(storedTheme);
+      } else {
+        setModeState("light");
+        setTheme("light");
       }
       setMounted(true);
     });
   }, []);
+
+  // Listen to OS color scheme changes when in "system" mode
+  useEffect(() => {
+    if (!mounted || mode !== "system") return;
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!mq) return;
+    const onChange = (e: MediaQueryListEvent) => {
+      const resolved: Theme = e.matches ? "dark" : "light";
+      setTheme(resolved);
+      themeRef.current = resolved;
+      document.documentElement.setAttribute("data-theme", resolved);
+      localStorage.setItem("theme", resolved);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [mounted, mode]);
 
   // Apply theme to DOM
   useEffect(() => {
@@ -72,7 +98,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     themeRef.current = theme;
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
+    localStorage.setItem("theme-mode", mode);
+  }, [theme, mode, mounted]);
 
   /** Synchronously swap the theme (state + DOM + storage). */
   const applyTheme = useCallback((next: Theme) => {
@@ -142,14 +169,34 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = useCallback(
     (origin?: Origin) => {
-      changeTheme(themeRef.current === "dark" ? "light" : "dark", origin);
+      const next: Theme = themeRef.current === "dark" ? "light" : "dark";
+      setModeState(next);
+      localStorage.setItem("theme-mode", next);
+      changeTheme(next, origin);
     },
     [changeTheme]
   );
 
   const set = useCallback(
     (t: Theme, origin?: Origin) => {
+      setModeState(t);
+      localStorage.setItem("theme-mode", t);
       changeTheme(t, origin);
+    },
+    [changeTheme]
+  );
+
+  const setMode = useCallback(
+    (m: ThemeMode, origin?: Origin) => {
+      setModeState(m);
+      localStorage.setItem("theme-mode", m);
+      const resolved: Theme =
+        m === "system"
+          ? window.matchMedia?.("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : m;
+      changeTheme(resolved, origin);
     },
     [changeTheme]
   );
@@ -160,7 +207,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle, set }}>
+    <ThemeContext.Provider value={{ theme, mode, toggle, set, setMode }}>
       {children}
     </ThemeContext.Provider>
   );

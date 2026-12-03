@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import type { ToolDef } from "@/lib/catalog";
+import {
+  subscribeFavorites,
+  getFavoritesSnapshot,
+  getEmptyFavoritesSnapshot,
+  toggleFavorite,
+} from "@/lib/favorites";
 import type { ToolGuide } from "@/lib/content";
 import { ToolCard } from "./tool-card";
 import { ToolIcon } from "./icon";
@@ -77,6 +84,12 @@ export function ToolShell({
       : "Image Tools";
 
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;
+  const favorites = useSyncExternalStore(
+    subscribeFavorites,
+    getFavoritesSnapshot,
+    getEmptyFavoritesSnapshot
+  );
+  const favorited = favorites.some((t) => t.slug === tool.slug);
 
   return (
     <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-5">
@@ -97,20 +110,20 @@ export function ToolShell({
         <span className="text-text-secondary truncate max-w-[200px] sm:max-w-none">{tool.name}</span>
       </nav>
 
-      {/* Unified System Tool Window (Header + Workbench in one cohesive frame) */}
-      <div className="rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] overflow-hidden mb-6 sm:mb-8">
-        <div className="px-3.5 sm:px-6 py-3 sm:py-4 border-b border-border-base bg-bg-warm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      {/* Unified Raw Tool Window */}
+      <div className="rounded-xs border-2 border-border-strong bg-bg-surface shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden mb-6 sm:mb-8">
+        <div className="px-3.5 sm:px-6 py-3.5 sm:py-4 border-b-2 border-border-strong bg-bg-warm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
           <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
             <span
-              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${categoryTile(
+              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] flex items-center justify-center shrink-0 ${categoryTile(
                 tool.category
               )}`}
             >
-              <ToolIcon name={tool.slug} size={20} />
+              <ToolIcon name={tool.slug} size={28} />
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-[18px] sm:heading-md font-semibold text-text-primary leading-snug">{tool.name}</h1>
+                <h1 className="text-[19px] sm:text-[22px] font-bold tracking-tight text-text-primary leading-snug">{tool.name}</h1>
                 {tierLabel && (
                   <span
                     className={`badge badge-mono ${
@@ -125,20 +138,43 @@ export function ToolShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-success">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
+          <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide text-text-primary shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleFavorite(tool.slug)}
+              aria-pressed={favorited}
+              title={favorited ? "Remove from favorites" : "Add to favorites"}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border-2 border-border-strong transition-colors cursor-pointer ${
+                favorited
+                  ? "bg-accent text-text-on-accent"
+                  : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
+              }`}
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill={favorited ? "currentColor" : "none"}
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                aria-hidden="true"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
-              {tool.slug === "p2p-text" ? "Peer-to-peer WebRTC" : "Browser-based"}
+              <span>{favorited ? "FAVORITED" : "FAVORITE"}</span>
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-bg-surface border-2 border-border-strong">
+              <span className="w-2 h-2 bg-success shrink-0" aria-hidden="true" />
+              <span>{tool.slug === "p2p-text" ? "P2P WEBRTC" : "LOCAL BROWSER"}</span>
+              {tool.slug !== "p2p-text" && tool.slug !== "pdf-create-from-url" && (
+                <>
+                  <span className="text-text-tertiary" aria-hidden="true">{"//"}</span>
+                  <span className="text-text-secondary">NO UPLOAD</span>
+                </>
+              )}
             </span>
-            {tool.slug !== "p2p-text" && tool.slug !== "pdf-create-from-url" && (
-              <>
-                <span className="text-text-tertiary" aria-hidden="true">·</span>
-                <span>No upload</span>
-              </>
-            )}
           </div>
         </div>
 

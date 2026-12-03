@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import type { ToolDef } from "@/lib/catalog";
 import { ToolIcon } from "./icon";
 import { categoryTile } from "@/lib/category-style";
+import {
+  subscribeFavorites,
+  getFavoritesSnapshot,
+  getEmptyFavoritesSnapshot,
+  toggleFavorite,
+} from "@/lib/favorites";
 
 interface ToolCardProps {
   tool: ToolDef;
@@ -12,53 +19,74 @@ interface ToolCardProps {
 
 export function ToolCard({ tool, index = 0 }: ToolCardProps) {
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;
+  const favorites = useSyncExternalStore(
+    subscribeFavorites,
+    getFavoritesSnapshot,
+    getEmptyFavoritesSnapshot
+  );
+  const favorited = favorites.some((t) => t.slug === tool.slug);
 
   return (
-    <Link
-      href={`/tools/${tool.slug}`}
-      className="group relative flex items-start gap-3.5 p-4 rounded-2xl bg-bg-surface border border-border-base hover:border-accent/40 hover:bg-bg-warm hover:shadow-[var(--elevation-md)] hover:-translate-y-0.5 transition-all duration-200 select-none"
+    <div
+      className="group relative rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_var(--shadow-color)] transition-all duration-150 select-none"
       style={{ animationDelay: `${Math.min(index, 12) * 15}ms` }}
     >
-      <span
-        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06] transition-transform duration-200 group-hover:scale-105 ${categoryTile(
-          tool.category
-        )}`}
-      >
-        <ToolIcon name={tool.slug} size={20} />
-      </span>
+      <Link href={`/tools/${tool.slug}`} className="flex items-start gap-3.5 p-4 pr-11">
+        <span
+          className={`w-12 h-12 rounded-xs flex items-center justify-center shrink-0 border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] transition-transform duration-150 group-hover:scale-105 ${categoryTile(
+            tool.category
+          )}`}
+        >
+          <ToolIcon name={tool.slug} size={28} />
+        </span>
 
-      <div className="min-w-0 flex-1 pr-5">
-        <div className="flex items-center gap-2">
-          <h3 className="text-[14.5px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate">
-            {tool.name}
-          </h3>
-          {tierLabel && (
-            <span className="text-[10px] font-mono font-medium text-text-tertiary bg-bg-elevated px-1.5 py-0.5 rounded shrink-0">
-              {tierLabel}
-            </span>
-          )}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <h3 className="text-[15px] font-bold tracking-tight text-text-primary group-hover:text-accent transition-colors truncate">
+              {tool.name}
+            </h3>
+            {tierLabel && (
+              <span className="text-[10px] font-mono font-bold uppercase text-text-primary bg-bg-warm border border-border-strong px-1.5 py-0.5 rounded-xs shrink-0">
+                {tierLabel}
+              </span>
+            )}
+          </div>
+          <p className="text-[12.5px] text-text-secondary leading-snug line-clamp-2 mt-1">
+            {tool.description}
+          </p>
         </div>
-        <p className="text-[12.5px] text-text-secondary leading-snug line-clamp-2 mt-1">
-          {tool.description}
-        </p>
-      </div>
+      </Link>
 
-      {/* Subtle top-right launch arrow */}
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="absolute top-4 right-4 text-text-tertiary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-accent transition-all duration-200"
+      {/* Favorite star toggle (localStorage) */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(tool.slug);
+        }}
+        aria-pressed={favorited}
+        aria-label={favorited ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
+        title={favorited ? "Remove from favorites" : "Add to favorites"}
+        className={`absolute top-3 right-3 w-7 h-7 rounded-xs flex items-center justify-center border transition-all cursor-pointer ${
+          favorited
+            ? "bg-accent text-text-on-accent border-border-strong"
+            : "bg-bg-warm/80 text-text-tertiary border-transparent hover:border-border-strong hover:text-accent opacity-80 group-hover:opacity-100"
+        }`}
       >
-        <line x1="7" y1="17" x2="17" y2="7" />
-        <polyline points="7 7 17 7 17 17" />
-      </svg>
-    </Link>
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill={favorited ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="square"
+          aria-hidden="true"
+        >
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      </button>
+    </div>
   );
 }

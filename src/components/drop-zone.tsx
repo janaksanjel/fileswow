@@ -185,13 +185,13 @@ export function DropZone({
       tabIndex={0}
       aria-label={label}
       className={`
-        group relative w-full flex flex-col rounded-xl bg-bg-surface
-        border border-dashed cursor-pointer select-none
+        group relative w-full flex flex-col rounded-xs bg-bg-warm/60
+        border-2 border-dashed cursor-pointer select-none
         transition-[border-color,background-color,transform] duration-150 ease-out
         ${
           isDragging
             ? "dropzone-active border-solid"
-            : "border-border-strong hover:border-accent/70 hover:bg-accent/[0.03]"
+            : "border-border-strong hover:border-accent hover:bg-bg-surface"
         }
       `}
     >
@@ -209,10 +209,10 @@ export function DropZone({
       {/* Zone proper */}
       <div className={`flex flex-col items-center justify-center text-center px-4 sm:px-8 transition-all duration-200 ${isDragging ? "min-h-[clamp(150px,26dvh,240px)] py-6" : "min-h-[clamp(140px,24dvh,210px)] py-5"}`}>
         <span
-          className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-all duration-200 ${
+          className={`w-12 h-12 rounded-xs flex items-center justify-center mb-4 border-2 border-border-strong transition-all duration-150 ${
             isDragging
-              ? "bg-accent text-text-on-accent scale-105 shadow-[var(--elevation-md)]"
-              : "bg-bg-surface border border-border-base text-accent shadow-[var(--elevation-sm)] group-hover:scale-105"
+              ? "bg-accent text-text-on-accent scale-105 shadow-[3px_3px_0px_var(--shadow-color)]"
+              : "bg-bg-surface text-accent shadow-[3px_3px_0px_var(--shadow-color)] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
           }`}
         >
           <svg

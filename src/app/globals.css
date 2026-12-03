@@ -1,159 +1,158 @@
 @import "tailwindcss";
 
 /* ════════════════════════════════════════════════════════════════
-   FilesWow — Apple-Inspired Restrained Design System
-   Clarity, familiarity, hierarchy, generous whitespace, and calm
-   precision. Light mode uses layered off-white/pure-white surfaces;
-   dark mode uses independent layered graphite/obsidian surfaces.
+   FilesWow — Anti-Design / Raw Editorial Aesthetic
+   Warm off-white paper canvas, near-black ink, bold editorial red,
+   strong black outlines, sharp geometry, and immediate tactile feedback.
    ════════════════════════════════════════════════════════════════ */
 
-/* ───── Light theme (Apple Surfaces + FilesWow Logo Palette) ────── */
+/* ───── Light theme (Warm Paper + Near-Black Ink + Bold Red) ──── */
 :root {
-  --bg-base: #f5f5f7;          /* Apple cool-neutral canvas */
-  --bg-surface: #ffffff;       /* crisp elevated cards & panels */
-  --bg-warm: #fbfbfd;          /* subtle hero & band surface */
-  --bg-elevated: #f2f2f7;      /* secondary grouped surface */
-  --bg-hover: #e5e5ea;         /* subtle hover fill */
-  --bg-input: #f2f2f7;         /* form input fill */
+  --bg-base: #f4f0e6;          /* Warm off-white / paper */
+  --bg-surface: #faf7f0;       /* Crisp paper card surface */
+  --bg-warm: #ebe5d5;          /* Secondary newsprint band */
+  --bg-elevated: #e3dccb;      /* Raw grouped surface */
+  --bg-hover: #d8cfba;         /* Tactile hover fill */
+  --bg-input: #ffffff;         /* High-contrast input fill */
 
-  /* Typography — anchored to the FilesWow logo's deep ink (#030A17) */
-  --text-primary: #030a17;
-  --text-secondary: #5c6470;
-  --text-tertiary: #8e95a2;
-  --text-on-accent: #ffffff;
-  --text-on-success: #ffffff;
+  /* Typography — Near-Black Ink */
+  --text-primary: #111111;
+  --text-secondary: #3a3a3a;
+  --text-tertiary: #636363;
+  --text-on-accent: #faf7f0;
+  --text-on-success: #faf7f0;
 
-  /* Brand Accent — extracted from FilesWow logo (#FC5B00) */
-  --accent: #fc5b00;
-  --accent-hover: #e35200;
-  --accent-active: #c94800;
-  --accent-light: #ff7a2e;
-  --accent-subtle: rgba(252, 91, 0, 0.1);
-  --accent-override: #e35200;
-  --accent-ink: #c84600;       /* WCAG-AA compliant text accent on light */
-  --accent-blue: #007aff;
-  --accent-start: #fc5b00;
-  --accent-end: #ff7a2e;
+  /* Brand Accent — Bold Editorial Red */
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-active: #991b1b;
+  --accent-light: #ef4444;
+  --accent-subtle: rgba(220, 38, 38, 0.1);
+  --accent-override: #dc2626;
+  --accent-ink: #b91c1c;       /* WCAG-AA compliant red on paper */
+  --accent-blue: #1d4ed8;
+  --accent-start: #dc2626;
+  --accent-end: #ef4444;
 
   /* Semantic Category Tints */
-  --cat-pdf: #ff3b30;
-  --cat-word: #007aff;
-  --cat-image: #fc5b00;
-  --cat-text: #5856d6;
-  --cat-cross: #8e8e93;
+  --cat-pdf: #dc2626;
+  --cat-word: #1d4ed8;
+  --cat-image: #d97706;
+  --cat-text: #111111;
+  --cat-cross: #525252;
 
-  --success: #34c759;
-  --danger: #ff3b30;
-  --warning: #ff9500;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #b45309;
 
-  /* Hairline Separators */
-  --border: rgba(3, 10, 23, 0.09);
-  --border-strong: rgba(3, 10, 23, 0.17);
-  --border-accent: rgba(252, 91, 0, 0.45);
-  --border-danger: #ff3b30;
+  /* Strong Black Outlines */
+  --border: #111111;
+  --border-strong: #111111;
+  --border-accent: #dc2626;
+  --border-danger: #dc2626;
 
-  /* Legacy shadow vars mapped to subtle, calm elevation */
-  --neu-shadow-dark: rgba(0, 0, 0, 0.06);
+  /* Hard Raw Offset Shadows */
+  --neu-shadow-dark: #111111;
   --neu-shadow-light: transparent;
-  --neu-shadow-dark-soft: rgba(0, 0, 0, 0.04);
+  --neu-shadow-dark-soft: #111111;
   --neu-shadow-light-soft: transparent;
 
-  --neu-flat: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --neu-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --neu-card-hover: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
-  --neu-btn: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --neu-btn-hover: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --neu-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-  --neu-pressed-deep: inset 0 1px 3px rgba(0, 0, 0, 0.08);
-  --neu-icon: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --neu-flat: 2px 2px 0px #111111;
+  --neu-card: 3px 3px 0px #111111;
+  --neu-card-hover: 5px 5px 0px #111111;
+  --neu-btn: 3px 3px 0px #111111;
+  --neu-btn-hover: 4px 4px 0px #111111;
+  --neu-pressed: inset 2px 2px 0px rgba(17, 17, 17, 0.15);
+  --neu-pressed-deep: inset 3px 3px 0px rgba(17, 17, 17, 0.2);
+  --neu-icon: 2px 2px 0px #111111;
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --elevation-md: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --elevation-lg: 0 10px 28px rgba(0, 0, 0, 0.08);
-  --elevation-xl: 0 20px 44px rgba(0, 0, 0, 0.11);
+  --elevation-sm: 2px 2px 0px #111111;
+  --elevation-md: 4px 4px 0px #111111;
+  --elevation-lg: 6px 6px 0px #111111;
+  --elevation-xl: 8px 8px 0px #111111;
 
-  --shadow-color: rgba(0, 0, 0, 0.06);
+  --shadow-color: #111111;
   --shadow-soft: var(--elevation-sm);
 
-  --dur-fast: 150ms;
-  --dur: 220ms;
-  --dur-slow: 300ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 100ms;
+  --dur: 150ms;
+  --dur-slow: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  --grid-line: rgba(60, 60, 67, 0.06);
+  --grid-line: rgba(17, 17, 17, 0.08);
 
   color-scheme: light;
 }
 
-/* ───── Dark theme (Independent layered dark surfaces) ──────────── */
+/* ───── Dark theme (Raw Ink Black + Paper Text + Bold Red) ──────── */
 [data-theme="dark"] {
-  --bg-base: #000000;
-  --bg-surface: #1c1c1e;
-  --bg-warm: #121214;
-  --bg-elevated: #2c2c2e;
-  --bg-hover: #3a3a3c;
-  --bg-input: #2c2c2e;
+  --bg-base: #0e0e0e;
+  --bg-surface: #161616;
+  --bg-warm: #1d1d1d;
+  --bg-elevated: #242424;
+  --bg-hover: #2e2e2e;
+  --bg-input: #111111;
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #98989d;
-  --text-tertiary: #636366;
-  --text-on-accent: #ffffff;
-  --text-on-success: #000000;
+  --text-primary: #f4f0e6;
+  --text-secondary: #c4bfb4;
+  --text-tertiary: #8a857c;
+  --text-on-accent: #faf7f0;
+  --text-on-success: #0e0e0e;
 
-  --accent: #ff6b1a;
-  --accent-hover: #ff7e38;
-  --accent-active: #e85d10;
-  --accent-light: #ff9254;
-  --accent-subtle: rgba(255, 107, 26, 0.16);
-  --accent-override: #ff7e38;
-  --accent-ink: #ff8540;
-  --accent-blue: #0a84ff;
-  --accent-start: #ff6b1a;
-  --accent-end: #ff9254;
+  --accent: #ff3b30;
+  --accent-hover: #ff5147;
+  --accent-active: #e02e24;
+  --accent-light: #ff6961;
+  --accent-subtle: rgba(255, 59, 48, 0.16);
+  --accent-override: #ff3b30;
+  --accent-ink: #ff5950;
+  --accent-blue: #60a5fa;
+  --accent-start: #ff3b30;
+  --accent-end: #ff6961;
 
   --cat-pdf: #ff453a;
-  --cat-word: #0a84ff;
-  --cat-image: #ff9f0a;
-  --cat-text: #5e5ce6;
-  --cat-cross: #8e8e93;
+  --cat-word: #60a5fa;
+  --cat-image: #fbbf24;
+  --cat-text: #f4f0e6;
+  --cat-cross: #a1a1aa;
 
-  --success: #30d158;
+  --success: #4ade80;
   --danger: #ff453a;
-  --warning: #ff9f0a;
+  --warning: #fbbf24;
 
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --border-accent: rgba(255, 107, 26, 0.5);
+  --border: #404040;
+  --border-strong: #f4f0e6;
+  --border-accent: #ff3b30;
   --border-danger: #ff453a;
 
-  --neu-shadow-dark: rgba(0, 0, 0, 0.45);
+  --neu-shadow-dark: #000000;
   --neu-shadow-light: transparent;
-  --neu-shadow-dark-soft: rgba(0, 0, 0, 0.3);
+  --neu-shadow-dark-soft: #000000;
   --neu-shadow-light-soft: transparent;
 
-  --neu-flat: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --neu-card: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --neu-card-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
-  --neu-btn: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --neu-btn-hover: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --neu-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-  --neu-pressed-deep: inset 0 1px 3px rgba(0, 0, 0, 0.45);
-  --neu-icon: none;
+  --neu-flat: 2px 2px 0px #000000;
+  --neu-card: 3px 3px 0px #000000;
+  --neu-card-hover: 5px 5px 0px #000000;
+  --neu-btn: 3px 3px 0px #000000;
+  --neu-btn-hover: 4px 4px 0px #000000;
+  --neu-pressed: inset 2px 2px 0px rgba(0, 0, 0, 0.45);
+  --neu-pressed-deep: inset 3px 3px 0px rgba(0, 0, 0, 0.6);
+  --neu-icon: 2px 2px 0px #000000;
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --elevation-md: 0 6px 16px rgba(0, 0, 0, 0.45);
-  --elevation-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
-  --elevation-xl: 0 24px 48px rgba(0, 0, 0, 0.65);
+  --elevation-sm: 2px 2px 0px #000000;
+  --elevation-md: 4px 4px 0px #000000;
+  --elevation-lg: 6px 6px 0px #000000;
+  --elevation-xl: 8px 8px 0px #000000;
 
-  --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-color: #000000;
   --shadow-soft: var(--elevation-sm);
 
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(244, 240, 230, 0.06);
 
   color-scheme: dark;
 }
@@ -223,23 +222,25 @@ html.theme-fade body::after {
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
 
-  /* Consistent Apple corner radius family */
-  --radius-xs: 0.375rem;    /* 6px */
-  --radius-sm: 0.5rem;      /* 8px — small controls */
-  --radius-md: 0.625rem;    /* 10px — compact elements */
-  --radius-lg: 0.75rem;     /* 12px — standard controls */
-  --radius-xl: 1rem;        /* 16px — cards / grouped surfaces */
-  --radius-2xl: 1.25rem;    /* 20px — prominent containers */
-  --radius-3xl: 1.5rem;     /* 24px — large floating surfaces */
-  --radius-4xl: 1.5rem;
+  /* Sharp Anti-Design / Raw Editorial Geometry */
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
 }
 
 /* ─── Base ───────────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  border-color: var(--border);
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
 }
 
 html {
@@ -519,32 +520,37 @@ select:focus-visible {
   min-height: 2.75rem;
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.25rem;
   color: var(--text-on-accent);
   background: var(--accent);
-  border: 1px solid transparent;
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-lg);
+  box-shadow: var(--neu-btn);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
+  box-shadow: var(--neu-btn-hover);
 }
 
 .btn-primary:active {
   background: var(--accent-active);
-  transform: scale(0.985);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -555,26 +561,28 @@ select:focus-visible {
   min-height: 2.75rem;
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25rem;
   color: var(--text-primary);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-lg);
+  box-shadow: var(--neu-btn);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn-secondary:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
+  background: var(--bg-warm);
+  box-shadow: var(--neu-btn-hover);
 }
 
 .btn-secondary:active {
-  transform: scale(0.985);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 .btn-secondary:disabled {
@@ -633,10 +641,10 @@ select:focus-visible {
   transform: scale(0.96);
 }
 
-/* ───── Clean Apple Cards & Panels ────────────────────────────────── */
+/* ───── Raw Editorial Cards & Panels ─────────────────────────────── */
 .card {
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-xl);
   box-shadow: var(--elevation-sm);
   transition:
@@ -656,30 +664,30 @@ select:focus-visible {
 
 .panel {
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-2xl);
   box-shadow: var(--elevation-sm);
 }
 
-/* ───── Clean Form Inputs ─────────────────────────────────────────── */
+/* ───── High-Contrast Form Inputs ────────────────────────────────── */
 .input {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
   font-size: 0.9375rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-primary);
   background: var(--bg-input);
-  border: 1px solid transparent;
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-lg);
   outline: none;
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
 .input:focus {
-  background: var(--bg-surface);
+  background: var(--bg-input);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-subtle);
+  box-shadow: 3px 3px 0px var(--accent);
 }
 
 .input::placeholder {

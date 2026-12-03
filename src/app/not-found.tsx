@@ -23,8 +23,8 @@ export default function NotFound() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">
-      <div className="w-20 h-20 rounded-2xl bg-accent-subtle text-accent ring-1 ring-inset ring-accent/20 flex items-center justify-center mb-7 shadow-sm">
-        <span className="text-[26px] font-extrabold tracking-tight">404</span>
+      <div className="w-20 h-20 rounded-xs bg-bg-surface border-2 border-border-strong text-accent flex items-center justify-center mb-6 shadow-[4px_4px_0px_var(--shadow-color)]">
+        <span className="font-mono text-[24px] font-bold tracking-tight">404</span>
       </div>
       <h1 className="heading-lg text-text-primary mb-2">Page not found</h1>
       <p className="body-md text-text-secondary mb-9 max-w-sm">

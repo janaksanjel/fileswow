@@ -2,17 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "@/lib/theme-provider";
 import { SearchModal } from "@/components/search-modal";
 import { ToolIcon } from "@/components/icon";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { OnboardingModal, USER_NAME_EVENT, USER_NAME_STORAGE_KEY } from "@/components/onboarding-modal";
-import { AccessibilityWidget } from "@/components/accessibility-widget";
 import { GlobalAppleToastHost } from "@/components/apple-toast";
 import { ALL_TOOLS, type ToolCategory } from "@/lib/catalog";
-import { DEFAULT_HEADER_THEME, getToolGradient } from "@/lib/tool-theme";
+import {
+  subscribeFavorites,
+  getFavoritesSnapshot,
+  getEmptyFavoritesSnapshot,
+} from "@/lib/favorites";
+import {
+  subscribeUsage,
+  getRecentToolsSnapshot,
+  getEmptyToolsSnapshot,
+} from "@/lib/usage";
+import {
+  subscribeSettings,
+  getSettingsSnapshot,
+  getEmptySettingsSnapshot,
+  setSidebarCollapsed,
+} from "@/lib/settings";
 
 const SIDEBAR_CATEGORIES: Array<{
   category: ToolCategory;
@@ -22,7 +36,7 @@ const SIDEBAR_CATEGORIES: Array<{
 }> = [
   {
     category: "pdf",
-    label: "PDF Tools",
+    label: "PDF",
     href: "/pdf-tools",
     tools: [
       { slug: "merge-pdf", name: "Merge PDF" },
@@ -35,7 +49,7 @@ const SIDEBAR_CATEGORIES: Array<{
   },
   {
     category: "word",
-    label: "Word Tools",
+    label: "Word",
     href: "/word-tools",
     tools: [
       { slug: "word-to-pdf", name: "Word to PDF" },
@@ -48,7 +62,7 @@ const SIDEBAR_CATEGORIES: Array<{
   },
   {
     category: "image",
-    label: "Image Tools",
+    label: "Image",
     href: "/image-tools",
     tools: [
       { slug: "compress-image", name: "Compress Image" },
@@ -61,7 +75,7 @@ const SIDEBAR_CATEGORIES: Array<{
   },
   {
     category: "text",
-    label: "Text Tools",
+    label: "Text",
     href: "/text-tools",
     tools: [
       { slug: "p2p-text", name: "P2P Text & Chat" },
@@ -116,10 +130,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { theme, toggle } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
   const [userName, setUserName] = useState<string>("");
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState("");
+
+  const settings = useSyncExternalStore(
+    subscribeSettings,
+    getSettingsSnapshot,
+    getEmptySettingsSnapshot
+  );
+  const collapsed = settings.sidebarCollapsed;
+  const setCollapsed = (updater: boolean | ((prev: boolean) => boolean)) => {
+    const next = typeof updater === "function" ? updater(collapsed) : updater;
+    setSidebarCollapsed(next);
+  };
+
+  const favoriteTools = useSyncExternalStore(
+    subscribeFavorites,
+    getFavoritesSnapshot,
+    getEmptyFavoritesSnapshot
+  );
+  const recentTools = useSyncExternalStore(
+    subscribeUsage,
+    getRecentToolsSnapshot,
+    getEmptyToolsSnapshot
+  );
 
   useEffect(() => {
     const syncName = () => {
@@ -204,33 +239,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setOpenCategory((prev) => (prev === cat ? null : cat));
   };
 
-  const activeTheme = activeTool ? getToolGradient(activeTool.slug) : DEFAULT_HEADER_THEME;
-
   const sidebarContent = (isMobile: boolean) => (
     <div className="flex flex-col h-full bg-bg-surface">
       {/* Brand Bar */}
-      <div
-        className="h-16 px-4 flex items-center justify-between border-b border-white/15 shrink-0 relative transition-all duration-300"
-        style={{ background: activeTheme.gradient }}
-      >
+      <div className="h-16 px-4 flex items-center justify-between border-b-2 border-border-strong shrink-0 bg-bg-surface">
         <Link
           href="/"
-          className="flex items-center gap-2 min-w-0"
+          className="flex items-center gap-2 min-w-0 hover:opacity-85 transition-opacity"
           aria-label="FilesWow — Home"
         >
           {collapsed && !isMobile ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/favicon.png" alt="FilesWow" width={36} height={36} className="w-9 h-9 object-contain" />
+            <img src="/favicon.png" alt="FilesWow" width={40} height={40} className="w-10 h-10 object-contain" />
           ) : (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/headerlogo-dark.png" alt="FilesWow" width={210} height={56} className="h-11 sm:h-12 w-auto object-contain" />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/headerlogo-sm.png" alt="FilesWow" width={190} height={50} className="logo-light h-10 sm:h-11 w-auto object-contain" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/headerlogo-dark.png" alt="FilesWow" width={190} height={50} className="logo-dark h-10 sm:h-11 w-auto object-contain" />
+            </>
           )}
         </Link>
         {isMobile && (
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 transition-colors"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition-colors"
             aria-label="Close navigation"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -311,26 +345,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             }
           />
           <SidebarLink
-            href="/transfer"
-            label="File Transfer (50 GB)"
-            active={pathname.startsWith("/transfer")}
+            href="/favorites"
+            label={`Favorites (${favoriteTools.length})`}
+            active={pathname.startsWith("/favorites")}
             collapsed={collapsed && !isMobile}
             icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill={favoriteTools.length > 0 ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             }
           />
           <SidebarLink
-            href="/search"
-            label={`Directory (${ALL_TOOLS.length})`}
-            active={pathname.startsWith("/search")}
+            href="/recent"
+            label={`Recent (${recentTools.length})`}
+            active={pathname.startsWith("/recent")}
             collapsed={collapsed && !isMobile}
             icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 15" />
               </svg>
             }
           />
@@ -347,6 +380,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {SIDEBAR_CATEGORIES.map((menu) => {
             const isOpen = openCategory === menu.category;
             const isCatActive = activeCategory === menu.category;
+            const catTools = ALL_TOOLS.filter((t) =>
+              menu.category === "text"
+                ? t.category === "text" || t.slug.includes("text")
+                : t.category === menu.category
+            );
 
             return (
               <div key={menu.category}>
@@ -354,11 +392,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => toggleCategory(menu.category)}
                   aria-expanded={isOpen}
-                  title={collapsed && !isMobile ? menu.label : undefined}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
+                  title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : undefined}
+                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xs text-[13.5px] transition-colors cursor-pointer ${
                     isCatActive
-                      ? "bg-accent-subtle text-accent-ink"
-                      : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated"
+                      ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
                   <span style={{ color: isCatActive ? "var(--accent)" : `var(--cat-${menu.category})` }}>
@@ -367,6 +405,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {(!collapsed || isMobile) && (
                     <>
                       <span className="flex-1 text-left truncate">{menu.label}</span>
+                      <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
+                        {catTools.length}
+                      </span>
                       <svg
                         width="13"
                         height="13"
@@ -389,11 +430,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {isOpen && (!collapsed || isMobile) && (
                   <div className="mt-1 ml-3 pl-3 border-l border-border-base py-1">
                     <div className="max-h-64 overflow-y-auto space-y-0.5 pr-1">
-                      {ALL_TOOLS.filter((t) =>
-                        menu.category === "text"
-                          ? t.category === "text" || t.slug.includes("text")
-                          : t.category === menu.category
-                      ).map((tool) => {
+                      {catTools.map((tool) => {
                         const href = `/tools/${tool.slug}`;
                         const active = pathname === href;
                         return (
@@ -418,49 +455,55 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </div>
-
-        {/* Resources */}
-        <div className="space-y-0.5">
-          {(!collapsed || isMobile) && (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">
-              Resources
-            </p>
-          )}
-          <SidebarLink
-            href="/guides"
-            label="Guides"
-            active={pathname.startsWith("/guides")}
-            collapsed={collapsed && !isMobile}
-            icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              </svg>
-            }
-          />
-          <SidebarLink
-            href="/blog"
-            label="Blog & Tutorials"
-            active={pathname.startsWith("/blog")}
-            collapsed={collapsed && !isMobile}
-            icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-              </svg>
-            }
-          />
-        </div>
       </nav>
 
-      {/* Sidebar Bottom — Trust Links (no login) */}
-      {(!collapsed || isMobile) && (
-        <div className="p-3 border-t border-border-base flex items-center justify-between text-[12px] text-text-tertiary shrink-0">
-          <Link href="/about" className="hover:text-text-primary transition-colors">About</Link>
-          <Link href="/contact" className="hover:text-text-primary transition-colors">Contact</Link>
-          <Link href="/privacy" className="hover:text-text-primary transition-colors">Privacy</Link>
-        </div>
-      )}
+      {/* Sidebar Bottom — Profile + Settings */}
+      <div className="p-2.5 border-t-2 border-border-strong bg-bg-warm shrink-0">
+        {collapsed && !isMobile ? (
+          <Link
+            href="/settings"
+            title="Profile & Settings"
+            aria-label="Profile & Settings"
+            className={`w-full h-10 rounded-xs flex items-center justify-center transition-colors ${
+              pathname.startsWith("/settings")
+                ? "bg-bg-surface text-accent border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+                : "text-text-primary hover:bg-bg-surface border-2 border-transparent hover:border-border-strong"
+            }`}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </Link>
+        ) : (
+          <Link
+            href="/settings"
+            className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xs border-2 transition-all ${
+              pathname.startsWith("/settings")
+                ? "bg-bg-surface text-accent border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+                : "bg-bg-surface text-text-primary border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_var(--shadow-color)]"
+            }`}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-7 h-7 rounded-xs bg-accent text-text-on-accent border border-border-strong flex items-center justify-center font-mono text-[12px] font-bold shrink-0">
+                {userName.trim() ? userName.trim().charAt(0).toUpperCase() : "G"}
+              </span>
+              <div className="min-w-0">
+                <span className="block text-[12.5px] font-bold truncate">
+                  {userName.trim() || "Guest"}
+                </span>
+                <span className={`block font-mono text-[10px] uppercase truncate ${pathname.startsWith("/settings") ? "opacity-80" : "text-text-tertiary"}`}>
+                  Settings
+                </span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" className="shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </Link>
+        )}
+      </div>
     </div>
   );
 
@@ -472,7 +515,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex bg-bg-base overflow-x-clip">
         {/* Desktop Persistent Collapsible Sidebar */}
         <aside
-          className={`hidden lg:block shrink-0 border-r border-border-base bg-bg-surface sticky top-0 h-screen transition-[width] duration-200 ${
+          className={`hidden lg:block shrink-0 border-r-2 border-border-strong bg-bg-surface sticky top-0 h-screen transition-[width] duration-150 ${
             collapsed ? "w-[68px]" : "w-64"
           }`}
         >
@@ -501,16 +544,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Right Workspace Column: Top Bar + Main + Footer */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Top Bar */}
-          <header
-            className="sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 border-b border-white/15 text-white shadow-sm transition-all duration-300 relative"
-            style={{ background: activeTheme.gradient }}
-          >
+          <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 bg-bg-surface border-b-2 border-border-strong transition-colors duration-150 relative">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               {/* Mobile drawer button */}
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden w-9 h-9 -ml-1 rounded-lg flex items-center justify-center text-white hover:bg-white/15 transition-colors shrink-0"
+                className="lg:hidden w-9 h-9 -ml-1 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition-colors shrink-0"
                 aria-label="Open menu"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -524,7 +564,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setCollapsed((v) => !v)}
-                className="hidden lg:inline-flex w-9 h-9 -ml-1 rounded-lg items-center justify-center text-white/90 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="hidden lg:inline-flex w-9 h-9 -ml-1 rounded-lg items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition-colors cursor-pointer"
                 aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                 title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               >
@@ -538,7 +578,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {/* Mobile logo */}
               <Link href="/" className="lg:hidden flex items-center shrink-0" aria-label="FilesWow — Home">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/headerlogo-dark.png" alt="FilesWow" width={160} height={44} className="h-8 sm:h-10 w-auto object-contain" />
+                <img src="/headerlogo-sm.png" alt="FilesWow" width={170} height={46} className="logo-light h-9 sm:h-10 w-auto object-contain" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/headerlogo-dark.png" alt="FilesWow" width={170} height={46} className="logo-dark h-9 sm:h-10 w-auto object-contain" />
               </Link>
 
               {/* Editable user name beside hamburger toggle (desktop/tablet; mobile drawer shows it cleanly on small screens) */}
@@ -561,12 +603,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     placeholder="Your name"
                     autoFocus
                     aria-label="Edit your name"
-                    className="h-8 w-28 sm:w-36 px-2.5 rounded-lg bg-white/20 text-white placeholder:text-white/70 border border-white/30 text-[12.5px] font-medium focus:outline-none focus:border-white"
+                    className="h-8 w-28 sm:w-36 px-2.5 rounded-lg bg-bg-input text-text-primary placeholder:text-text-tertiary border border-border-strong text-[12.5px] font-medium focus:outline-none focus:border-accent"
                   />
                   <button
                     type="submit"
                     aria-label="Save name"
-                    className="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg bg-accent hover:bg-accent-hover text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12" />
@@ -576,7 +618,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={() => setEditingName(false)}
                     aria-label="Cancel editing name"
-                    className="w-7 h-7 rounded-lg hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg hover:bg-bg-elevated text-text-tertiary hover:text-text-primary flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                       <line x1="18" y1="6" x2="6" y2="18" />
@@ -592,12 +634,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     setEditingName(true);
                   }}
                   title={userName ? "Click to edit your name" : "Add your name"}
-                  className="hidden sm:inline-flex group items-center gap-0 hover:gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-[12.5px] font-semibold text-white transition-all cursor-pointer max-w-[180px]"
+                  className="hidden sm:inline-flex group items-center gap-0 hover:gap-1.5 h-8 px-3 rounded-full bg-bg-elevated/80 hover:bg-bg-elevated border border-border-base text-[12.5px] font-medium text-text-primary transition-all cursor-pointer max-w-[180px]"
                 >
                   <span className="truncate">
                     {userName ? `Hi, ${userName}` : "Add name"}
                   </span>
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-0 opacity-0 group-hover:w-[11px] group-hover:opacity-85 transition-all duration-150 shrink-0 overflow-hidden" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-0 opacity-0 group-hover:w-[11px] group-hover:opacity-75 transition-all duration-150 shrink-0 overflow-hidden text-text-secondary" aria-hidden="true">
                     <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
                   </svg>
                 </button>
@@ -609,42 +651,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center justify-center sm:justify-start gap-2 h-9 w-9 sm:w-56 px-0 sm:px-3 text-[13px] text-white/95 bg-white/15 hover:bg-white/25 rounded-lg border border-white/25 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 h-9 w-9 sm:w-56 px-0 sm:px-3 text-[13px] font-medium text-text-primary bg-bg-input hover:bg-bg-warm rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
                 aria-label="Search tools (Ctrl+K)"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/80 shrink-0" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-text-primary shrink-0" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
                 <span className="hidden sm:inline flex-1 text-left">Search tools…</span>
-                <span className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-white/20 text-white border border-white/25">
+                <span className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-xs text-[11px] font-mono font-bold bg-bg-elevated text-text-primary border border-border-strong">
                   ⌘K
                 </span>
               </button>
 
-              <nav className="hidden xl:flex items-center gap-1" aria-label="Company">
-                <Link
-                  href="/about"
-                  className="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-white/90 hover:text-white hover:bg-white/15 transition-colors"
-                >
-                  About
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-white/90 hover:text-white hover:bg-white/15 transition-colors"
-                >
-                  Contact
-                </Link>
-              </nav>
-
-              <LanguageSwitcher direction="down" compact onGradient />
-
-              <AccessibilityWidget onGradient />
+              <LanguageSwitcher direction="down" compact />
 
               <button
                 type="button"
                 onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-elevated border border-transparent hover:border-border-base transition-colors cursor-pointer"
                 aria-label={`Toggle theme (currently ${theme})`}
                 title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               >
@@ -675,7 +700,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 tool-wallpaper-pattern z-0"
             />
-            <div className="relative z-[1]">{children}</div>
+            <div className="relative">{children}</div>
           </main>
 
           {/* Footer */}
@@ -706,10 +731,10 @@ function SidebarLink({
     <Link
       href={href}
       title={collapsed ? label : undefined}
-      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors ${
+      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xs text-[13.5px] transition-colors ${
         active
-          ? "bg-accent-subtle text-accent-ink font-semibold"
-          : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated"
+          ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
       } ${collapsed ? "justify-center" : ""}`}
     >
       <span className="shrink-0">{icon}</span>

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ToolCard } from "@/components/tool-card";
 import { Accordion } from "@/components/ui/accordion";
 import { searchTools } from "@/lib/search";
 import { ToolIcon } from "@/components/icon";
-import { ALL_TOOLS, type ToolDef } from "@/lib/catalog";
+import { ALL_TOOLS, CATEGORY_COUNTS, type ToolDef } from "@/lib/catalog";
 import {
   POPULAR_DEFAULT_SLUGS,
   subscribeUsage,
@@ -77,6 +78,9 @@ export function HomeClient() {
 
   return (
     <div ref={rootRef}>
+      {/* ─── 0. Studio Hero & Instant Tool Finder ───────────────── */}
+      <StudioHero />
+
       {/* ─── 1. Quick Tools (User Pinned Only) ─────────────────── */}
       <QuickShortcutsSection />
 
@@ -226,6 +230,201 @@ export function HomeClient() {
   );
 }
 
+/* ─── Studio Hero & Instant Tool Finder ───────────────────────── */
+
+const HERO_CATEGORIES = [
+  {
+    href: "/pdf-tools",
+    label: "PDF",
+    count: CATEGORY_COUNTS.pdf,
+    desc: "Merge, split, compress, sign & convert",
+    dotClass: "bg-[var(--cat-pdf)]",
+  },
+  {
+    href: "/word-tools",
+    label: "Word",
+    count: CATEGORY_COUNTS.word,
+    desc: "DOCX to PDF, merge, clean & extract",
+    dotClass: "bg-[var(--cat-word)]",
+  },
+  {
+    href: "/image-tools",
+    label: "Image",
+    count: CATEGORY_COUNTS.image,
+    desc: "Resize, crop, remove BG & convert",
+    dotClass: "bg-[var(--cat-image)]",
+  },
+  {
+    href: "/text-tools",
+    label: "Text",
+    count: CATEGORY_COUNTS.text,
+    desc: "Diff, format, OCR & P2P utilities",
+    dotClass: "bg-[var(--cat-text)]",
+  },
+];
+
+function StudioHero() {
+  const router = useRouter();
+  const [heroQuery, setHeroQuery] = useState("");
+  const [focused, setFocused] = useState(false);
+
+  const liveMatches = useMemo(() => {
+    const q = heroQuery.trim();
+    return q ? searchTools(q, 6) : [];
+  }, [heroQuery]);
+
+  const handleHeroSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (liveMatches.length > 0) {
+      router.push(`/tools/${liveMatches[0].tool.slug}`);
+      return;
+    }
+    const q = heroQuery.trim();
+    router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
+  };
+
+  return (
+    <section className="border-b-2 border-border-strong bg-bg-surface py-8 sm:py-12" aria-label="Workspace overview">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Oversized Editorial Value Prop + Raw Tool Finder */}
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[11px] font-bold uppercase tracking-wider text-text-primary mb-5 shadow-[2px_2px_0px_var(--shadow-color)]">
+              <span className="w-2 h-2 bg-accent inline-block" aria-hidden="true" />
+              <span>SYS // {ALL_TOOLS.length} TOOLS · ZERO SERVER UPLOAD</span>
+            </div>
+
+            <h1 className="text-[clamp(2.25rem,4.8vw,3.4rem)] font-bold tracking-[-0.04em] leading-[0.98] text-text-primary [text-wrap:balance] mb-4">
+              RAW CLIENT-SIDE FILE TOOLS.{" "}
+              <span className="text-accent underline decoration-2 underline-offset-4">NO CLOUD.</span>
+            </h1>
+
+            <p className="text-[15.5px] font-medium text-text-secondary max-w-[54ch] leading-relaxed mb-6">
+              Merge, split, compress, convert, and edit PDF, Word, image, and text files directly in your browser. Zero accounts, zero uploads, immediate output.
+            </p>
+
+            {/* High-Contrast Instant Search Bar */}
+            <form onSubmit={handleHeroSubmit} className="relative max-w-xl">
+              <div className="flex items-stretch h-12 rounded-xs bg-bg-input border-2 border-border-strong shadow-[4px_4px_0px_var(--shadow-color)] focus-within:border-accent transition-colors">
+                <div className="flex items-center pl-3.5 pr-2 text-text-primary">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="square"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+                <input
+                  type="search"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setTimeout(() => setFocused(false), 160)}
+                  placeholder={`SEARCH ${ALL_TOOLS.length} TOOLS — E.G. "MERGE PDF", "COMPRESS"`}
+                  aria-label="Find a tool"
+                  className="flex-1 bg-transparent font-mono text-[13px] font-medium text-text-primary placeholder:text-text-tertiary outline-none min-w-0 pr-2"
+                />
+                <button
+                  type="submit"
+                  className="px-5 bg-accent hover:bg-accent-hover text-text-on-accent font-mono text-[12.5px] font-bold uppercase tracking-wider border-l-2 border-border-strong transition-colors cursor-pointer shrink-0"
+                >
+                  OPEN →
+                </button>
+              </div>
+
+              {focused && liveMatches.length > 0 && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 z-20 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[6px_6px_0px_var(--shadow-color)] overflow-hidden divide-y-2 divide-border-strong">
+                  {liveMatches.map(({ tool }) => (
+                    <Link
+                      key={tool.slug}
+                      href={`/tools/${tool.slug}`}
+                      className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-bg-warm transition-colors"
+                    >
+                      <ToolIcon name={tool.slug} size={17} className="shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[13.5px] font-bold text-text-primary truncate">
+                          {tool.name}
+                        </span>
+                        <span className="block text-[11.5px] text-text-secondary truncate">
+                          {tool.description}
+                        </span>
+                      </div>
+                      <span className="text-[10.5px] font-mono font-bold uppercase px-1.5 py-0.5 bg-bg-elevated border border-border-strong text-text-primary shrink-0">
+                        {tool.category}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </form>
+          </div>
+
+          {/* Right: Raw 2x2 Category Matrix + P2P Transfer */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {HERO_CATEGORIES.map((cat, idx) => (
+              <Link
+                key={cat.href}
+                href={cat.href}
+                className="group p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] hover:bg-bg-surface hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_var(--shadow-color)] transition-all"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="font-mono text-[10.5px] font-bold uppercase text-text-tertiary">
+                    [0{idx + 1}]
+                  </span>
+                  <span className="text-[11px] font-mono font-bold text-text-primary bg-bg-surface px-1.5 py-0.5 border border-border-strong">
+                    {cat.count}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`w-2.5 h-2.5 border border-border-strong ${cat.dotClass}`} aria-hidden="true" />
+                  <span className="text-[15px] font-bold text-text-primary group-hover:text-accent transition-colors">
+                    {cat.label}
+                  </span>
+                </div>
+                <p className="text-[12px] text-text-secondary leading-snug">
+                  {cat.desc}
+                </p>
+              </Link>
+            ))}
+
+            <Link
+              href="/transfer"
+              className="sm:col-span-2 group flex items-center justify-between gap-3 px-4 py-3.5 rounded-xs bg-text-primary text-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--accent)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_var(--accent)] transition-all"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-8 h-8 rounded-xs bg-accent text-text-on-accent flex items-center justify-center shrink-0 border border-bg-surface/30">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[13.5px] font-bold tracking-tight truncate">
+                    P2P FILE TRANSFER — UP TO 50 GB
+                  </span>
+                  <span className="block font-mono text-[11px] opacity-80 truncate">
+                    DIRECT WEBRTC // 6-DIGIT PAIRING CODE
+                  </span>
+                </div>
+              </div>
+              <span className="font-mono text-[12px] font-bold uppercase text-accent-light shrink-0">
+                SEND →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Customizable Quick Shortcuts (localStorage + Most Useful) ─── */
 
 function QuickShortcutsSection() {
@@ -336,7 +535,12 @@ function QuickShortcutsSection() {
     <section className="border-b border-border-base bg-bg-warm py-6 sm:py-8" aria-label="Quick tools">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <h1 className="heading-md text-text-primary">Quick Tools</h1>
+          <div className="flex items-baseline gap-2.5">
+            <h2 className="heading-md text-text-primary">Quick Tools</h2>
+            <span className="hidden sm:inline text-[12px] text-text-tertiary">
+              Drag to reorder · Saved locally
+            </span>
+          </div>
 
           {pinnedSlugs.length > 0 && (
             <button
@@ -396,10 +600,10 @@ function QuickShortcutsSection() {
                 <Link
                   href={`/tools/${tool.slug}`}
                   draggable={false}
-                  className="flex items-center gap-3 p-3 sm:p-3.5 rounded-xl bg-bg-surface border border-border-base hover:border-accent/40 hover:shadow-[var(--elevation-sm)] transition-all cursor-grab active:cursor-grabbing select-none"
+                  className="flex items-center gap-3 p-3 sm:p-3.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all cursor-grab active:cursor-grabbing select-none"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-bg-elevated flex items-center justify-center shrink-0">
-                    <ToolIcon name={tool.slug} size={18} />
+                  <span className="w-11 h-11 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+                    <ToolIcon name={tool.slug} size={24} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate pr-4">
@@ -574,10 +778,10 @@ function RecentlyUsedSection() {
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-xl bg-bg-surface border border-border-base hover:border-accent/40 hover:shadow-[var(--elevation-sm)] transition-all"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all"
             >
-              <span className="w-9 h-9 rounded-lg bg-bg-elevated flex items-center justify-center shrink-0">
-                <ToolIcon name={tool.slug} size={18} />
+              <span className="w-11 h-11 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+                <ToolIcon name={tool.slug} size={24} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13.5px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate">
@@ -620,7 +824,7 @@ function PopularTools() {
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-bg-elevated border border-border-base self-start" role="group" aria-label="Filter popular tools">
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xs bg-bg-warm border-2 border-border-strong self-start" role="group" aria-label="Filter popular tools">
             {CHIPS.map((c) => {
               const active = chip === c.id;
               return (
@@ -632,10 +836,10 @@ function PopularTools() {
                     setChip(c.id);
                     setShowAll(false);
                   }}
-                  className={`px-3 py-1.5 min-h-8 rounded-lg text-[12.5px] font-medium transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-8 rounded-xs font-mono text-[12px] font-bold uppercase tracking-wide transition-all cursor-pointer ${
                     active
-                      ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
-                      : "text-text-secondary hover:text-text-primary"
+                      ? "bg-text-primary text-bg-surface"
+                      : "text-text-secondary hover:text-text-primary hover:bg-bg-surface"
                   }`}
                 >
                   {t(CHIP_LABEL_KEYS[c.id])}
