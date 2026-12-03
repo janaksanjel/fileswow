@@ -213,6 +213,27 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "ab-test-calculator": { paragraphs: ["Calculate A/B test conversion rates, relative lift, z-score, and 95% statistical significance."] },
   "email-subject-checker": { paragraphs: ["Test email subject lines for character length, mobile truncation, and common spam trigger words."] },
   "working-days-calculator": { paragraphs: ["Count business working days between two dates while excluding weekends and custom holidays."] },
+  // 20 Daily Business Tools
+  "timesheet-report": { paragraphs: ["Log daily or weekly employee and contractor hours and export a printable PDF timesheet."] },
+  "leave-request-form": { paragraphs: ["Create printable PDF employee PTO, vacation, or sick leave request forms with sign-off lines."] },
+  "petty-cash-voucher": { paragraphs: ["Record small office cash disbursements and generate printable PDF petty cash vouchers."] },
+  "payment-reminder": { paragraphs: ["Issue polite, formal PDF overdue invoice payment reminder notices directly in your browser."] },
+  "certificate-of-completion": { paragraphs: ["Generate printable PDF completion certificates for training, onboarding, or client milestones."] },
+  "visitor-pass-badge": { paragraphs: ["Create printable PDF visitor check-in records and temporary pass sheets for offices and events."] },
+  "daily-sales-reconciliation": { paragraphs: ["Reconcile opening register float, cash sales, payouts, and counted drawer cash to spot over/short variance."] },
+  "break-even-roas": { paragraphs: ["Calculate the exact minimum Return on Ad Spend (ROAS) needed to break even after COGS and fees."] },
+  "shopify-fee-calculator": { paragraphs: ["Estimate net profit and margin on Shopify orders after payment processing, COGS, and shipping."] },
+  "amazon-fba-calculator": { paragraphs: ["Calculate Amazon FBA net profit, total fees, and ROI per unit before launching a product."] },
+  "bundle-pricing-calculator": { paragraphs: ["Calculate combined COGS, bundle profit, and net margin when bundling two products together."] },
+  "cash-flow-forecast": { paragraphs: ["Project 12 months of business cash inflows, outflows, and ending cash balance."] },
+  "lease-vs-buy": { paragraphs: ["Compare the total net cost of leasing versus buying business equipment or vehicles."] },
+  "employee-cost-calculator": { paragraphs: ["Calculate true annual and hourly employer cost including base salary, payroll taxes, benefits, and overhead."] },
+  "meeting-agenda-builder": { paragraphs: ["Build time-boxed meeting agendas with owners and durations, then copy or download as Markdown."] },
+  "okr-goal-tracker": { paragraphs: ["Track Objectives and Key Results (OKRs) with live progress bars and overall completion score."] },
+  "swot-analysis-maker": { paragraphs: ["Organize Strengths, Weaknesses, Opportunities, and Threats into a structured SWOT brief."] },
+  "pomodoro-work-timer": { paragraphs: ["Stay focused with a clean 25-minute work and 5-minute break countdown timer in your browser."] },
+  "shipping-label-maker": { paragraphs: ["Create clean printable shipping address labels with order number and weight and export as PNG."] },
+  "gst-invoice-checklist": { paragraphs: ["Run through an interactive end-of-day store, register, and invoice closing checklist."] },
 };
 
 export default BUSINESS_GUIDES;

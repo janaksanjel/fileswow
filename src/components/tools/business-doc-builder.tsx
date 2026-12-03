@@ -26,7 +26,13 @@ export type BusinessDocKind =
   | "mileage-log"
   | "rent-receipt"
   | "donation-receipt"
-  | "meeting-minutes";
+  | "meeting-minutes"
+  | "timesheet-report"
+  | "leave-request-form"
+  | "petty-cash-voucher"
+  | "payment-reminder"
+  | "certificate-of-completion"
+  | "visitor-pass-badge";
 
 interface LineItem {
   id: string;
@@ -272,6 +278,69 @@ const DOC_META: Record<
     rateLabel: "Owner / Priority",
     hidePrices: true,
     defaultNote: "Key decisions, action items, and owners recorded above.",
+  },
+  "timesheet-report": {
+    heading: "WEEKLY TIMESHEET",
+    prefix: "TSW-",
+    fromLabel: "Employee / Contractor",
+    toLabel: "Manager / Client",
+    date2Label: "Week Ending",
+    qtyLabel: "Hours",
+    rateLabel: "Hourly Rate",
+    defaultNote: "Submitted hours verified. Employee Signature: ___________________",
+  },
+  "leave-request-form": {
+    heading: "LEAVE REQUEST FORM",
+    prefix: "LV-",
+    fromLabel: "Employee Name",
+    toLabel: "HR / Manager",
+    date2Label: "Return Date",
+    qtyLabel: "Days",
+    rateLabel: "Leave Code",
+    hidePrices: true,
+    defaultNote: "Employee Signature: ___________________   Manager Approval: ___________________",
+  },
+  "petty-cash-voucher": {
+    heading: "PETTY CASH VOUCHER",
+    prefix: "PCV-",
+    fromLabel: "Custodian / Cashier",
+    toLabel: "Paid To",
+    date2Label: "Approval Date",
+    qtyLabel: "Qty",
+    rateLabel: "Amount",
+    defaultNote: "Approved by: ___________________   Received by: ___________________",
+  },
+  "payment-reminder": {
+    heading: "PAYMENT REMINDER NOTICE",
+    prefix: "REM-",
+    fromLabel: "Accounts Receivable",
+    toLabel: "Customer / Client",
+    date2Label: "Original Due Date",
+    qtyLabel: "Qty",
+    rateLabel: "Balance Due",
+    defaultNote: "Friendly reminder: the invoice(s) above are past due. Please remit payment at your earliest convenience.",
+  },
+  "certificate-of-completion": {
+    heading: "CERTIFICATE OF COMPLETION",
+    prefix: "CERT-",
+    fromLabel: "Issued By",
+    toLabel: "Awarded To",
+    date2Label: "Completion Date",
+    qtyLabel: "Module / Phase",
+    rateLabel: "Credits / Score",
+    hidePrices: true,
+    defaultNote: "Awarded in recognition of successful completion.\n\nAuthorized Signature: ___________________",
+  },
+  "visitor-pass-badge": {
+    heading: "VISITOR / EVENT PASS",
+    prefix: "VIS-",
+    fromLabel: "Host / Facility",
+    toLabel: "Visitor Name & Company",
+    date2Label: "Valid Until",
+    qtyLabel: "Pass #",
+    rateLabel: "Access Zone",
+    hidePrices: true,
+    defaultNote: "Display this pass while on premises. Sign out at reception upon departure.",
   },
 };
 

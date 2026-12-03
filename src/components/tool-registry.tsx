@@ -526,6 +526,28 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "ab-test-calculator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="ab-test-calculator" /> })), { ssr: false }) as any,
   "email-subject-checker": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="email-subject-checker" /> })), { ssr: false }) as any,
   "working-days-calculator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="working-days-calculator" /> })), { ssr: false }) as any,
+
+  // 20 Daily Business Tools
+  "timesheet-report": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="timesheet-report" /> })), { ssr: false }) as any,
+  "leave-request-form": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="leave-request-form" /> })), { ssr: false }) as any,
+  "petty-cash-voucher": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="petty-cash-voucher" /> })), { ssr: false }) as any,
+  "payment-reminder": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="payment-reminder" /> })), { ssr: false }) as any,
+  "certificate-of-completion": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="certificate-of-completion" /> })), { ssr: false }) as any,
+  "visitor-pass-badge": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="visitor-pass-badge" /> })), { ssr: false }) as any,
+  "daily-sales-reconciliation": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="daily-sales-reconciliation" /> })), { ssr: false }) as any,
+  "break-even-roas": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="break-even-roas" /> })), { ssr: false }) as any,
+  "shopify-fee-calculator": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="shopify-fee-calculator" /> })), { ssr: false }) as any,
+  "amazon-fba-calculator": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="amazon-fba-calculator" /> })), { ssr: false }) as any,
+  "bundle-pricing-calculator": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="bundle-pricing-calculator" /> })), { ssr: false }) as any,
+  "cash-flow-forecast": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="cash-flow-forecast" /> })), { ssr: false }) as any,
+  "lease-vs-buy": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="lease-vs-buy" /> })), { ssr: false }) as any,
+  "employee-cost-calculator": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="employee-cost-calculator" /> })), { ssr: false }) as any,
+  "meeting-agenda-builder": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="meeting-agenda-builder" /> })), { ssr: false }) as any,
+  "okr-goal-tracker": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="okr-goal-tracker" /> })), { ssr: false }) as any,
+  "swot-analysis-maker": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="swot-analysis-maker" /> })), { ssr: false }) as any,
+  "pomodoro-work-timer": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="pomodoro-work-timer" /> })), { ssr: false }) as any,
+  "shipping-label-maker": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="shipping-label-maker" /> })), { ssr: false }) as any,
+  "gst-invoice-checklist": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="gst-invoice-checklist" /> })), { ssr: false }) as any,
 };
 
 export function hasToolComponent(slug: string): boolean {

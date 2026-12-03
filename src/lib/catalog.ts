@@ -3882,6 +3882,28 @@ const businessTools: ToolDef[] = [
       biz('ebay-etsy-fee-calculator', 'Marketplace Fee & Net Profit', 'Calculate net profit and margin after marketplace, shipping and payment fees.', 'finance', 'native JS', ['stripe-fee-calculator', 'profit-margin']),
       biz('stripe-fee-calculator', 'Payment Processing Fee Calculator', 'Calculate Stripe/PayPal fees or reverse-calculate the gross charge amount.', 'finance', 'native JS', ['ebay-etsy-fee-calculator', 'currency-margin']),
       biz('working-days-calculator', 'Business Working Days Calculator', 'Count business days excluding weekends/holidays or add N working days.', 'utility', 'native JS', ['calendar-ics-generator', 'invoice-hours']),
+
+      // 20 Daily Business Tools
+      biz('timesheet-report', 'Weekly Timesheet Report', 'Printable PDF weekly hours log for employees and contractors.', 'documents', 'jsPDF', ['invoice-hours', 'pay-stub-generator']),
+      biz('leave-request-form', 'Employee Leave Request Form', 'Printable PDF PTO, vacation, or sick leave approval form.', 'documents', 'jsPDF', ['employment-offer-letter', 'working-days-calculator']),
+      biz('petty-cash-voucher', 'Petty Cash Voucher', 'Printable PDF petty cash disbursement voucher with approval sign-off.', 'documents', 'jsPDF', ['expense-report', 'receipt-generator']),
+      biz('payment-reminder', 'Overdue Payment Reminder', 'Generate a polite, formal PDF overdue invoice notice.', 'documents', 'jsPDF', ['invoice-generator', 'debit-note']),
+      biz('certificate-of-completion', 'Certificate of Completion', 'Printable PDF project, training, or service completion certificate.', 'documents', 'jsPDF', ['service-agreement', 'work-order']),
+      biz('visitor-pass-badge', 'Visitor / Event Pass Sheet', 'Printable PDF visitor sign-in and temporary pass record.', 'documents', 'jsPDF', ['meeting-minutes', 'business-card-maker']),
+      biz('daily-sales-reconciliation', 'Daily Cash & POS Reconciliation', 'Reconcile opening float, cash/card sales, payouts and register count.', 'finance', 'native JS', ['profit-margin', 'ebitda-calculator']),
+      biz('break-even-roas', 'Break-Even ROAS Calculator', 'Find the exact minimum ROAS needed to stay profitable after COGS and fees.', 'marketing', 'native JS', ['roas-calculator', 'cac-calculator']),
+      biz('shopify-fee-calculator', 'Shopify Profit & Fee Calculator', 'Calculate net profit after Shopify plan fees, payment processing and COGS.', 'finance', 'native JS', ['stripe-fee-calculator', 'ebay-etsy-fee-calculator']),
+      biz('amazon-fba-calculator', 'Amazon FBA Profit Calculator', 'Estimate net profit, margin and ROI after referral and FBA fulfillment fees.', 'finance', 'native JS', ['ebay-etsy-fee-calculator', 'shopify-fee-calculator']),
+      biz('bundle-pricing-calculator', 'Product Bundle Pricing Calculator', 'Calculate bundle discount, combined COGS and net bundle margin.', 'finance', 'native JS', ['discount-calculator', 'markup-calculator']),
+      biz('cash-flow-forecast', '12-Month Cash Flow Forecast', 'Project monthly cash inflows, outflows and ending cash balance for 12 months.', 'finance', 'native JS', ['burn-rate-calculator', 'revenue-calculator']),
+      biz('lease-vs-buy', 'Lease vs Buy Equipment Calculator', 'Compare total net cost of leasing versus purchasing business equipment.', 'finance', 'native JS', ['loan-emi-calculator', 'payback-period']),
+      biz('employee-cost-calculator', 'True Employee Cost Calculator', 'Calculate total employer cost including payroll tax, benefits and overhead.', 'finance', 'native JS', ['salary-calculator', 'gross-net-pay']),
+      biz('meeting-agenda-builder', 'Meeting Agenda Builder', 'Build time-boxed meeting agendas with owners and total duration.', 'utility', 'native JS', ['meeting-minutes', 'calendar-ics-generator']),
+      biz('okr-goal-tracker', 'OKR & KPI Progress Calculator', 'Score Objective & Key Results progress with live completion percentages.', 'utility', 'native JS', ['ab-test-calculator', 'revenue-calculator']),
+      biz('swot-analysis-maker', 'SWOT Analysis Builder', 'Create a structured Strengths, Weaknesses, Opportunities & Threats brief.', 'marketing', 'native JS', ['okr-goal-tracker', 'meeting-agenda-builder']),
+      biz('pomodoro-work-timer', 'Focus / Pomodoro Work Timer', 'Distraction-free work & break countdown timer for daily deep work.', 'utility', 'native JS', ['working-days-calculator', 'meeting-agenda-builder']),
+      biz('shipping-label-maker', 'Printable Shipping Address Label', 'Design a clean 600x400 shipping address label and download as PNG.', 'utility', 'Canvas', ['packing-slip', 'delivery-note']),
+      biz('gst-invoice-checklist', 'Daily Store Closing Checklist', 'Interactive end-of-day register, invoice, and operations closing checklist.', 'utility', 'native JS', ['daily-sales-reconciliation', 'petty-cash-voucher']),
     ];
   })(),
 ];

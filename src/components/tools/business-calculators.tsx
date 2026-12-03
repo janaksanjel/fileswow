@@ -41,7 +41,15 @@ export type BusinessCalcKind =
   | "reorder-point"
   | "ebitda-calculator"
   | "ebay-etsy-fee-calculator"
-  | "stripe-fee-calculator";
+  | "stripe-fee-calculator"
+  | "daily-sales-reconciliation"
+  | "break-even-roas"
+  | "shopify-fee-calculator"
+  | "amazon-fba-calculator"
+  | "bundle-pricing-calculator"
+  | "cash-flow-forecast"
+  | "lease-vs-buy"
+  | "employee-cost-calculator";
 
 interface KpiItem {
   label: string;
@@ -142,6 +150,21 @@ export function BusinessCalculator({
         return 65;
       case "stripe-fee-calculator":
         return 100;
+      case "daily-sales-reconciliation":
+        return 200;
+      case "break-even-roas":
+      case "shopify-fee-calculator":
+        return 80;
+      case "amazon-fba-calculator":
+        return 49;
+      case "bundle-pricing-calculator":
+        return 18;
+      case "cash-flow-forecast":
+        return 25000;
+      case "lease-vs-buy":
+        return 12000;
+      case "employee-cost-calculator":
+        return 65000;
     }
   });
 
@@ -223,6 +246,22 @@ export function BusinessCalculator({
         return 18;
       case "stripe-fee-calculator":
         return 2.9;
+      case "daily-sales-reconciliation":
+        return 1450;
+      case "break-even-roas":
+        return 28;
+      case "shopify-fee-calculator":
+        return 24;
+      case "amazon-fba-calculator":
+        return 12;
+      case "bundle-pricing-calculator":
+        return 14;
+      case "cash-flow-forecast":
+        return 18000;
+      case "lease-vs-buy":
+        return 380;
+      case "employee-cost-calculator":
+        return 12;
     }
   });
 
@@ -278,6 +317,22 @@ export function BusinessCalculator({
         return 13.25;
       case "stripe-fee-calculator":
         return 0.3;
+      case "daily-sales-reconciliation":
+        return 185;
+      case "break-even-roas":
+        return 12;
+      case "shopify-fee-calculator":
+        return 2.9;
+      case "amazon-fba-calculator":
+        return 15;
+      case "bundle-pricing-calculator":
+        return 75;
+      case "cash-flow-forecast":
+        return 14500;
+      case "lease-vs-buy":
+        return 36;
+      case "employee-cost-calculator":
+        return 6000;
       default:
         return 0;
     }
@@ -289,6 +344,12 @@ export function BusinessCalculator({
     if (kind === "overtime-calculator") return 1.5;
     if (kind === "unit-price-calculator") return 1000;
     if (kind === "ebay-etsy-fee-calculator") return 8;
+    if (kind === "daily-sales-reconciliation") return 1460;
+    if (kind === "shopify-fee-calculator") return 8;
+    if (kind === "amazon-fba-calculator") return 6.5;
+    if (kind === "cash-flow-forecast") return 4;
+    if (kind === "lease-vs-buy") return 2000;
+    if (kind === "employee-cost-calculator") return 3000;
     return 0;
   });
 
@@ -929,6 +990,143 @@ export function BusinessCalculator({
           ],
         };
       }
+      case "daily-sales-reconciliation": {
+        const opening = a;
+        const cashSales = b;
+        const payouts = c;
+        const counted = d;
+        const expected = opening + cashSales - payouts;
+        const variance = counted - expected;
+        return {
+          kpis: [
+            { label: "Expected Drawer Cash", value: fmtMoney(expected), accent: true },
+            { label: "Counted Cash", value: fmtMoney(counted) },
+            { label: variance === 0 ? "Exact Match" : variance > 0 ? "Cash Over" : "Cash Short", value: fmtMoney(variance) },
+          ],
+        };
+      }
+      case "break-even-roas": {
+        const price = a;
+        const cogs = b;
+        const fees = c;
+        const profit = price - cogs - fees;
+        const margin = price > 0 ? profit / price : 0;
+        const beRoas = margin > 0 ? 1 / margin : 0;
+        return {
+          kpis: [
+            { label: "Break-Even ROAS", value: beRoas > 0 ? `${fmtNum(beRoas, 2)}x` : "N/A", accent: true },
+            { label: "Gross Margin", value: fmtPct(margin * 100) },
+            { label: "Max CPA / Order", value: fmtMoney(Math.max(0, profit)) },
+          ],
+        };
+      }
+      case "shopify-fee-calculator": {
+        const order = a;
+        const cogs = b;
+        const feePct = c;
+        const shipping = d;
+        const fees = order * (feePct / 100) + 0.3;
+        const net = order - cogs - shipping - fees;
+        const margin = order > 0 ? (net / order) * 100 : 0;
+        return {
+          kpis: [
+            { label: "Net Profit", value: fmtMoney(net), accent: true },
+            { label: "Payment Fees", value: fmtMoney(fees) },
+            { label: "Net Margin", value: fmtPct(margin) },
+          ],
+        };
+      }
+      case "amazon-fba-calculator": {
+        const sale = a;
+        const cost = b;
+        const refPct = c;
+        const fbaFee = d;
+        const refFee = sale * (refPct / 100);
+        const net = sale - cost - refFee - fbaFee;
+        const roi = cost > 0 ? (net / cost) * 100 : 0;
+        return {
+          kpis: [
+            { label: "Net Profit / Unit", value: fmtMoney(net), accent: true },
+            { label: "Total Amazon Fees", value: fmtMoney(refFee + fbaFee) },
+            { label: "ROI on Cost", value: fmtPct(roi) },
+          ],
+        };
+      }
+      case "bundle-pricing-calculator": {
+        const costA = a;
+        const costB = b;
+        const bundlePrice = c;
+        const totalCost = costA + costB;
+        const profit = bundlePrice - totalCost;
+        const margin = bundlePrice > 0 ? (profit / bundlePrice) * 100 : 0;
+        return {
+          kpis: [
+            { label: "Bundle Profit", value: fmtMoney(profit), accent: true },
+            { label: "Bundle Margin", value: fmtPct(margin) },
+            { label: "Combined COGS", value: fmtMoney(totalCost) },
+          ],
+        };
+      }
+      case "cash-flow-forecast": {
+        const startCash = a;
+        const inflow = b;
+        const outflow = c;
+        const growthPct = d;
+        let cash = startCash;
+        let curIn = inflow;
+        const rows: Array<{ col1: string; col2: string; col3: string }> = [];
+        for (let m = 1; m <= 12; m++) {
+          const net = curIn - outflow;
+          cash += net;
+          rows.push({
+            col1: `Month ${m}`,
+            col2: fmtMoney(net),
+            col3: fmtMoney(cash),
+          });
+          curIn = curIn * (1 + growthPct / 100);
+        }
+        return {
+          kpis: [
+            { label: "Month 12 Ending Cash", value: fmtMoney(cash), accent: true },
+            { label: "Month 1 Net Cash Flow", value: fmtMoney(inflow - outflow) },
+            { label: "12-Month Net Change", value: fmtMoney(cash - startCash) },
+          ],
+          headers: ["Month", "Net Cash Flow", "Ending Balance"],
+          rows,
+        };
+      }
+      case "lease-vs-buy": {
+        const buyPrice = a;
+        const monthlyLease = b;
+        const months = Math.max(1, Math.round(c));
+        const residual = d;
+        const totalLease = monthlyLease * months;
+        const netBuy = buyPrice - residual;
+        const diff = totalLease - netBuy;
+        return {
+          kpis: [
+            { label: diff > 0 ? "Buying Saves" : "Leasing Saves", value: fmtMoney(Math.abs(diff)), accent: true },
+            { label: "Total Lease Cost", value: fmtMoney(totalLease) },
+            { label: "Net Buy Cost (After Residual)", value: fmtMoney(netBuy) },
+          ],
+        };
+      }
+      case "employee-cost-calculator": {
+        const salary = a;
+        const taxPct = b;
+        const benefits = c;
+        const overhead = d;
+        const taxes = salary * (taxPct / 100);
+        const totalCost = salary + taxes + benefits + overhead;
+        const hourly = totalCost / 2080;
+        return {
+          kpis: [
+            { label: "Total Annual Employer Cost", value: fmtMoney(totalCost), accent: true },
+            { label: "Monthly Cost", value: fmtMoney(totalCost / 12) },
+            { label: "True Hourly Cost (2080h)", value: fmtMoney(hourly) },
+          ],
+        };
+      }
     }
   }, [kind, a, b, c, d, mode, salaryPeriod]);
 
@@ -1009,6 +1207,22 @@ export function BusinessCalculator({
         return { l1: "Sale Price ($)", l2: "Item Cost / COGS ($)", l3: "Platform + Payment Fee (%)", l4: "Shipping Cost ($)" };
       case "stripe-fee-calculator":
         return { l1: "Amount ($)", l2: "Processing Fee (%)", l3: "Fixed Fee ($)" };
+      case "daily-sales-reconciliation":
+        return { l1: "Opening Float ($)", l2: "Cash Sales ($)", l3: "Cash Payouts ($)", l4: "Counted Drawer ($)" };
+      case "break-even-roas":
+        return { l1: "Order Price ($)", l2: "Product COGS ($)", l3: "Shipping & Fees ($)" };
+      case "shopify-fee-calculator":
+        return { l1: "Order Total ($)", l2: "COGS ($)", l3: "Card Fee (%)", l4: "Shipping Cost ($)" };
+      case "amazon-fba-calculator":
+        return { l1: "Sale Price ($)", l2: "Product Cost ($)", l3: "Referral Fee (%)", l4: "FBA Fee ($)" };
+      case "bundle-pricing-calculator":
+        return { l1: "Item A Cost ($)", l2: "Item B Cost ($)", l3: "Bundle Price ($)" };
+      case "cash-flow-forecast":
+        return { l1: "Starting Cash ($)", l2: "Monthly Inflows ($)", l3: "Monthly Outflows ($)", l4: "Inflow Growth (%/mo)" };
+      case "lease-vs-buy":
+        return { l1: "Purchase Price ($)", l2: "Monthly Lease ($)", l3: "Lease Term (Months)", l4: "Residual Value ($)" };
+      case "employee-cost-calculator":
+        return { l1: "Annual Base Salary ($)", l2: "Employer Payroll Tax (%)", l3: "Annual Benefits ($)", l4: "Equipment & Overhead ($)" };
     }
   }, [kind]);
 

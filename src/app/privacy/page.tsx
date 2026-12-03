@@ -19,9 +19,9 @@ export default function PrivacyPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Privacy Policy — FilesWow.com",
-    description: "Privacy policy for FilesWow.com. All file processing happens client-side.",
+    description: "Privacy policy for FilesWow.com. All file, business, and developer tool processing happens client-side.",
     url: absoluteUrl("/privacy"),
-    dateModified: "2026-09-17",
+    dateModified: "2026-12-03",
   };
 
   return (
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         <header className="mb-8 pb-6 border-b border-border-base">
           <h1 className="heading-lg text-text-primary mb-1.5">Privacy Policy</h1>
           <p className="text-[13px] text-text-tertiary">
-            Last updated: November 12, 2026
+            Last updated: December 3, 2026
           </p>
         </header>
 
@@ -57,14 +57,17 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="heading-md text-text-primary pt-4">
-            File Processing
+            File, Business &amp; Developer Tool Processing
           </h2>
           <p>
-            For our PDF, Word (DOCX), image, and utility tools, file operations
-            (merging, splitting, converting, compressing, editing, etc.) are
-            performed within your browser using client-side JavaScript and
-            WebAssembly. Files are not uploaded to a FilesWow storage server
-            during processing.
+            For our PDF, Word (DOCX), image, text, business, and developer tools
+            — including document merging/splitting/conversion, PDF invoices and
+            contracts, finance and SaaS calculators, QR generators, JSON/YAML/SQL
+            formatters, regex testing, and Web Crypto hashing or key generation —
+            all operations are performed within your browser using client-side
+            JavaScript, Web Crypto, and WebAssembly. Files, billing details,
+            JSON payloads, JWT tokens, and keys are never uploaded to a FilesWow
+            storage server during processing.
           </p>
           <p>
             Two specialized features make limited network connections by design:
@@ -92,8 +95,9 @@ export default function PrivacyPage() {
           </h2>
           <ul className="list-disc list-inside space-y-2 pl-2">
             <li>
-              <strong className="text-text-primary">No file data</strong> — We
-              never see, store, or access your files.
+              <strong className="text-text-primary">No file or input data</strong> — We
+              never see, store, or access your files, invoices, financial
+              calculations, JSON payloads, tokens, or generated keys.
             </li>
             <li>
               <strong className="text-text-primary">No personal information</strong>{" "}

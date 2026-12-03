@@ -20,7 +20,13 @@ export type BusinessMoreKind =
   | "calendar-ics-generator"
   | "ab-test-calculator"
   | "email-subject-checker"
-  | "working-days-calculator";
+  | "working-days-calculator"
+  | "meeting-agenda-builder"
+  | "okr-goal-tracker"
+  | "swot-analysis-maker"
+  | "pomodoro-work-timer"
+  | "shipping-label-maker"
+  | "gst-invoice-checklist";
 
 function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
@@ -166,6 +172,99 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
   const [date1, setDate1] = useState("2026-12-01");
   const [date2, setDate2] = useState("2026-12-31");
   const [holidays, setHolidays] = useState("2026-12-25");
+
+  // Meeting agenda
+  const [agendaItems, setAgendaItems] = useState([
+    { topic: "KPI & Sales Review", owner: "Alex", mins: 10 },
+    { topic: "Sprint / Operations Blockers", owner: "Jordan", mins: 15 },
+    { topic: "Next Week Priorities", owner: "Team", mins: 10 },
+  ]);
+
+  // OKR tracker
+  const [okrObj, setOkrObj] = useState("Grow Monthly Recurring Revenue to $50k");
+  const [krs, setKrs] = useState([
+    { title: "New Paid Customers", current: 140, target: 200 },
+    { title: "Trial-to-Paid Conversion %", current: 18, target: 25 },
+    { title: "Monthly Churn % (lower is better)", current: 3, target: 5 },
+  ]);
+
+  // SWOT analysis
+  const [swotS, setSwotS] = useState("Fast delivery, loyal repeat customers, zero-overhead workflow");
+  const [swotW, setSwotW] = useState("Small marketing budget, manual inventory updates");
+  const [swotO, setSwotO] = useState("B2B bulk orders, holiday bundles, referral program");
+  const [swotT, setSwotT] = useState("Rising ad costs, new marketplace competitors");
+
+  // Pomodoro timer
+  const [timerSec, setTimerSec] = useState(25 * 60);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [timerSessions, setTimerSessions] = useState(0);
+
+  // Shipping label
+  const [shipFrom, setShipFrom] = useState("Acme Studio\n120 Market St\nAustin, TX 78701");
+  const [shipTo, setShipTo] = useState("Jordan Lee\n455 Oak Ave, Suite 4B\nSeattle, WA 98101");
+  const [orderRef, setOrderRef] = useState("ORD-2026-8842");
+  const [shipWeight, setShipWeight] = useState("1.4 kg");
+  const labelCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // Daily store closing checklist
+  const [checks, setChecks] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (kind !== "pomodoro-work-timer" || !timerRunning) return;
+    const id = setInterval(() => {
+      setTimerSec((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          setTimerSessions((s) => s + 1);
+          return 25 * 60;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [kind, timerRunning]);
+
+  useEffect(() => {
+    if (kind !== "shipping-label-maker" || !labelCanvasRef.current) return;
+    const canvas = labelCanvasRef.current;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const w = 800;
+    const h = 540;
+    canvas.width = w;
+    canvas.height = h;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(16, 16, w - 32, h - 32);
+    ctx.fillStyle = "#111111";
+    ctx.fillRect(16, 16, w - 32, 66);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 28px monospace";
+    ctx.fillText(`SHIPPING LABEL   ·   ${orderRef}`, 36, 58);
+    ctx.fillStyle = "#444444";
+    ctx.font = "bold 18px monospace";
+    ctx.fillText("FROM:", 36, 120);
+    ctx.fillStyle = "#111111";
+    ctx.font = "22px monospace";
+    shipFrom.split("\n").slice(0, 4).forEach((line, i) => ctx.fillText(line, 36, 152 + i * 28));
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(36, 275);
+    ctx.lineTo(w - 36, 275);
+    ctx.stroke();
+    ctx.fillStyle = "#444444";
+    ctx.font = "bold 18px monospace";
+    ctx.fillText("SHIP TO:", 36, 315);
+    ctx.fillStyle = "#111111";
+    ctx.font = "bold 28px sans-serif";
+    shipTo.split("\n").slice(0, 4).forEach((line, i) => ctx.fillText(line, 36, 354 + i * 36));
+    ctx.fillStyle = "#111111";
+    ctx.font = "bold 18px monospace";
+    ctx.fillText(`WEIGHT: ${shipWeight}`, w - 230, 120);
+  }, [kind, shipFrom, shipTo, orderRef, shipWeight]);
 
   const cardCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -547,6 +646,184 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
             <div className="font-mono text-[11px] uppercase text-text-muted">Spam Triggers</div>
             <div className="text-[16px] font-bold font-mono">{foundSpam.length === 0 ? "Clean ✓" : foundSpam.join(", ")}</div>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "meeting-agenda-builder") {
+    const totalMins = agendaItems.reduce((sum, i) => sum + (Number(i.mins) || 0), 0);
+    const md = `# ${evTitle} — Agenda (${totalMins} min)\nDate: ${evDate}\n\n` + agendaItems.map((it, idx) => `${idx + 1}. **${it.topic}** (${it.mins} min) — Owner: ${it.owner}`).join("\n");
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input className="input" value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="Meeting Title" />
+          <input type="date" className="input font-mono" value={evDate} onChange={(e) => setEvDate(e.target.value)} />
+        </div>
+        <div className="space-y-2">
+          {agendaItems.map((it, idx) => (
+            <div key={idx} className="grid grid-cols-1 sm:grid-cols-[1fr_140px_90px_auto] gap-2">
+              <input className="input" value={it.topic} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, topic: e.target.value } : x)))} placeholder="Topic" />
+              <input className="input" value={it.owner} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, owner: e.target.value } : x)))} placeholder="Owner" />
+              <input type="number" className="input font-mono" value={it.mins} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, mins: Number(e.target.value) } : x)))} placeholder="Mins" />
+              <button type="button" onClick={() => setAgendaItems((prev) => prev.filter((_, j) => j !== idx))} className="px-3 py-1.5 rounded-xs border-2 border-border-strong font-mono text-[12px] cursor-pointer">✕</button>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setAgendaItems((prev) => [...prev, { topic: "New Topic", owner: "Team", mins: 10 }])} className="px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">+ Add Topic</button>
+          <span className="font-mono text-[12px] font-bold px-2">Total: {totalMins} min</span>
+          <CopyBtn text={md} label="Copy Markdown" />
+          <button type="button" onClick={() => downloadText("meeting-agenda.md", md)} className="btn-primary text-[12px]">Download .MD</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "okr-goal-tracker") {
+    const avgPct = krs.reduce((sum, kr) => sum + (kr.target > 0 ? Math.min(100, (kr.current / kr.target) * 100) : 0), 0) / Math.max(1, krs.length);
+    return (
+      <div className="space-y-4">
+        <input className="input font-bold" value={okrObj} onChange={(e) => setOkrObj(e.target.value)} placeholder="Objective" />
+        <div className="space-y-2.5">
+          {krs.map((kr, idx) => {
+            const pct = kr.target > 0 ? Math.min(100, (kr.current / kr.target) * 100) : 0;
+            return (
+              <div key={idx} className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-[1fr_110px_110px] gap-2">
+                  <input className="input" value={kr.title} onChange={(e) => setKrs((p) => p.map((x, j) => (j === idx ? { ...x, title: e.target.value } : x)))} />
+                  <input type="number" className="input font-mono" value={kr.current} onChange={(e) => setKrs((p) => p.map((x, j) => (j === idx ? { ...x, current: Number(e.target.value) } : x)))} />
+                  <input type="number" className="input font-mono" value={kr.target} onChange={(e) => setKrs((p) => p.map((x, j) => (j === idx ? { ...x, target: Number(e.target.value) } : x)))} />
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-2.5 bg-bg-warm border border-border-strong overflow-hidden">
+                    <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className="font-mono text-[12px] font-bold">{pct.toFixed(0)}%</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface flex items-center justify-between">
+          <span className="font-mono text-[12px] font-bold uppercase">Overall Objective Score</span>
+          <span className="text-[24px] font-bold font-mono text-primary">{avgPct.toFixed(1)}%</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "swot-analysis-maker") {
+    const md = `# SWOT Analysis — ${company}\n\n## Strengths\n${swotS}\n\n## Weaknesses\n${swotW}\n\n## Opportunities\n${swotO}\n\n## Threats\n${swotT}`;
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <input className="input max-w-xs" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / Project" />
+          <CopyBtn text={md} label="Copy SWOT" />
+          <button type="button" onClick={() => downloadText("swot-analysis.md", md)} className="btn-primary text-[12px]">Download .MD</button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block font-mono text-[11px] font-bold uppercase mb-1">Strengths (Internal +)</label>
+            <textarea className="input min-h-[110px]" value={swotS} onChange={(e) => setSwotS(e.target.value)} />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-bold uppercase mb-1">Weaknesses (Internal -)</label>
+            <textarea className="input min-h-[110px]" value={swotW} onChange={(e) => setSwotW(e.target.value)} />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-bold uppercase mb-1">Opportunities (External +)</label>
+            <textarea className="input min-h-[110px]" value={swotO} onChange={(e) => setSwotO(e.target.value)} />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-bold uppercase mb-1">Threats (External -)</label>
+            <textarea className="input min-h-[110px]" value={swotT} onChange={(e) => setSwotT(e.target.value)} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "pomodoro-work-timer") {
+    const mins = Math.floor(timerSec / 60);
+    const secs = timerSec % 60;
+    return (
+      <div className="p-6 rounded-xs border-2 border-border-strong bg-bg-surface text-center space-y-5">
+        <div className="font-mono text-[12px] font-bold uppercase text-text-muted">
+          Focus Sessions Completed: {timerSessions}
+        </div>
+        <div className="text-[56px] font-bold font-mono tracking-tight tabular-nums">
+          {String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button type="button" onClick={() => setTimerRunning((r) => !r)} className="btn-primary">
+            {timerRunning ? "Pause" : "Start Focus"}
+          </button>
+          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(25 * 60); }} className="px-4 py-2 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
+            25m Work
+          </button>
+          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(5 * 60); }} className="px-4 py-2 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
+            5m Break
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "shipping-label-maker") {
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <textarea className="input font-mono min-h-[100px]" value={shipFrom} onChange={(e) => setShipFrom(e.target.value)} placeholder="From Address" />
+          <textarea className="input font-mono min-h-[100px]" value={shipTo} onChange={(e) => setShipTo(e.target.value)} placeholder="Ship To Address" />
+          <input className="input font-mono" value={orderRef} onChange={(e) => setOrderRef(e.target.value)} placeholder="Order / Tracking #" />
+          <input className="input font-mono" value={shipWeight} onChange={(e) => setShipWeight(e.target.value)} placeholder="Package Weight" />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            const url = labelCanvasRef.current?.toDataURL("image/png");
+            if (url) {
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `shipping-label-${orderRef}.png`;
+              a.click();
+            }
+          }}
+          className="btn-primary text-[12px]"
+        >
+          Download Shipping Label PNG
+        </button>
+        <canvas ref={labelCanvasRef} className="w-full max-w-[520px] border-2 border-border-strong rounded-xs" />
+      </div>
+    );
+  }
+
+  if (kind === "gst-invoice-checklist") {
+    const items = [
+      "Count opening & closing register cash float",
+      "Reconcile card/UPI terminal batch settlement",
+      "Verify all customer invoices & tax numbers issued today",
+      "File petty cash vouchers & supplier receipts",
+      "Back up daily sales export (CSV / PDF)",
+      "Confirm next-day inventory & packing orders",
+    ];
+    const doneCount = items.filter((it) => checks[it]).length;
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <span className="font-mono text-[12px] font-bold uppercase">Closing Progress: {doneCount} / {items.length}</span>
+          <button type="button" onClick={() => setChecks({})} className="px-3 py-1 rounded-xs border border-border-strong font-mono text-[11px] uppercase cursor-pointer">
+            Reset
+          </button>
+        </div>
+        <div className="space-y-2">
+          {items.map((item) => (
+            <label key={item} className="flex items-center gap-3 p-3 rounded-xs border-2 border-border-strong bg-bg-surface cursor-pointer">
+              <input type="checkbox" checked={Boolean(checks[item])} onChange={(e) => setChecks((p) => ({ ...p, [item]: e.target.checked }))} />
+              <span className={checks[item] ? "line-through text-text-muted" : ""}>{item}</span>
+            </label>
+          ))}
         </div>
       </div>
     );

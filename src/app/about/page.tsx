@@ -3,9 +3,9 @@ import Link from "next/link";
 import { absoluteUrl, jsonLdProps, TOOL_COUNT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — Free Private Document Tools",
+  title: "About — Free Private Document, Business & Developer Tools",
   description:
-    `Learn about FilesWow.com — ${TOOL_COUNT} free PDF, Word, and image tools that run entirely in your browser. Your files never leave your device.`,
+    `Learn about FilesWow.com — ${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools that run entirely in your browser. Your data never leaves your device.`,
   alternates: {
     canonical: absoluteUrl("/about"),
     languages: {
@@ -26,7 +26,7 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About FilesWow.com",
     description:
-      `FilesWow.com provides ${TOOL_COUNT} free PDF, Word, and image processing tools that run entirely in the browser.`,
+      `FilesWow.com provides ${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools that run entirely in the browser.`,
     url: absoluteUrl("/about"),
   };
 
@@ -48,8 +48,9 @@ export default function AboutPage() {
             About FilesWow.com
           </h1>
           <p className="body-md text-text-secondary max-w-2xl">
-            A free suite of {TOOL_COUNT} document and image tools built on one core
-            principle: your files should never leave your device.
+            A free suite of {TOOL_COUNT} PDF, Word, image, text, business, and
+            developer tools built on one core principle: your files and data
+            should never leave your device.
           </p>
         </header>
 
@@ -75,12 +76,13 @@ export default function AboutPage() {
                 Our Technology
               </h2>
               <p>
-                FilesWow is built with Next.js, React, and TypeScript. Document and
-                image operations are powered by established open-source client-side
-                libraries including pdf-lib, pdf.js, jsPDF, Mammoth.js, docx,
-                SheetJS, JSZip, and the HTML5 Canvas API. Because processing happens
-                on your device, speed and maximum file size depend on your browser
-                and available memory.
+                FilesWow is built with Next.js, React, and TypeScript. Document,
+                business, and developer operations are powered by established
+                client-side libraries and browser APIs including pdf-lib, pdf.js,
+                jsPDF, Mammoth.js, docx, SheetJS, JSZip, qrcode, the Web Crypto
+                API, and the HTML5 Canvas API. Because processing happens on your
+                device, speed and maximum file size depend on your browser and
+                available memory.
               </p>
             </section>
 
