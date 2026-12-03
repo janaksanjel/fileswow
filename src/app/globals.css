@@ -8,6 +8,8 @@
 
 /* ───── Light theme (Warm Paper + Near-Black Ink + Bold Red) ──── */
 :root {
+  --font-inter: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --bg-base: #f4f0e6;          /* Warm off-white / paper */
   --bg-surface: #faf7f0;       /* Crisp paper card surface */
   --bg-warm: #ebe5d5;          /* Secondary newsprint band */
