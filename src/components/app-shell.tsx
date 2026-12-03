@@ -97,6 +97,19 @@ const SIDEBAR_CATEGORIES: Array<{
       { slug: "salary-calculator", name: "Hourly ↔ Annual Salary" },
     ],
   },
+  {
+    category: "developer",
+    label: "Developer",
+    href: "/developer-tools",
+    tools: [
+      { slug: "json-formatter", name: "JSON Formatter" },
+      { slug: "regex-tester", name: "Regex Tester" },
+      { slug: "jwt-decoder", name: "JWT Decoder" },
+      { slug: "base64", name: "Base64 Encoder" },
+      { slug: "diff-checker", name: "Diff Checker" },
+      { slug: "uuid-generator", name: "UUID Generator" },
+    ],
+  },
 ];
 
 function CategoryIcon({ category }: { category: ToolCategory }) {
@@ -132,6 +145,14 @@ function CategoryIcon({ category }: { category: ToolCategory }) {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="2" y="7" width="20" height="14" rx="2" />
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      </svg>
+    );
+  }
+  if (category === "developer") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
       </svg>
     );
   }
@@ -225,7 +246,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ? "text"
             : pathname.startsWith("/business-tools")
               ? "business"
-              : null;
+              : pathname.startsWith("/developer-tools")
+                ? "developer"
+                : null;
 
   // All category menus start collapsed; only the single clicked category opens.
   const [openCategory, setOpenCategory] = useState<string | null>(null);

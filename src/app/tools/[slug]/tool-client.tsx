@@ -159,7 +159,13 @@ export function ToolClient({ tool, relatedTools, guide, faq, relatedPost, relate
 
       {/* Dynamic tool UI — remounts on retry so the tool starts clean */}
       <ToolStepProvider>
-        {tool.category !== "business" && (tool.category !== "text" || tool.slug === "image-to-ascii") && <AutoToolStepBar />}
+        {tool.category !== "business" &&
+          (tool.category !== "text" || tool.slug === "image-to-ascii") &&
+          (tool.category !== "developer" ||
+            tool.slug === "file-hash" ||
+            tool.slug === "hex-viewer" ||
+            tool.slug === "app-icon-generator" ||
+            tool.slug === "sprite-sheet-generator") && <AutoToolStepBar />}
         {hasToolComponent(tool.slug) ? (
           <AutoToolFinalOutput onResetTool={handleRetry}>
             <ToolRenderer

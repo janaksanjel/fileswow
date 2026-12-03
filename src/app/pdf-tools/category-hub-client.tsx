@@ -24,6 +24,7 @@ const CATEGORY_NAMES: Record<ToolCategory, string> = {
   image: "Image",
   text: "Text",
   business: "Business",
+  developer: "Developer",
   cross: "Cross-Format",
 };
 
@@ -62,6 +63,12 @@ const CATEGORY_GLYPHS: Record<ToolCategory, React.ReactNode> = {
     <>
       <rect x="2" y="7" width="20" height="14" rx="2" />
       <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+    </>
+  ),
+  developer: (
+    <>
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
     </>
   ),
   cross: (
@@ -198,6 +205,24 @@ const CATEGORY_EDITORIAL: Record<ToolCategory, CategoryEditorial> = {
       {
         q: "Are cross-format conversions private?",
         a: "Yes. Every conversion runs on your device with no cloud server involvement.",
+      },
+    ],
+  },
+  developer: {
+    title: "About FilesWow Developer Tools",
+    description: "Client-side JSON, YAML, SQL, crypto, regex, CSS, HTTP, IP/CIDR, and Git developer utilities.",
+    paragraphs: [
+      "FilesWow Developer Tools packs 116+ everyday engineering utilities into a fast, zero-tracking workspace: format and convert JSON, YAML, XML, and SQL; encode or decode Base64, URL, HTML, Hex, and JWT payloads; generate Web Crypto hashes, UUIDs, and PEM key pairs; test regular expressions, calculate CIDR subnets, and compose cURL or fetch requests.",
+      "Everything runs locally in your browser memory—no API tokens, JSON payloads, JWT secrets, or config files ever touch a remote server.",
+    ],
+    faq: [
+      {
+        q: "Are my tokens, keys, or JSON payloads sent to a server?",
+        a: "No. All parsing, formatting, hashing, and Web Crypto key generation execute strictly in your browser.",
+      },
+      {
+        q: "Do I need to install any CLI or extension?",
+        a: "No. Every tool works out of the box in any modern desktop or mobile browser.",
       },
     ],
   },

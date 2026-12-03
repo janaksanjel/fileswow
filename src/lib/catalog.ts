@@ -2,7 +2,7 @@
 // DO NOT hardcode tool lists elsewhere; always import from here.
 
 export type ToolTier = 1 | 2 | 3;
-export type ToolCategory = 'pdf' | 'word' | 'image' | 'text' | 'business' | 'cross';
+export type ToolCategory = 'pdf' | 'word' | 'image' | 'text' | 'business' | 'developer' | 'cross';
 
 export interface ToolDef {
   slug: string;
@@ -43,7 +43,12 @@ export type SubCategory =
   | 'formatting'
   | 'cleaning'
   | 'markdown'
-  | 'unicode';
+  | 'unicode'
+  | 'json_data'
+  | 'encoding_crypto'
+  | 'web_css'
+  | 'http_url'
+  | 'regex_git';
 
 export const SUB_CATEGORY_LABELS: Record<SubCategory, string> = {
   organize: 'Organize',
@@ -71,6 +76,11 @@ export const SUB_CATEGORY_LABELS: Record<SubCategory, string> = {
   cleaning: 'Clean, Lines & Extract',
   markdown: 'Markdown & Diff',
   unicode: 'Unicode, ASCII & Crypto',
+  json_data: 'JSON, YAML, XML & SQL',
+  encoding_crypto: 'Encoding, Hash, JWT & Keys',
+  web_css: 'HTML, CSS, JS & Design',
+  http_url: 'HTTP, cURL, URLs & Network',
+  regex_git: 'Regex, Git, SemVer & Ref',
 };
 
 // ─── PDF Tools (81) ────────────────────────────────────────────────
@@ -3795,9 +3805,160 @@ const businessTools: ToolDef[] = [
   },
 ];
 
+// ─── Developer Tools (106) ─────────────────────────────────────────
+
+const devTool = (
+  slug: string,
+  name: string,
+  description: string,
+  subCategory: SubCategory,
+  engine = "native JS",
+  relatedSlugs: string[] = []
+): ToolDef => ({
+  slug,
+  name,
+  description,
+  category: "developer",
+  subCategory,
+  tier: 1,
+  engine,
+  icon: slug,
+  relatedSlugs,
+  howItWorks: [`Open ${name}.`, "Paste your input or adjust options.", "Copy or download the result immediately."],
+  faq: [],
+});
+
+const developerTools: ToolDef[] = [
+  // JSON, YAML, XML, SQL & Mock Data (27)
+  devTool("json-formatter", "JSON Formatter", "Beautify or minify JSON with custom indentation.", "json_data", "JSON API", ["json-minifier", "json-validator", "json-studio"]),
+  devTool("json-minifier", "JSON Minifier", "Remove whitespace and see the exact byte size saved.", "json_data", "JSON API", ["json-formatter", "json-validator"]),
+  devTool("json-validator", "JSON Validator", "Find JSON syntax errors with line and column hints.", "json_data", "JSON API", ["json-formatter", "json-viewer"]),
+  devTool("json-viewer", "JSON Viewer", "Collapsible tree view for exploring large JSON documents.", "json_data", "native JS", ["json-studio", "json-formatter"]),
+  devTool("json-studio", "JSON Studio", "Format, validate, sort keys, minify and convert JSON.", "json_data", "native JS", ["json-formatter", "json-to-typescript"]),
+  devTool("json-sort-keys", "JSON Sort Keys", "Alphabetize object keys recursively at every level.", "json_data", "native JS", ["json-formatter", "json-diff"]),
+  devTool("json-flatten", "JSON Flatten", "Flatten nested JSON objects to dot-path keys.", "json_data", "native JS", ["json-unflatten", "json-formatter"]),
+  devTool("json-unflatten", "JSON Unflatten", "Expand dot-path keys back into nested JSON.", "json_data", "native JS", ["json-flatten", "json-formatter"]),
+  devTool("json-escape", "JSON Escape", "Turn text into a properly escaped JSON string literal.", "json_data", "JSON API", ["json-unescape", "html-entities"]),
+  devTool("json-unescape", "JSON Unescape", "Turn an escaped JSON string literal back into text.", "json_data", "JSON API", ["json-escape", "json-formatter"]),
+  devTool("json-path", "JSONPath Tester", "Query JSON with $.store.book[*].title expressions.", "json_data", "native JS", ["json-viewer", "json-formatter"]),
+  devTool("json-to-typescript", "JSON to TypeScript", "Generate TypeScript interfaces from any JSON sample.", "json_data", "native JS", ["json-schema", "json-formatter"]),
+  devTool("json-schema", "JSON Schema Generator", "Infer a JSON Schema (Draft 2020-12) from sample data.", "json_data", "native JS", ["json-to-typescript", "json-validator"]),
+  devTool("json-diff", "JSON Diff", "Compare two JSON documents with key order normalized.", "json_data", "LCS diff", ["diff-checker", "json-sort-keys"]),
+  devTool("yaml-formatter", "YAML Formatter", "Validate and format YAML, or convert to JSON.", "json_data", "native JS", ["yaml-json", "json-formatter"]),
+  devTool("yaml-json", "YAML ⇄ JSON", "Convert between YAML and JSON both ways.", "json_data", "native JS", ["yaml-formatter", "json-formatter"]),
+  devTool("xml-formatter", "XML Formatter", "Pretty-print, minify and validate XML documents.", "json_data", "DOMParser", ["xml-validator", "html-formatter"]),
+  devTool("xml-validator", "XML Validator", "Check that XML is well-formed with exact error details.", "json_data", "DOMParser", ["xml-formatter", "json-validator"]),
+  devTool("sql-formatter", "SQL Formatter", "Format SQL queries with clean indentation and uppercase keywords.", "json_data", "native JS", ["sql-minifier", "sql-insert-generator"]),
+  devTool("sql-minifier", "SQL Minifier", "Collapse SQL queries onto a single compact line.", "json_data", "native JS", ["sql-formatter", "json-minifier"]),
+  devTool("csv-to-sql", "CSV to SQL INSERT", "Generate CREATE TABLE and INSERT statements from CSV.", "json_data", "native JS", ["json-to-sql", "sql-insert-generator"]),
+  devTool("json-to-sql", "JSON to SQL INSERT", "Generate SQL INSERT statements from a JSON array.", "json_data", "native JS", ["csv-to-sql", "sql-insert-generator"]),
+  devTool("sql-insert-generator", "SQL INSERT Generator", "Build batch INSERT statements for Postgres, MySQL & SQLite.", "json_data", "native JS", ["sql-in-clause", "csv-to-sql"]),
+  devTool("sql-in-clause", "SQL IN Clause Generator", "Turn a list of values into a formatted SQL IN (…).", "json_data", "native JS", ["sql-insert-generator", "sql-formatter"]),
+  devTool("mock-data-generator", "Mock Data Generator", "Generate synthetic users, orders & products as JSON, CSV, SQL or TS.", "json_data", "native JS", ["mock-json", "mock-csv"]),
+  devTool("mock-json", "Mock JSON Generator", "Generate synthetic JSON records from customizable fields.", "json_data", "native JS", ["mock-data-generator", "mock-csv"]),
+  devTool("mock-csv", "Mock CSV Generator", "Generate synthetic CSV datasets ready to download.", "json_data", "native JS", ["mock-data-generator", "csv-to-sql"]),
+
+  // Encoding, Hash, JWT & Keys (30)
+  devTool("base64", "Base64 Encoder", "Encode text or files as Base64 and data URLs.", "encoding_crypto", "Web API", ["base64-decode", "base32-encoder"]),
+  devTool("base64-decode", "Base64 Decoder", "Decode Base64 strings back to UTF-8 text or binary.", "encoding_crypto", "Web API", ["base64", "hex-decoder"]),
+  devTool("base32-encoder", "Base32 Encode / Decode", "RFC 4648 Base32 encoding used by TOTP 2FA secrets.", "encoding_crypto", "native JS", ["totp-generator", "base64"]),
+  devTool("url-encoder", "URL Encoder", "Percent-encode text and URL components safely.", "encoding_crypto", "URL API", ["url-decoder", "url-parser"]),
+  devTool("url-decoder", "URL Decoder", "Decode percent-encoded URLs and query parameters.", "encoding_crypto", "URL API", ["url-encoder", "query-string-parser"]),
+  devTool("html-entities", "HTML Encoder", "Escape text as safe HTML entities (&amp;, &lt;, &#x27;).", "encoding_crypto", "native JS", ["html-decode", "json-escape"]),
+  devTool("html-decode", "HTML Decoder", "Decode HTML entities back into readable characters.", "encoding_crypto", "DOMParser", ["html-entities", "strip-html-tags"]),
+  devTool("hex-encoder", "Hex Encoder", "Convert UTF-8 text to hexadecimal byte pairs.", "encoding_crypto", "TextEncoder", ["hex-decoder", "hex-viewer"]),
+  devTool("hex-decoder", "Hex Decoder", "Convert hexadecimal UTF-8 bytes back to text.", "encoding_crypto", "TextDecoder", ["hex-encoder", "base64-decode"]),
+  devTool("binary-converter", "Text ⇄ Binary", "Convert text to 8-bit binary and back.", "encoding_crypto", "native JS", ["ascii-converter", "octal-converter"]),
+  devTool("ascii-converter", "Text ⇄ ASCII Codes", "Convert characters to decimal byte values and back.", "encoding_crypto", "native JS", ["binary-converter", "ascii-table"]),
+  devTool("octal-converter", "Text ⇄ Octal", "Convert characters to octal byte values and back.", "encoding_crypto", "native JS", ["binary-converter", "hex-encoder"]),
+  devTool("unicode-converter", "Unicode Escape Converter", "Convert text ⇄ \\uXXXX escape sequences.", "encoding_crypto", "native JS", ["code-point-converter", "unicode-inspector"]),
+  devTool("code-point-converter", "Text ⇄ Code Points", "Convert text ⇄ U+0041 notation for every character.", "encoding_crypto", "native JS", ["unicode-converter", "unicode-inspector"]),
+  devTool("rot13", "ROT13", "Classic 13-letter rotation cipher.", "encoding_crypto", "native JS", ["morse-code", "base64"]),
+  devTool("morse-code", "Morse Code Translator", "Translate text ⇄ international Morse code.", "encoding_crypto", "native JS", ["rot13", "binary-converter"]),
+  devTool("number-base-converter", "Number Base Converter", "Convert numbers across binary, octal, decimal, hex & base 2–36.", "encoding_crypto", "BigInt", ["binary-converter", "hex-encoder"]),
+  devTool("hash-generator", "Hash Generator", "Compute SHA-1, SHA-256, SHA-384, SHA-512 and HMAC.", "encoding_crypto", "Web Crypto", ["file-hash", "jwt-generator"]),
+  devTool("file-hash", "File Hash / Checksum", "Compute SHA-256, SHA-384, SHA-512 and SHA-1 of any file.", "encoding_crypto", "Web Crypto", ["hash-generator", "hex-viewer"]),
+  devTool("jwt-decoder", "JWT Decoder", "Decode JWT header and payload claims and check expiry.", "encoding_crypto", "native JS", ["jwt-generator", "base64-decode"]),
+  devTool("jwt-generator", "JWT Generator / Signer", "Sign HS256 / HS384 / HS512 JWTs directly in your browser.", "encoding_crypto", "Web Crypto", ["jwt-decoder", "secret-generator"]),
+  devTool("totp-generator", "2FA Code Generator (TOTP)", "Live 6-digit authenticator codes from a Base32 secret.", "encoding_crypto", "Web Crypto", ["base32-encoder", "secret-generator"]),
+  devTool("uuid-generator", "UUID Generator", "Generate cryptographically random UUID v4 and time-ordered v7 IDs.", "encoding_crypto", "Web Crypto", ["nanoid-generator", "random-string"]),
+  devTool("nanoid-generator", "Nano ID Generator", "Short, URL-safe random IDs with custom length and alphabet.", "encoding_crypto", "Web Crypto", ["uuid-generator", "random-string"]),
+  devTool("random-string", "Random String Generator", "Generate random strings from customizable character sets.", "encoding_crypto", "Web Crypto", ["secret-generator", "nanoid-generator"]),
+  devTool("secret-generator", "Secret Key Generator", "Generate 256-bit keys as hex, Base64 or Base64URL.", "encoding_crypto", "Web Crypto", ["jwt-generator", "key-pair-generator"]),
+  devTool("key-pair-generator", "Key Pair Generator", "Generate ECDSA / RSA key pairs as PEM and JWK.", "encoding_crypto", "Web Crypto", ["rsa-key-generator", "ssh-key-generator"]),
+  devTool("ssh-key-generator", "SSH Key Generator", "Generate RSA / ECDSA key pairs ready for ~/.ssh and GitHub.", "encoding_crypto", "Web Crypto", ["key-pair-generator", "rsa-key-generator"]),
+  devTool("rsa-key-generator", "RSA Key Generator", "Generate 2048 or 4096-bit RSA keys in PEM (SPKI / PKCS#8).", "encoding_crypto", "Web Crypto", ["key-pair-generator", "ssh-key-generator"]),
+  devTool("hex-viewer", "Hex Viewer", "Inspect raw bytes of any file in hex and ASCII.", "encoding_crypto", "FileReader", ["file-hash", "hex-decoder"]),
+
+  // HTML, CSS, JS & Design (19)
+  devTool("html-formatter", "HTML Formatter", "Beautify HTML with consistent indentation.", "web_css", "native JS", ["html-minifier", "css-formatter"]),
+  devTool("html-minifier", "HTML Minifier", "Remove whitespace and comments from HTML.", "web_css", "native JS", ["html-formatter", "css-minifier"]),
+  devTool("css-formatter", "CSS Formatter", "Beautify CSS rules, selectors and media queries.", "web_css", "native JS", ["css-minifier", "html-formatter"]),
+  devTool("css-minifier", "CSS Minifier", "Compact CSS safely by removing whitespace and comments.", "web_css", "native JS", ["css-formatter", "html-minifier"]),
+  devTool("html-playground", "HTML / CSS / JS Playground", "Write HTML, CSS & JS and preview it in a sandboxed iframe.", "web_css", "iframe sandbox", ["css-playground", "javascript-playground"]),
+  devTool("css-playground", "CSS Playground", "Test live CSS rules against sample HTML markup.", "web_css", "iframe sandbox", ["html-playground", "clamp-generator"]),
+  devTool("javascript-playground", "JavaScript Playground", "Run JavaScript snippets with a captured console output.", "web_css", "native JS", ["html-playground", "regex-tester"]),
+  devTool("color-tools", "Color Picker", "Pick and convert HEX, RGB, HSL, HSV and OKLCH values.", "web_css", "native JS", ["contrast-checker", "color-palette"]),
+  devTool("contrast-checker", "Contrast Checker", "Check WCAG 2.1 AA and AAA contrast ratios for text and UI.", "web_css", "native JS", ["color-tools", "clamp-generator"]),
+  devTool("clamp-generator", "CSS clamp() Generator", "Generate fluid font sizes and spacing between viewports.", "web_css", "native JS", ["px-to-rem", "viewport-calculator"]),
+  devTool("px-to-rem", "px ⇄ rem / em Converter", "Convert pixels to rem/em and back for any root font size.", "web_css", "native JS", ["clamp-generator", "viewport-calculator"]),
+  devTool("viewport-calculator", "Viewport Unit Calculator", "Convert vw, vh, vmin and vmax to pixels.", "web_css", "native JS", ["px-to-rem", "clamp-generator"]),
+  devTool("grid-calculator", "8px Grid Calculator", "Snap spacing sizes to an 8-point (or custom) design grid.", "web_css", "native JS", ["golden-ratio", "px-to-rem"]),
+  devTool("golden-ratio", "Golden Ratio Calculator", "Split any size by φ (1.618) and build a modular type scale.", "web_css", "native JS", ["grid-calculator", "clamp-generator"]),
+  devTool("code-to-image", "Code to Image", "Render styled code screenshots as downloadable PNGs.", "web_css", "Canvas API", ["og-image-maker", "placeholder-image"]),
+  devTool("app-icon-generator", "App Icon Generator", "Export iOS & Android icon PNG sizes from one image.", "web_css", "Canvas + JSZip", ["favicon-generator", "sprite-sheet-generator"]),
+  devTool("sprite-sheet-generator", "Sprite Sheet Generator", "Pack multiple icons into one PNG sprite with CSS & JSON.", "web_css", "Canvas API", ["app-icon-generator", "placeholder-image"]),
+  devTool("placeholder-image", "Placeholder Image Generator", "Create dummy PNG or SVG placeholder images of any size.", "web_css", "Canvas API", ["og-image-maker", "placeholder-generator"]),
+  devTool("og-image-maker", "Open Graph Image (1200×630)", "Design social link-preview images and download as PNG.", "web_css", "Canvas API", ["placeholder-image", "code-to-image"]),
+
+  // HTTP, cURL, URLs & Network (18)
+  devTool("http-client", "HTTP Client", "Send GET, POST, PUT, PATCH and DELETE requests from your browser.", "http_url", "Fetch API", ["curl-converter", "curl-generator"]),
+  devTool("curl-converter", "cURL Converter", "Turn a cURL command into fetch, Axios, Python, Go or PHP.", "http_url", "native JS", ["curl-generator", "fetch-generator"]),
+  devTool("curl-generator", "cURL Generator", "Build a properly quoted cURL command from a request form.", "http_url", "native JS", ["curl-converter", "http-client"]),
+  devTool("fetch-generator", "fetch() Code Generator", "Generate JavaScript fetch() code for any HTTP request.", "http_url", "native JS", ["axios-generator", "curl-generator"]),
+  devTool("axios-generator", "Axios Code Generator", "Generate Axios request code for any HTTP request.", "http_url", "native JS", ["fetch-generator", "httpie-generator"]),
+  devTool("httpie-generator", "HTTPie Command Generator", "Generate clean HTTPie CLI commands for any request.", "http_url", "native JS", ["curl-generator", "fetch-generator"]),
+  devTool("http-status", "HTTP Status Codes", "Search every HTTP status code with meaning and usage.", "http_url", "reference", ["http-headers-reference", "http-client"]),
+  devTool("http-headers-reference", "HTTP Headers Reference", "Search common request and response headers.", "http_url", "reference", ["http-status", "mime-lookup"]),
+  devTool("url-parser", "URL Parser", "Break a URL into protocol, host, port, path, query and hash.", "http_url", "URL API", ["query-string-parser", "url-cleaner"]),
+  devTool("url-cleaner", "URL Cleaner", "Strip utm_, fbclid, gclid and tracking parameters from links.", "http_url", "URL API", ["utm-cleaner", "url-parser"]),
+  devTool("utm-cleaner", "UTM Cleaner", "Remove all utm_* campaign parameters from any URL.", "http_url", "URL API", ["url-cleaner", "utm-builder"]),
+  devTool("query-string-builder", "Query String Builder", "Build properly encoded ?key=value query strings.", "http_url", "URLSearchParams", ["query-string-parser", "url-encoder"]),
+  devTool("query-string-parser", "Query String Parser", "Inspect every decoded parameter in a URL or query string.", "http_url", "URLSearchParams", ["query-string-builder", "url-parser"]),
+  devTool("subnet-calculator", "Subnet / CIDR Calculator", "Network, broadcast, host range and mask for any IPv4 CIDR.", "http_url", "bitwise math", ["cidr-splitter", "ip-converter"]),
+  devTool("cidr-splitter", "Subnet Splitter", "Divide an IPv4 CIDR network into equal smaller subnets.", "http_url", "bitwise math", ["subnet-calculator", "ip-range-to-cidr"]),
+  devTool("ip-range-to-cidr", "IP Range to CIDR", "Find CIDR blocks covering an IPv4 start–end range.", "http_url", "bitwise math", ["subnet-calculator", "cidr-splitter"]),
+  devTool("ipv6-calculator", "IPv6 Calculator", "Compress, expand and inspect IPv6 addresses and prefixes.", "http_url", "BigInt", ["subnet-calculator", "ip-converter"]),
+  devTool("ip-converter", "IP Address Converter", "Convert IPv4 to integer, hex, binary and IPv4-mapped IPv6.", "http_url", "bitwise math", ["subnet-calculator", "ipv6-calculator"]),
+
+  // Regex, Git, SemVer & Reference (22)
+  devTool("regex-tester", "Regex Tester", "Live matching, capture groups, flags and replace.", "regex_git", "RegExp", ["regex-library", "regex-escape"]),
+  devTool("regex-library", "Regex Patterns", "Copy-ready regex patterns for emails, URLs, dates & IPs.", "regex_git", "reference", ["regex-tester", "regex-escape"]),
+  devTool("regex-escape", "Regex Escape", "Escape special regex characters so text matches literally.", "regex_git", "native JS", ["regex-tester", "regex-splitter"]),
+  devTool("regex-splitter", "Regex Splitter", "Split text into lines using any regular expression.", "regex_git", "RegExp", ["regex-match-extractor", "regex-tester"]),
+  devTool("regex-match-extractor", "Regex Match Extractor", "Extract every regex match or capture group into a list.", "regex_git", "RegExp", ["regex-tester", "regex-splitter"]),
+  devTool("diff-checker", "Diff Checker", "Compare text, JSON or code line by line.", "regex_git", "LCS diff", ["json-diff", "text-diff"]),
+  devTool("cron-helper", "Cron Expression Helper", "Explain 5-field cron schedules and preview next runs.", "regex_git", "native JS", ["timestamp-converter", "unix-timestamp"]),
+  devTool("chmod-calculator", "chmod Calculator", "Unix file permissions: checkboxes, octal, symbolic & umask.", "regex_git", "bitwise math", ["git-commands", "ascii-table"]),
+  devTool("git-commands", "Git Command Reference", "Everyday git commands and undo recipes.", "regex_git", "reference", ["gitignore-generator", "conventional-commit"]),
+  devTool("gitignore-generator", "Gitignore Generator", "Combine .gitignore templates for Node, Python, Go, Rust & Next.js.", "regex_git", "native JS", ["git-commands", "conventional-commit"]),
+  devTool("conventional-commit", "Conventional Commit Builder", "Build structured commit messages with type, scope & breaking changes.", "regex_git", "native JS", ["git-branch-name", "git-commands"]),
+  devTool("git-branch-name", "Git Branch Name Generator", "Generate clean branch names from a ticket ID and title.", "regex_git", "native JS", ["conventional-commit", "slug-generator"]),
+  devTool("semver-calculator", "SemVer Calculator", "Compare, bump and test versions against npm ranges.", "regex_git", "native JS", ["semver-parser", "conventional-commit"]),
+  devTool("semver-parser", "SemVer Parser", "Parse major, minor, patch, pre-release and build metadata.", "regex_git", "native JS", ["semver-calculator", "git-branch-name"]),
+  devTool("github-url-parser", "GitHub URL Parser", "Extract owner, repo, branch and raw/clone/ZIP URLs.", "regex_git", "URL API", ["url-parser", "git-commands"]),
+  devTool("mime-lookup", "MIME Type Lookup", "Find the MIME type for a file extension, or the reverse.", "regex_git", "reference", ["http-headers-reference", "http-status"]),
+  devTool("user-agent", "User-Agent Inspector", "Parse browser, engine, OS and device from a UA string.", "regex_git", "native JS", ["browser-info", "http-headers-reference"]),
+  devTool("browser-info", "Browser Info", "Inspect screen, viewport, locale, CPU cores and capabilities.", "regex_git", "Navigator API", ["user-agent", "keyboard-tester"]),
+  devTool("keyboard-tester", "Keyboard Inspector", "See key, code, keyCode and modifiers for any keypress.", "regex_git", "KeyboardEvent", ["browser-info", "ascii-table"]),
+  devTool("ascii-table", "ASCII Table", "All 128 ASCII characters with decimal, hex, octal and binary.", "regex_git", "reference", ["ascii-converter", "unicode-inspector"]),
+  devTool("timestamp-converter", "Timestamp Converter", "Convert Unix timestamps, ISO 8601 and local/UTC time zones.", "regex_git", "Date API", ["unix-timestamp", "cron-helper"]),
+  devTool("unix-timestamp", "Unix Timestamp", "Live current epoch time in seconds/ms and date conversions.", "regex_git", "Date API", ["timestamp-converter", "cron-helper"]),
+];
+
 // ─── Catalog export ─────────────────────────────────────────────────
 
-export const ALL_TOOLS: ToolDef[] = [...pdfTools, ...wordTools, ...imageTools, ...textTools, ...businessTools, ...crossTools];
+export const ALL_TOOLS: ToolDef[] = [...pdfTools, ...wordTools, ...imageTools, ...textTools, ...businessTools, ...developerTools, ...crossTools];
 
 export const CATEGORY_COUNTS: Record<ToolCategory, number> = {
   pdf: pdfTools.length,
@@ -3805,6 +3966,7 @@ export const CATEGORY_COUNTS: Record<ToolCategory, number> = {
   image: imageTools.length,
   text: textTools.length,
   business: businessTools.length,
+  developer: developerTools.length,
   cross: crossTools.length,
 };
 
@@ -3813,6 +3975,7 @@ export const WORD_TOOLS = wordTools;
 export const IMAGE_TOOLS = imageTools;
 export const TEXT_TOOLS = textTools;
 export const BUSINESS_TOOLS = businessTools;
+export const DEVELOPER_TOOLS = developerTools;
 export const CROSS_TOOLS = crossTools;
 
 export function getToolBySlug(slug: string): ToolDef | undefined {
@@ -3837,3 +4000,4 @@ export const WORD_SUB_CATEGORIES: SubCategory[] = ['organize', 'edit', 'convert'
 export const IMAGE_SUB_CATEGORIES: SubCategory[] = ['convert', 'crop', 'rotate', 'filters', 'adjust', 'effects', 'annotate', 'info', 'utility'];
 export const TEXT_SUB_CATEGORIES: SubCategory[] = ['analysis', 'formatting', 'cleaning', 'markdown', 'unicode', 'transfer'];
 export const BUSINESS_SUB_CATEGORIES: SubCategory[] = ['documents', 'finance', 'marketing', 'utility'];
+export const DEVELOPER_SUB_CATEGORIES: SubCategory[] = ['json_data', 'encoding_crypto', 'web_css', 'http_url', 'regex_git'];

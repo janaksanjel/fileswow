@@ -268,6 +268,13 @@ const HERO_CATEGORIES = [
     desc: "Invoices, QR codes & finance calculators",
     dotClass: "bg-[var(--cat-business)]",
   },
+  {
+    href: "/developer-tools",
+    label: "Developer",
+    count: CATEGORY_COUNTS.developer,
+    desc: "JSON, regex, crypto, CSS & HTTP tools",
+    dotClass: "bg-[var(--cat-developer)]",
+  },
 ];
 
 function StudioHero() {

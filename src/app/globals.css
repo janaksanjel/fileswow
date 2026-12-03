@@ -40,6 +40,7 @@
   --cat-image: #d97706;
   --cat-text: #111111;
   --cat-business: #15803d;
+  --cat-developer: #0284c7;
   --cat-cross: #525252;
 
   --success: #15803d;
@@ -119,6 +120,7 @@
   --cat-image: #fbbf24;
   --cat-text: #f4f0e6;
   --cat-business: #4ade80;
+  --cat-developer: #38bdf8;
   --cat-cross: #a1a1aa;
 
   --success: #4ade80;
@@ -207,6 +209,7 @@ html.theme-fade body::after {
   --color-cat-image: var(--cat-image);
   --color-cat-text: var(--cat-text);
   --color-cat-business: var(--cat-business);
+  --color-cat-developer: var(--cat-developer);
   --color-cat-cross: var(--cat-cross);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);

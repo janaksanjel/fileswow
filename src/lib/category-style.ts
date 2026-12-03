@@ -7,6 +7,7 @@ export const CATEGORY_TILE: Record<string, string> = {
   image: "bg-cat-image/12 text-cat-image",
   text: "bg-cat-text/10 text-cat-text",
   business: "bg-cat-business/12 text-cat-business",
+  developer: "bg-cat-developer/12 text-cat-developer",
   cross: "bg-bg-warm text-text-primary",
 };
 
@@ -16,6 +17,7 @@ export const CATEGORY_TEXT: Record<string, string> = {
   image: "text-cat-image",
   text: "text-cat-text",
   business: "text-cat-business",
+  developer: "text-cat-developer",
   cross: "text-text-tertiary",
 };
 
