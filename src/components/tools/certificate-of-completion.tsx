@@ -1358,7 +1358,7 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       {/* Main Two-Column Editor + Sticky Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Scrollable Left Editor */}
-        <div className="lg:col-span-5 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto pr-1 space-y-4">
+        <div className="lg:col-span-5 lg:max-h-[760px] lg:overflow-y-auto lg:pr-1.5 space-y-4">
           {/* Quick Style & Orientation */}
           <div className="p-4 rounded-xl bg-bg-surface border border-border-base space-y-3">
             <h3 className="text-sm font-bold text-text-primary">Layout & Seal Style</h3>
