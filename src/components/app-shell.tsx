@@ -250,10 +250,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ? "business"
               : pathname.startsWith("/developer-tools")
                 ? "developer"
-                : null;
+                : pathname.startsWith("/templates")
+                  ? "templates"
+                  : null;
 
   // All category menus start collapsed; only the single clicked category opens.
   const [openCategory, setOpenCategory] = useState<string | null>(null);
+  // Track which sidebar menu was clicked so shared tools only highlight the menu used to open them.
+  const [selectedMenu, setSelectedMenu] = useState<string | null>(null);
 
   // Close mobile drawer on route change
   const [prevPath, setPrevPath] = useState(pathname);
@@ -433,7 +437,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {SIDEBAR_CATEGORIES.map((menu) => {
             const isOpen = openCategory === menu.category;
-            const isCatActive = activeCategory === menu.category;
+            const isCatActive =
+              selectedMenu === "templates" && activeTool
+                ? false
+                : activeCategory === menu.category;
             const catTools = ALL_TOOLS.filter((t) =>
               menu.category === "text"
                 ? t.category === "text" || t.slug.includes("text")
@@ -455,6 +462,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     href={menu.href}
+                    onClick={() => setSelectedMenu(menu.category)}
                     title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : `Open ${menu.label} tools`}
                     className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
@@ -507,6 +515,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           <Link
                             key={tool.slug}
                             href={href}
+                            onClick={() => setSelectedMenu(menu.category)}
                             className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12.5px] transition-colors ${
                               active
                                 ? "bg-bg-elevated text-text-primary font-semibold"
@@ -549,7 +558,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ];
             const isTemplatesActive =
               pathname.startsWith("/templates") ||
-              templateTools.some((t) => pathname === `/tools/${t.slug}`);
+              activeCategory === "templates" ||
+              (selectedMenu === "templates" &&
+                templateTools.some((t) => pathname === `/tools/${t.slug}`));
 
             return (
               <div>
@@ -562,6 +573,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     href="/templates"
+                    onClick={() => setSelectedMenu("templates")}
                     title={collapsed && !isMobile ? `Templates (${templateTools.length})` : "Open Templates"}
                     className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
@@ -617,6 +629,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           <Link
                             key={tool.slug}
                             href={href}
+                            onClick={() => setSelectedMenu("templates")}
                             className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12.5px] transition-colors ${
                               active
                                 ? "bg-bg-elevated text-text-primary font-semibold"
