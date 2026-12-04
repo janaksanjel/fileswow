@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme-provider";
 import { SearchModal } from "@/components/search-modal";
 import { ToolIcon } from "@/components/icon";
+import { BrandLogo } from "@/components/brand-logo";
 import { CATEGORY_MENUS, type CategoryMenu } from "@/lib/mega-menu";
 import { ALL_TOOLS } from "@/lib/catalog";
 
@@ -119,17 +120,10 @@ export function Header() {
           <div className="flex items-center gap-6 min-w-0">
             <Link
               href="/"
-              className="flex items-center shrink-0 hover:opacity-85 transition-opacity logo-plate"
+              className="flex items-center shrink-0 hover:opacity-85 transition-opacity"
               aria-label="FilesWow — Home"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/headerlogo-sm.png"
-                alt="FilesWow"
-                width={132}
-                height={36}
-                className="h-5 sm:h-6 w-auto object-contain"
-              />
+              <BrandLogo size={28} textClassName="text-base sm:text-lg" />
             </Link>
 
             <nav className="hidden md:flex items-center gap-1" aria-label="Main">

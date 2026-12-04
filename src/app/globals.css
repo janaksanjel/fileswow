@@ -1,83 +1,83 @@
 @import "tailwindcss";
 
 /* ════════════════════════════════════════════════════════════════
-   FilesWow — Anti-Design / Raw Editorial Aesthetic
-   Warm off-white paper canvas, near-black ink, bold editorial red,
-   strong black outlines, sharp geometry, and immediate tactile feedback.
+   FilesWow — Logo-Inspired Editorial Aesthetic
+   Cool ice-paper canvas, deep navy ink (#101A30), electric blue (#087CF5),
+   sky cyan (#20B7FF), and purple (#713BFA) accents with crisp outlines.
    ════════════════════════════════════════════════════════════════ */
 
-/* ───── Light theme (Warm Paper + Near-Black Ink + Bold Red) ──── */
+/* ───── Light theme (Ice Paper + Deep Navy Ink + Electric Blue) ─ */
 :root {
   --font-inter: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bg-base: #f4f0e6;          /* Warm off-white / paper */
-  --bg-surface: #faf7f0;       /* Crisp paper card surface */
-  --bg-warm: #ebe5d5;          /* Secondary newsprint band */
-  --bg-elevated: #e3dccb;      /* Raw grouped surface */
-  --bg-hover: #d8cfba;         /* Tactile hover fill */
+  --bg-base: #f4f7fc;          /* Crisp ice-tinted paper */
+  --bg-surface: #ffffff;       /* Clean white card surface */
+  --bg-warm: #e8effa;          /* Soft cool-blue band */
+  --bg-elevated: #dcebff;      /* Soft ice tint from logo */
+  --bg-hover: #cddff8;         /* Tactile hover fill */
   --bg-input: #ffffff;         /* High-contrast input fill */
 
-  /* Typography — Near-Black Ink */
-  --text-primary: #111111;
-  --text-secondary: #3a3a3a;
-  --text-tertiary: #636363;
-  --text-on-accent: #faf7f0;
-  --text-on-success: #faf7f0;
+  /* Typography — Deep Navy Ink */
+  --text-primary: #101A30;
+  --text-secondary: #33415c;
+  --text-tertiary: #5c6b89;
+  --text-on-accent: #ffffff;
+  --text-on-success: #ffffff;
 
-  /* Brand Accent — Bold Editorial Red */
-  --accent: #dc2626;
-  --accent-hover: #b91c1c;
-  --accent-active: #991b1b;
-  --accent-light: #ef4444;
-  --accent-subtle: rgba(220, 38, 38, 0.1);
-  --accent-override: #dc2626;
-  --accent-ink: #b91c1c;       /* WCAG-AA compliant red on paper */
-  --accent-blue: #1d4ed8;
-  --accent-start: #dc2626;
-  --accent-end: #ef4444;
+  /* Brand Accent — Electric Blue & Purple */
+  --accent: #087CF5;
+  --accent-hover: #0666cc;
+  --accent-active: #0552a8;
+  --accent-light: #36B9FF;
+  --accent-subtle: rgba(8, 124, 245, 0.11);
+  --accent-override: #087CF5;
+  --accent-ink: #0666cc;       /* WCAG-AA compliant blue on ice paper */
+  --accent-blue: #087CF5;
+  --accent-start: #087CF5;
+  --accent-end: #713BFA;
 
   /* Semantic Category Tints */
   --cat-pdf: #dc2626;
-  --cat-word: #1d4ed8;
-  --cat-image: #d97706;
-  --cat-text: #111111;
+  --cat-word: #087CF5;
+  --cat-image: #713BFA;
+  --cat-text: #101A30;
   --cat-business: #15803d;
   --cat-developer: #0284c7;
-  --cat-cross: #525252;
+  --cat-cross: #52607a;
 
   --success: #15803d;
   --danger: #dc2626;
   --warning: #b45309;
 
-  /* Strong Black Outlines */
-  --border: #111111;
-  --border-strong: #111111;
-  --border-accent: #dc2626;
+  /* Strong Navy Outlines */
+  --border: #101A30;
+  --border-strong: #101A30;
+  --border-accent: #087CF5;
   --border-danger: #dc2626;
 
   /* Hard Raw Offset Shadows */
-  --neu-shadow-dark: #111111;
+  --neu-shadow-dark: #101A30;
   --neu-shadow-light: transparent;
-  --neu-shadow-dark-soft: #111111;
+  --neu-shadow-dark-soft: #101A30;
   --neu-shadow-light-soft: transparent;
 
-  --neu-flat: 2px 2px 0px #111111;
-  --neu-card: 3px 3px 0px #111111;
-  --neu-card-hover: 5px 5px 0px #111111;
-  --neu-btn: 3px 3px 0px #111111;
-  --neu-btn-hover: 4px 4px 0px #111111;
-  --neu-pressed: inset 2px 2px 0px rgba(17, 17, 17, 0.15);
-  --neu-pressed-deep: inset 3px 3px 0px rgba(17, 17, 17, 0.2);
-  --neu-icon: 2px 2px 0px #111111;
+  --neu-flat: 2px 2px 0px #101A30;
+  --neu-card: 3px 3px 0px #101A30;
+  --neu-card-hover: 5px 5px 0px #101A30;
+  --neu-btn: 3px 3px 0px #101A30;
+  --neu-btn-hover: 4px 4px 0px #101A30;
+  --neu-pressed: inset 2px 2px 0px rgba(16, 26, 48, 0.15);
+  --neu-pressed-deep: inset 3px 3px 0px rgba(16, 26, 48, 0.2);
+  --neu-icon: 2px 2px 0px #101A30;
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 2px 2px 0px #111111;
-  --elevation-md: 4px 4px 0px #111111;
-  --elevation-lg: 6px 6px 0px #111111;
-  --elevation-xl: 8px 8px 0px #111111;
+  --elevation-sm: 2px 2px 0px #101A30;
+  --elevation-md: 4px 4px 0px #101A30;
+  --elevation-lg: 6px 6px 0px #101A30;
+  --elevation-xl: 8px 8px 0px #101A30;
 
-  --shadow-color: #111111;
+  --shadow-color: #101A30;
   --shadow-soft: var(--elevation-sm);
 
   --dur-fast: 100ms;
@@ -86,52 +86,52 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  --grid-line: rgba(17, 17, 17, 0.08);
+  --grid-line: rgba(16, 26, 48, 0.07);
 
   color-scheme: light;
 }
 
-/* ───── Dark theme (Pro Layered Slate-Charcoal + Crisp Ink + Bold Red) ── */
+/* ───── Dark theme (Deep Navy #101A30 + Sky Cyan + Purple) ────── */
 [data-theme="dark"] {
-  --bg-base: #0b0c0f;
-  --bg-surface: #13151a;
-  --bg-warm: #191c23;
-  --bg-elevated: #21252f;
-  --bg-hover: #292e3b;
-  --bg-input: #0e1015;
+  --bg-base: #090e1a;
+  --bg-surface: #101A30;
+  --bg-warm: #15213b;
+  --bg-elevated: #1b2a4a;
+  --bg-hover: #23355c;
+  --bg-input: #0b1221;
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #b4b9c6;
-  --text-tertiary: #7f8696;
+  --text-primary: #f3f7ff;
+  --text-secondary: #b7c5e0;
+  --text-tertiary: #8998B8;
   --text-on-accent: #ffffff;
-  --text-on-success: #0b0c0f;
+  --text-on-success: #090e1a;
 
-  --accent: #ef4444;
-  --accent-hover: #f87171;
-  --accent-active: #dc2626;
-  --accent-light: #f87171;
-  --accent-subtle: rgba(239, 68, 68, 0.16);
-  --accent-override: #ef4444;
-  --accent-ink: #ff6b6b;
-  --accent-blue: #60a5fa;
-  --accent-start: #ef4444;
-  --accent-end: #f87171;
+  --accent: #20B7FF;
+  --accent-hover: #36B9FF;
+  --accent-active: #087CF5;
+  --accent-light: #60cbff;
+  --accent-subtle: rgba(32, 183, 255, 0.16);
+  --accent-override: #20B7FF;
+  --accent-ink: #36B9FF;
+  --accent-blue: #36B9FF;
+  --accent-start: #087CF5;
+  --accent-end: #713BFA;
 
   --cat-pdf: #ff5c5c;
-  --cat-word: #60a5fa;
-  --cat-image: #fbbf24;
+  --cat-word: #36B9FF;
+  --cat-image: #a78bfa;
   --cat-text: #e5e7eb;
   --cat-business: #4ade80;
-  --cat-developer: #38bdf8;
-  --cat-cross: #9ca3af;
+  --cat-developer: #20B7FF;
+  --cat-cross: #8998B8;
 
   --success: #4ade80;
   --danger: #f87171;
   --warning: #fbbf24;
 
-  --border: #262a35;
-  --border-strong: #3a4050;
-  --border-accent: #ef4444;
+  --border: #233354;
+  --border-strong: #344a75;
+  --border-accent: #20B7FF;
   --border-danger: #f87171;
 
   --neu-shadow-dark: rgba(0, 0, 0, 0.7);
@@ -158,7 +158,7 @@
   --shadow-color: rgba(0, 0, 0, 0.75);
   --shadow-soft: var(--elevation-sm);
 
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(137, 152, 184, 0.08);
 
   color-scheme: dark;
 }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { LOCALES, useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-provider";
 import { UiIcon } from "@/components/ui-icon";
+import { BrandLogo } from "@/components/brand-logo";
 
 const ONBOARDING_STORAGE_KEY = "fileswow-onboarded";
 export const USER_NAME_STORAGE_KEY = "fileswow-user-name";
@@ -78,10 +79,7 @@ export function OnboardingModal() {
         {/* Top bar with logo & 3-step indicator */}
         <div className="px-4 sm:px-6 pt-5 pb-3.5 border-b border-border-base bg-bg-warm flex items-center justify-between gap-3 sticky top-0 z-10">
           <div className="flex items-center min-w-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/headerlogo-sm.png" alt="FilesWow" width={150} height={40} className="logo-light h-7 sm:h-8 w-auto object-contain" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/headerlogo-dark.png" alt="FilesWow" width={150} height={40} className="logo-dark h-7 sm:h-8 w-auto object-contain" />
+            <BrandLogo size={30} textClassName="text-lg" />
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0" aria-label={`Step ${step} of 3`}>

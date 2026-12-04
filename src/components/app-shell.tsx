@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "@/lib/theme-provider";
 import { SearchModal } from "@/components/search-modal";
 import { ToolIcon } from "@/components/icon";
+import { BrandLogo } from "@/components/brand-logo";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { OnboardingModal, USER_NAME_EVENT, USER_NAME_STORAGE_KEY } from "@/components/onboarding-modal";
@@ -294,15 +295,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="FilesWow — Home"
         >
           {collapsed && !isMobile ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/favicon.png" alt="FilesWow" width={40} height={40} className="w-10 h-10 object-contain" />
+            <BrandLogo size={36} iconOnly />
           ) : (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/headerlogo-sm.png" alt="FilesWow" width={190} height={50} className="logo-light h-10 sm:h-11 w-auto object-contain" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/headerlogo-dark.png" alt="FilesWow" width={190} height={50} className="logo-dark h-10 sm:h-11 w-auto object-contain" />
-            </>
+            <BrandLogo size={36} textClassName="text-xl" />
           )}
         </Link>
         {isMobile && (
@@ -648,10 +643,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
               {/* Mobile logo */}
               <Link href="/" className="lg:hidden flex items-center shrink-0" aria-label="FilesWow — Home">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/headerlogo-sm.png" alt="FilesWow" width={170} height={46} className="logo-light h-9 sm:h-10 w-auto object-contain" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/headerlogo-dark.png" alt="FilesWow" width={170} height={46} className="logo-dark h-9 sm:h-10 w-auto object-contain" />
+                <BrandLogo size={32} textClassName="text-lg" />
               </Link>
 
               {/* Editable user name beside hamburger toggle (desktop/tablet; mobile drawer shows it cleanly on small screens) */}

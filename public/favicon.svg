@@ -1,34 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Same mark as the header logo (src/components/header.tsx):
-       rounded tile, accent gradient, white paper sheet with folded
-       corner, and ink text lines in accent-hover. -->
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff9a24"/>
-      <stop offset="1" stop-color="#ff6a00"/>
-    </linearGradient>
-    <clipPath id="tileClip">
-      <rect x="16" y="16" width="480" height="480" rx="150"/>
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512"
+     viewBox="81 102 356 318"
+     preserveAspectRatio="xMidYMid meet"
+     fill="none">
 
-  <!-- Tile: from-accent-light to-accent gradient -->
-  <rect x="16" y="16" width="480" height="480" rx="150" fill="url(#tile)"/>
+  <!-- Back folder -->
+  <path d="M91 155
+           C91 128 112 108 139 108
+           H225
+           C241 108 253 115 265 130
+           L286 153
+           H373
+           C397 153 416 172 416 196
+           V359
+           H91 Z"
+        fill="#087CF5"
+        stroke="#101A30"
+        stroke-width="12"
+        stroke-linejoin="round"/>
 
-  <!-- Inset top highlight (inset_0_1px_0 rgba(255,255,255,0.35)) -->
-  <g clip-path="url(#tileClip)">
-    <rect x="16" y="16" width="480" height="16" fill="#ffffff" opacity="0.35"/>
-  </g>
+  <!-- Back folder highlight -->
+  <path d="M108 166
+           C108 146 123 126 145 126
+           H222
+           C238 126 247 136 260 151"
+        stroke="#36B9FF"
+        stroke-width="9"
+        stroke-linecap="round"/>
 
-  <!-- Hairline ring (ring-1 ring-black/5) -->
-  <rect x="16" y="16" width="480" height="480" rx="150" fill="none" stroke="#101828" stroke-opacity="0.05" stroke-width="16"/>
+  <!-- Document -->
+  <path d="M171 177
+           H354
+           C370 177 381 189 381 205
+           V299
+           H163
+           V188
+           C163 182 166 177 171 177 Z"
+        fill="#FFFFFF"
+        stroke="#101A30"
+        stroke-width="11"
+        stroke-linejoin="round"/>
 
-  <!-- Paper sheet with folded corner + ink text lines -->
-  <g transform="translate(120 120) scale(11.3333)">
-    <path d="M5.5 2.5h7.2L19 8.3V21.5H5.5z" fill="#ffffff"/>
-    <path d="M12.7 2.5v5.8H19z" fill="#15803d" opacity="0.55"/>
-    <rect x="7.9" y="10.4" width="6.6" height="1.5" rx="0.75" fill="#15803d"/>
-    <rect x="7.9" y="13" width="4.8" height="1.5" rx="0.75" fill="#15803d" opacity="0.55"/>
-    <rect x="7.9" y="15.6" width="5.6" height="1.5" rx="0.75" fill="#15803d"/>
-  </g>
+  <!-- Folded document corner -->
+  <path d="M354 177 V217 H381"
+        fill="#DCEBFF"
+        stroke="#101A30"
+        stroke-width="9"
+        stroke-linejoin="round"/>
+
+  <!-- Document lines -->
+  <path d="M207 224 H331
+           M207 253 H341"
+        stroke="#8998B8"
+        stroke-width="11"
+        stroke-linecap="round"/>
+
+  <!-- Main folder body -->
+  <path d="M87 263
+           C87 239 106 220 130 220
+           H220
+           C237 220 248 227 260 240
+           L281 260
+           H388
+           C412 260 431 279 431 303
+           V371
+           C431 395 412 414 388 414
+           H130
+           C106 414 87 395 87 371 Z"
+        fill="#101A30"
+        stroke="#101A30"
+        stroke-width="12"
+        stroke-linejoin="round"/>
+
+  <!-- Purple lower accent -->
+  <path d="M279 407
+           H388
+           C406 407 424 392 424 371
+           V309
+           L424 339
+           C424 358 414 373 398 382
+           L279 407 Z"
+        fill="#713BFA"/>
+
+  <!-- Blue edge accent -->
+  <path d="M101 276
+           C110 252 125 239 150 239
+           H219"
+        stroke="#20B7FF"
+        stroke-width="9"
+        stroke-linecap="round"/>
+
+  <!-- Terminal prompt -->
+  <path d="M170 296 L218 336 L170 376"
+        stroke="#FFFFFF"
+        stroke-width="17"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M235 376 H292"
+        stroke="#FFFFFF"
+        stroke-width="17"
+        stroke-linecap="round"/>
+
 </svg>

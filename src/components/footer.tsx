@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BLOG_POSTS } from "@/lib/blog";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { BrandLogo } from "@/components/brand-logo";
 
 const POPULAR_TOOLS: Array<[string, string]> = [
   ["Merge PDF", "/tools/merge-pdf"],
@@ -47,10 +48,7 @@ export function Footer() {
           {/* Brand + language */}
           <div className="lg:w-[270px] shrink-0">
             <Link href="/" className="inline-flex items-center hover:opacity-85 transition-opacity" aria-label="FilesWow.com — Home">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/headerlogo-sm.png" alt="FilesWow" width={160} height={42} className="logo-light h-8 w-auto object-contain" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/headerlogo-dark.png" alt="FilesWow" width={160} height={42} className="logo-dark h-8 w-auto object-contain" />
+              <BrandLogo size={32} textClassName="text-lg" />
             </Link>
             <p className="mt-3 text-[13px] leading-relaxed text-text-secondary max-w-xs">
               {t("footer.tagline")}

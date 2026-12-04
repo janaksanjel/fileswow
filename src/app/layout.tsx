@@ -13,8 +13,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f0e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#090e1a" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f7fc" },
   ],
 };
 
@@ -110,9 +110,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    // Brand mascot favicon (public/favivon.png optimized to 180×180).
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "180x180" }],
-    apple: "/favicon.png",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
   },
   manifest: "/site.webmanifest",
 };
@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "Organization",
     name: SITE_NAME,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/favicon.png"),
+    logo: absoluteUrl("/favicon.svg"),
     sameAs: [
       "https://www.producthunt.com/products/fileswow-com",
       "https://www.producthunt.com/posts/fileswow-com",
