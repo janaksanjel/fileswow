@@ -228,6 +228,107 @@ const CATEGORY_EDITORIAL: Record<ToolCategory, CategoryEditorial> = {
   },
 };
 
+function SubCategorySvg({ subCat }: { subCat: SubCategory }) {
+  switch (subCat) {
+    case "organize":
+    case "batch":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+      );
+    case "convert":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="17 1 21 5 17 9" />
+          <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+          <polyline points="7 23 3 19 7 15" />
+          <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+        </svg>
+      );
+    case "security":
+    case "encoding_crypto":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          <circle cx="12" cy="16" r="1" />
+        </svg>
+      );
+    case "sign":
+    case "annotate":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      );
+    case "image":
+    case "crop":
+    case "filters":
+    case "adjust":
+    case "effects":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="8.5" cy="9.5" r="1.5" />
+          <path d="m21 16-5-5-9 9" />
+        </svg>
+      );
+    case "finance":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      );
+    case "marketing":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          <polyline points="17 6 23 6 23 12" />
+        </svg>
+      );
+    case "json_data":
+    case "web_css":
+    case "regex_git":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case "http_url":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      );
+    case "analysis":
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+      );
+  }
+}
+
 interface CategoryHubClientProps {
   tools: ToolDef[];
   title: string;
@@ -251,6 +352,7 @@ export function CategoryHubClient({
   useReveal(rootRef);
 
   const [query, setQuery] = useState("");
+  const [activeSub, setActiveSub] = useState<SubCategory | "all">("all");
   const [sortBy, setSortBy] = useState<"recommended" | "popular" | "recent" | "az">("recommended");
 
   const recentTools = useSyncExternalStore(
@@ -322,7 +424,7 @@ export function CategoryHubClient({
     return result.slice(0, targetCount);
   }, [tools, topTools]);
 
-  // Sections that actually have tools (drives the sticky jump bar)
+  // Sections that actually have tools (drives the sticky filter bar)
   const sections = categories
     .map((subCat) => ({
       subCat,
@@ -331,14 +433,22 @@ export function CategoryHubClient({
     }))
     .filter((s) => s.tools.length > 0);
 
+  const visibleSections =
+    activeSub === "all" ? sections : sections.filter((s) => s.subCat === activeSub);
+
+  const scopedTools = useMemo(
+    () => (activeSub === "all" ? tools : tools.filter((t) => t.subCategory === activeSub)),
+    [activeSub, tools]
+  );
+
   const sortedFlatTools = useMemo(() => {
     if (sortBy === "recommended") return null;
     if (sortBy === "az") {
-      return [...tools].sort((a, b) => a.name.localeCompare(b.name));
+      return [...scopedTools].sort((a, b) => a.name.localeCompare(b.name));
     }
     if (sortBy === "recent") {
       const rank = new Map(recentTools.map((t, i) => [t.slug, i]));
-      return [...tools].sort((a, b) => {
+      return [...scopedTools].sort((a, b) => {
         const ra = rank.get(a.slug) ?? 9999;
         const rb = rank.get(b.slug) ?? 9999;
         return ra - rb;
@@ -347,7 +457,7 @@ export function CategoryHubClient({
     // popular
     const popRank = new Map(POPULAR_DEFAULT_SLUGS.map((s, i) => [s, i]));
     const topRank = new Map(topTools.map((t, i) => [t.slug, i]));
-    return [...tools].sort((a, b) => {
+    return [...scopedTools].sort((a, b) => {
       const ta = topRank.get(a.slug) ?? 9999;
       const tb = topRank.get(b.slug) ?? 9999;
       if (ta !== tb) return ta - tb;
@@ -355,7 +465,7 @@ export function CategoryHubClient({
       const pb = popRank.get(b.slug) ?? 9999;
       return pa - pb;
     });
-  }, [sortBy, tools, recentTools, topTools]);
+  }, [sortBy, scopedTools, recentTools, topTools]);
 
   return (
     <div ref={rootRef}>
@@ -373,101 +483,114 @@ export function CategoryHubClient({
             <span className="text-text-secondary">{title}</span>
           </nav>
 
-          <div className="flex items-start gap-3.5 sm:gap-4">
-            <span className={`hidden sm:flex w-12 h-12 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] items-center justify-center shrink-0 mt-0.5 ${tile}`}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
-                {CATEGORY_GLYPHS[category]}
-              </svg>
-            </span>
-            <div className="min-w-0">
-              <h1 className="text-[clamp(1.75rem,3.5vw,2.4rem)] font-bold tracking-[-0.03em] text-text-primary mb-1">{title}</h1>
-              <p className="text-[14px] text-text-secondary max-w-2xl">{subtitle}</p>
-              <p className="mt-2 text-[12px] font-medium text-text-tertiary">
-                <span className="text-accent-ink font-semibold">{count} {count === 1 ? "tool" : "tools"}</span>
-                <span className="mx-2" aria-hidden="true">·</span>
-                <span>Processed in your browser</span>
-                <span className="mx-2" aria-hidden="true">·</span>
-                <span>Free</span>
-              </p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+            <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+              <span className={`hidden sm:flex w-13 h-13 rounded-xs border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] items-center justify-center shrink-0 mt-0.5 ${tile}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+                  {CATEGORY_GLYPHS[category]}
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <h1 className="text-[clamp(1.85rem,3.6vw,2.5rem)] font-bold tracking-[-0.03em] text-text-primary leading-tight mb-1.5">{title}</h1>
+                <p className="text-[14.5px] text-text-secondary max-w-2xl leading-relaxed">{subtitle}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-mono font-bold uppercase">
+                  <span className="px-2.5 py-0.5 rounded-xs border-2 border-border-strong bg-bg-warm text-accent-ink">
+                    {count} {count === 1 ? "Tool" : "Tools"}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-xs border border-border-strong bg-bg-warm text-text-secondary">
+                    100% Browser
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-xs border border-border-strong bg-bg-warm text-text-secondary">
+                    No Upload · Free
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* Search within category (visible below md; sticky bar owns it above) */}
-          <div className="mt-5 md:hidden">
-            <label className="sr-only" htmlFor="hub-search-mobile">
-              Search {title}
-            </label>
-            <input
-              id="hub-search-mobile"
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search among ${count} ${categoryName.toLowerCase()} ${count === 1 ? "tool" : "tools"}…`}
-              className="input h-11"
-            />
+            {/* Unified Category Search */}
+            <div className="w-full md:w-72 lg:w-80 shrink-0">
+              <label className="sr-only" htmlFor="hub-search">
+                Search {title}
+              </label>
+              <div className="relative">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="hub-search"
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`Search ${count} ${categoryName.toLowerCase()} tools…`}
+                  className="input h-10 pl-9 pr-14"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[11px] font-bold uppercase text-accent hover:underline cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ─── Sticky sub-nav: group jump links + search ───────────── */}
+      {/* ─── Unified Sticky Filter & Sort Bar ────────────────────── */}
       <nav
-        aria-label="Sections"
-        className="sticky top-16 z-20 bg-bg-warm border-b-2 border-border-strong"
+        aria-label="Filter and sort tools"
+        className="sticky top-16 z-20 bg-bg-warm/95 backdrop-blur border-b-2 border-border-strong"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-3 min-h-12 py-1.5">
-          <div className="flex-1 flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2.5 py-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setActiveSub("all")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xs border-2 text-[12px] font-mono font-bold uppercase whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                activeSub === "all"
+                  ? "bg-text-primary text-bg-surface border-border-strong"
+                  : "bg-bg-surface text-text-secondary border-border-strong/40 hover:border-border-strong hover:text-text-primary"
+              }`}
+            >
+              All <span className="opacity-70">{tools.length}</span>
+            </button>
             {sections.map((s) => (
-              <a
+              <button
                 key={s.subCat}
-                href={`#sec-${s.subCat}`}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-elevated whitespace-nowrap transition-colors shrink-0"
+                type="button"
+                onClick={() => setActiveSub(s.subCat)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xs border-2 text-[12px] font-mono font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                  activeSub === s.subCat
+                    ? "bg-text-primary text-bg-surface border-border-strong"
+                    : "bg-bg-surface text-text-secondary border-border-strong/40 hover:border-border-strong hover:text-text-primary"
+                }`}
               >
                 {s.label}
-                <span className="font-mono text-[11px] text-text-tertiary">{s.tools.length}</span>
-              </a>
+                <span className="opacity-70">{s.tools.length}</span>
+              </button>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-2 shrink-0 pl-2 border-l border-border-base">
-            <label className="sr-only" htmlFor="hub-search">
-              Search {title}
-            </label>
-            <input
-              id="hub-search"
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search this category…"
-              className="w-48 h-8 px-3 rounded-lg bg-bg-input border border-transparent focus:bg-bg-surface focus:border-accent focus:outline-none text-[13px] text-text-primary placeholder:text-text-tertiary transition-colors"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="text-[12px] font-medium text-text-tertiary hover:text-danger transition-colors cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-      </nav>
-
-      {/* ─── Content ─────────────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        {/* Sort Toolbar */}
-        {results === null && (
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-border-strong">
-            <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-text-secondary">
-              ALL {categoryName.toUpperCase()} TOOLS ({tools.length})
-            </span>
-            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="group" aria-label="Sort tools">
-              <span className="px-2 font-mono text-[11px] font-bold uppercase text-text-tertiary">Sort</span>
+          {results === null && (
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xs bg-bg-surface border-2 border-border-strong shrink-0" role="group" aria-label="Sort tools">
               {(
                 [
                   ["recommended", "Recommended"],
                   ["popular", "Popular"],
-                  ["recent", "Recently used"],
+                  ["recent", "Recent"],
                   ["az", "A–Z"],
                 ] as const
               ).map(([id, label]) => (
@@ -476,7 +599,7 @@ export function CategoryHubClient({
                   type="button"
                   aria-pressed={sortBy === id}
                   onClick={() => setSortBy(id)}
-                  className={`px-2.5 py-1 rounded-xs font-mono text-[11.5px] font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-xs font-mono text-[11px] font-bold transition-colors cursor-pointer ${
                     sortBy === id
                       ? "bg-text-primary text-bg-surface"
                       : "text-text-secondary hover:text-text-primary"
@@ -486,8 +609,12 @@ export function CategoryHubClient({
                 </button>
               ))}
             </div>
-          </div>
-        )}
+          )}
+        </div>
+      </nav>
+
+      {/* ─── Content ─────────────────────────────────────────────── */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
 
         {/* Search results replace the grouped sections */}
         {results !== null ? (
@@ -533,9 +660,48 @@ export function CategoryHubClient({
           </section>
         ) : (
           <>
-            {/* Popular (only shown when category has > 6 tools to avoid repeating a 1-tool list) */}
-            {tools.length > 6 && popularTools.length > 0 && (
-              <section className="mb-12 sm:mb-14 reveal" aria-labelledby="popular-category-tools">
+            {/* Big SVG Category Overview Cards */}
+            {activeSub === "all" && sections.length > 1 && (
+              <section className="mb-10 sm:mb-12" aria-label="Browse sub-categories">
+                <div className="flex items-baseline justify-between gap-3 mb-4">
+                  <h2 className="heading-md text-text-primary">Browse Categories</h2>
+                  <span className="font-mono text-[11.5px] font-bold uppercase text-text-tertiary">
+                    {sections.length} Categories
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {sections.map((s) => (
+                    <button
+                      key={s.subCat}
+                      type="button"
+                      onClick={() => setActiveSub(s.subCat)}
+                      className="group text-left p-5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm shadow-[3px_3px_0px_var(--shadow-color)] hover:shadow-[5px_5px_0px_var(--shadow-color)] transition-all cursor-pointer flex items-start gap-4"
+                    >
+                      <span className={`w-14 h-14 rounded-xs border-2 border-border-strong flex items-center justify-center shrink-0 ${tile}`}>
+                        <SubCategorySvg subCat={s.subCat} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-[16px] font-bold text-text-primary group-hover:text-accent transition-colors truncate">
+                            {s.label}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-xs border border-border-strong bg-bg-warm font-mono text-[11px] font-bold text-text-secondary shrink-0">
+                            {s.tools.length}
+                          </span>
+                        </div>
+                        <p className="text-[12.5px] text-text-secondary line-clamp-2 leading-relaxed">
+                          {s.tools.slice(0, 3).map((t) => t.name).join(" · ")}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Popular (only shown when viewing All and category has > 6 tools) */}
+            {activeSub === "all" && tools.length > 6 && popularTools.length > 0 && (
+              <section className="mb-12 sm:mb-14" aria-labelledby="popular-category-tools">
                 <div className="flex items-baseline justify-between gap-3 mb-5">
                   <h2
                     id="popular-category-tools"
@@ -561,11 +727,11 @@ export function CategoryHubClient({
             <AdSlot slot="category" label="billboard (category top)" className="mb-12 sm:mb-14" />
 
             {/* Grouped sections — ad after every 2nd section */}
-            {sections.map((section, catIdx) => (
+            {visibleSections.map((section, catIdx) => (
               <div key={section.subCat}>
                 <section
                   id={`sec-${section.subCat}`}
-                  className="mb-12 sm:mb-14 scroll-mt-32 reveal"
+                  className="mb-12 sm:mb-14 scroll-mt-32"
                   aria-labelledby={`sec-label-${section.subCat}`}
                 >
                   <div className="flex items-baseline justify-between gap-3 mb-5">

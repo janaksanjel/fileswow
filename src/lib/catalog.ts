@@ -87,6 +87,26 @@ export const SUB_CATEGORY_LABELS: Record<SubCategory, string> = {
 
 const pdfTools: ToolDef[] = [
   {
+    slug: 'pdf-studio',
+    name: 'PDF Studio',
+    description: 'Drop PDFs or images — reorder, rotate, delete, merge, annotate, sign and watermark in your browser.',
+    category: 'pdf',
+    subCategory: 'organize',
+    tier: 1,
+    engine: 'pdf-lib + pdf.js',
+    icon: 'pdf-studio',
+    relatedSlugs: ['merge-pdf', 'organize-pdf', 'sign-pdf', 'watermark-pdf'],
+    howItWorks: [
+      'Drop one or more PDF files or images (JPG, PNG, WebP) into PDF Studio.',
+      'Select pages to rotate, duplicate, delete, move, reverse, insert blank pages, or double-click any page to draw annotations or signatures.',
+      'Optionally enable a custom text watermark, then export your final PDF or extract selected pages.',
+    ],
+    faq: [
+      { q: 'Can I combine PDFs and images together in PDF Studio?', a: 'Yes. Drop any mix of PDF files and JPG, PNG, or WebP images, reorder their pages by dragging, and export a single combined PDF.' },
+      { q: 'Are my documents uploaded to a server?', a: 'No. Rendering, reordering, signing, watermarking, and PDF assembly all run locally in your browser.' },
+    ],
+  },
+  {
     slug: 'merge-pdf',
     name: 'Merge PDF',
     description: 'Combine multiple PDF files into a single document.',

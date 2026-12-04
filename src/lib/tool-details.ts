@@ -9,6 +9,7 @@ export interface ToolOperationalDetails {
 }
 
 const SPECIFIC_FORMATS: Record<string, { input: string[]; output: string[] }> = {
+  "pdf-studio": { input: ["PDF", "JPG", "PNG", "WebP"], output: ["PDF"] },
   "jpg-to-pdf": { input: ["JPG", "JPEG"], output: ["PDF"] },
   "png-to-pdf": { input: ["PNG"], output: ["PDF"] },
   "images-to-pdf": { input: ["JPG", "JPEG", "PNG", "WebP"], output: ["PDF"] },

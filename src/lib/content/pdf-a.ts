@@ -9,6 +9,17 @@ import type { ToolGuideMap } from "./types";
 
 const PDF_GUIDES_A: ToolGuideMap = {
   // ── Organize ────────────────────────────────────────────────────
+  "pdf-studio": {
+    paragraphs: [
+      `PDF Studio brings the everyday page operations you normally switch across five separate tabs into one visual workspace. Drop any combination of PDFs and images (JPG, PNG, WebP), inspect every page thumbnail, drag pages into a new order, rotate or duplicate individual pages, insert blank pages, and extract selected pages into a standalone PDF.`,
+      `Double-clicking any page opens an in-browser annotation and signature canvas so you can draw a signature or stamp text directly onto the page before exporting. You can also toggle a customizable diagonal text watermark (text, color, font size, and opacity) applied cleanly across the exported PDF.`,
+      `Because rendering uses pdf.js and final assembly uses pdf-lib inside your browser, your contracts, scans, and receipts never leave your device.`,
+    ],
+    faq: [
+      { q: "Can I mix PDF files and JPG/PNG images in PDF Studio?", a: "Yes. Add multiple PDFs and images at once, drag their pages into any order, and export a single merged PDF." },
+      { q: "How do I sign or annotate a specific page?", a: "Double-click any page thumbnail (or select one page and click Annotate / Sign selected page) to draw or place text directly on that page." },
+    ],
+  },
   "merge-pdf": {
     paragraphs: [
       `Combining documents sounds trivial until the PDFs fight back. One file is portrait, the next is landscape, a third came out of a scanner upside-down, and the "combined" result is a mess of mismatched page sizes. This merge tool handles those realities: it preserves each source document's page dimensions, so a Letter-sized contract followed by an A4 spreadsheet stays exactly the size it was — no silent rescaling, no cropped margins.`,

@@ -91,74 +91,74 @@
   color-scheme: light;
 }
 
-/* ───── Dark theme (Raw Ink Black + Paper Text + Bold Red) ──────── */
+/* ───── Dark theme (Pro Layered Slate-Charcoal + Crisp Ink + Bold Red) ── */
 [data-theme="dark"] {
-  --bg-base: #0e0e0e;
-  --bg-surface: #161616;
-  --bg-warm: #1d1d1d;
-  --bg-elevated: #242424;
-  --bg-hover: #2e2e2e;
-  --bg-input: #111111;
+  --bg-base: #0b0c0f;
+  --bg-surface: #13151a;
+  --bg-warm: #191c23;
+  --bg-elevated: #21252f;
+  --bg-hover: #292e3b;
+  --bg-input: #0e1015;
 
-  --text-primary: #f4f0e6;
-  --text-secondary: #c4bfb4;
-  --text-tertiary: #8a857c;
-  --text-on-accent: #faf7f0;
-  --text-on-success: #0e0e0e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #b4b9c6;
+  --text-tertiary: #7f8696;
+  --text-on-accent: #ffffff;
+  --text-on-success: #0b0c0f;
 
-  --accent: #ff3b30;
-  --accent-hover: #ff5147;
-  --accent-active: #e02e24;
-  --accent-light: #ff6961;
-  --accent-subtle: rgba(255, 59, 48, 0.16);
-  --accent-override: #ff3b30;
-  --accent-ink: #ff5950;
+  --accent: #ef4444;
+  --accent-hover: #f87171;
+  --accent-active: #dc2626;
+  --accent-light: #f87171;
+  --accent-subtle: rgba(239, 68, 68, 0.16);
+  --accent-override: #ef4444;
+  --accent-ink: #ff6b6b;
   --accent-blue: #60a5fa;
-  --accent-start: #ff3b30;
-  --accent-end: #ff6961;
+  --accent-start: #ef4444;
+  --accent-end: #f87171;
 
-  --cat-pdf: #ff453a;
+  --cat-pdf: #ff5c5c;
   --cat-word: #60a5fa;
   --cat-image: #fbbf24;
-  --cat-text: #f4f0e6;
+  --cat-text: #e5e7eb;
   --cat-business: #4ade80;
   --cat-developer: #38bdf8;
-  --cat-cross: #a1a1aa;
+  --cat-cross: #9ca3af;
 
   --success: #4ade80;
-  --danger: #ff453a;
+  --danger: #f87171;
   --warning: #fbbf24;
 
-  --border: #404040;
-  --border-strong: #f4f0e6;
-  --border-accent: #ff3b30;
-  --border-danger: #ff453a;
+  --border: #262a35;
+  --border-strong: #3a4050;
+  --border-accent: #ef4444;
+  --border-danger: #f87171;
 
-  --neu-shadow-dark: #000000;
+  --neu-shadow-dark: rgba(0, 0, 0, 0.7);
   --neu-shadow-light: transparent;
-  --neu-shadow-dark-soft: #000000;
+  --neu-shadow-dark-soft: rgba(0, 0, 0, 0.5);
   --neu-shadow-light-soft: transparent;
 
-  --neu-flat: 2px 2px 0px #000000;
-  --neu-card: 3px 3px 0px #000000;
-  --neu-card-hover: 5px 5px 0px #000000;
-  --neu-btn: 3px 3px 0px #000000;
-  --neu-btn-hover: 4px 4px 0px #000000;
+  --neu-flat: 2px 2px 0px rgba(0, 0, 0, 0.75);
+  --neu-card: 3px 3px 0px rgba(0, 0, 0, 0.75);
+  --neu-card-hover: 5px 5px 0px rgba(0, 0, 0, 0.85);
+  --neu-btn: 3px 3px 0px rgba(0, 0, 0, 0.75);
+  --neu-btn-hover: 4px 4px 0px rgba(0, 0, 0, 0.85);
   --neu-pressed: inset 2px 2px 0px rgba(0, 0, 0, 0.45);
   --neu-pressed-deep: inset 3px 3px 0px rgba(0, 0, 0, 0.6);
-  --neu-icon: 2px 2px 0px #000000;
+  --neu-icon: 2px 2px 0px rgba(0, 0, 0, 0.75);
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 2px 2px 0px #000000;
-  --elevation-md: 4px 4px 0px #000000;
-  --elevation-lg: 6px 6px 0px #000000;
-  --elevation-xl: 8px 8px 0px #000000;
+  --elevation-sm: 2px 2px 0px rgba(0, 0, 0, 0.7);
+  --elevation-md: 4px 4px 0px rgba(0, 0, 0, 0.75);
+  --elevation-lg: 6px 6px 0px rgba(0, 0, 0, 0.8);
+  --elevation-xl: 8px 8px 0px rgba(0, 0, 0, 0.85);
 
-  --shadow-color: #000000;
+  --shadow-color: rgba(0, 0, 0, 0.75);
   --shadow-soft: var(--elevation-sm);
 
-  --grid-line: rgba(244, 240, 230, 0.06);
+  --grid-line: rgba(255, 255, 255, 0.04);
 
   color-scheme: dark;
 }

@@ -39,6 +39,7 @@ const SIDEBAR_CATEGORIES: Array<{
     label: "PDF",
     href: "/pdf-tools",
     tools: [
+      { slug: "pdf-studio", name: "PDF Studio" },
       { slug: "merge-pdf", name: "Merge PDF" },
       { slug: "split-pdf", name: "Split PDF" },
       { slug: "compress-pdf", name: "Compress PDF" },
@@ -446,23 +447,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             return (
               <div key={menu.category}>
-                <button
-                  type="button"
-                  onClick={() => toggleCategory(menu.category)}
-                  aria-expanded={isOpen}
-                  title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : undefined}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xs text-[13.5px] transition-colors cursor-pointer ${
+                <div
+                  className={`w-full flex items-center rounded-xs text-[13.5px] transition-colors ${
                     isCatActive
                       ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
                       : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
-                  <span style={{ color: isCatActive ? "var(--accent)" : `var(--cat-${menu.category})` }}>
-                    <CategoryIcon category={menu.category} />
-                  </span>
+                  <Link
+                    href={menu.href}
+                    title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : `Open ${menu.label} tools`}
+                    className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
+                      collapsed && !isMobile ? "justify-center w-full" : "flex-1"
+                    }`}
+                  >
+                    <span style={{ color: isCatActive ? "var(--accent)" : `var(--cat-${menu.category})` }}>
+                      <CategoryIcon category={menu.category} />
+                    </span>
+                    {(!collapsed || isMobile) && (
+                      <span className="truncate">{menu.label}</span>
+                    )}
+                  </Link>
                   {(!collapsed || isMobile) && (
-                    <>
-                      <span className="flex-1 text-left truncate">{menu.label}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(menu.category)}
+                      aria-expanded={isOpen}
+                      aria-label={`Toggle ${menu.label} tools submenu`}
+                      className="flex items-center gap-1.5 px-2.5 py-2 cursor-pointer shrink-0 hover:opacity-80"
+                    >
                       <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
                         {catTools.length}
                       </span>
@@ -480,9 +493,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       >
                         <polyline points="9 18 15 12 9 6" />
                       </svg>
-                    </>
+                    </button>
                   )}
-                </button>
+                </div>
 
                 {/* Scrollable list of ALL tools in this category */}
                 {isOpen && (!collapsed || isMobile) && (

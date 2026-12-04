@@ -21,6 +21,10 @@ export function generateStaticParams() {
  * Final titles with brand (" | FilesWow.com", 16 chars) remain strictly ≤ 60 chars.
  */
 const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
+  "pdf-studio": {
+    title: "PDF Studio — Merge, Reorder, Sign & Watermark",
+    desc: "Drop PDFs or images to reorder, rotate, delete, merge, annotate, sign, and watermark pages in your browser — 100% private, zero uploads.",
+  },
   "split-pdf": {
     title: "Split PDF Into Multiple Files & Pages Online",
     desc: "Split a PDF into multiple files or separate pages online free. Extract custom page ranges or split every page in your browser — no upload, instant download.",
