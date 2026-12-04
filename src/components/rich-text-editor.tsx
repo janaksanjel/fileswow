@@ -28,6 +28,79 @@ const PASTE_KEEP_STYLE = [
   /^width$/i, /^max-width$/i, /^border-collapse$/i, /^vertical-align$/i,
 ];
 
+function parseCssRgb(val: string): [number, number, number] | null {
+  const v = val.trim().toLowerCase();
+  const hex = v.match(/^#([0-9a-f]{3,8})$/i);
+  if (hex) {
+    const h = hex[1];
+    if (h.length === 3 || h.length === 4) {
+      return [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)];
+    }
+    if (h.length >= 6) {
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+  }
+  const rgb = v.match(/^rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)/i);
+  if (rgb) {
+    return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+  }
+  return null;
+}
+
+function shouldDropPastedStyle(prop: string, rawVal: string): boolean {
+  const p = prop.trim().toLowerCase();
+  const v = rawVal.trim().toLowerCase();
+  if (!v) return true;
+
+  if (p === "color") {
+    if (
+      v === "inherit" ||
+      v === "initial" ||
+      v === "unset" ||
+      v === "currentcolor" ||
+      v === "transparent" ||
+      v.includes("var(")
+    ) {
+      return true;
+    }
+    const rgb = parseCssRgb(v);
+    if (rgb) {
+      const lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+      // Drop white / near-white text (e.g. from ChatGPT dark mode) so text isn't invisible on paper
+      if (lum > 185) return true;
+    }
+    if (v.startsWith("oklch(") || v.startsWith("lab(") || v.startsWith("lch(")) {
+      const lMatch = v.match(/\(\s*([\d.]+)(%?)/);
+      if (lMatch) {
+        const l = Number(lMatch[1]);
+        const pct = lMatch[2] === "%" ? l : l <= 1 ? l * 100 : l;
+        if (pct > 75) return true;
+      }
+    }
+  }
+
+  if (p === "background-color") {
+    if (
+      v === "transparent" ||
+      v === "inherit" ||
+      v === "initial" ||
+      v === "unset" ||
+      v.includes("var(") ||
+      /rgba\([^)]*,\s*0(\.0+)?\s*\)$/.test(v)
+    ) {
+      return true;
+    }
+    const rgb = parseCssRgb(v);
+    if (rgb) {
+      const lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+      // Drop dark/black page backgrounds (e.g. ChatGPT dark mode) and pure/near-white box backgrounds
+      if (lum < 85 || lum > 246) return true;
+    }
+  }
+
+  return false;
+}
+
 function sanitizeHtml(html: string): string {
   const parsed = new DOMParser().parseFromString(html, "text/html");
 
@@ -82,7 +155,15 @@ function sanitizeHtml(html: string): string {
     const kept = style
       .split(";")
       .map((d) => d.trim())
-      .filter((d) => d !== "" && PASTE_KEEP_STYLE.some((re) => re.test(d.split(":")[0].trim())));
+      .filter((d) => {
+        if (d === "") return false;
+        const colonIdx = d.indexOf(":");
+        if (colonIdx === -1) return false;
+        const prop = d.slice(0, colonIdx).trim();
+        const val = d.slice(colonIdx + 1).trim();
+        if (!PASTE_KEEP_STYLE.some((re) => re.test(prop))) return false;
+        return !shouldDropPastedStyle(prop, val);
+      });
     if (kept.length > 0) out.setAttribute("style", kept.join("; "));
 
     for (const child of Array.from(el.childNodes)) {
@@ -542,6 +623,36 @@ export default function RichTextEditor({
     [syncStats]
   );
 
+  const insertHtmlSafely = useCallback((editor: HTMLDivElement, payload: string) => {
+    const sel = window.getSelection();
+    const selInside = sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode);
+    if (!selInside) {
+      if (savedRange.current && editor.contains(savedRange.current.startContainer)) {
+        sel?.removeAllRanges();
+        sel?.addRange(savedRange.current);
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    }
+
+    const inserted = document.execCommand("insertHTML", false, payload);
+    if (!inserted) {
+      const range = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+      const frag = document.createRange().createContextualFragment(payload);
+      if (range && editor.contains(range.commonAncestorContainer)) {
+        range.deleteContents();
+        range.insertNode(frag);
+        range.collapse(false);
+      } else {
+        editor.appendChild(frag);
+      }
+    }
+  }, []);
+
   const handlePaste = useCallback(
     (e: React.ClipboardEvent<HTMLDivElement>) => {
       e.preventDefault();
@@ -549,22 +660,31 @@ export default function RichTextEditor({
       if (!editor) return;
       editor.focus();
 
+      let payload = "";
       if (keepFormatting) {
         const html = e.clipboardData.getData("text/html");
         const plain = e.clipboardData.getData("text/plain");
-        const payload = html
-          ? sanitizeHtml(html)
-          : plain
-            ? textToHtml(plain)
-            : "";
-        if (payload) document.execCommand("insertHTML", false, payload);
+        const sanitized = html ? sanitizeHtml(html).trim() : "";
+        let hasVisible = false;
+        if (sanitized) {
+          const probe = document.createElement("div");
+          probe.innerHTML = sanitized;
+          hasVisible =
+            (probe.textContent ?? "").trim().length > 0 ||
+            probe.querySelector("img, table, hr") !== null;
+        }
+        payload = hasVisible ? sanitized : plain ? textToHtml(plain) : "";
       } else {
         const plain = e.clipboardData.getData("text/plain");
-        if (plain) document.execCommand("insertHTML", false, textToHtml(plain));
+        payload = plain ? textToHtml(plain) : "";
+      }
+
+      if (payload) {
+        insertHtmlSafely(editor, payload);
       }
       syncStats();
     },
-    [keepFormatting, syncStats]
+    [insertHtmlSafely, keepFormatting, syncStats]
   );
 
   const applyImportedFile = useCallback(
