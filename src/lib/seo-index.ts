@@ -79,4 +79,12 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "yaml-json",
   "cron-helper",
   "subnet-calculator",
+  // Flagship Template tools
+  "id-card-generator",
+  "marriage-card-generator",
+  "email-templates",
+  "company-letterhead",
+  "experience-letter",
+  "salary-slip-generator",
+  "resume-builder",
 ]);

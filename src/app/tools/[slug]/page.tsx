@@ -130,6 +130,35 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Hourly to Annual Salary Calculator Free",
     desc: "Convert hourly, daily, weekly, biweekly, monthly, and annual salary rates instantly online for free.",
   },
+  // Template flagships (≤ 44 chars so + " | FilesWow.com" ≤ 60 chars)
+  "id-card-generator": {
+    title: "Free Business ID Card Generator (24+)",
+    desc: "Design single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG, JPG, WebP, or print-ready PDF export.",
+  },
+  "marriage-card-generator": {
+    title: "Marriage & Wedding Card Maker (36+)",
+    desc: "Create custom wedding invitations with 36+ templates (including Nepali, Indian & global styles) in 32+ languages, with HD image & PDF export.",
+  },
+  "email-templates": {
+    title: "Free Professional Email Templates (42+)",
+    desc: "Copy 42+ ready-to-use email templates for job applications, HR job offers, leave & WFH requests, daily standups, and client billing.",
+  },
+  "company-letterhead": {
+    title: "Free Company Letterhead Maker (24+)",
+    desc: "Design corporate A4 letterheads with your logo, contact header, footer, and watermark. Download blank stationery or formatted letters as PDF/PNG.",
+  },
+  "experience-letter": {
+    title: "Experience & Relieving Letter Maker Free",
+    desc: "Generate official HR experience certificates, relieving letters, or combined letters in your browser and download as A4 PDF or PNG.",
+  },
+  "salary-slip-generator": {
+    title: "Free Salary Slip & Payslip Generator",
+    desc: "Create itemized monthly employee salary slips with automatic gross, deduction, and net pay calculations. Download as A4 PDF or PNG.",
+  },
+  "resume-builder": {
+    title: "Free Resume & CV Builder (42+ Templates)",
+    desc: "Build ATS-friendly, executive, and modern two-column resumes with 42+ templates and local auto-save drafts. Export as A4 PDF or PNG.",
+  },
   // Developer flagships
   "json-formatter": {
     title: "JSON Formatter & Validator Online Free",
