@@ -548,6 +548,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               "resignation-letter",
               "cover-letter",
               "restaurant-menu-maker",
+              "promotional-poster-maker",
               "business-card-maker",
               "certificate-of-completion",
               "visitor-pass-badge",

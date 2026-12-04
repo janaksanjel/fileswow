@@ -93,4 +93,5 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "resignation-letter",
   "cover-letter",
   "restaurant-menu-maker",
+  "promotional-poster-maker",
 ]);

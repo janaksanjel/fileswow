@@ -64,6 +64,7 @@ const SPECIFIC_FORMATS: Record<string, { input: string[]; output: string[] }> = 
   "resignation-letter": { input: ["24+ Templates", "Notice Details"], output: ["Clipboard Copy", "A4 PDF", ".TXT", "Mailto"] },
   "cover-letter": { input: ["24+ Proven Templates", "Role & Metrics"], output: ["Clipboard Copy", "A4 PDF", ".TXT", "Mailto"] },
   "restaurant-menu-maker": { input: ["42+ Designs", "Menu Sections & Dishes", "QR Link"], output: ["A4 PDF (1x–3x)", "PNG / JPG / WebP"] },
+  "promotional-poster-maker": { input: ["30+ Poster Designs", "A4 / Social Sizes", "QR Link"], output: ["Print PDF (1x–3x)", "PNG / JPG / WebP"] },
   "shipping-label-maker": { input: ["Address & Order Fields"], output: ["PNG Shipping Label"] },
   "calendar-ics-generator": { input: ["Event Details"], output: [".ICS Calendar Invite"] },
   "email-signature": { input: ["Contact Details"], output: ["HTML Email Signature"] },

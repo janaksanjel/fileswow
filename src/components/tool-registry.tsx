@@ -527,6 +527,7 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "resignation-letter": dynamic(() => import("./tools/resignation-letter"), { ssr: false }) as any,
   "cover-letter": dynamic(() => import("./tools/cover-letter"), { ssr: false }) as any,
   "restaurant-menu-maker": dynamic(() => import("./tools/restaurant-menu-maker"), { ssr: false }) as any,
+  "promotional-poster-maker": dynamic(() => import("./tools/promotional-poster-maker"), { ssr: false }) as any,
   "wifi-qr-card": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="wifi-qr-card" /> })), { ssr: false }) as any,
   "upi-qr-generator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="upi-qr-generator" /> })), { ssr: false }) as any,
   "whatsapp-link-generator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="whatsapp-link-generator" /> })), { ssr: false }) as any,

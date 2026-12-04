@@ -4251,6 +4251,23 @@ const templateTools: ToolDef[] = [
     ],
     faq: [],
   },
+  {
+    slug: 'promotional-poster-maker',
+    name: 'Promotional Poster Maker (30+)',
+    description: 'Design high-converting promotional posters, sale flyers, event banners, and social graphics with 30+ templates, hero photo upload, QR link, and A4 PDF or HD PNG/JPG/WebP export.',
+    category: 'templates',
+    subCategory: 'marketing',
+    tier: 1,
+    engine: 'Canvas + jsPDF + qrcode',
+    icon: 'promotional-poster-maker',
+    relatedSlugs: ['restaurant-menu-maker', 'business-card-maker', 'id-card-generator'],
+    howItWorks: [
+      'Choose from 30+ promotional poster templates across Flash Sale, Grand Opening, Food & Drink, Events, Fitness, and Tech.',
+      'Select A4 Print, Instagram 4:5, Story 9:16, or Square 1:1 size and customize headline, offer badge, promo code, photo, and QR code.',
+      'Download in 1x, 2x HD, or 3x Ultra HD quality as Print PDF, PNG, JPG, or WebP.',
+    ],
+    faq: [],
+  },
 ];
 
 // ─── Catalog export ─────────────────────────────────────────────────
