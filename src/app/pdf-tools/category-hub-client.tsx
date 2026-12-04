@@ -25,6 +25,7 @@ const CATEGORY_NAMES: Record<ToolCategory, string> = {
   text: "Text",
   business: "Business",
   developer: "Developer",
+  templates: "Templates",
   cross: "Cross-Format",
 };
 
@@ -69,6 +70,13 @@ const CATEGORY_GLYPHS: Record<ToolCategory, React.ReactNode> = {
     <>
       <polyline points="16 18 22 12 16 6" />
       <polyline points="8 6 2 12 8 18" />
+    </>
+  ),
+  templates: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M9 21V9" />
     </>
   ),
   cross: (
@@ -223,6 +231,20 @@ const CATEGORY_EDITORIAL: Record<ToolCategory, CategoryEditorial> = {
       {
         q: "Do I need to install any CLI or extension?",
         a: "No. Every tool works out of the box in any modern desktop or mobile browser.",
+      },
+    ],
+  },
+  templates: {
+    title: "About FilesWow Printable & Digital Templates",
+    description: "Customizable ID cards, marriage & wedding invitations, business cards, certificates, and invoices in your browser.",
+    paragraphs: [
+      "FilesWow Templates brings together customizable visual card and document generators — including Business ID Card Generator (24+ templates & bulk CSV) and Marriage & Wedding Card Generator (36+ templates & 32+ languages).",
+      "Design, preview, and export print-ready 300+ DPI images (PNG, JPG, WebP) and PDFs directly on your device with zero uploads.",
+    ],
+    faq: [
+      {
+        q: "Are template exports free and watermark-free?",
+        a: "Yes. Every template exports at up to 3x Ultra print resolution with zero watermarks.",
       },
     ],
   },

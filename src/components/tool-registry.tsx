@@ -518,6 +518,7 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "sku-generator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="sku-generator" /> })), { ssr: false }) as any,
   "business-card-maker": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="business-card-maker" /> })), { ssr: false }) as any,
   "id-card-generator": dynamic(() => import("./tools/id-card-generator"), { ssr: false }) as any,
+  "marriage-card-generator": dynamic(() => import("./tools/marriage-card-generator"), { ssr: false }) as any,
   "wifi-qr-card": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="wifi-qr-card" /> })), { ssr: false }) as any,
   "upi-qr-generator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="upi-qr-generator" /> })), { ssr: false }) as any,
   "whatsapp-link-generator": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="whatsapp-link-generator" /> })), { ssr: false }) as any,

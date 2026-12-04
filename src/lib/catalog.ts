@@ -2,7 +2,7 @@
 // DO NOT hardcode tool lists elsewhere; always import from here.
 
 export type ToolTier = 1 | 2 | 3;
-export type ToolCategory = 'pdf' | 'word' | 'image' | 'text' | 'business' | 'developer' | 'cross';
+export type ToolCategory = 'pdf' | 'word' | 'image' | 'text' | 'business' | 'developer' | 'templates' | 'cross';
 
 export interface ToolDef {
   slug: string;
@@ -3891,7 +3891,6 @@ const businessTools: ToolDef[] = [
       biz('invoice-number-generator', 'Invoice & Batch ID Generator', 'Generate sequential invoice numbers or batch IDs with custom prefix and padding.', 'utility', 'native JS', ['sku-generator', 'invoice-generator']),
       biz('sku-generator', 'Product SKU Generator', 'Generate structured e-commerce SKUs from category, brand, item and variant.', 'utility', 'native JS', ['invoice-number-generator', 'barcode-generator']),
       biz('business-card-maker', 'Printable Business Card Maker', 'Design a business card live on canvas and download high-resolution PNG.', 'marketing', 'Canvas', ['vcard-qr', 'email-signature']),
-      biz('id-card-generator', 'Business ID Card Generator', 'Create single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG/JPG/WebP or PDF export.', 'documents', 'Canvas + jsPDF + JSZip', ['business-card-maker', 'visitor-pass-badge']),
       biz('wifi-qr-card', 'Wi-Fi QR Poster Generator', 'Create a printable Wi-Fi guest card with network name, password and QR code.', 'marketing', 'qrcode', ['qr-generator', 'upi-qr-generator']),
       biz('upi-qr-generator', 'Payment / UPI QR Generator', 'Generate a scannable UPI payment QR code with VPA, amount and note.', 'marketing', 'qrcode', ['qr-generator', 'wifi-qr-card']),
       biz('whatsapp-link-generator', 'WhatsApp Link & QR Generator', 'Create a click-to-chat wa.me link with pre-filled message and QR code.', 'marketing', 'qrcode', ['qr-generator', 'sms-qr-generator']),
@@ -4080,9 +4079,46 @@ const developerTools: ToolDef[] = [
   devTool("unix-timestamp", "Unix Timestamp", "Live current epoch time in seconds/ms and date conversions.", "regex_git", "Date API", ["timestamp-converter", "cron-helper"]),
 ];
 
+const templateTools: ToolDef[] = [
+  {
+    slug: 'id-card-generator',
+    name: 'Business ID Card Generator',
+    description: 'Create single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG/JPG/WebP or PDF export.',
+    category: 'templates',
+    subCategory: 'documents',
+    tier: 1,
+    engine: 'Canvas + jsPDF + JSZip',
+    icon: 'id-card-generator',
+    relatedSlugs: ['marriage-card-generator', 'business-card-maker', 'visitor-pass-badge'],
+    howItWorks: [
+      'Choose from 24+ ID card templates and select Portrait or Landscape.',
+      'Enter single employee details or paste/upload a CSV for bulk generation.',
+      'Export high-resolution 1x/2x/3x PNG, JPG, WebP images, PDF, or bulk ZIP.',
+    ],
+    faq: [],
+  },
+  {
+    slug: 'marriage-card-generator',
+    name: 'Marriage & Wedding Card Generator',
+    description: 'Create custom wedding invitations with 36+ templates (including Pure Nepali, Indian & Global designs), 32+ languages, and HD PNG/JPG/WebP or PDF export.',
+    category: 'templates',
+    subCategory: 'documents',
+    tier: 1,
+    engine: 'Canvas + jsPDF',
+    icon: 'marriage-card-generator',
+    relatedSlugs: ['id-card-generator', 'certificate-of-completion', 'business-card-maker'],
+    howItWorks: [
+      'Select from 36+ cultural and modern templates and pick any of 32+ languages (including English, Hindi, and Nepali).',
+      'Customize couple names, motif, date, time, venue, RSVP, and optional couple photo.',
+      'Download in 1x, 2x HD, or 3x Ultra print quality as PNG, JPG, WebP, or PDF.',
+    ],
+    faq: [],
+  },
+];
+
 // ─── Catalog export ─────────────────────────────────────────────────
 
-export const ALL_TOOLS: ToolDef[] = [...pdfTools, ...wordTools, ...imageTools, ...textTools, ...businessTools, ...developerTools, ...crossTools];
+export const ALL_TOOLS: ToolDef[] = [...pdfTools, ...wordTools, ...imageTools, ...textTools, ...businessTools, ...developerTools, ...templateTools, ...crossTools];
 
 export const CATEGORY_COUNTS: Record<ToolCategory, number> = {
   pdf: pdfTools.length,
@@ -4091,6 +4127,7 @@ export const CATEGORY_COUNTS: Record<ToolCategory, number> = {
   text: textTools.length,
   business: businessTools.length,
   developer: developerTools.length,
+  templates: templateTools.length,
   cross: crossTools.length,
 };
 
@@ -4100,6 +4137,7 @@ export const IMAGE_TOOLS = imageTools;
 export const TEXT_TOOLS = textTools;
 export const BUSINESS_TOOLS = businessTools;
 export const DEVELOPER_TOOLS = developerTools;
+export const TEMPLATE_TOOLS = templateTools;
 export const CROSS_TOOLS = crossTools;
 
 export function getToolBySlug(slug: string): ToolDef | undefined {

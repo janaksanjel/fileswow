@@ -30,6 +30,7 @@ export function toolUrl(slug: string): string {
 
 /** URL to a category hub page */
 export function categoryUrl(category: string): string {
+  if (category === "templates") return absoluteUrl("/templates");
   return absoluteUrl(`/${category}-tools`);
 }
 

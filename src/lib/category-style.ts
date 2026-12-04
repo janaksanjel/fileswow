@@ -8,6 +8,7 @@ export const CATEGORY_TILE: Record<string, string> = {
   text: "bg-cat-text/10 text-cat-text",
   business: "bg-cat-business/12 text-cat-business",
   developer: "bg-cat-developer/12 text-cat-developer",
+  templates: "bg-cat-image/12 text-cat-image",
   cross: "bg-bg-warm text-text-primary",
 };
 
@@ -18,6 +19,7 @@ export const CATEGORY_TEXT: Record<string, string> = {
   text: "text-cat-text",
   business: "text-cat-business",
   developer: "text-cat-developer",
+  templates: "text-cat-image",
   cross: "text-text-tertiary",
 };
 

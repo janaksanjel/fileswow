@@ -77,6 +77,8 @@ export function ToolShell({
       ? "/business-tools"
       : tool.category === "developer"
       ? "/developer-tools"
+      : tool.category === "templates"
+      ? "/templates"
       : "/image-tools";
   const categoryLabel =
     tool.category === "pdf"
@@ -89,6 +91,8 @@ export function ToolShell({
       ? "Business Tools"
       : tool.category === "developer"
       ? "Developer Tools"
+      : tool.category === "templates"
+      ? "Templates"
       : "Image Tools";
 
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;

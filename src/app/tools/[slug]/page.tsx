@@ -217,6 +217,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       ? "Business"
       : tool.category === "developer"
       ? "Developer"
+      : tool.category === "templates"
+      ? "Templates"
       : "Cross-format";
 
   // SEO: keep final titles ≤ 60 chars. The root layout's title template
@@ -303,6 +305,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
       ? "Business Tools"
       : tool.category === "developer"
       ? "Developer Tools"
+      : tool.category === "templates"
+      ? "Templates"
       : "Tools";
   const applicationCategory =
     tool.category === "developer"
