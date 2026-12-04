@@ -56,6 +56,7 @@ const SPECIFIC_FORMATS: Record<string, { input: string[]; output: string[] }> = 
   "business-card-maker": { input: ["Contact Form Fields"], output: ["PNG (1050×600)"] },
   "id-card-generator": { input: ["Form Fields", "CSV Batch List", "Logo & Photo"], output: ["PNG / JPG / WebP (1x–3x)", "CR80 & A4 PDF", "Bulk ZIP"] },
   "marriage-card-generator": { input: ["Invitation Details", "32+ Languages", "Couple Photo"], output: ["PNG / JPG / WebP (1x–3x)", "Print-Ready 5×7 PDF"] },
+  "email-templates": { input: ["42+ Templates", "Dynamic Placeholders"], output: ["Clipboard Copy", "Mailto Launch", ".TXT Download"] },
   "shipping-label-maker": { input: ["Address & Order Fields"], output: ["PNG Shipping Label"] },
   "calendar-ics-generator": { input: ["Event Details"], output: [".ICS Calendar Invite"] },
   "email-signature": { input: ["Contact Details"], output: ["HTML Email Signature"] },

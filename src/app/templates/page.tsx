@@ -6,6 +6,7 @@ import { CategoryHubClient } from "../pdf-tools/category-hub-client";
 const TEMPLATE_TOOL_SLUGS = new Set([
   "id-card-generator",
   "marriage-card-generator",
+  "email-templates",
   "business-card-maker",
   "certificate-of-completion",
   "visitor-pass-badge",
@@ -27,12 +28,18 @@ const TEMPLATE_TOOL_SLUGS = new Set([
 ]);
 
 const TEMPLATE_TOOLS = [
-  ...ALL_TOOLS.filter((t) => t.slug === "id-card-generator" || t.slug === "marriage-card-generator"),
+  ...ALL_TOOLS.filter(
+    (t) =>
+      t.slug === "id-card-generator" ||
+      t.slug === "marriage-card-generator" ||
+      t.slug === "email-templates"
+  ),
   ...ALL_TOOLS.filter(
     (t) =>
       TEMPLATE_TOOL_SLUGS.has(t.slug) &&
       t.slug !== "id-card-generator" &&
-      t.slug !== "marriage-card-generator"
+      t.slug !== "marriage-card-generator" &&
+      t.slug !== "email-templates"
   ),
 ];
 

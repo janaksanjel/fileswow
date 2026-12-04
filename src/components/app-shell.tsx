@@ -540,6 +540,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const TEMPLATE_SLUGS = new Set([
               "id-card-generator",
               "marriage-card-generator",
+              "email-templates",
               "business-card-maker",
               "certificate-of-completion",
               "visitor-pass-badge",
@@ -548,12 +549,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               "receipt-generator",
             ]);
             const templateTools = [
-              ...ALL_TOOLS.filter((t) => t.slug === "id-card-generator" || t.slug === "marriage-card-generator"),
+              ...ALL_TOOLS.filter(
+                (t) =>
+                  t.slug === "id-card-generator" ||
+                  t.slug === "marriage-card-generator" ||
+                  t.slug === "email-templates"
+              ),
               ...ALL_TOOLS.filter(
                 (t) =>
                   TEMPLATE_SLUGS.has(t.slug) &&
                   t.slug !== "id-card-generator" &&
-                  t.slug !== "marriage-card-generator"
+                  t.slug !== "marriage-card-generator" &&
+                  t.slug !== "email-templates"
               ),
             ];
             const isTemplatesActive =

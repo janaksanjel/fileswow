@@ -4114,6 +4114,23 @@ const templateTools: ToolDef[] = [
     ],
     faq: [],
   },
+  {
+    slug: 'email-templates',
+    name: 'Professional Email Templates (42+)',
+    description: 'Ready-to-use email templates for job applications, job offers, leave & WFH requests, daily online office standups, and client billing.',
+    category: 'templates',
+    subCategory: 'documents',
+    tier: 1,
+    engine: 'native JS',
+    icon: 'email-templates',
+    relatedSlugs: ['id-card-generator', 'marriage-card-generator', 'email-signature'],
+    howItWorks: [
+      'Browse 42+ email templates across Job Application, HR & Job Offers, Leave & WFH, Daily Office, and Client & Billing.',
+      'Fill in smart placeholders like Name, Company, Role, and Date — or edit the subject and body directly.',
+      'Copy with one click, open in your email app, or download as .TXT.',
+    ],
+    faq: [],
+  },
 ];
 
 // ─── Catalog export ─────────────────────────────────────────────────

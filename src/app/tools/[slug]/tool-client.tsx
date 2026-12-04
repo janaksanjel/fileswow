@@ -161,6 +161,7 @@ export function ToolClient({ tool, relatedTools, guide, faq, relatedPost, relate
       <ToolStepProvider>
         {tool.slug !== "pdf-studio" &&
           tool.category !== "business" &&
+          tool.category !== "templates" &&
           (tool.category !== "text" || tool.slug === "image-to-ascii") &&
           (tool.category !== "developer" ||
             tool.slug === "file-hash" ||
