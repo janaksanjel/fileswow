@@ -59,6 +59,9 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "invoice-generator",
   "receipt-generator",
   "quote-generator",
+  "credit-note",
+  "delivery-note",
+  "payment-voucher",
   "profit-margin",
   "salary-calculator",
   "roi-calculator",
@@ -87,4 +90,7 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "experience-letter",
   "salary-slip-generator",
   "resume-builder",
+  "resignation-letter",
+  "cover-letter",
+  "restaurant-menu-maker",
 ]);

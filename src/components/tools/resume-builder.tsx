@@ -1046,7 +1046,7 @@ export default function ResumeBuilderTool({ onProcessing, onError }: ToolUIProps
         )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-4 lg:max-h-[760px] lg:overflow-y-auto lg:pr-1.5">
           <div className="p-4 rounded-xl bg-bg-surface border border-border-base space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary">
               Personal Details
@@ -1253,7 +1253,7 @@ export default function ResumeBuilderTool({ onProcessing, onError }: ToolUIProps
           </div>
         </div>
 
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-4 lg:sticky lg:top-20">
           <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex flex-col items-center">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-tertiary mb-2">
               Live Resume Preview (A4 × {quality}x)

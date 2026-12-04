@@ -159,6 +159,18 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Free Resume & CV Builder (42+ Templates)",
     desc: "Build ATS-friendly, executive, and modern two-column resumes with 42+ templates and local auto-save drafts. Export as A4 PDF or PNG.",
   },
+  "resignation-letter": {
+    title: "Free Resignation Letter Maker (24+)",
+    desc: "Write formal two-week notice, immediate, or personal resignation letters with 24+ templates. Copy, email, or download A4 PDF free.",
+  },
+  "cover-letter": {
+    title: "Free Cover Letter Generator (24+)",
+    desc: "Create ATS-friendly, recruiter-verified cover letters with 24+ proven templates for tech, business & entry-level jobs. Export A4 PDF free.",
+  },
+  "restaurant-menu-maker": {
+    title: "Free Restaurant Menu Maker (42+ Designs)",
+    desc: "Design printable restaurant, cafe, bar & takeout menus with 42+ real-world templates, QR menu link, and 300+ DPI PDF or PNG export.",
+  },
   // Developer flagships
   "json-formatter": {
     title: "JSON Formatter & Validator Online Free",

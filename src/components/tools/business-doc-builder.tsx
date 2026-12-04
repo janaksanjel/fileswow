@@ -16,6 +16,7 @@ export type BusinessDocKind =
   | "proforma-invoice"
   | "credit-note"
   | "delivery-note"
+  | "payment-voucher"
   | "debit-note"
   | "sales-order"
   | "work-order"
@@ -309,6 +310,16 @@ const DOC_META: Record<
     qtyLabel: "Qty",
     rateLabel: "Amount",
     defaultNote: "Approved by: ___________________   Received by: ___________________",
+  },
+  "payment-voucher": {
+    heading: "PAYMENT VOUCHER",
+    prefix: "PV-",
+    fromLabel: "Paid By (Company)",
+    toLabel: "Paid To (Payee / Vendor)",
+    date2Label: "Payment Date",
+    qtyLabel: "Qty",
+    rateLabel: "Amount",
+    defaultNote: "Payment Method: Bank Transfer / Cheque / Cash  |  Approved by: _______________  |  Receiver Signature: _______________",
   },
   "payment-reminder": {
     heading: "PAYMENT REMINDER NOTICE",
