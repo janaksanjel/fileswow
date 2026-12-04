@@ -3891,6 +3891,7 @@ const businessTools: ToolDef[] = [
       biz('invoice-number-generator', 'Invoice & Batch ID Generator', 'Generate sequential invoice numbers or batch IDs with custom prefix and padding.', 'utility', 'native JS', ['sku-generator', 'invoice-generator']),
       biz('sku-generator', 'Product SKU Generator', 'Generate structured e-commerce SKUs from category, brand, item and variant.', 'utility', 'native JS', ['invoice-number-generator', 'barcode-generator']),
       biz('business-card-maker', 'Printable Business Card Maker', 'Design a business card live on canvas and download high-resolution PNG.', 'marketing', 'Canvas', ['vcard-qr', 'email-signature']),
+      biz('id-card-generator', 'Business ID Card Generator', 'Create single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG/JPG/WebP or PDF export.', 'documents', 'Canvas + jsPDF + JSZip', ['business-card-maker', 'visitor-pass-badge']),
       biz('wifi-qr-card', 'Wi-Fi QR Poster Generator', 'Create a printable Wi-Fi guest card with network name, password and QR code.', 'marketing', 'qrcode', ['qr-generator', 'upi-qr-generator']),
       biz('upi-qr-generator', 'Payment / UPI QR Generator', 'Generate a scannable UPI payment QR code with VPA, amount and note.', 'marketing', 'qrcode', ['qr-generator', 'wifi-qr-card']),
       biz('whatsapp-link-generator', 'WhatsApp Link & QR Generator', 'Create a click-to-chat wa.me link with pre-filled message and QR code.', 'marketing', 'qrcode', ['qr-generator', 'sms-qr-generator']),

@@ -135,6 +135,7 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "invoice-number-generator": bizUtil("Generate sequential invoice numbers, PO numbers, or batch IDs with custom prefixes and zero padding.", "Export up to 200 formatted IDs at once as a text list."),
   "sku-generator": bizUtil("Generate consistent e-commerce SKU lists from category, brand, item, and variant codes.", "Standardizes product catalog naming across warehouses and stores."),
   "business-card-maker": bizUtil("Design a printable business card live on canvas and export a high-resolution 1050x600 PNG.", "Customize name, role, company, contact info, and accent color."),
+  "id-card-generator": bizUtil("Design single or bulk business and employee ID cards using 24+ templates with custom photos, company logo, QR code, and barcode.", "Export high-resolution 1x/2x/3x PNG, JPG, WebP images or CR80 & A4 print-ready PDFs."),
   "wifi-qr-card": bizUtil("Create a scannable Wi-Fi guest QR code poster with network name, password, and encryption type as PNG or SVG.", "Lets guests or customers join Wi-Fi without typing long passwords."),
   "upi-qr-generator": bizUtil("Generate standard UPI payment QR codes with VPA, payee name, amount, and note as PNG or SVG.", "Works with standard UPI-compatible payment apps."),
   "whatsapp-link-generator": bizUtil("Build click-to-chat WhatsApp wa.me links with pre-filled messages and matching QR codes.", "Ideal for customer support pages, flyers, and packaging inserts."),
