@@ -138,6 +138,92 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+const STUDIO_IDB_NAME = "fileswow-image-studio-db";
+const STUDIO_IDB_STORE = "session";
+const STUDIO_IDB_KEY = "current";
+
+function openStudioDb(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
+    if (typeof window === "undefined" || !("indexedDB" in window)) {
+      resolve(null);
+      return;
+    }
+    try {
+      const req = window.indexedDB.open(STUDIO_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STUDIO_IDB_STORE)) {
+          db.createObjectStore(STUDIO_IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function saveStudioSession(payload: unknown): Promise<void> {
+  const db = await openStudioDb();
+  if (!db) return;
+  try {
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STUDIO_IDB_STORE, "readwrite");
+      tx.objectStore(STUDIO_IDB_STORE).put(payload, STUDIO_IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    });
+  } catch {
+    // Ignore IndexedDB quota errors
+  }
+}
+
+async function loadStudioSession(): Promise<Record<string, unknown> | null> {
+  const db = await openStudioDb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STUDIO_IDB_STORE, "readonly");
+      const req = tx.objectStore(STUDIO_IDB_STORE).get(STUDIO_IDB_KEY);
+      req.onsuccess = () => resolve((req.result as Record<string, unknown>) || null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function clearStudioSession(): Promise<void> {
+  const db = await openStudioDb();
+  if (!db) return;
+  try {
+    const tx = db.transaction(STUDIO_IDB_STORE, "readwrite");
+    tx.objectStore(STUDIO_IDB_STORE).delete(STUDIO_IDB_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+function imgToDataUrl(img: HTMLImageElement): string {
+  if (img.src.startsWith("data:")) return img.src;
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  c.getContext("2d")?.drawImage(img, 0, 0);
+  return c.toDataURL("image/png");
+}
+
+function dataUrlToImg(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Image load failed"));
+    img.src = src;
+  });
+}
+
 function ToolSvg({ tool }: { tool: RailTool }) {
   const props = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (tool) {
@@ -449,16 +535,159 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
     setSelectedLayer((cur) => (cur && cur.id === id ? null : cur));
   }, []);
 
-  // Restore image when opened from Home Page "Recent files"
+  // Restore image from ?recentFileId=... OR auto-saved local session on reload
   useEffect(() => {
     if (restoredRef.current || typeof window === "undefined") return;
-    const id = new URLSearchParams(window.location.search).get("recentFileId");
-    if (!id) return;
     restoredRef.current = true;
-    loadRecentFileBlob(id).then((f) => {
-      if (f) loadImageFromFile(f, true);
+    const id = new URLSearchParams(window.location.search).get("recentFileId");
+    if (id) {
+      loadRecentFileBlob(id).then((f) => {
+        if (f) loadImageFromFile(f, true);
+      });
+      return;
+    }
+    loadStudioSession().then(async (s) => {
+      if (!s || typeof s.imgDataUrl !== "string") return;
+      try {
+        const curImg = await dataUrlToImg(s.imgDataUrl);
+        const origImg =
+          typeof s.origDataUrl === "string" && s.origDataUrl !== s.imgDataUrl
+            ? await dataUrlToImg(s.origDataUrl)
+            : curImg;
+        const bgImg = typeof s.bgImageDataUrl === "string" ? await dataUrlToImg(s.bgImageDataUrl) : null;
+        const rawLayers = Array.isArray(s.imageLayers) ? s.imageLayers : [];
+        const hydratedLayers: ImageLayer[] = [];
+        for (const item of rawLayers as Array<Record<string, unknown>>) {
+          if (typeof item.dataUrl === "string") {
+            const lImg = await dataUrlToImg(item.dataUrl);
+            hydratedLayers.push({
+              id: String(item.id || Date.now()),
+              name: String(item.name || "Layer"),
+              img: lImg,
+              x: Number(item.x ?? 0.5),
+              y: Number(item.y ?? 0.5),
+              widthRatio: Number(item.widthRatio ?? 0.38),
+              rotation: Number(item.rotation ?? 0),
+              opacity: Number(item.opacity ?? 1),
+              cornerRadius: Number(item.cornerRadius ?? 0),
+              flipH: Boolean(item.flipH),
+              shadow: Boolean(item.shadow),
+            });
+          }
+        }
+        setImgEl(curImg);
+        setOrigImgEl(origImg);
+        setBgImageEl(bgImg);
+        setImageLayers(hydratedLayers);
+        if (typeof s.fileName === "string") setFileName(s.fileName);
+        if (typeof s.origFileSize === "number") setOrigFileSize(s.origFileSize);
+        setOrigW(origImg.width);
+        setOrigH(origImg.height);
+        setOutW(typeof s.outW === "number" ? s.outW : curImg.width);
+        setOutH(typeof s.outH === "number" ? s.outH : curImg.height);
+        if (s.adj && typeof s.adj === "object") setAdj({ ...DEFAULT_ADJUST, ...(s.adj as Partial<AdjustState>) });
+        if (typeof s.activePreset === "string") setActivePreset(s.activePreset);
+        if (typeof s.rot90 === "number") setRot90(s.rot90);
+        if (typeof s.fineRot === "number") setFineRot(s.fineRot);
+        if (typeof s.flipH === "boolean") setFlipH(s.flipH);
+        if (typeof s.flipV === "boolean") setFlipV(s.flipV);
+        if (s.appliedCrop && typeof s.appliedCrop === "object") setAppliedCrop(s.appliedCrop as CropRect);
+        if (typeof s.baseX === "number") setBaseX(s.baseX);
+        if (typeof s.baseY === "number") setBaseY(s.baseY);
+        if (typeof s.baseScale === "number") setBaseScale(s.baseScale);
+        if (typeof s.bgMode === "string") setBgMode(s.bgMode as "none" | "solid" | "gradient" | "image");
+        if (typeof s.bgSolidColor === "string") setBgSolidColor(s.bgSolidColor);
+        if (typeof s.bgGradStart === "string") setBgGradStart(s.bgGradStart);
+        if (typeof s.bgGradEnd === "string") setBgGradEnd(s.bgGradEnd);
+        if (typeof s.bgGradAngle === "number") setBgGradAngle(s.bgGradAngle);
+        if (typeof s.bgBlur === "number") setBgBlur(s.bgBlur);
+        if (typeof s.cornerRadius === "number") setCornerRadius(s.cornerRadius);
+        if (typeof s.borderWidth === "number") setBorderWidth(s.borderWidth);
+        if (typeof s.borderColor === "string") setBorderColor(s.borderColor);
+        if (typeof s.padding === "number") setPadding(s.padding);
+        if (typeof s.bgColor === "string") setBgColor(s.bgColor);
+        if (typeof s.macFrame === "boolean") setMacFrame(s.macFrame);
+        if (typeof s.dropShadow === "boolean") setDropShadow(s.dropShadow);
+        if (Array.isArray(s.strokes)) setStrokes(s.strokes as DrawStroke[]);
+        if (Array.isArray(s.texts)) setTexts(s.texts as TextLayer[]);
+        if (typeof s.activeTool === "string") setActiveTool(s.activeTool as RailTool);
+        setFitMode(true);
+      } catch {
+        // Ignore corrupted saved session
+      }
     });
   }, [loadImageFromFile]);
+
+  // Auto-save full studio session locally in IndexedDB so page reload preserves all work
+  useEffect(() => {
+    if (!imgEl) return;
+    const timer = setTimeout(() => {
+      try {
+        const imgDataUrl = imgToDataUrl(imgEl);
+        const origDataUrl = origImgEl && origImgEl !== imgEl ? imgToDataUrl(origImgEl) : imgDataUrl;
+        const bgImageDataUrl = bgImageEl ? imgToDataUrl(bgImageEl) : null;
+        const serializedLayers = imageLayers.map((l) => ({
+          id: l.id,
+          name: l.name,
+          dataUrl: imgToDataUrl(l.img),
+          x: l.x,
+          y: l.y,
+          widthRatio: l.widthRatio,
+          rotation: l.rotation,
+          opacity: l.opacity,
+          cornerRadius: l.cornerRadius,
+          flipH: l.flipH,
+          shadow: l.shadow,
+        }));
+        void saveStudioSession({
+          imgDataUrl,
+          origDataUrl,
+          bgImageDataUrl,
+          imageLayers: serializedLayers,
+          fileName,
+          origFileSize,
+          outW,
+          outH,
+          adj,
+          activePreset,
+          rot90,
+          fineRot,
+          flipH,
+          flipV,
+          appliedCrop,
+          baseX,
+          baseY,
+          baseScale,
+          bgMode,
+          bgSolidColor,
+          bgGradStart,
+          bgGradEnd,
+          bgGradAngle,
+          bgBlur,
+          cornerRadius,
+          borderWidth,
+          borderColor,
+          padding,
+          bgColor,
+          macFrame,
+          dropShadow,
+          strokes,
+          texts,
+          activeTool,
+          savedAt: Date.now(),
+        });
+      } catch {
+        // Ignore serialization errors
+      }
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [
+    imgEl, origImgEl, bgImageEl, imageLayers, fileName, origFileSize, outW, outH,
+    adj, activePreset, rot90, fineRot, flipH, flipV, appliedCrop, baseX, baseY, baseScale,
+    bgMode, bgSolidColor, bgGradStart, bgGradEnd, bgGradAngle, bgBlur,
+    cornerRadius, borderWidth, borderColor, padding, bgColor, macFrame, dropShadow,
+    strokes, texts, activeTool,
+  ]);
 
   // Lock body scroll in fullscreen and support Escape to exit
   useEffect(() => {
@@ -1015,7 +1244,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
     };
   }, [exportOpen, imgEl, exportFormat, exportQuality, exportScale, renderToCanvas]);
 
-  const getNormCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const getNormCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
@@ -1033,7 +1262,12 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
     activeTool === "circle" ||
     activeTool === "redact";
 
-  const handleCanvasDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handleCanvasDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore pointer capture errors
+    }
     if (spacePan || e.button === 1) {
       if (workspaceRef.current) {
         dragActionRef.current = {
@@ -1130,7 +1364,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
     }
   };
 
-  const handleCanvasMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handleCanvasMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const action = dragActionRef.current;
     if (action?.kind === "pan" && workspaceRef.current) {
       workspaceRef.current.scrollLeft = action.scrollLeft - (e.clientX - action.startClientX);
@@ -1182,7 +1416,16 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
     }
   };
 
-  const handleCanvasUp = () => {
+  const handleCanvasUp = (e?: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e) {
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore
+      }
+    }
     if (activeTool === "crop" && dragStartRef.current) {
       dragStartRef.current = null;
       return;
@@ -1477,6 +1720,19 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
                 className="hidden"
               />
             </label>
+            <button
+              type="button"
+              onClick={() => {
+                setImgEl(null);
+                setOrigImgEl(null);
+                setIsFullscreen(false);
+                void clearStudioSession();
+              }}
+              title="Close current photo and clear auto-saved session"
+              className="px-2 py-1.5 rounded-lg text-xs font-semibold border border-border-base bg-bg-base text-text-secondary hover:text-danger whitespace-nowrap cursor-pointer"
+            >
+              ✕ Close
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1641,8 +1897,8 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
             {/* 2. Center Canvas Workspace + Floating Zoom Pill */}
             <div
               ref={workspaceRef}
-              className={`relative flex-1 min-w-0 flex items-center justify-center p-4 overflow-auto ${
-                isFullscreen ? "min-h-0 h-full" : "min-h-[440px] max-h-[640px]"
+              className={`relative flex-1 min-w-0 flex items-center justify-center p-2.5 sm:p-4 overflow-auto ${
+                isFullscreen ? "min-h-0 h-full" : "min-h-[300px] sm:min-h-[440px] max-h-[55vh] lg:max-h-[640px]"
               }`}
               style={{
                 backgroundImage:
@@ -1653,16 +1909,16 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
             >
               <canvas
                 ref={canvasRef}
-                onMouseDown={handleCanvasDown}
-                onMouseMove={handleCanvasMove}
-                onMouseUp={handleCanvasUp}
-                onMouseLeave={handleCanvasUp}
+                onPointerDown={handleCanvasDown}
+                onPointerMove={handleCanvasMove}
+                onPointerUp={handleCanvasUp}
+                onPointerCancel={handleCanvasUp}
                 style={
                   fitMode
-                    ? { maxWidth: "100%", maxHeight: isFullscreen ? "100%" : "550px", width: "auto", height: "auto" }
+                    ? { maxWidth: "100%", maxHeight: isFullscreen ? "100%" : "50vh", width: "auto", height: "auto" }
                     : { width: `${Math.round((outW * zoomPct) / 100)}px`, height: "auto" }
                 }
-                className={`rounded border border-border-base/70 shadow-sm ${
+                className={`rounded border border-border-base/70 shadow-sm touch-none ${
                   spacePan
                     ? "cursor-grab active:cursor-grabbing"
                     : activeTool === "select"
@@ -1674,7 +1930,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
               />
 
               {/* Floating Bottom Zoom Pill */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-1.5 rounded-xl bg-bg-surface border border-border-strong shadow-lg flex items-center gap-1.5 text-xs font-semibold">
+              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-bg-surface border border-border-strong shadow-lg flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-semibold max-w-[95%]">
                 <button
                   type="button"
                   onClick={() => {
@@ -1694,6 +1950,8 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
                       setZoomPct(z);
                     }}
                     className={`px-1.5 py-0.5 rounded cursor-pointer ${
+                      z < 100 ? "hidden sm:inline-block" : ""
+                    } ${
                       !fitMode && zoomPct === z ? "bg-[#087CF5] text-white" : "text-text-secondary hover:text-text-primary"
                     }`}
                   >
@@ -1743,8 +2001,8 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
 
             {/* 3. Right Inspector Panel */}
             <div
-              className={`w-full lg:w-72 xl:w-80 min-w-0 border-t lg:border-t-0 lg:border-l border-border-base bg-bg-surface p-3.5 lg:overflow-y-auto space-y-4 shrink-0 ${
-                isFullscreen ? "max-h-[40vh] lg:max-h-none lg:h-full" : "lg:max-h-[640px]"
+              className={`w-full lg:w-72 xl:w-80 min-w-0 border-t lg:border-t-0 lg:border-l border-border-base bg-bg-surface p-3.5 overflow-y-auto space-y-4 shrink-0 ${
+                isFullscreen ? "max-h-[38vh] lg:max-h-none lg:h-full" : "max-h-[42vh] lg:max-h-[640px]"
               }`}
             >
               {activeTool === "adjust" && (
@@ -2427,7 +2685,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
                 {!fitMode ? ` • ${zoomPct}%` : " • Fit"}
               </span>
             </div>
-            <div>Runs in this browser • nothing uploaded</div>
+            <div>Auto-saved locally • nothing uploaded</div>
           </div>
         </div>
       )}
@@ -2437,7 +2695,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
         typeof document !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="w-full max-w-md rounded-2xl bg-bg-surface border border-border-base shadow-2xl overflow-hidden">
+            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-bg-surface border border-border-base shadow-2xl">
               <div className="p-4 border-b border-border-base flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-text-primary">Export Image</h3>

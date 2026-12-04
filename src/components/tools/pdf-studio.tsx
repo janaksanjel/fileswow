@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
 import { loadPdfJs } from "@/lib/engines/pdf";
 import {
@@ -43,6 +44,74 @@ function fmtSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+const PDF_IDB_NAME = "fileswow-pdf-studio-db";
+const PDF_IDB_STORE = "session";
+const PDF_IDB_KEY = "current";
+
+function openPdfStudioDb(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
+    if (typeof window === "undefined" || !("indexedDB" in window)) {
+      resolve(null);
+      return;
+    }
+    try {
+      const req = window.indexedDB.open(PDF_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(PDF_IDB_STORE)) {
+          db.createObjectStore(PDF_IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function savePdfSession(payload: unknown): Promise<void> {
+  const db = await openPdfStudioDb();
+  if (!db) return;
+  try {
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(PDF_IDB_STORE, "readwrite");
+      tx.objectStore(PDF_IDB_STORE).put(payload, PDF_IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    });
+  } catch {
+    // Ignore quota errors
+  }
+}
+
+async function loadPdfSession(): Promise<Record<string, unknown> | null> {
+  const db = await openPdfStudioDb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(PDF_IDB_STORE, "readonly");
+      const req = tx.objectStore(PDF_IDB_STORE).get(PDF_IDB_KEY);
+      req.onsuccess = () => resolve((req.result as Record<string, unknown>) || null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function clearPdfSession(): Promise<void> {
+  const db = await openPdfStudioDb();
+  if (!db) return;
+  try {
+    const tx = db.transaction(PDF_IDB_STORE, "readwrite");
+    tx.objectStore(PDF_IDB_STORE).delete(PDF_IDB_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
 function hexToRgbNorm(hex: string): { r: number; g: number; b: number } {
   const clean = hex.replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
@@ -64,6 +133,15 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
   const [busy, setBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [zoom, setZoom] = useState<"sm" | "md" | "lg">("md");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Export Modal
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportFileName, setExportFileName] = useState("pdf-studio-export");
+  const [exportScope, setExportScope] = useState<"all" | "selected">("all");
+  const [exportCompact, setExportCompact] = useState(true);
+  const [exportEstimatedBytes, setExportEstimatedBytes] = useState<number | null>(null);
+  const [estimatingExport, setEstimatingExport] = useState(false);
 
   // Watermark controls
   const [wmOpen, setWmOpen] = useState(true);
@@ -277,7 +355,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
     setSelectedIds(new Set([blank.id]));
   };
 
-  const buildPdfBytes = async (targetPages: StudioPage[]): Promise<Uint8Array> => {
+  const buildPdfBytes = async (targetPages: StudioPage[], useObjectStreams = true): Promise<Uint8Array> => {
     const outPdf = await PDFDocument.create();
     const loadedSourcePdfs = new Map<string, PDFDocument>();
     const font = await outPdf.embedFont(StandardFonts.HelveticaBold);
@@ -353,24 +431,27 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
       }
     }
 
-    return outPdf.save();
+    return outPdf.save({ useObjectStreams });
   };
 
-  const downloadPdf = async (targetPages: StudioPage[], filename: string) => {
+  const downloadPdf = async (targetPages: StudioPage[], filename: string, useObjectStreams = true) => {
     if (targetPages.length === 0) return;
     setBusy(true);
     onProcessing?.(true);
     setStatusMsg("Assembling PDF in your browser...");
     try {
-      const bytes = await buildPdfBytes(targetPages);
+      const bytes = await buildPdfBytes(targetPages, useObjectStreams);
+      const safeName = filename.toLowerCase().endsWith(".pdf") ? filename : `${filename}.pdf`;
       const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
+      void recordRecentFile(new File([blob], safeName, { type: "application/pdf" }), "pdf-studio");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = filename;
+      a.download = safeName;
       a.click();
       URL.revokeObjectURL(url);
       setStatusMsg("");
+      setExportOpen(false);
     } catch (err) {
       onError?.(err instanceof Error ? err.message : "Failed to build PDF.");
     } finally {
@@ -381,15 +462,100 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
 
   const editingPage = pages.find((p) => p.id === editingPageId) ?? null;
 
+  // Estimate live PDF size when Export modal is open
+  useEffect(() => {
+    if (!exportOpen || pages.length === 0) return;
+    let cancelled = false;
+    setEstimatingExport(true);
+    const target = exportScope === "selected" && selectedIds.size > 0
+      ? pages.filter((p) => selectedIds.has(p.id))
+      : pages;
+    const timer = setTimeout(async () => {
+      try {
+        const bytes = await buildPdfBytes(target, exportCompact);
+        if (!cancelled) {
+          setExportEstimatedBytes(bytes.byteLength);
+          setEstimatingExport(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setExportEstimatedBytes(null);
+          setEstimatingExport(false);
+        }
+      }
+    }, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [exportOpen, exportScope, exportCompact, pages, selectedIds, wmEnabled, wmScope, wmText, wmColor, wmSize, wmOpacity, wmAngle]);
+
+  // Lock body scroll in fullscreen and support Escape to close modals / exit fullscreen
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (exportOpen) setExportOpen(false);
+        else if (editingPageId) setEditingPageId(null);
+        else setIsFullscreen(false);
+      }
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, [isFullscreen, exportOpen, editingPageId]);
+
   useEffect(() => {
     if (restoredRef.current || typeof window === "undefined") return;
-    const id = new URLSearchParams(window.location.search).get("recentFileId");
-    if (!id) return;
     restoredRef.current = true;
-    loadRecentFileBlob(id).then((f) => {
-      if (f) void ingestFiles([f]);
+    const id = new URLSearchParams(window.location.search).get("recentFileId");
+    if (id) {
+      loadRecentFileBlob(id).then((f) => {
+        if (f) void ingestFiles([f]);
+      });
+      return;
+    }
+    loadPdfSession().then((s) => {
+      if (!s || !Array.isArray(s.docs) || !Array.isArray(s.pages) || s.pages.length === 0) return;
+      setDocs(s.docs as SourceDoc[]);
+      setPages(s.pages as StudioPage[]);
+      if (typeof s.zoom === "string") setZoom(s.zoom as "sm" | "md" | "lg");
+      if (typeof s.exportFileName === "string") setExportFileName(s.exportFileName);
+      if (typeof s.wmEnabled === "boolean") setWmEnabled(s.wmEnabled);
+      if (typeof s.wmScope === "string") setWmScope(s.wmScope as "selected" | "all");
+      if (typeof s.wmText === "string") setWmText(s.wmText);
+      if (typeof s.wmColor === "string") setWmColor(s.wmColor);
+      if (typeof s.wmSize === "number") setWmSize(s.wmSize);
+      if (typeof s.wmOpacity === "number") setWmOpacity(s.wmOpacity);
+      if (typeof s.wmAngle === "number") setWmAngle(s.wmAngle);
     });
   }, [ingestFiles]);
+
+  // Auto-save PDF Studio session locally in IndexedDB so page reload preserves all work
+  useEffect(() => {
+    if (pages.length === 0) return;
+    const timer = setTimeout(() => {
+      void savePdfSession({
+        docs,
+        pages,
+        zoom,
+        exportFileName,
+        wmEnabled,
+        wmScope,
+        wmText,
+        wmColor,
+        wmSize,
+        wmOpacity,
+        wmAngle,
+        savedAt: Date.now(),
+      });
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [docs, pages, zoom, exportFileName, wmEnabled, wmScope, wmText, wmColor, wmSize, wmOpacity, wmAngle]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -499,7 +665,13 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
         : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4";
 
   return (
-    <div className="space-y-4">
+    <div
+      className={
+        isFullscreen && pages.length > 0
+          ? "fixed inset-0 z-[9990] w-screen max-w-full box-border bg-bg-base p-2 sm:p-3 flex flex-col gap-2 overflow-hidden"
+          : "space-y-4"
+      }
+    >
       <input
         ref={fileInputRef}
         type="file"
@@ -575,11 +747,15 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
         </div>
       )}
       {pages.length > 0 && (
-        <div className="rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden shadow-[4px_4px_0px_var(--shadow-color)]">
+        <div
+          className={`w-full min-w-0 rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col ${
+            isFullscreen ? "flex-1 min-h-0" : ""
+          }`}
+        >
           {/* Pro Studio Top Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-bg-warm border-b-2 border-border-strong">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-xs border border-border-strong bg-bg-surface font-mono text-[11px] font-bold uppercase text-text-primary">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-bg-warm border-b-2 border-border-strong">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="px-2 sm:px-2.5 py-1 rounded-xs border border-border-strong bg-bg-surface font-mono text-[11px] font-bold uppercase text-text-primary">
                 {pages.length} {pages.length === 1 ? "Page" : "Pages"} · {docs.length} {docs.length === 1 ? "Doc" : "Docs"}
               </span>
               <div className="inline-flex border-2 border-border-strong rounded-xs overflow-hidden" role="group" aria-label="Thumbnail size">
@@ -601,7 +777,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 disabled={history.length === 0}
                 onClick={undoPages}
                 title="Undo (Ctrl+Z)"
-                className="px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer disabled:opacity-40"
+                className="px-2 sm:px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer disabled:opacity-40"
               >
                 ↶ Undo
               </button>
@@ -612,25 +788,54 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   setPages([]);
                   setHistory([]);
                   setSelectedIds(new Set());
+                  setIsFullscreen(false);
+                  void clearPdfSession();
                 }}
-                className="px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer text-text-secondary"
+                className="px-2 sm:px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer text-text-secondary hover:text-danger"
               >
                 Clear
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11.5px] font-bold uppercase cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer"
               >
                 + Add Files
               </button>
               <button
                 type="button"
+                onClick={() => setIsFullscreen((v) => !v)}
+                title={isFullscreen ? "Exit Fullscreen (Esc)" : "Fullscreen Workspace"}
+                className={`px-2.5 py-1.5 rounded-xs border-2 border-border-strong font-mono text-[11px] font-bold uppercase cursor-pointer inline-flex items-center gap-1.5 ${
+                  isFullscreen
+                    ? "bg-text-primary text-bg-surface"
+                    : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
+                }`}
+              >
+                {isFullscreen ? (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+                  </svg>
+                ) : (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                )}
+                <span>{isFullscreen ? "Exit" : "Fullscreen"}</span>
+              </button>
+              <button
+                type="button"
                 disabled={busy}
-                onClick={() => downloadPdf(pages, "pdf-studio-export.pdf")}
+                onClick={() => {
+                  if (exportFileName === "pdf-studio-export" && docs[0]?.name) {
+                    setExportFileName(docs[0].name.replace(/\.[^.]+$/, "") + "-studio");
+                  }
+                  setExportScope(selectedIds.size > 0 ? "selected" : "all");
+                  setExportOpen(true);
+                }}
                 className="btn-primary text-[12px]"
               >
                 {busy ? "Exporting..." : `Export PDF (${pages.length}p)`}
@@ -638,10 +843,16 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_310px] items-start">
+          <div
+            className={`grid grid-cols-1 lg:grid-cols-[1fr_310px] items-start min-w-0 ${
+              isFullscreen ? "flex-1 min-h-0 overflow-hidden items-stretch" : ""
+            }`}
+          >
             {/* Studio Desk Canvas */}
             <div
-              className="p-4 sm:p-5 bg-bg-warm/50 min-h-[420px]"
+              className={`p-3 sm:p-5 bg-bg-warm/50 min-w-0 ${
+                isFullscreen ? "h-full overflow-y-auto" : "min-h-[300px] sm:min-h-[420px]"
+              }`}
               onDragOver={(e) => {
                 if (e.dataTransfer.types.includes("Files")) e.preventDefault();
               }}
@@ -762,7 +973,11 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             </div>
 
             {/* Right Studio Inspector Sidebar */}
-            <aside className="border-t-2 lg:border-t-0 lg:border-l-2 border-border-strong bg-bg-surface p-4 space-y-4">
+            <aside
+              className={`min-w-0 border-t-2 lg:border-t-0 lg:border-l-2 border-border-strong bg-bg-surface p-3.5 sm:p-4 space-y-4 ${
+                isFullscreen ? "max-h-[42vh] lg:max-h-none lg:h-full overflow-y-auto" : ""
+              }`}
+            >
               {/* Page Actions */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -948,17 +1163,139 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
               </div>
 
               <p className="pt-2 border-t border-border-base text-center font-mono text-[11px] text-text-tertiary">
-                Runs in this browser · nothing uploaded
+                Auto-saved locally · nothing uploaded
               </p>
             </aside>
           </div>
         </div>
       )}
 
+      {/* Export PDF Modal with File Name, Scope, Compression & Live Size */}
+      {exportOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[9999] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xs border-2 border-border-strong bg-bg-surface shadow-[6px_6px_0px_var(--shadow-color)]">
+              <div className="p-4 border-b-2 border-border-strong bg-bg-warm flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-text-primary">Export PDF</h3>
+                  <p className="text-xs text-text-secondary">Rename file, choose pages, and preview output size.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setExportOpen(false)}
+                  className="px-2.5 py-1 rounded-xs text-xs font-mono font-bold border-2 border-border-strong bg-bg-surface cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="p-4 space-y-4">
+                <div>
+                  <label className="block text-xs font-mono font-bold uppercase text-text-secondary mb-1">
+                    File Name
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={exportFileName}
+                      onChange={(e) => setExportFileName(e.target.value)}
+                      className="input flex-1 text-sm"
+                      placeholder="pdf-studio-export"
+                    />
+                    <span className="font-mono text-xs font-bold text-text-tertiary">.pdf</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono font-bold uppercase text-text-secondary mb-1.5">
+                    Pages to Export
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setExportScope("all")}
+                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                        exportScope === "all" ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
+                      }`}
+                    >
+                      All Pages ({pages.length})
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedIds.size === 0}
+                      onClick={() => setExportScope("selected")}
+                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer disabled:opacity-40 ${
+                        exportScope === "selected" ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
+                      }`}
+                    >
+                      Selected ({selectedIds.size})
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono font-bold uppercase text-text-secondary mb-1.5">
+                    Optimization
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setExportCompact(true)}
+                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                        exportCompact ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
+                      }`}
+                    >
+                      Compact (Smaller)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExportCompact(false)}
+                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                        !exportCompact ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
+                      }`}
+                    >
+                      Standard PDF
+                    </button>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between">
+                  <div>
+                    <div className="text-[11px] font-mono uppercase text-text-tertiary">Output Pages &amp; File Size</div>
+                    <div className="text-sm font-bold text-text-primary mt-0.5">
+                      {exportScope === "selected" && selectedIds.size > 0 ? selectedIds.size : pages.length} Page(s)
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-base font-extrabold text-accent font-mono">
+                      {estimatingExport ? "Calculating..." : exportEstimatedBytes !== null ? fmtSize(exportEstimatedBytes) : "—"}
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    const target = exportScope === "selected" && selectedIds.size > 0
+                      ? pages.filter((p) => selectedIds.has(p.id))
+                      : pages;
+                    void downloadPdf(target, exportFileName.trim() || "pdf-studio-export", exportCompact);
+                  }}
+                  className="btn-primary w-full py-2.5 text-sm cursor-pointer"
+                >
+                  {busy ? "Building PDF..." : `Download PDF${exportEstimatedBytes !== null && !estimatingExport ? ` (${fmtSize(exportEstimatedBytes)})` : ""}`}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
       {/* Pro Annotate & Sign Modal */}
       {editingPage && (
-        <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl rounded-xs border-2 border-border-strong bg-bg-surface p-4 space-y-3 shadow-[6px_6px_0px_var(--shadow-color)]">
+        <div className="fixed inset-0 z-[9999] bg-black/65 flex items-center justify-center p-3 sm:p-4">
+          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xs border-2 border-border-strong bg-bg-surface p-3.5 sm:p-4 space-y-3 shadow-[6px_6px_0px_var(--shadow-color)]">
             <div className="flex items-center justify-between border-b border-border-base pb-2">
               <h3 className="font-bold text-[15px]">Annotate &amp; Sign — {editingPage.docName}</h3>
               <button type="button" onClick={() => setEditingPageId(null)} className="px-2.5 py-1 font-mono text-[12px] border-2 border-border-strong rounded-xs cursor-pointer">
