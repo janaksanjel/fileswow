@@ -10,17 +10,17 @@
 :root {
   --font-inter: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bg-base: #f4f7fc;          /* Crisp ice-tinted paper */
-  --bg-surface: #ffffff;       /* Clean white card surface */
-  --bg-warm: #e8effa;          /* Soft cool-blue band */
-  --bg-elevated: #dcebff;      /* Soft ice tint from logo */
-  --bg-hover: #cddff8;         /* Tactile hover fill */
+  --bg-base: #f8fafc;          /* Clean neutral off-white canvas */
+  --bg-surface: #ffffff;       /* Pure white card & workbench surface */
+  --bg-warm: #f1f5f9;          /* Clean neutral slate-100 band */
+  --bg-elevated: #e8edf4;      /* Crisp neutral slate-200 grouped surface */
+  --bg-hover: #dde4ee;         /* Tactile neutral hover fill */
   --bg-input: #ffffff;         /* High-contrast input fill */
 
   /* Typography — Deep Navy Ink */
-  --text-primary: #101A30;
-  --text-secondary: #33415c;
-  --text-tertiary: #5c6b89;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
   --text-on-accent: #ffffff;
   --text-on-success: #ffffff;
 
@@ -91,14 +91,14 @@
   color-scheme: light;
 }
 
-/* ───── Dark theme (Deep Navy #101A30 + Sky Cyan + Purple) ────── */
+/* ───── Dark theme (Clean Slate-Navy + Crisp Ink + Electric Blue) ─ */
 [data-theme="dark"] {
-  --bg-base: #090e1a;
-  --bg-surface: #101A30;
-  --bg-warm: #15213b;
-  --bg-elevated: #1b2a4a;
-  --bg-hover: #23355c;
-  --bg-input: #0b1221;
+  --bg-base: #0b0f17;
+  --bg-surface: #111827;
+  --bg-warm: #172030;
+  --bg-elevated: #1f293d;
+  --bg-hover: #28354d;
+  --bg-input: #0d131f;
 
   --text-primary: #f3f7ff;
   --text-secondary: #b7c5e0;
