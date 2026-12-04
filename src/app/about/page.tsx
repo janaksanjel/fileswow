@@ -3,9 +3,9 @@ import Link from "next/link";
 import { absoluteUrl, jsonLdProps, TOOL_COUNT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — Free Private Document, Business & Developer Tools",
+  title: "About — Free Private Document, Template, Business & Dev Tools",
   description:
-    `Learn about FilesWow.com — ${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools that run entirely in your browser. Your data never leaves your device.`,
+    `Learn about FilesWow.com — ${TOOL_COUNT} free PDF, Word, image, text, templates (ID cards, marriage cards, resumes, letterheads, payslips, emails), business, and developer tools that run 100% in your browser.`,
   alternates: {
     canonical: absoluteUrl("/about"),
     languages: {
@@ -13,8 +13,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "About FilesWow.com",
-    description: "Free, private document tools. Your files never leave your device.",
+    title: "About FilesWow.com — Free Private Browser Tools & Templates",
+    description:
+      `${TOOL_COUNT} free PDF, Word, image, template, business, and developer tools. Your files never leave your device.`,
     url: absoluteUrl("/about"),
     type: "website",
   },
@@ -26,7 +27,7 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About FilesWow.com",
     description:
-      `FilesWow.com provides ${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools that run entirely in the browser.`,
+      `FilesWow.com provides ${TOOL_COUNT} free PDF, Word, image, text, template, business, and developer tools that run entirely in the browser.`,
     url: absoluteUrl("/about"),
   };
 
@@ -48,9 +49,9 @@ export default function AboutPage() {
             About FilesWow.com
           </h1>
           <p className="body-md text-text-secondary max-w-2xl">
-            A free suite of {TOOL_COUNT} PDF, Word, image, text, business, and
-            developer tools built on one core principle: your files and data
-            should never leave your device.
+            A free suite of {TOOL_COUNT} PDF, Word, image, text, template,
+            business, and developer tools built on one core principle: your files
+            and data should never leave your device.
           </p>
         </header>
 
@@ -84,6 +85,56 @@ export default function AboutPage() {
                 device, speed and maximum file size depend on your browser and
                 available memory.
               </p>
+            </section>
+
+            <section>
+              <h2 className="heading-md text-text-primary mb-2">
+                What You Can Create &amp; Convert on FilesWow
+              </h2>
+              <ul className="space-y-2.5 text-[14.5px] list-disc list-inside">
+                <li>
+                  <strong className="text-text-primary">Templates &amp; Visual Generators:</strong>{" "}
+                  Design and export high-resolution{" "}
+                  <Link href="/tools/id-card-generator" className="text-accent hover:underline font-medium">
+                    Business ID Cards (24+ templates &amp; bulk CSV)
+                  </Link>
+                  ,{" "}
+                  <Link href="/tools/marriage-card-generator" className="text-accent hover:underline font-medium">
+                    Marriage &amp; Wedding Cards (36+ templates &amp; 32+ languages including English, Hindi &amp; Nepali)
+                  </Link>
+                  ,{" "}
+                  <Link href="/tools/resume-builder" className="text-accent hover:underline font-medium">
+                    ATS-friendly Resumes &amp; CVs (42+ templates with local draft auto-save)
+                  </Link>
+                  ,{" "}
+                  <Link href="/tools/company-letterhead" className="text-accent hover:underline font-medium">
+                    Company Letterheads (24+ designs)
+                  </Link>
+                  ,{" "}
+                  <Link href="/tools/experience-letter" className="text-accent hover:underline font-medium">
+                    Experience &amp; Relieving Letters
+                  </Link>
+                  ,{" "}
+                  <Link href="/tools/salary-slip-generator" className="text-accent hover:underline font-medium">
+                    Salary Slips / Payslips
+                  </Link>
+                  , and{" "}
+                  <Link href="/tools/email-templates" className="text-accent hover:underline font-medium">
+                    42+ Professional Email Templates
+                  </Link>
+                  .
+                </li>
+                <li>
+                  <strong className="text-text-primary">PDF, Word &amp; Image Suites:</strong>{" "}
+                  Merge, split, compress, sign, watermark, OCR, and convert PDF,
+                  DOCX, JPG, PNG, WebP, and SVG files locally without watermarks.
+                </li>
+                <li>
+                  <strong className="text-text-primary">Business &amp; Developer Utilities:</strong>{" "}
+                  Generate watermark-free invoices, receipts, quotes, QR codes,
+                  and format JSON, YAML, SQL, regex, and JWT payloads in your browser.
+                </li>
+              </ul>
             </section>
 
             <section>
@@ -122,7 +173,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   <strong className="text-text-primary block">{TOOL_COUNT} Tools &amp; Guides</strong>
-                  PDF, Word (DOCX), image, and text utilities plus step-by-step guides.
+                  PDF, Word (DOCX), image, text, templates, business, and developer utilities plus step-by-step guides.
                 </li>
               </ul>
             </div>
@@ -131,11 +182,20 @@ export default function AboutPage() {
               <Link href="/pdf-tools" className="btn-primary text-[13.5px]">
                 PDF Tools
               </Link>
+              <Link href="/templates" className="btn-secondary text-[13.5px]">
+                Templates
+              </Link>
               <Link href="/word-tools" className="btn-secondary text-[13.5px]">
                 Word Tools
               </Link>
               <Link href="/image-tools" className="btn-secondary text-[13.5px]">
                 Image Tools
+              </Link>
+              <Link href="/business-tools" className="btn-secondary text-[13.5px]">
+                Business Tools
+              </Link>
+              <Link href="/developer-tools" className="btn-secondary text-[13.5px]">
+                Developer Tools
               </Link>
               <Link href="/contact" className="btn-secondary text-[13.5px]">
                 Contact
