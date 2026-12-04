@@ -67,6 +67,7 @@ const SIDEBAR_CATEGORIES: Array<{
     label: "Image",
     href: "/image-tools",
     tools: [
+      { slug: "image-studio", name: "Image Studio" },
       { slug: "compress-image", name: "Compress Image" },
       { slug: "background-remove-image", name: "Remove Background" },
       { slug: "resize-image", name: "Resize Image" },

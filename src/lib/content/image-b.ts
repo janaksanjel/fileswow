@@ -293,6 +293,17 @@ const IMAGE_GUIDES_B: ToolGuideMap = {
   },
 
   // ── Utility ────────────────────────────────────────────────────
+  "image-studio": {
+    paragraphs: [
+      `Image Studio brings a complete desktop-style photo and graphic editor straight to your browser — zero installs, zero uploads, and instant real-time rendering. Tune brightness, contrast, saturation, warmth, hue, sharpen, blur, vignette, and sepia, or apply one-click presets like B&W Noir, Vivid, Warm Vintage, and Crisp HDR.`,
+      `Switch to Crop & Size to rotate, straighten, flip, drag-crop with aspect ratio presets (1:1, 4:5, 16:9, 9:16), or resize dimensions with locked proportions. Draw & Text lets you sketch freehand, place arrows, rectangles, circles, and draggable text or watermark pills.`,
+      `When you're ready, the Export popup lets you choose PNG, JPG, WebP, or PDF, dial in compression quality and resolution scale (0.5x to 3x), and inspect the live estimated file size before downloading.`,
+    ],
+    faq: [
+      { q: "What formats can I edit and export?", a: "You can open JPG, PNG, WebP, GIF, AVIF, BMP, and SVG images, and export as PNG, JPG, WebP, or print-ready PDF." },
+      { q: "Does the Export popup show the exact file size?", a: "Yes — as you adjust format, quality slider, and resolution scale, the Export dialog computes the live output size and savings percentage." },
+    ],
+  },
   "compress-image": {
     paragraphs: [
       `Image compression is the everyday economics of the web: a 6 MB photo is a slow page, a failed upload, a storage bill — the same image at 300 KB is invisible infrastructure. This tool compresses JPG/PNG/WebP with a quality slider and, crucially, shows the before/after size live, so you find the sweet spot empirically.`,

@@ -561,6 +561,7 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "shipping-label-maker": dynamic(() => import("./tools/shipping-label-maker"), { ssr: false }) as any,
   "gst-invoice-checklist": dynamic(() => import("./tools/business-more-tools").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessMoreTool {...p} kind="gst-invoice-checklist" /> })), { ssr: false }) as any,
   "pdf-studio": dynamic(() => import("./tools/pdf-studio"), { ssr: false }) as any,
+  "image-studio": dynamic(() => import("./tools/image-studio"), { ssr: false }) as any,
 };
 
 export function hasToolComponent(slug: string): boolean {

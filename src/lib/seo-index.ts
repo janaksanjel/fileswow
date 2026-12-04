@@ -17,6 +17,7 @@ export const NOINDEX_TOOL_SLUGS = new Set<string>([
 export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   // Flagship PDF tools
   "pdf-studio",
+  "image-studio",
   "merge-pdf",
   "split-pdf",
   "compress-pdf",

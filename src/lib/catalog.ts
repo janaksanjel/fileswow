@@ -2328,6 +2328,27 @@ const crossTools: ToolDef[] = [
 // ─── Image Tools (60) ────────────────────────────────────────────────
 
 const imageTools: ToolDef[] = [
+  // ── Studio ──
+  {
+    slug: 'image-studio',
+    name: 'Image Studio',
+    description: 'All-in-one browser photo & image editor — adjust colors, apply presets, crop, resize, draw, add text, frame, and export with live file-size preview.',
+    category: 'image',
+    subCategory: 'edit',
+    tier: 1,
+    engine: 'Canvas 2D + jsPDF',
+    icon: 'image-studio',
+    relatedSlugs: ['compress-image', 'resize-image', 'crop-image', 'background-remove-image'],
+    howItWorks: [
+      'Open any JPG, PNG, WebP, GIF, AVIF, or SVG image in Image Studio.',
+      'Use Adjust & Presets, Crop & Resize, Draw & Text, and Frame tools to edit in real time.',
+      'Click Export to pick PNG, JPG, WebP, or PDF, adjust quality and scale, preview the exact file size, and download.',
+    ],
+    faq: [
+      { q: 'Are my photos uploaded to any server?', a: 'No. Every filter, crop, drawing, text overlay, and export runs 100% locally in your browser.' },
+      { q: 'Can I preview the output file size before downloading?', a: 'Yes. The Export popup calculates and displays the live estimated file size as you change format, quality, or resolution scale.' },
+    ],
+  },
   // ── Convert ──
   {
     slug: 'jpg-to-png',
