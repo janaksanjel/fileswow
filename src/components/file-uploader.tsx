@@ -2,7 +2,19 @@
 
 import { PdfDrawerPreview } from "./pdf-drawer-preview";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  recordRecentFile,
+  loadRecentFileBlob,
+  subscribeRecentFiles,
+  getRecentFilesSnapshot,
+  getEmptyRecentFilesSnapshot,
+} from "@/lib/recent-files";
+import {
+  subscribeSettings,
+  getSettingsSnapshot,
+  getEmptySettingsSnapshot,
+} from "@/lib/settings";
 
 /**
  * Renders a crisp page-1 thumbnail for PDFs, an image preview for images,
@@ -222,20 +234,21 @@ export function FileUploader({
 
   /* Add files — append (never replace) */
   const addFiles = useCallback(
-    (incoming: File[]) => {
+    (incoming: File[], isRestore = false) => {
       if (incoming.length === 0) return;
 
       const prev = itemsRef.current;
       const capacity = maxFiles ? maxFiles - prev.length : Infinity;
       if (capacity <= 0) return;
       const accepted = incoming.slice(0, capacity);
+      const shouldSim = simulateUpload && !isRestore;
       const fresh: UploadedFile[] = accepted.map((file) => ({
         id: nextId(),
         file,
-        status: simulateUpload ? "uploading" : "done",
-        progress: 0,
+        status: shouldSim ? "uploading" : "done",
+        progress: shouldSim ? 0 : 100,
       }));
-      if (simulateUpload) {
+      if (shouldSim) {
         setTimeout(() => fresh.forEach((f) => startSimulation(f.id)), 0);
       }
       const merged = [...prev, ...fresh];
@@ -244,6 +257,11 @@ export function FileUploader({
 
       // Notify parent safely outside state updater to avoid setState-in-render errors
       queueMicrotask(() => {
+        if (!isRestore) {
+          fresh.forEach((f) => {
+            void recordRecentFile(f.file);
+          });
+        }
         onFilesChanged?.(merged.map((m) => m.file));
         onInvalidated?.();
       });
@@ -437,6 +455,37 @@ export function FileUploader({
         : `Select file${multiple ? "s" : ""}`;
 
   /* Hidden shared <input> used by both the big zone and "Add more" */
+  const settings = useSyncExternalStore(
+    subscribeSettings,
+    getSettingsSnapshot,
+    getEmptySettingsSnapshot
+  );
+  const recentFiles = useSyncExternalStore(
+    subscribeRecentFiles,
+    getRecentFilesSnapshot,
+    getEmptyRecentFilesSnapshot
+  );
+  const restoredParamRef = useRef(false);
+
+  useEffect(() => {
+    if (restoredParamRef.current || typeof window === "undefined") return;
+    const id = new URLSearchParams(window.location.search).get("recentFileId");
+    if (!id) return;
+    restoredParamRef.current = true;
+    loadRecentFileBlob(id).then((f) => {
+      if (f) addFiles([f], true);
+    });
+  }, [addFiles]);
+
+  const currentSlug =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/tools/")
+      ? window.location.pathname.slice("/tools/".length).split("/")[0]
+      : "";
+
+  const compatibleRecentFiles = recentFiles.filter((rf) =>
+    currentSlug ? rf.toolSlug === currentSlug : true
+  );
+
   const hiddenInput = (
     <input
       ref={inputRef}
@@ -557,6 +606,34 @@ export function FileUploader({
               </span>
             </p>
           )}
+        </div>
+      )}
+
+      {!hasFiles && settings.rememberRecentFiles && compatibleRecentFiles.length > 0 && (
+        <div className="mt-3 p-3 rounded-xs border border-border-base bg-bg-surface">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary">
+              Restore from Recent Files
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {compatibleRecentFiles.slice(0, 5).map((rf) => (
+              <button
+                key={rf.id}
+                type="button"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  const f = await loadRecentFileBlob(rf.id);
+                  if (f) addFiles([f], true);
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-border-strong bg-bg-warm hover:border-accent hover:bg-bg-elevated text-[12px] font-semibold text-text-primary transition-colors cursor-pointer max-w-[220px]"
+                title={`Restore ${rf.name}`}
+              >
+                <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
+                <span className="truncate">{rf.name}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

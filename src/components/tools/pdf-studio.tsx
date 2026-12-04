@@ -1,8 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
 import { loadPdfJs } from "@/lib/engines/pdf";
+import {
+  recordRecentFile,
+  loadRecentFileBlob,
+  subscribeRecentFiles,
+  getRecentFilesSnapshot,
+  getEmptyRecentFilesSnapshot,
+} from "@/lib/recent-files";
+import {
+  subscribeSettings,
+  getSettingsSnapshot,
+  getEmptySettingsSnapshot,
+} from "@/lib/settings";
 import type { ToolUIProps } from "../tool-registry";
 
 interface SourceDoc {
@@ -76,6 +88,18 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const docsRef = useRef<SourceDoc[]>([]);
   docsRef.current = docs;
+  const restoredRef = useRef(false);
+
+  const settings = useSyncExternalStore(
+    subscribeSettings,
+    getSettingsSnapshot,
+    getEmptySettingsSnapshot
+  );
+  const recentFiles = useSyncExternalStore(
+    subscribeRecentFiles,
+    getRecentFilesSnapshot,
+    getEmptyRecentFilesSnapshot
+  );
 
   const commitPages = useCallback((updater: (prev: StudioPage[]) => StudioPage[]) => {
     setPages((prev) => {
@@ -110,6 +134,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
           const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
           const isImg = file.type.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(file.name);
           if (!isPdf && !isImg) continue;
+          void recordRecentFile(file, "pdf-studio");
 
           const buf = new Uint8Array(await file.arrayBuffer());
           const docId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -357,6 +382,16 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
   const editingPage = pages.find((p) => p.id === editingPageId) ?? null;
 
   useEffect(() => {
+    if (restoredRef.current || typeof window === "undefined") return;
+    const id = new URLSearchParams(window.location.search).get("recentFileId");
+    if (!id) return;
+    restoredRef.current = true;
+    loadRecentFileBlob(id).then((f) => {
+      if (f) void ingestFiles([f]);
+    });
+  }, [ingestFiles]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (editingPageId) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -477,7 +512,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
         }}
       />
 
-      {pages.length === 0 ? (
+      {pages.length === 0 && (
         <div
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -515,7 +550,31 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             Runs in this browser · nothing uploaded
           </p>
         </div>
-      ) : (
+      )}
+      {pages.length === 0 && settings.rememberRecentFiles && recentFiles.some((rf) => rf.toolSlug === "pdf-studio") && (
+        <div className="p-3 rounded-xs border border-border-base bg-bg-surface">
+          <span className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary mb-2">
+            Restore from Recent Files
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {recentFiles.filter((rf) => rf.toolSlug === "pdf-studio").slice(0, 5).map((rf) => (
+              <button
+                key={rf.id}
+                type="button"
+                onClick={async () => {
+                  const f = await loadRecentFileBlob(rf.id);
+                  if (f) void ingestFiles([f]);
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary cursor-pointer max-w-[220px]"
+              >
+                <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
+                <span className="truncate">{rf.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {pages.length > 0 && (
         <div className="rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden shadow-[4px_4px_0px_var(--shadow-color)]">
           {/* Pro Studio Top Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-bg-warm border-b-2 border-border-strong">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme, type ThemeMode } from "@/lib/theme-provider";
+import { clearRecentFiles } from "@/lib/recent-files";
 import {
   subscribeSettings,
   getSettingsSnapshot,
@@ -88,6 +89,7 @@ export function SettingsClient() {
   const handleClearAllData = () => {
     clearUsageHistory();
     clearFavorites();
+    clearRecentFiles();
     try {
       window.localStorage.removeItem(USER_NAME_STORAGE_KEY);
       window.dispatchEvent(new Event(USER_NAME_EVENT));
