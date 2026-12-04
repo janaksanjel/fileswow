@@ -79,7 +79,7 @@ export default function ComparePdfTool({ onProcessing, onError }: ToolUIProps) {
       {diffResult && (
         <div className="p-4 rounded-xl bg-bg-elevated border border-border-base space-y-3">
           <p className="text-sm text-text-primary font-medium">Comparison Results</p>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="text-center p-3 rounded-lg bg-success/[0.04] border border-success/10">
               <p className="text-2xl font-bold text-success">{diffResult.unchanged}</p>
               <p className="text-xs text-text-tertiary">Pages (same)</p>

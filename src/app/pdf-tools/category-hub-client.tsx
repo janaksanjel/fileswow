@@ -554,8 +554,8 @@ export function CategoryHubClient({
         aria-label="Filter and sort tools"
         className="sticky top-16 z-20 bg-bg-warm/95 backdrop-blur border-b-2 border-border-strong"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2.5 py-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 py-2.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full sm:flex-wrap pb-0.5 sm:pb-0">
             <button
               type="button"
               onClick={() => setActiveSub("all")}
@@ -585,7 +585,7 @@ export function CategoryHubClient({
           </div>
 
           {results === null && (
-            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xs bg-bg-surface border-2 border-border-strong shrink-0" role="group" aria-label="Sort tools">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xs bg-bg-surface border-2 border-border-strong shrink-0 self-start sm:self-auto max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Sort tools">
               {(
                 [
                   ["recommended", "Recommended"],

@@ -251,7 +251,7 @@ export function DevRegexGitTool({
     const toggleBit = (bit: number) => setChmodOctal((prev) => prev ^ bit);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             ["Owner", 6],
             ["Group", 3],

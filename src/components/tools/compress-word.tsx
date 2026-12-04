@@ -51,7 +51,7 @@ export default function CompressWordTool({ onProcessing, onError }: ToolUIProps)
             <button onClick={() => { setFile(null); setResult(null); setStats(null); }} className="text-xs text-text-tertiary hover:text-danger">Remove</button>
           </div>
           {stats && (
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-lg bg-bg-elevated border border-border-base text-center"><p className="text-xs text-text-tertiary">Original</p><p className="text-sm font-semibold">{(stats.original / 1024).toFixed(0)} KB</p></div>
               <div className="p-3 rounded-lg bg-bg-elevated border border-border-base text-center"><p className="text-xs text-text-tertiary">Compressed</p><p className="text-sm font-semibold">{(stats.compressed / 1024).toFixed(0)} KB</p></div>
               <div className={`p-3 rounded-lg border text-center ${reduction > 0 ? "bg-success/[0.04] border-success/10" : "bg-bg-elevated border-border-base"}`}><p className="text-xs text-text-tertiary">Reduction</p><p className={`text-sm font-semibold ${reduction > 0 ? "text-success" : ""}`}>{reduction}%</p></div>

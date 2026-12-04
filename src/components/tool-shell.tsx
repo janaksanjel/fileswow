@@ -146,7 +146,7 @@ export function ToolShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide text-text-primary shrink-0">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide text-text-primary shrink-0">
             <button
               type="button"
               onClick={() => toggleFavorite(tool.slug)}
@@ -188,7 +188,7 @@ export function ToolShell({
 
         {/* Responsible-use notice for tools that interact with protections/markings */}
         {RESPONSIBLE_USE_SLUGS.has(tool.slug) && (
-          <div className="mx-5 sm:mx-7 mt-5 px-4 py-3 rounded-xl bg-warning/[0.06] border border-warning/25 flex items-start gap-3">
+          <div className="mx-3.5 sm:mx-6 mt-4 sm:mt-5 px-3.5 sm:px-4 py-3 rounded-xl bg-warning/[0.06] border border-warning/25 flex items-start gap-3">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-warning mt-0.5 shrink-0" aria-hidden="true">
               <path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
             </svg>

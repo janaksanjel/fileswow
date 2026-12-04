@@ -293,7 +293,7 @@ export function DevWebTool({
               <p className="text-xl font-bold">Sample Heading Text (18px Bold)</p>
               <p className="text-sm mt-1">Normal body copy preview against your selected background.</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
                 <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">Contrast Ratio</p>
                 <p className="font-mono text-[24px] font-bold text-accent">{ratio.toFixed(2)}:1</p>

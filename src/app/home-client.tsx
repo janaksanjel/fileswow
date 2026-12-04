@@ -355,7 +355,7 @@ function StudioHero() {
                 />
                 <button
                   type="submit"
-                  className="px-5 bg-accent hover:bg-accent-hover text-text-on-accent font-mono text-[12.5px] font-bold uppercase tracking-wider border-l-2 border-border-strong transition-colors cursor-pointer shrink-0"
+                  className="px-3 sm:px-5 bg-accent hover:bg-accent-hover text-text-on-accent font-mono text-[11.5px] sm:text-[12.5px] font-bold uppercase tracking-wider border-l-2 border-border-strong transition-colors cursor-pointer shrink-0"
                 >
                   LAUNCH →
                 </button>
@@ -441,7 +441,7 @@ function StudioHero() {
             </div>
 
             {/* Tier 3: 3 Small Placeholders */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
                 { tag: "Slot 04", title: "+ Ad Spot" },
                 { tag: "Slot 05", title: "+ Ad Spot" },

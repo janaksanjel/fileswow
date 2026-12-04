@@ -298,7 +298,7 @@ export function BusinessQrTool({
         )}
 
         {/* Style options */}
-        <div className="grid grid-cols-3 gap-3 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           <div>
             <label className="block font-mono text-[11px] font-bold uppercase text-text-secondary mb-1">
               Foreground
