@@ -461,6 +461,37 @@ function StudioHero() {
                 </Link>
               ))}
             </div>
+
+            {/* DM ME ON X Sponsor CTA Card */}
+            <a
+              href="https://x.com/janaksanjel"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 p-4 rounded-md bg-[#dcebff] text-[#101A30] border-2 border-[#101A30] shadow-[4px_4px_0px_#101A30] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_#101A30] transition-all"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/janaksanjel.jpg"
+                alt="Janak Sanjel"
+                width={64}
+                height={64}
+                className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#101A30] bg-white shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#334155]">
+                  WANT ONE OF THESE SLOTS?
+                </span>
+                <span className="block text-[20px] sm:text-[22px] font-black tracking-tight leading-tight text-[#101A30] mt-0.5">
+                  DM ME ON X
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[12.5px] font-bold text-[#087CF5] group-hover:underline mt-0.5">
+                  x.com/janaksanjel →
+                </span>
+                <span className="block text-[11.5px] font-medium text-[#334155] mt-0.5">
+                  if you want these slots
+                </span>
+              </div>
+            </a>
           </div>
         </div>
       </div>
