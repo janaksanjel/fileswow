@@ -47,6 +47,15 @@ const SPECIFIC_FORMATS: Record<string, { input: string[]; output: string[] }> = 
   "word-tables-to-excel": { input: ["DOCX"], output: ["XLSX"] },
   "text-to-word": { input: ["TXT"], output: ["DOCX"] },
   "p2p-text": { input: ["Plain Text", "Browser Clipboard"], output: ["Direct Peer-to-Peer Text"] },
+  "image-to-ascii": { input: ["JPG", "PNG", "WebP"], output: ["ASCII Text", "TXT"] },
+  "file-hash": { input: ["Any Local File"], output: ["SHA-1", "SHA-256", "SHA-384", "SHA-512"] },
+  "hex-viewer": { input: ["Any Local File"], output: ["Hex Dump + ASCII View"] },
+  "app-icon-generator": { input: ["PNG", "JPG", "SVG"], output: ["PNG Icons (16px–512px)"] },
+  "sprite-sheet-generator": { input: ["Multiple PNG/JPG Images"], output: ["Sprite Sheet PNG", "CSS Positions"] },
+  "business-card-maker": { input: ["Contact Form Fields"], output: ["PNG (1050×600)"] },
+  "shipping-label-maker": { input: ["Address & Order Fields"], output: ["PNG Shipping Label"] },
+  "calendar-ics-generator": { input: ["Event Details"], output: [".ICS Calendar Invite"] },
+  "email-signature": { input: ["Contact Details"], output: ["HTML Email Signature"] },
 };
 
 function inferImageFormats(slug: string): { input: string[]; output: string[] } {
@@ -71,71 +80,155 @@ function inferImageFormats(slug: string): { input: string[]; output: string[] } 
   };
 }
 
+function getBusinessFormats(tool: ToolDef): { input: string[]; output: string[] } {
+  if (tool.subCategory === "documents") {
+    return { input: ["Line Items & Business Details"], output: ["Printable PDF", "Live Preview"] };
+  }
+  if (tool.subCategory === "finance") {
+    return { input: ["Numeric Values & Rates"], output: ["Live KPI Breakdown", "Amortization / Projection Table"] };
+  }
+  if (tool.slug.includes("qr") || tool.slug.includes("link-generator")) {
+    return { input: ["URL, Contact, Wi-Fi, or Payment Details"], output: ["PNG", "SVG", "Shareable Link"] };
+  }
+  if (tool.slug.includes("policy") || tool.slug === "terms-generator" || tool.slug === "meeting-agenda-builder" || tool.slug === "swot-analysis-maker") {
+    return { input: ["Structured Form Fields"], output: ["Markdown (.md)", "Copyable Text"] };
+  }
+  return { input: ["Business Inputs & Text"], output: ["Formatted Output", "Copy / Download"] };
+}
+
+function getDeveloperFormats(tool: ToolDef): { input: string[]; output: string[] } {
+  if (tool.subCategory === "json_data") {
+    return { input: ["JSON", "YAML", "XML", "CSV", "SQL"], output: ["Formatted / Converted Text", "JSON", "TypeScript", "SQL"] };
+  }
+  if (tool.subCategory === "encoding_crypto") {
+    return { input: ["UTF-8 Text", "Base64", "Hex", "JWT"], output: ["Encoded / Decoded Text", "SHA / HMAC Digests", "PEM Keys", "UUID / NanoID"] };
+  }
+  if (tool.subCategory === "web_css") {
+    return { input: ["HTML", "CSS", "JavaScript", "Color / Layout Values"], output: ["Formatted Code", "CSS clamp()", "Live Preview", "PNG / SVG"] };
+  }
+  if (tool.subCategory === "http_url") {
+    return { input: ["URLs", "cURL Commands", "IPv4 / IPv6 CIDR"], output: ["Parsed Params", "fetch / Axios / HTTPie Code", "Subnet Ranges"] };
+  }
+  return { input: ["Regex Patterns", "Timestamps", "Text / Diff Inputs", "SemVer"], output: ["Matches & Groups", "Unix / ISO Dates", "Diffs", "Config Snippets"] };
+}
+
 function getFormats(tool: ToolDef): { input: string[]; output: string[] } {
   if (SPECIFIC_FORMATS[tool.slug]) {
     return SPECIFIC_FORMATS[tool.slug];
   }
-  if (tool.category === "pdf") {
-    return { input: ["PDF"], output: ["PDF"] };
-  }
-  if (tool.category === "word") {
-    return { input: ["DOCX"], output: ["DOCX"] };
-  }
-  if (tool.category === "image") {
-    return inferImageFormats(tool.slug);
-  }
+  if (tool.category === "pdf") return { input: ["PDF"], output: ["PDF"] };
+  if (tool.category === "word") return { input: ["DOCX"], output: ["DOCX"] };
+  if (tool.category === "image") return inferImageFormats(tool.slug);
   if (tool.category === "text") {
-    return { input: ["Plain Text", "UTF-8"], output: ["Plain Text"] };
+    if (tool.slug.includes("markdown")) return { input: ["Markdown (.md)", "Plain Text"], output: ["Rendered HTML", "Markdown"] };
+    if (tool.slug.includes("csv")) return { input: ["CSV", "Delimited Text"], output: ["Cleaned CSV / Text"] };
+    return { input: ["Plain Text (UTF-8)"], output: ["Transformed Text", "Clipboard / TXT"] };
   }
+  if (tool.category === "business") return getBusinessFormats(tool);
+  if (tool.category === "developer") return getDeveloperFormats(tool);
   return { input: ["PDF", "DOCX", "Images"], output: ["PDF", "DOCX", "Images"] };
 }
 
 function getUseCases(tool: ToolDef): string[] {
-  const cases: string[] = [];
   if (tool.category === "pdf") {
     if (tool.subCategory === "organize") {
-      cases.push(
+      return [
         "Preparing multi-part reports, invoices, or application packets for email or portal submission.",
-        "Removing cover sheets, blank pages, or outdated sections before sharing a document."
-      );
-    } else if (tool.subCategory === "convert") {
-      cases.push(
-        "Turning documents into a format suitable for editing, archiving, or web publishing.",
-        "Sharing files with recipients who need a specific format without installing desktop software."
-      );
-    } else if (tool.subCategory === "security" || tool.subCategory === "sign") {
-      cases.push(
-        "Adding signatures, watermarks, or access controls to contracts and internal drafts.",
-        "Reviewing or cleaning document metadata before sending files outside your organization."
-      );
-    } else {
-      cases.push(
-        "Quickly adjusting PDF pages, layout, or file size directly in the browser.",
-        "Handling everyday document tasks on devices where desktop PDF editors are not installed."
-      );
+        "Removing cover sheets, blank pages, or outdated sections before sharing a document.",
+      ];
     }
-  } else if (tool.category === "word") {
-    cases.push(
-      "Preparing DOCX reports, letters, and templates for distribution or archival.",
-      "Cleaning up formatting, inspecting document properties, or converting Word files in the browser."
-    );
-  } else if (tool.category === "image") {
-    cases.push(
-      "Optimizing photos and graphics for websites, emails, social posts, and document uploads.",
-      "Adjusting dimensions, aspect ratios, colors, or file formats without opening a desktop editor."
-    );
-  } else {
-    cases.push(
-      "Sharing short text snippets or links quickly between two devices on any network.",
-      "Transferring notes without signing into cloud messaging apps."
-    );
+    if (tool.subCategory === "convert") {
+      return [
+        "Turning documents into a format suitable for editing, archiving, or web publishing.",
+        "Sharing files with recipients who need a specific format without installing desktop software.",
+      ];
+    }
+    if (tool.subCategory === "security" || tool.subCategory === "sign") {
+      return [
+        "Adding signatures, watermarks, or access controls to contracts and internal drafts.",
+        "Reviewing or cleaning document metadata before sending files outside your organization.",
+      ];
+    }
+    return [
+      "Quickly adjusting PDF pages, layout, or file size directly in the browser.",
+      "Handling everyday document tasks on devices where desktop PDF editors are not installed.",
+    ];
   }
-  return cases;
+
+  if (tool.category === "word") {
+    return [
+      "Preparing DOCX reports, letters, and templates for distribution or archival.",
+      "Cleaning up formatting, inspecting document properties, or converting Word files in the browser.",
+    ];
+  }
+
+  if (tool.category === "image") {
+    return [
+      "Optimizing photos and graphics for websites, emails, social posts, and document uploads.",
+      "Adjusting dimensions, aspect ratios, colors, or file formats without opening a desktop editor.",
+    ];
+  }
+
+  if (tool.category === "business") {
+    if (tool.subCategory === "documents") {
+      return [
+        "Issuing branded, watermark-free PDF invoices, receipts, quotes, and agreements for clients.",
+        "Keeping sensitive billing, payroll, and HR paperwork strictly on your own device.",
+      ];
+    }
+    if (tool.subCategory === "finance") {
+      return [
+        "Evaluating product pricing, margins, loan EMIs, SaaS unit economics, and cash runway before making decisions.",
+        "Comparing marketplace fees, tax breakdowns, and break-even targets in seconds.",
+      ];
+    }
+    return [
+      "Creating scannable QR codes, email signatures, legal policy drafts, and calendar invites for daily operations.",
+      "Standardizing SKUs, invoice numbering, and marketing campaign links without spreadsheets.",
+    ];
+  }
+
+  if (tool.category === "developer") {
+    if (tool.subCategory === "json_data") {
+      return [
+        "Formatting, validating, and transforming API payloads, database seeds, and config files without sending secrets to third-party servers.",
+        "Generating TypeScript interfaces, JSON Schemas, or SQL INSERT statements from sample data.",
+      ];
+    }
+    if (tool.subCategory === "encoding_crypto") {
+      return [
+        "Inspecting JWT claims, computing Web Crypto SHA/HMAC digests, and generating UUIDs or PEM key pairs locally.",
+        "Encoding or decoding Base64, URLs, HTML entities, Hex, and Unicode escapes while debugging.",
+      ];
+    }
+    if (tool.subCategory === "http_url") {
+      return [
+        "Converting cURL commands to fetch/Axios snippets, stripping UTM tracking parameters, and inspecting query strings.",
+        "Planning IPv4/IPv6 CIDR subnets and checking HTTP status codes or header references.",
+      ];
+    }
+    return [
+      "Testing regular expressions, comparing code diffs, building cron schedules, and previewing HTML/CSS/JS snippets.",
+      "Converting Unix timestamps, calculating chmod permissions, and checking WCAG color contrast.",
+    ];
+  }
+
+  if (tool.slug === "p2p-text") {
+    return [
+      "Sharing short text snippets or links quickly between two devices on any network.",
+      "Transferring notes without signing into cloud messaging apps.",
+    ];
+  }
+
+  return [
+    "Cleaning, formatting, counting, and transforming text, logs, Markdown, or CSV snippets directly in the browser.",
+    "Redacting sensitive emails/phone numbers or extracting URLs and patterns without installing scripts.",
+  ];
 }
 
 function getLimitations(tool: ToolDef): string[] {
   const limits: string[] = [
-    "Processing runs in your browser, so speed and maximum file size depend on your device's available RAM and CPU.",
+    "Processing runs locally in your browser, so speed and maximum input size depend on your device's available RAM and CPU.",
   ];
 
   if (tool.category === "pdf") {
@@ -152,21 +245,39 @@ function getLimitations(tool: ToolDef): string[] {
         "Many websites block cross-origin browser requests (CORS), which can prevent external pages from loading in this client-side tool."
       );
     }
-  }
-
-  if (tool.tier === 3 || tool.category === "word") {
+  } else if (tool.tier === 3 || tool.category === "word") {
     limits.push(
       "Client-side format conversion is best-effort: complex tables, custom fonts, floating text boxes, or tracked changes may shift compared to desktop office suites."
     );
-  }
-
-  if (tool.category === "image") {
+  } else if (tool.category === "image") {
     limits.push(
       "Very high-resolution images (such as large RAW exports or 50+ megapixel photos) may take longer or hit browser canvas dimension limits."
     );
-  }
-
-  if (tool.slug === "p2p-text") {
+  } else if (tool.category === "business") {
+    if (tool.subCategory === "documents" || tool.slug.includes("policy") || tool.slug === "terms-generator") {
+      limits.push(
+        "Generated business documents and policy templates are provided for convenience and should be reviewed for your local tax, accounting, or legal requirements."
+      );
+    } else if (tool.subCategory === "finance") {
+      limits.push(
+        "Calculator results are estimates based on your inputs and standard formulas; verify tax rates, lender fees, and accounting rules before filing."
+      );
+    }
+  } else if (tool.category === "developer") {
+    if (tool.slug === "http-client") {
+      limits.push(
+        "Browser requests are subject to target server CORS policies; endpoints without Access-Control-Allow-Origin headers cannot be read directly from a browser tab."
+      );
+    } else if (tool.slug === "javascript-playground") {
+      limits.push(
+        "Code executes inside your current browser sandbox; long-running infinite loops can freeze the tab."
+      );
+    } else {
+      limits.push(
+        "Very large payloads (tens of megabytes of raw JSON/text) may take a moment to parse or highlight in browser memory."
+      );
+    }
+  } else if (tool.slug === "p2p-text") {
     limits.push(
       "Both sender and receiver tabs must remain open during pairing and transfer; closing the page ends the session."
     );
@@ -182,8 +293,11 @@ function getPrivacySummary(tool: ToolDef): string {
   if (tool.slug === "background-remove-image") {
     return "Your image is processed locally in your browser. On first use, the tool downloads its client-side machine-learning model assets into your browser cache; your photo itself is not uploaded to a FilesWow storage server.";
   }
-  if (tool.slug === "pdf-create-from-url") {
-    return "Your browser directly requests the public URL you provide and renders the PDF locally. No files are stored on FilesWow servers, though the target website will receive your browser's request.";
+  if (tool.slug === "pdf-create-from-url" || tool.slug === "http-client") {
+    return "Your browser sends the request directly to the URL you specify. FilesWow does not proxy, log, or store your request headers, payloads, or responses on a server.";
+  }
+  if (tool.category === "business" || tool.category === "developer" || tool.category === "text") {
+    return "All inputs, calculations, PDF generation, formatting, and cryptographic operations run locally in your browser memory. Nothing is uploaded to, logged on, or stored by FilesWow servers.";
   }
   return "Your files are read and processed locally in your web browser using JavaScript and WebAssembly. FilesWow does not upload, store, or retain copies of your documents on a server.";
 }

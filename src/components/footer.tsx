@@ -32,6 +32,7 @@ export function Footer() {
 
   const legalLinks: Array<[string, string]> = [
     [t("footer.about"), "/about"],
+    ["FAQ", "/faq"],
     [t("footer.contact"), "/contact"],
     [t("footer.privacy"), "/privacy"],
     [t("footer.terms"), "/terms"],

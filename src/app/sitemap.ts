@@ -10,7 +10,7 @@ import { CORE_INDEXED_TOOL_SLUGS, NOINDEX_TOOL_SLUGS } from "@/lib/seo-index";
 /**
  * Keep lastmod accurate and bump only when tool/content pages actually change.
  */
-const CONTENT_LAST_UPDATED = "2026-12-03";
+const CONTENT_LAST_UPDATED = "2026-12-04";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
@@ -83,6 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentDate,
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: absoluteUrl("/faq"),
+      lastModified: contentDate,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: absoluteUrl("/contact"),
