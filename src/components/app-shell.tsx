@@ -437,7 +437,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const catTools = ALL_TOOLS.filter((t) =>
               menu.category === "text"
                 ? t.category === "text" || t.slug.includes("text")
-                : t.category === menu.category
+                : menu.category === "business"
+                  ? t.category === "business" && t.slug !== "id-card-generator"
+                  : t.category === menu.category
             );
 
             return (
@@ -520,6 +522,110 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             );
           })}
+
+          {/* Templates Menu */}
+          {(() => {
+            const isOpen = openCategory === "templates";
+            const TEMPLATE_SLUGS = new Set([
+              "id-card-generator",
+              "business-card-maker",
+              "certificate-of-completion",
+              "visitor-pass-badge",
+              "shipping-label-maker",
+              "invoice-generator",
+              "receipt-generator",
+            ]);
+            const templateTools = [
+              ...ALL_TOOLS.filter((t) => t.slug === "id-card-generator"),
+              ...ALL_TOOLS.filter((t) => TEMPLATE_SLUGS.has(t.slug) && t.slug !== "id-card-generator"),
+            ];
+            const isTemplatesActive =
+              pathname.startsWith("/templates") ||
+              templateTools.some((t) => pathname === `/tools/${t.slug}`);
+
+            return (
+              <div>
+                <div
+                  className={`w-full flex items-center rounded-xs text-[13.5px] transition-colors ${
+                    isTemplatesActive
+                      ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
+                  } ${collapsed && !isMobile ? "justify-center" : ""}`}
+                >
+                  <Link
+                    href="/templates"
+                    title={collapsed && !isMobile ? `Templates (${templateTools.length})` : "Open Templates"}
+                    className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
+                      collapsed && !isMobile ? "justify-center w-full" : "flex-1"
+                    }`}
+                  >
+                    <span style={{ color: isTemplatesActive ? "var(--accent)" : "var(--cat-image)" }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18" />
+                        <path d="M9 21V9" />
+                      </svg>
+                    </span>
+                    {(!collapsed || isMobile) && (
+                      <span className="truncate">Templates</span>
+                    )}
+                  </Link>
+                  {(!collapsed || isMobile) && (
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory("templates")}
+                      aria-expanded={isOpen}
+                      aria-label="Toggle Templates tools submenu"
+                      className="flex items-center gap-1.5 px-2.5 py-2 cursor-pointer shrink-0 hover:opacity-80"
+                    >
+                      <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
+                        {templateTools.length}
+                      </span>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`text-text-tertiary transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`}
+                        aria-hidden="true"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+
+                {isOpen && (!collapsed || isMobile) && (
+                  <div className="mt-1 ml-3 pl-3 border-l border-border-base py-1">
+                    <div className="max-h-64 overflow-y-auto space-y-0.5 pr-1">
+                      {templateTools.map((tool) => {
+                        const href = `/tools/${tool.slug}`;
+                        const active = pathname === href;
+                        return (
+                          <Link
+                            key={tool.slug}
+                            href={href}
+                            className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12.5px] transition-colors ${
+                              active
+                                ? "bg-bg-elevated text-text-primary font-semibold"
+                                : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated/60"
+                            }`}
+                          >
+                            <ToolIcon name={tool.slug} size={14} className="shrink-0" />
+                            <span className="truncate">{tool.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
       </nav>
 
