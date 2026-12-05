@@ -57,6 +57,32 @@ export function Footer() {
             <div className="mt-5">
               <LanguageSwitcher />
             </div>
+
+            <div className="mt-4">
+              <span className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary mb-2">
+                Follow Us
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://www.tiktok.com/@fileswow.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="FilesWow on TikTok"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] text-[12px] font-mono font-bold text-text-primary hover:border-accent hover:text-accent transition-colors"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.8a4.84 4.84 0 0 1-1-.11z" />
+                  </svg>
+                  <span>TikTok · @fileswow.com</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Link columns */}
