@@ -7,6 +7,7 @@ import { loadPdfJs } from "@/lib/engines/pdf";
 import {
   recordRecentFile,
   loadRecentFileBlob,
+  removeRecentFile,
   subscribeRecentFiles,
   getRecentFilesSnapshot,
   getEmptyRecentFilesSnapshot,
@@ -725,23 +726,49 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
       )}
       {pages.length === 0 && settings.rememberRecentFiles && recentFiles.some((rf) => rf.toolSlug === "pdf-studio") && (
         <div className="p-3 rounded-xs border border-border-base bg-bg-surface">
-          <span className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary mb-2">
-            Restore from Recent Files
-          </span>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary">
+              Restore from Recent Files
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                recentFiles
+                  .filter((rf) => rf.toolSlug === "pdf-studio")
+                  .forEach((rf) => removeRecentFile(rf.id));
+              }}
+              className="font-mono text-[10.5px] font-bold uppercase text-text-tertiary hover:text-danger cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
           <div className="flex flex-wrap gap-2">
             {recentFiles.filter((rf) => rf.toolSlug === "pdf-studio").slice(0, 5).map((rf) => (
-              <button
+              <div
                 key={rf.id}
-                type="button"
-                onClick={async () => {
-                  const f = await loadRecentFileBlob(rf.id);
-                  if (f) void ingestFiles([f]);
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary cursor-pointer max-w-[220px]"
+                className="inline-flex items-center rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary max-w-[240px]"
               >
-                <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
-                <span className="truncate">{rf.name}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const f = await loadRecentFileBlob(rf.id);
+                    if (f) void ingestFiles([f]);
+                  }}
+                  className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 hover:text-accent cursor-pointer min-w-0"
+                >
+                  <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
+                  <span className="truncate">{rf.name}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => removeRecentFile(rf.id)}
+                  aria-label={`Remove ${rf.name} from recent files`}
+                  title="Remove"
+                  className="px-1.5 py-1 text-[11px] font-bold text-text-tertiary hover:text-danger border-l border-border-base cursor-pointer shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
             ))}
           </div>
         </div>

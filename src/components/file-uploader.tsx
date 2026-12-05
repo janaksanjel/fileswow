@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import {
   recordRecentFile,
   loadRecentFileBlob,
+  removeRecentFile,
   subscribeRecentFiles,
   getRecentFilesSnapshot,
   getEmptyRecentFilesSnapshot,
@@ -615,23 +616,49 @@ export function FileUploader({
             <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary">
               Restore from Recent Files
             </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                compatibleRecentFiles.forEach((rf) => removeRecentFile(rf.id));
+              }}
+              className="font-mono text-[10.5px] font-bold uppercase text-text-tertiary hover:text-danger cursor-pointer"
+            >
+              Clear
+            </button>
           </div>
           <div className="flex flex-wrap gap-2">
             {compatibleRecentFiles.slice(0, 5).map((rf) => (
-              <button
+              <div
                 key={rf.id}
-                type="button"
-                onClick={async (e) => {
-                  e.stopPropagation();
-                  const f = await loadRecentFileBlob(rf.id);
-                  if (f) addFiles([f], true);
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-border-strong bg-bg-warm hover:border-accent hover:bg-bg-elevated text-[12px] font-semibold text-text-primary transition-colors cursor-pointer max-w-[220px]"
-                title={`Restore ${rf.name}`}
+                className="inline-flex items-center rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary transition-colors max-w-[240px]"
               >
-                <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
-                <span className="truncate">{rf.name}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    const f = await loadRecentFileBlob(rf.id);
+                    if (f) addFiles([f], true);
+                  }}
+                  className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 hover:text-accent cursor-pointer min-w-0"
+                  title={`Restore ${rf.name}`}
+                >
+                  <span className="font-mono text-[10px] font-bold uppercase text-accent shrink-0">↺</span>
+                  <span className="truncate">{rf.name}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeRecentFile(rf.id);
+                  }}
+                  aria-label={`Remove ${rf.name} from recent files`}
+                  title="Remove"
+                  className="px-1.5 py-1 text-[11px] font-bold text-text-tertiary hover:text-danger border-l border-border-base cursor-pointer shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
             ))}
           </div>
         </div>

@@ -27,18 +27,29 @@ import Peer, { type DataConnection } from "peerjs";
 import { UiIcon, type UiIconName } from "@/components/ui-icon";
 import { FileUploader } from "@/components/file-uploader";
 import { SameNetSync } from "@/components/same-net-sync";
+import {
+  MIN_CHUNK,
+  MAX_CHUNK,
+  CHUNK_SAFETY_MARGIN,
+  DEFAULT_CHUNK,
+  TURBO_FLAG,
+  FRAME_HDR,
+  TURBO_CHANNELS,
+  TURBO_CHUNK,
+  TURBO_HIGH_WATER,
+  BUFFER_HIGH_WATER,
+  DISK_BATCH_BYTES,
+  READ_BLOCK_BYTES,
+  buildTurboFrame,
+  writeTurboFrameInto,
+  buildLegacyFrame,
+  parseBinaryFrame,
+  sanitizeTransferFilename,
+} from "@/lib/transfer-protocol";
 // ─── Constants ───────────────────────────────────────────────────────────
 
 const CODE_LENGTH = 6;
 const CODE_TTL_MS = 10 * 60 * 1000; // pairing code expires after 10 minutes
-// Chunk sizing — WebRTC data channels REJECT messages larger than the
-// negotiated SCTP maxMessageSize (256 KB Chrome↔Chrome, 64 KB cross-browser),
-// and an oversized send kills the whole channel. So chunks are sized per
-// connection: min(maxMessageSize − 4 KB, 256 KB), floored at 16 KB.
-const MIN_CHUNK = 16 * 1024;
-const MAX_CHUNK = 256 * 1024;
-const CHUNK_SAFETY_MARGIN = 4 * 1024;
-const DEFAULT_CHUNK = 60 * 1024;
 
 function bestChunkSize(conn: DataConnection): number {
   try {
@@ -52,30 +63,8 @@ function bestChunkSize(conn: DataConnection): number {
   return DEFAULT_CHUNK; // conservative cross-browser fallback
 }
 
-// ─── Turbo mode: parallel data channels ──────────────────────────────────
-// One SCTP association can carry many independent data channels, each with
-// its own send buffer. Striping chunks across several channels keeps the
-// pipe full on high-latency / high-bandwidth paths where a single channel's
-// buffer ceiling would otherwise stall the sender — typically 1.5–3× faster.
-const TURBO_FLAG = 0x80000000; // high bit of the frame's fileId field
-const FRAME_HDR = 12; // [u32 fileId|flag][f64 offset] — turbo frames only
-const TURBO_CHANNELS = 4;
-// 60 KB stays below the cross-browser 64 KB SCTP maxMessageSize even with the
-// 12-byte turbo header — an oversized frame kills the whole channel.
-const TURBO_CHUNK = 60 * 1024;
-const TURBO_HIGH_WATER = 6 * 1024 * 1024; // per-channel in-flight ceiling
-const TURBO_OPEN_TIMEOUT_MS = 5_000;
-const TURBO_ACK_TIMEOUT_MS = 2_500; // legacy peer → fall back quickly
-
-/** Turbo frame: [u32 fileId|TURBO_FLAG][f64 offset][payload] — the flag bit makes every frame self-describing. */
-function buildTurboFrame(fileId: number, offset: number, chunk: ArrayBuffer): ArrayBuffer {
-  const frame = new ArrayBuffer(FRAME_HDR + chunk.byteLength);
-  const dv = new DataView(frame);
-  dv.setUint32(0, TURBO_FLAG | fileId);
-  dv.setFloat64(4, offset);
-  new Uint8Array(frame, FRAME_HDR).set(new Uint8Array(chunk));
-  return frame;
-}
+const TURBO_OPEN_TIMEOUT_MS = 4_000;
+const TURBO_ACK_TIMEOUT_MS = 4_800; // slightly longer than receiver open timeout so turbo succeeds over WAN
 
 /** Resolves when the channel drains below the high-water mark (event-driven, with a poll safety net). */
 function drainChannel(dc: RTCDataChannel, highWater: number): Promise<void> {
@@ -92,7 +81,7 @@ function drainChannel(dc: RTCDataChannel, highWater: number): Promise<void> {
       resolve();
     };
     dc.addEventListener("bufferedamountlow", finish);
-    window.setTimeout(finish, 250); // safety net for browsers without the event
+    window.setTimeout(finish, 25); // ultra-tight safety net to prevent stall gaps
   });
 }
 
@@ -104,21 +93,38 @@ function drainChannel(dc: RTCDataChannel, highWater: number): Promise<void> {
 class TurboTransport {
   private readonly channels: DataConnection[];
   private readonly highWater: number;
+  private configuredDcs = new WeakSet<RTCDataChannel>();
 
   constructor(channels: DataConnection[], highWater: number) {
     this.channels = channels;
     this.highWater = highWater;
-    // Fire bufferedamountlow at half-full so drain waits resolve promptly
-    // (the default threshold is 0 = fully drained, which adds latency).
-    for (const c of channels) {
-      if (c.dataChannel) {
+    this.ensureThresholds();
+  }
+
+  private ensureThresholds(): void {
+    for (const c of this.channels) {
+      if (c.dataChannel && !this.configuredDcs.has(c.dataChannel)) {
+        this.configuredDcs.add(c.dataChannel);
         try {
-          c.dataChannel.bufferedAmountLowThreshold = Math.floor(highWater / 2);
+          c.dataChannel.bufferedAmountLowThreshold = Math.floor(this.highWater / 2);
         } catch {
           /* noop */
         }
       }
     }
+  }
+
+  /** Best safe chunk size across all open channels (up to 240 KB on Chromium↔Chromium). */
+  bestChunkSize(): number {
+    let minMax = MAX_CHUNK;
+    let found = false;
+    for (const c of this.channels) {
+      if (!c.open) continue;
+      const sz = bestChunkSize(c);
+      if (sz < minMax) minMax = sz;
+      found = true;
+    }
+    return found ? Math.max(MIN_CHUNK, Math.min(MAX_CHUNK, minMax)) : TURBO_CHUNK;
   }
 
   get ready(): boolean {
@@ -135,6 +141,7 @@ class TurboTransport {
 
   /** The open channel with the fewest bytes still in flight. */
   private pick(): DataConnection {
+    this.ensureThresholds();
     let best: DataConnection | null = null;
     let bestAmount = Number.POSITIVE_INFINITY;
     for (const c of this.channels) {
@@ -154,20 +161,23 @@ class TurboTransport {
   }
 
   /** Turbo frame: [u32 fileId|TURBO_FLAG][f64 offset][payload]. */
-  sendFrame(fileId: number, offset: number, chunk: ArrayBuffer): void {
+  sendFrame(fileId: number, offset: number, chunk: ArrayBuffer | Uint8Array): void {
     this.pick().send(buildTurboFrame(fileId, offset, chunk));
   }
 
-  /** Legacy frame: [u32 fileId][payload] — used in single-channel mode. */
-  sendLegacyFrame(fileId: number, chunk: ArrayBuffer): void {
-    const frame = new ArrayBuffer(4 + chunk.byteLength);
-    new DataView(frame).setUint32(0, fileId);
-    new Uint8Array(frame, 4).set(new Uint8Array(chunk));
+  /** Send a pre-built reusable frame buffer (zero GC churn on 2GB+ transfers). */
+  sendRawFrame(frame: ArrayBuffer | Uint8Array): void {
     this.pick().send(frame);
+  }
+
+  /** Legacy frame: [u32 fileId][payload] — used in single-channel mode. */
+  sendLegacyFrame(fileId: number, chunk: ArrayBuffer | Uint8Array): void {
+    this.pick().send(buildLegacyFrame(fileId, chunk));
   }
 
   /** Resolves once at least one channel has room below its ceiling. */
   async waitForDrain(isCancelled: () => boolean): Promise<void> {
+    this.ensureThresholds();
     for (;;) {
       if (isCancelled()) throw new Error("cancelled");
       if (!this.ready) throw new Error("Connection lost");
@@ -176,20 +186,42 @@ class TurboTransport {
       if (roomy) return;
       await Promise.race([
         ...open.map((c) => (c.dataChannel ? drainChannel(c.dataChannel, this.highWater) : Promise.resolve())),
-        sleep(250), // safety net: re-evaluate even if drain events are missed
+        sleep(15),
       ]);
+    }
+  }
+
+  /** Wait until all in-flight WebRTC send buffers flush before marking transfer complete. */
+  async waitForAllDrained(isCancelled: () => boolean, maxWaitMs = 15_000): Promise<void> {
+    const deadline = Date.now() + maxWaitMs;
+    while (Date.now() < deadline) {
+      if (isCancelled()) throw new Error("cancelled");
+      const open = this.channels.filter((c) => c.open);
+      if (open.length === 0) break;
+      const pending = open.reduce((sum, c) => sum + (c.dataChannel ? c.dataChannel.bufferedAmount : 0), 0);
+      if (pending === 0) return;
+      await sleep(50);
     }
   }
 }
 
-const BUFFER_HIGH_WATER = 8 * 1024 * 1024; // backpressure ceiling (8 MB)
 const MAX_TOTAL_BYTES = 50 * 1024 * 1024 * 1024; // 50 GB
 const JOIN_TIMEOUT_MS = 30_000;
 const ICE_SERVERS: RTCIceServer[] = [
-  { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+  {
+    urls: [
+      "stun:stun.l.google.com:19302",
+      "stun:stun1.l.google.com:19302",
+      "stun:stun2.l.google.com:19302",
+    ],
+  },
   { urls: "stun:stun.cloudflare.com:3478" },
   {
-    urls: "turn:openrelay.metered.ca:80",
+    urls: [
+      "turn:openrelay.metered.ca:80",
+      "turn:openrelay.metered.ca:443?transport=tcp",
+      "turns:openrelay.metered.ca:443?transport=tcp",
+    ],
     username: "openrelayproject",
     credential: "openrelayproject",
   },
@@ -345,7 +377,7 @@ interface SaveTarget {
   streaming: boolean;
   dir?: FileSystemDirectoryHandle;
   /** Fallback map: fileId → offset-tagged chunks (memory receive mode). */
-  memory: Map<number, { offset: number; chunk: ArrayBuffer }[]>;
+  memory: Map<number, { offset: number; chunk: Uint8Array | ArrayBuffer }[]>;
 }
 
 interface ReceivedFile {
@@ -453,6 +485,22 @@ export function TransferClient() {
 
   // ─── Logs ──────────────────────────────────────────────────────────────
   const [log, setLog] = useState<LogEntry[]>([]);
+  // Warn user before reloading or closing tab while a transfer is active
+  useEffect(() => {
+    const active =
+      phase === "transferring" ||
+      phase === "connected" ||
+      joinPhase === "transferring" ||
+      joinPhase === "connected";
+    if (!active) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [phase, joinPhase]);
+
   const addLog = useCallback((text: string, tone: LogEntry["tone"] = "info") => {
     const id = ++logIdRef.current;
     setLog((prev) => [...prev.slice(-40), { id, ts: Date.now(), text, tone }]);
@@ -594,9 +642,12 @@ export function TransferClient() {
           files: queue.map((f, i) => ({ id: i, name: f.name, size: f.size, mime: f.type || "application/octet-stream" })),
           totalSize: total,
         };
-        (transport ?? new TurboTransport([conn], BUFFER_HIGH_WATER)).sendJSON(JSON.stringify(manifest));
+        const rootWire = transport ?? new TurboTransport([conn], BUFFER_HIGH_WATER);
+        rootWire.sendJSON(JSON.stringify(manifest));
 
-        const chunkSize = transport ? Math.min(TURBO_CHUNK, MAX_CHUNK) : bestChunkSize(conn);
+        const chunkSize = transport ? transport.bestChunkSize() : bestChunkSize(conn);
+        const scratchFrame = new ArrayBuffer(FRAME_HDR + chunkSize);
+        addLog(`Streaming with ${formatBytes(chunkSize)} chunks${transport ? " across parallel channels" : ""}…`);
         for (let i = 0; i < queue.length; i++) {
           if (cancelRef.current) throw new Error("cancelled");
           const file = queue[i];
@@ -606,52 +657,66 @@ export function TransferClient() {
           setActiveProgress(0);
           activeProgressRef.current = 0;
 
-          const wire = transport ?? new TurboTransport([conn], BUFFER_HIGH_WATER);
+          const wire = rootWire;
           wire.sendJSON(
             JSON.stringify({ t: "file-start", id: wireId, name: file.name, size: file.size, mime, idx: i, count: queue.length } satisfies FileStartMsg)
           );
 
-          // Read-ahead pipeline: the next chunk is read from disk while the
-          // current one is on the wire, so slow disk I/O never stalls between
-          // sends. (For very small files the first read is the pipeline.)
-          let pending: Promise<ArrayBuffer | null> = file.size > 0 ? file.slice(0, chunkSize).arrayBuffer() : Promise.resolve(null);
-          let offset = 0;
-          while (offset < file.size) {
+          // 4 MB super-block read-ahead pipeline: minimizes disk IPC roundtrips on 4GB+ files,
+          // then slices 240 KB wire frames synchronously and bursts without awaiting until saturated.
+          let blockStart = 0;
+          let pendingBlock: Promise<ArrayBuffer | null> =
+            file.size > 0
+              ? file.slice(0, Math.min(file.size, READ_BLOCK_BYTES)).arrayBuffer()
+              : Promise.resolve(null);
+
+          while (blockStart < file.size) {
             if (cancelRef.current) throw new Error("cancelled");
-            const buf = await pending;
-            if (buf === null || buf.byteLength === 0) break; // null | zero-byte slice guard
-            const nextOffset = offset + buf.byteLength;
-            pending =
-              nextOffset < file.size
-                ? file.slice(nextOffset, nextOffset + chunkSize).arrayBuffer()
+            const blockBuf = await pendingBlock;
+            if (blockBuf === null || blockBuf.byteLength === 0) break;
+            const nextBlockStart = blockStart + blockBuf.byteLength;
+            pendingBlock =
+              nextBlockStart < file.size
+                ? file.slice(nextBlockStart, Math.min(file.size, nextBlockStart + READ_BLOCK_BYTES)).arrayBuffer()
                 : Promise.resolve(null);
 
-            if (!wire.ready) throw new Error("Connection lost");
-            if (transport) {
-              // Turbo: striped across parallel channels with load balancing.
-              await wire.waitForDrain(() => cancelRef.current);
-              wire.sendFrame(wireId, offset, buf);
-            } else {
-              // Single channel: legacy frame + event-driven backpressure.
-              wire.sendLegacyFrame(wireId, buf);
-              await wire.waitForDrain(() => cancelRef.current);
+            const blockView = new Uint8Array(blockBuf);
+            let localOff = 0;
+            while (localOff < blockView.byteLength) {
+              if (cancelRef.current) throw new Error("cancelled");
+              if (!wire.ready) throw new Error("Connection lost");
+              const end = Math.min(blockView.byteLength, localOff + chunkSize);
+              const sliceView = blockView.subarray(localOff, end);
+              const absOffset = blockStart + localOff;
+
+              if (wire.saturated) {
+                await wire.waitForDrain(() => cancelRef.current);
+              }
+              if (transport) {
+                wire.sendRawFrame(writeTurboFrameInto(scratchFrame, wireId, absOffset, sliceView));
+              } else {
+                wire.sendLegacyFrame(wireId, sliceView);
+              }
+
+              localOff = end;
+              sentBytesRef.current += sliceView.byteLength;
+              const filePos = blockStart + localOff;
+              activeProgressRef.current = file.size > 0 ? filePos / file.size : 1;
+              const t = Date.now();
+              if (t - lastFlushRef.current >= 200) {
+                lastFlushRef.current = t;
+                setSentBytes(sentBytesRef.current);
+                setActiveProgress(activeProgressRef.current);
+              }
             }
-            offset = nextOffset;
-            sentBytesRef.current += buf.byteLength;
-            activeProgressRef.current = file.size > 0 ? offset / file.size : 1;
-            // Throttled UI sync (~5×/s) — no setState per chunk.
-            const t = Date.now();
-            if (t - lastFlushRef.current >= 200) {
-              lastFlushRef.current = t;
-              setSentBytes(sentBytesRef.current);
-              setActiveProgress(activeProgressRef.current);
-            }
+            blockStart = nextBlockStart;
           }
-          void pending; // tail read may still be in flight — harmless to drop
+          void pendingBlock;
           wire.sendJSON(JSON.stringify({ t: "file-done", id: wireId } satisfies FileDoneMsg));
         }
 
-        (transport ?? new TurboTransport([conn], BUFFER_HIGH_WATER)).sendJSON(JSON.stringify({ t: "all-done" } satisfies AllDoneMsg));
+        rootWire.sendJSON(JSON.stringify({ t: "all-done" } satisfies AllDoneMsg));
+        await rootWire.waitForAllDrained(() => cancelRef.current);
         setActiveName(null);
         setActiveProgress(1);
         setSentBytes(sentBytesRef.current);
@@ -691,76 +756,105 @@ export function TransferClient() {
       // One writable per active file when streaming to disk — chunks are written
       // sequentially as they arrive, so 50 GB never has to fit in RAM.
       const writables = new Map<number, FileSystemWritableFileStream>();
-      // Strict write serialization: FileSystemWritableFileStream rejects a
-      // write() issued while a previous one is still in flight, so every write
-      // is chained onto the previous operation's promise.
+      const opfsHandles = new Map<number, FileSystemFileHandle>();
+      const streamingFiles = new Set<number>();
+      // Strict write serialization + 2 MB batching to cut disk IPC calls 30x on 4GB+ files.
       const writeChains = new Map<number, Promise<void>>();
+      const writeBatches = new Map<number, (Uint8Array | ArrayBuffer)[]>();
+      const writeBatchBytes = new Map<number, number>();
       // Offset-tagged chunks that arrived before the writable finished opening.
-      const pendingBeforeWritable = new Map<number, { offset: number; chunk: ArrayBuffer }[]>();
+      const pendingBeforeWritable = new Map<number, { offset: number; chunk: Uint8Array | ArrayBuffer }[]>();
       // Out-of-order chunks (turbo mode stripes across parallel channels).
-      const reorder = new Map<number, Map<number, ArrayBuffer>>();
+      const reorder = new Map<number, Map<number, Uint8Array | ArrayBuffer>>();
       // Parallel channels opened on the sender's turbo-hello offer.
       const turboConns: DataConnection[] = [];
 
       /** Contiguous-prefix bookkeeping: returns true if this offset was the next expected byte. */
       const nextOffset = (rf: ReceivedFile) => rf.ingested;
 
-      /** Flush every buffered chunk that is now contiguous, in order. */
-      const flushReorder = (rf: ReceivedFile, ingest: (id: number, chunk: ArrayBuffer, offset: number) => void) => {
+      /** Flush every buffered chunk that is now contiguous, iteratively (zero recursion). */
+      const flushReorder = (rf: ReceivedFile, writeChunk: (id: number, chunk: Uint8Array | ArrayBuffer) => void) => {
         const buf = reorder.get(rf.id);
         if (!buf) return;
         for (;;) {
-          const chunk = buf.get(nextOffset(rf));
+          const chunk = buf.get(rf.ingested);
           if (!chunk) break;
-          buf.delete(nextOffset(rf));
-          ingest(rf.id, chunk, nextOffset(rf));
+          buf.delete(rf.ingested);
+          rf.ingested += chunk.byteLength;
+          writeChunk(rf.id, chunk);
         }
         if (buf.size === 0) reorder.delete(rf.id);
       };
 
-      /**
-        * Ordered ingestion gate. Turbo frames can arrive out of order (parallel
-        * channels), and even in legacy mode writes are serialized. Chunks are
-        * buffered by offset and written to disk/memory strictly in file order.
-        * Set below — finalization may run from either the ingest path or the
-        * file-done handler depending on which finishes last.
-        */
       let finalizeIfComplete: (rf: ReceivedFile) => void = () => {};
-      const makeIngester = (writeChunk: (id: number, chunk: ArrayBuffer, onFail?: () => void) => void) => {
-        const ingest = (id: number, chunk: ArrayBuffer, offset: number) => {
+      const makeIngester = (writeChunk: (id: number, chunk: Uint8Array | ArrayBuffer, onFail?: () => void) => void) => {
+        const ingest = (id: number, chunk: Uint8Array | ArrayBuffer, offset: number) => {
           const rf = incomingById.get(id);
-          if (!rf || offset !== nextOffset(rf)) return; // stale/duplicate — ignore
+          if (!rf || offset !== rf.ingested) return; // stale/duplicate — ignore
           rf.ingested = offset + chunk.byteLength;
           writeChunk(id, chunk);
-          flushReorder(rf, ingest);
+          flushReorder(rf, writeChunk);
           if (rf.doneSignaled && rf.ingested >= rf.size) finalizeIfComplete(rf);
         };
         return ingest;
       };
 
-      const enqueueWrite = (id: number, chunk: ArrayBuffer, onFail?: () => void) => {
+      const flushWriteBatch = (id: number, onFail?: () => void) => {
+        const batch = writeBatches.get(id);
+        if (!batch || batch.length === 0) return;
+        const totalLen = writeBatchBytes.get(id) ?? 0;
+        writeBatches.set(id, []);
+        writeBatchBytes.set(id, 0);
         const prev = writeChains.get(id) ?? Promise.resolve();
         const next = prev
           .then(async () => {
             const w = writables.get(id);
             if (!w) return;
-            await w.write(chunk);
+            if (batch.length === 1) {
+              await w.write(batch[0] as BufferSource);
+            } else {
+              // Coalesce into a single contiguous Uint8Array for direct BufferSource IPC write (much faster than Blob)
+              const merged = new Uint8Array(totalLen);
+              let pos = 0;
+              for (let i = 0; i < batch.length; i++) {
+                const item = batch[i];
+                const u8 = item instanceof Uint8Array ? item : new Uint8Array(item);
+                merged.set(u8, pos);
+                pos += u8.byteLength;
+              }
+              await w.write(merged);
+            }
           })
           .catch(() => {
-            // Disk write failed — degrade this file to memory buffering.
             writables.delete(id);
-            saveTarget.streaming = false;
+            streamingFiles.delete(id);
             const rf = incomingById.get(id);
             if (rf) rf.savedToDisk = false;
             const parts = memoryParts.get(id) ?? [];
-            parts.push({ offset: -1, chunk }); // position already tracked by rf.ingested
+            for (const c of batch) parts.push({ offset: -1, chunk: c });
             memoryParts.set(id, parts);
             onFail?.();
           });
         writeChains.set(id, next);
       };
 
+      const enqueueWrite = (id: number, chunk: Uint8Array | ArrayBuffer, onFail?: () => void) => {
+        const batch = writeBatches.get(id) ?? [];
+        batch.push(chunk);
+        writeBatches.set(id, batch);
+        const nextBytes = (writeBatchBytes.get(id) ?? 0) + chunk.byteLength;
+        writeBatchBytes.set(id, nextBytes);
+        if (nextBytes >= DISK_BATCH_BYTES) {
+          flushWriteBatch(id, onFail);
+        }
+      };
+
       const closeWritable = async (id: number, keep: boolean) => {
+        if (keep) flushWriteBatch(id);
+        else {
+          writeBatches.delete(id);
+          writeBatchBytes.delete(id);
+        }
         // Wait for all queued writes to finish before closing/aborting.
         await writeChains.get(id);
         writeChains.delete(id);
@@ -778,41 +872,48 @@ export function TransferClient() {
       const finalizeMemoryFile = (rf: ReceivedFile) => {
         try {
           const parts = memoryParts.get(rf.id) ?? [];
-          const blob = new Blob(parts.map(p => p.chunk), { type: rf.mime });
+          const blob = new Blob(parts.map(p => p.chunk as BlobPart), { type: rf.mime });
           memoryParts.delete(rf.id);
           const url = URL.createObjectURL(blob);
-          setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, done: true, url } : f)));
+          rf.done = true;
+          rf.received = rf.size;
+          setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, received: rf.size, done: true, url } : f)));
+          setReceivedBytes(receivedBytesRef.current);
           addLog(`"${rf.name}" ready to save (${formatBytes(rf.size)}).`, "success");
           maybeAllComplete();
         } catch {
+          rf.failed = true;
           setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, failed: true } : f)));
           addLog(`Couldn't assemble "${rf.name}" — out of memory. Use Chrome/Edge for very large files.`, "error");
         }
       };
 
-      /** Disk-stream or memory-assemble a fully received file. */
+      /** Disk-stream (Folder or OPFS) or memory-assemble a fully received file. */
       const finalizeFile = (rf: ReceivedFile) => {
-        if (dir && saveTarget.streaming) {
+        if (streamingFiles.has(rf.id)) {
           void (async () => {
             try {
-              // Wait for an in-flight writable open, then drain queued writes.
-              for (let i = 0; i < 250 && writables.has(rf.id) && pendingBeforeWritable.has(rf.id); i++) await sleep(20);
+              for (let i = 0; i < 250 && !writables.has(rf.id) && pendingBeforeWritable.has(rf.id); i++) await sleep(20);
               if (!writables.has(rf.id) && pendingBeforeWritable.has(rf.id)) {
-                // Writable never opened (disk failure) — memory assembly instead.
                 finalizeMemoryFile(rf);
                 return;
               }
               await closeWritable(rf.id, true);
-              const partHandle = await dir.getFileHandle(String(rf.id) + ".part");
-              const finalHandle = await dir.getFileHandle(rf.name, { create: true });
-              const writable = await finalHandle.createWritable();
-              await writable.write(await partHandle.getFile());
-              await writable.close();
-              await dir.removeEntry(String(rf.id) + ".part");
               memoryParts.delete(rf.id);
-              setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, done: true, savedToDisk: true } : f)));
+              const opfsHandle = opfsHandles.get(rf.id);
+              rf.done = true;
+              rf.received = rf.size;
+              if (opfsHandle) {
+                opfsHandles.delete(rf.id);
+                const diskFile = await opfsHandle.getFile();
+                const url = URL.createObjectURL(diskFile);
+                setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, received: rf.size, done: true, savedToDisk: false, url } : f)));
+                addLog(`"${rf.name}" ready to save (${formatBytes(rf.size)}) via disk stream.`, "success");
+              } else {
+                setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, received: rf.size, done: true, savedToDisk: true } : f)));
+                addLog(`Saved "${rf.name}" (${formatBytes(rf.size)}).`, "success");
+              }
               setReceivedBytes(receivedBytesRef.current);
-              addLog(`Saved "${rf.name}" (${formatBytes(rf.size)}).`, "success");
               maybeAllComplete();
             } catch {
               finalizeMemoryFile(rf);
@@ -838,54 +939,54 @@ export function TransferClient() {
         addLog("All files received — transfer complete.", "success");
       };
 
-      // Where ordered bytes go: disk stream, or offset-tagged memory buffer.
-      const ingestToStorage = (id: number, chunk: ArrayBuffer) => {
-        if (dir && saveTarget.streaming) {
+      // Where ordered bytes go: disk stream (Folder or OPFS), or memory buffer.
+      const ingestToStorage = (id: number, chunk: Uint8Array | ArrayBuffer) => {
+        if (streamingFiles.has(id)) {
           if (writables.has(id)) {
             enqueueWrite(id, chunk);
           } else {
-            // Writable still opening — hold the chunk until it's ready.
             const queued = pendingBeforeWritable.get(id) ?? [];
             queued.push({ offset: -1, chunk });
             pendingBeforeWritable.set(id, queued);
           }
         } else {
           const parts = memoryParts.get(id) ?? [];
-          parts.push({ offset: -1, chunk }); // order preserved by the ingestion gate
+          parts.push({ offset: -1, chunk });
           memoryParts.set(id, parts);
         }
       };
       const ingestOrdered = makeIngester(ingestToStorage);
 
+      const handleBinaryFrame = (rawBuf: ArrayBuffer | ArrayBufferView) => {
+        const parsed = parseBinaryFrame(rawBuf);
+        if (!parsed) return;
+        const rf = incomingById.get(parsed.wireId);
+        if (!rf) return;
+        const offset = parsed.offset ?? rf.ingested;
+        rf.received += parsed.chunk.byteLength;
+        receivedBytesRef.current += parsed.chunk.byteLength;
+        if (parsed.isTurbo && offset !== rf.ingested) {
+          const buf = reorder.get(parsed.wireId) ?? new Map<number, Uint8Array | ArrayBuffer>();
+          buf.set(offset, parsed.chunk);
+          reorder.set(parsed.wireId, buf);
+        } else {
+          ingestOrdered(parsed.wireId, parsed.chunk, offset);
+        }
+        const now = Date.now();
+        if (now - lastFlushRef.current >= 300) {
+          lastFlushRef.current = now;
+          setReceivedBytes(receivedBytesRef.current);
+          setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, received: rf.received } : f)));
+        }
+      };
+
       const handleData = (raw: unknown) => {
-        // Binary frame — legacy [u32 fileId][payload] or turbo [u32 fileId|flag][f64 offset][payload].
-        if (raw instanceof ArrayBuffer) {
-          if (raw.byteLength <= 4) return;
-          const dv = new DataView(raw);
-          const rawId = dv.getUint32(0);
-          const isTurbo = (rawId & TURBO_FLAG) !== 0;
-          const wireId = rawId & ~TURBO_FLAG;
-          const rf = incomingById.get(wireId);
-          if (!rf) return;
-          const chunk = isTurbo ? raw.slice(FRAME_HDR) : raw.slice(4);
-          const offset = isTurbo ? dv.getFloat64(4) : rf.ingested;
-          rf.received += chunk.byteLength;
-          receivedBytesRef.current += chunk.byteLength;
-          if (isTurbo && offset !== rf.ingested) {
-            // Out-of-order (parallel channels) — buffer for the reorderer.
-            const buf = reorder.get(wireId) ?? new Map<number, ArrayBuffer>();
-            buf.set(offset, chunk);
-            reorder.set(wireId, buf);
-          } else {
-            ingestOrdered(wireId, chunk, offset);
-          }
-          // Throttled UI sync (~5×/s) — no setState per chunk.
-          const now = Date.now();
-          if (now - lastFlushRef.current >= 200) {
-            lastFlushRef.current = now;
-            setReceivedBytes(receivedBytesRef.current);
-            setIncoming(prev => prev.map(f => (f.id === rf.id ? { ...f, received: rf.received } : f)));
-          }
+        if (raw instanceof ArrayBuffer || ArrayBuffer.isView(raw)) {
+          handleBinaryFrame(raw);
+          return;
+        }
+        if (typeof Blob !== "undefined" && raw instanceof Blob) {
+          void raw.arrayBuffer().then(handleBinaryFrame);
           return;
         }
         if (typeof raw !== "string") return;
@@ -918,6 +1019,9 @@ export function TransferClient() {
             addLog(`Receiving ${msg.files.length} file${msg.files.length === 1 ? "" : "s"} (${formatBytes(msg.totalSize)})…`);
             break;
           case "file-start": {
+            const useOpfs = !dir && msg.size >= 32 * 1024 * 1024 && typeof navigator !== "undefined" && !!navigator.storage?.getDirectory;
+            const willStream = Boolean((dir && saveTarget.streaming) || useOpfs);
+            if (willStream) streamingFiles.add(msg.id);
             const rf: ReceivedFile = {
               id: msg.id,
               idx: msg.idx,
@@ -927,33 +1031,39 @@ export function TransferClient() {
               received: 0,
               ingested: 0,
               done: false,
-              savedToDisk: saveTarget.streaming,
+              savedToDisk: Boolean(dir && saveTarget.streaming),
             };
             incomingById.set(msg.id, rf);
             memoryParts.set(msg.id, []);
             setIncoming(prev => [...prev, rf]);
-            if (dir && saveTarget.streaming) {
+            if (willStream) {
               void (async () => {
                 let writable: FileSystemWritableFileStream | null = null;
                 try {
-                  const handle = await dir.getFileHandle(String(rf.id) + ".part", { create: true });
-                  writable = await handle.createWritable();
+                  if (dir && saveTarget.streaming) {
+                    const handle = await dir.getFileHandle(sanitizeTransferFilename(rf.name), { create: true });
+                    writable = await handle.createWritable();
+                  } else if (useOpfs) {
+                    const opfsRoot = await navigator.storage.getDirectory();
+                    const opfsName = `fw-${Date.now()}-${rf.id}-${sanitizeTransferFilename(rf.name)}`;
+                    const handle = await opfsRoot.getFileHandle(opfsName, { create: true });
+                    writable = await handle.createWritable();
+                    opfsHandles.set(rf.id, handle);
+                  }
                 } catch {
-                  saveTarget.streaming = false;
+                  streamingFiles.delete(rf.id);
                   rf.savedToDisk = false;
-                  addLog(`Couldn't create "${rf.name}" on disk — buffering in memory instead.`, "error");
+                  addLog(`Couldn't open disk stream for "${rf.name}" — buffering in memory instead.`, "error");
                 }
                 if (writable) {
                   writables.set(rf.id, writable);
                 }
-                // Flush chunks that arrived while the writable was opening.
                 const queued = pendingBeforeWritable.get(rf.id);
                 if (queued) {
                   pendingBeforeWritable.delete(rf.id);
                   if (writables.has(rf.id)) {
                     for (const { chunk } of queued) enqueueWrite(rf.id, chunk);
                   } else {
-                    // Disk open failed — keep everything in memory.
                     const parts = memoryParts.get(rf.id) ?? [];
                     for (const { chunk } of queued) parts.push({ offset: -1, chunk });
                     memoryParts.set(rf.id, parts);
@@ -968,7 +1078,7 @@ export function TransferClient() {
             if (!rf || rf.doneSignaled) break; // dedupe (control + binary can race across channels)
             // Drain the reorder buffer first, then defer finalization if tail
             // chunks are still in flight on a parallel channel.
-            flushReorder(rf, ingestOrdered);
+            flushReorder(rf, ingestToStorage);
             rf.doneSignaled = true;
             finalizeIfComplete(rf);
             break;
@@ -1082,7 +1192,7 @@ export function TransferClient() {
       codeRef.current = newCode;
       let peer: Peer;
       try {
-        peer = new Peer(`fw-tx-${newCode}`, { config: { iceServers: ICE_SERVERS } });
+        peer = new Peer(`fw-tx-${newCode}`, { config: { iceServers: ICE_SERVERS, iceCandidatePoolSize: 8 } });
       } catch {
         setError("This browser does not support WebRTC, which is required for transfers.");
         setPhase("failed");
@@ -1424,7 +1534,7 @@ export function TransferClient() {
       destroyPeer();
       let peer: Peer;
       try {
-        peer = new Peer({ config: { iceServers: ICE_SERVERS } });
+        peer = new Peer({ config: { iceServers: ICE_SERVERS, iceCandidatePoolSize: 8 } });
       } catch {
         setError("This browser does not support WebRTC, which is required for transfers.");
         setJoinPhase("failed");
@@ -1979,6 +2089,13 @@ export function TransferClient() {
               </div>
             )}
 
+            {(phase === "connected" || phase === "transferring") && (
+              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xs border-2 border-danger bg-danger/10 text-danger text-xs font-bold">
+                <span aria-hidden="true">⚠</span>
+                <span>Transfer in progress — Do not reload or close this page, or the transfer will stop.</span>
+              </div>
+            )}
+
             {(phase === "transferring" || phase === "done" || phase === "failed") && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
@@ -2040,12 +2157,31 @@ export function TransferClient() {
 
           {log.length > 0 && (
             <div className="mt-4 pt-4 border-t border-border-base">
-              <p className="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-2">Activity</p>
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-text-tertiary">History &amp; Activity</p>
+                <button
+                  type="button"
+                  onClick={() => setLog([])}
+                  className="text-[11px] font-mono font-bold uppercase text-text-tertiary hover:text-danger cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
               <ul className="space-y-1">
-                {log.slice(-6).reverse().map((entry) => (
-                  <li key={entry.id} className="flex items-center gap-2 text-[11.5px]">
-                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${entry.tone === "error" ? "bg-danger" : entry.tone === "success" ? "bg-success" : "bg-text-tertiary"}`} />
-                    <span className="text-text-secondary">{entry.text}</span>
+                {log.slice(-8).reverse().map((entry) => (
+                  <li key={entry.id} className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${entry.tone === "error" ? "bg-danger" : entry.tone === "success" ? "bg-success" : "bg-text-tertiary"}`} />
+                      <span className="text-text-secondary truncate">{entry.text}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLog((prev) => prev.filter((x) => x.id !== entry.id))}
+                      aria-label="Remove history entry"
+                      className="text-text-tertiary hover:text-danger font-bold shrink-0 cursor-pointer px-1"
+                    >
+                      ✕
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -2075,6 +2211,13 @@ export function TransferClient() {
           ← Cancel
         </button>
       </div>
+
+      {(joinPhase === "connecting" || joinPhase === "connected" || joinPhase === "transferring") && (
+        <div className="mb-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xs border-2 border-danger bg-danger/10 text-danger text-xs font-bold">
+          <span aria-hidden="true">⚠</span>
+          <span>Receiving in progress — Do not reload or close this page, or the transfer will be cancelled.</span>
+        </div>
+      )}
 
       {error && (
         <div className="mb-5 px-4 py-3 rounded-xl bg-danger/[0.05] border border-danger/25 flex items-start gap-3" role="alert">
@@ -2183,15 +2326,34 @@ export function TransferClient() {
         </div>
       )}
 
-      {/* Activity log */}
+      {/* Activity / History log */}
       {log.length > 0 && (
         <div className="panel p-4 sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-text-tertiary mb-2">Activity</p>
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-text-tertiary">History &amp; Activity</p>
+            <button
+              type="button"
+              onClick={() => setLog([])}
+              className="text-[11px] font-mono font-bold uppercase text-text-tertiary hover:text-danger cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
           <ul className="space-y-1">
             {log.slice(-8).reverse().map((entry) => (
-              <li key={entry.id} className="flex items-center gap-2 text-[11.5px]">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${entry.tone === "error" ? "bg-danger" : entry.tone === "success" ? "bg-success" : "bg-text-tertiary"}`} />
-                <span className="text-text-secondary">{entry.text}</span>
+              <li key={entry.id} className="flex items-center justify-between gap-2 text-[11.5px]">
+                <span className="flex items-center gap-2 min-w-0">
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${entry.tone === "error" ? "bg-danger" : entry.tone === "success" ? "bg-success" : "bg-text-tertiary"}`} />
+                  <span className="text-text-secondary truncate">{entry.text}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLog((prev) => prev.filter((x) => x.id !== entry.id))}
+                  aria-label="Remove history entry"
+                  className="text-text-tertiary hover:text-danger font-bold shrink-0 cursor-pointer px-1"
+                >
+                  ✕
+                </button>
               </li>
             ))}
           </ul>
