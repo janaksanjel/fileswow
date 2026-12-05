@@ -299,6 +299,21 @@ function StudioHero() {
   const [heroQuery, setHeroQuery] = useState("");
   const [focused, setFocused] = useState(false);
 
+  const buildAdMailto = (slotLabel: string) => {
+    const subject = `Ad Slot Inquiry: ${slotLabel} - FilesWow`;
+    const body = [
+      "Hi FilesWow Team,",
+      "",
+      `I would like to book the ${slotLabel} on FilesWow.com.`,
+      "- Brand / Website URL: ",
+      "- Duration (days): ",
+      "- Short Tagline: ",
+      "",
+      "Please share payment & setup details. Thanks!",
+    ].join("\n");
+    return `mailto:fileswow.contact@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const liveMatches = useMemo(() => {
     const q = heroQuery.trim();
     return q ? searchTools(q, 6) : [];
@@ -395,9 +410,9 @@ function StudioHero() {
               </Link>
             </div>
 
-            {/* Tier 1: 1 Big Placeholder */}
-            <Link
-              href="/contact"
+            {/* Tier 1: 1 Big Placeholder ($20/day) */}
+            <a
+              href={buildAdMailto("Top Featured Slot ($20/day)")}
               className="group block p-4 rounded-xs border-2 border-dashed border-border-strong/60 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
@@ -405,29 +420,29 @@ function StudioHero() {
                   Sponsor Placeholder · Top
                 </span>
                 <span className="font-mono text-[10px] font-bold uppercase text-accent">
-                  Open
+                  $20/day · Open
                 </span>
               </div>
               <span className="block text-[14.5px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate">
                 + Your Brand Here (Featured Slot)
               </span>
               <span className="block text-[12px] text-text-tertiary mt-0.5 truncate">
-                Prime placement · zero tracking · contact us →
+                Prime placement · zero tracking · $20/day →
               </span>
-            </Link>
+            </a>
 
-            {/* Tier 2: 2 Medium Placeholders */}
+            {/* Tier 2: 2 Medium Placeholders ($10/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
-                { tag: "Slot 02 · Available", title: "+ Your Brand Here", desc: "Mid-tier sponsor slot" },
-                { tag: "Slot 03 · Available", title: "+ Your Brand Here", desc: "Mid-tier sponsor slot" },
+                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
+                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
               ].map((slot) => (
-                <Link
+                <a
                   key={slot.tag}
-                  href="/contact"
+                  href={buildAdMailto(slot.tag)}
                   className="group p-3 rounded-xs border-2 border-dashed border-border-strong/60 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors"
                 >
-                  <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-text-tertiary">
+                  <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
                     {slot.tag}
                   </span>
                   <span className="block text-[13px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate mt-0.5">
@@ -436,43 +451,41 @@ function StudioHero() {
                   <span className="block text-[11.5px] text-text-tertiary truncate mt-0.5">
                     {slot.desc}
                   </span>
-                </Link>
+                </a>
               ))}
             </div>
 
-            {/* Tier 3: 3 Small Placeholders */}
+            {/* Tier 3: 3 Small Placeholders ($5/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { tag: "Slot 04", title: "+ Ad Spot" },
-                { tag: "Slot 05", title: "+ Ad Spot" },
-                { tag: "Slot 06", title: "+ Book →" },
+                { tag: "Slot 04 · $5/day", title: "+ Ad Spot" },
+                { tag: "Slot 05 · $5/day", title: "+ Ad Spot" },
+                { tag: "Slot 06 · $5/day", title: "+ Book →" },
               ].map((slot) => (
-                <Link
+                <a
                   key={slot.tag}
-                  href="/contact"
+                  href={buildAdMailto(slot.tag)}
                   className="group p-2 rounded-xs border-2 border-dashed border-border-strong/50 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors text-center"
                 >
-                  <span className="block font-mono text-[9.5px] font-bold uppercase text-text-tertiary">
+                  <span className="block font-mono text-[9.5px] font-bold uppercase text-accent">
                     {slot.tag}
                   </span>
                   <span className="block text-[11.5px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate mt-0.5">
                     {slot.title}
                   </span>
-                </Link>
+                </a>
               ))}
             </div>
 
-            {/* DM ME ON X Sponsor CTA Card */}
+            {/* Email Only Sponsor CTA Card */}
             <a
-              href="https://x.com/janaksanjel"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={buildAdMailto("Sponsor Slot (Top $20/day · Mid $10/day · Bottom $5/day)")}
               className="group flex items-center gap-4 p-4 rounded-md bg-[#dcebff] text-[#101A30] border-2 border-[#101A30] shadow-[4px_4px_0px_#101A30] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_#101A30] transition-all"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/janaksanjel.jpg"
-                alt="Janak Sanjel"
+                alt="FilesWow Contact"
                 width={64}
                 height={64}
                 className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#101A30] bg-white shrink-0"
@@ -482,10 +495,10 @@ function StudioHero() {
                   WANT ONE OF THESE SLOTS?
                 </span>
                 <span className="block text-[20px] sm:text-[22px] font-black tracking-tight leading-tight text-[#101A30] mt-0.5">
-                  DM ME ON X
+                  EMAIL US
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[12.5px] font-bold text-[#087CF5] group-hover:underline mt-0.5">
-                  x.com/janaksanjel →
+                <span className="inline-flex items-center gap-1 font-mono text-[12.5px] font-bold text-[#087CF5] group-hover:underline mt-0.5 truncate">
+                  fileswow.contact@gmail.com →
                 </span>
                 <span className="block text-[11.5px] font-medium text-[#334155] mt-0.5">
                   if you want these slots
