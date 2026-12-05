@@ -38,6 +38,26 @@ function bizUtil(summary: string, usageNote: string): ToolGuide {
   };
 }
 
+function bizTemplate(
+  summary: string,
+  templateTypes: string,
+  exportNote: string,
+  extraFaq: { q: string; a: string }[] = []
+): ToolGuide {
+  return {
+    paragraphs: [
+      summary,
+      `Template types included: ${templateTypes}`,
+      `${exportNote} All editing, customization, and file export run 100% locally in your browser with zero watermarks and zero server uploads.`,
+    ],
+    faq: [
+      ...extraFaq,
+      { q: "Are all template types free with no watermarks?", a: "Yes. Every template style and export format is 100% free with zero watermarks and no sign-up required." },
+      { q: "Is my data uploaded to any server?", a: "No. All text, logos, photos, and generated PDFs or images stay strictly inside your browser." },
+    ],
+  };
+}
+
 const BUSINESS_GUIDES: ToolGuideMap = {
   "qr-generator": {
     paragraphs: [
@@ -66,7 +86,11 @@ const BUSINESS_GUIDES: ToolGuideMap = {
       { q: "Are receipts saved on your servers?", a: "No. Everything is generated locally in your browser memory." },
     ],
   },
-  "quote-generator": bizDoc("Prepare professional price estimates and project quotes with explicit validity dates, itemized pricing, and custom terms.", "Preview line items and tax before exporting a print-ready PDF."),
+  "quote-generator": bizTemplate(
+    "Prepare professional price estimates and project quotes with explicit validity dates, itemized pricing, discounts, and custom terms.",
+    "Freelance Project Quote (milestone & hourly breakdown), Fixed-Price Agency Proposal Quote, Wholesale Product Quotation (SKU, quantity & unit price), and Maintenance / Retainer Estimate.",
+    "Preview live subtotals and tax before exporting a print-ready A4 PDF."
+  ),
   "bill-generator": bizDoc("Quickly generate a straightforward customer bill with itemized goods or services, optional tax, and instant PDF download.", "Ideal for small shops, freelancers, and quick in-person billing."),
   "expense-report": bizDoc("Compile itemized business expenses for reimbursement or accounting.", "Add each expense line, quantity, and cost, then download a structured PDF report."),
   "packing-slip": bizDoc("Create clean shipment packing slips showing ship-from and ship-to addresses alongside item descriptions and quantities — intentionally omitting prices for customer deliveries.", "Helps warehouse teams and small stores verify package contents."),
@@ -83,8 +107,16 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "cpm-calculator": bizCalc("Calculate Cost Per Thousand Impressions (CPM) from your campaign budget and total impressions.", "Compare media buying efficiency across display and social placements."),
   "cpc-calculator": bizCalc("Determine your exact Cost Per Click (CPC) from total advertising spend and clicks received.", "Monitor paid search and social acquisition efficiency."),
   "invoice-hours": bizDoc("Turn billable hours and hourly rates into a clean, itemized timesheet invoice PDF ready to send to clients.", "Enter hours per task and your hourly rate to compute totals automatically."),
-  "purchase-order": bizDoc("Generate formal Purchase Orders (POs) with buyer and vendor details, PO numbers, delivery dates, and line-item quantities for suppliers.", "Standardizes procurement records for small teams."),
-  "proforma-invoice": bizDoc("Create preliminary Proforma Invoices for international quotes, customs declarations, and advance payment requests.", "Clearly marks the document as a preliminary proforma before final invoicing."),
+  "purchase-order": bizTemplate(
+    "Generate formal Purchase Orders (POs) with buyer and vendor details, PO numbers, delivery dates, and line-item quantities for suppliers.",
+    "Standard Supplier Purchase Order (SKUs, unit costs & delivery terms), Wholesale Restock PO, Services & Contractor PO, and Drop-Ship / Warehouse Delivery PO.",
+    "Standardizes procurement records and exports crisp A4 PDFs ready to email vendors."
+  ),
+  "proforma-invoice": bizTemplate(
+    "Create preliminary Proforma Invoices for international quotes, customs declarations, and advance payment requests.",
+    "Export & Customs Proforma Invoice (item descriptions, declared values & origin notes), B2B Advance-Payment Proforma, Sample Shipment Proforma, and Pre-Order Confirmation Proforma.",
+    "Clearly marks the document as a preliminary proforma before final commercial invoicing."
+  ),
   "credit-note": bizDoc("Issue formal Credit Notes for refunds, returned goods, or invoice corrections with automatic totals and PDF export.", "Keep clean audit trails when adjusting previously issued invoices."),
   "freelance-rate-calculator": bizCalc("Calculate the minimum hourly and 8-hour day rate you need to charge based on your target net income, annual business expenses, estimated tax rate, and billable days per year.", "Accounts for non-billable time, overhead, and taxes so you don't underprice."),
   "utm-builder": bizUtil("Build clean, properly URL-encoded campaign tracking links with utm_source, utm_medium, utm_campaign, utm_term, and utm_content parameters.", "Ensures consistent analytics attribution across ads, newsletters, and social posts."),
@@ -97,10 +129,26 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "delivery-note": bizDoc("Create printable PDF delivery notes with itemized quantities and recipient sign-off lines directly in your browser.", "Omits unit pricing by default for warehouse and courier handoffs."),
   "debit-note": bizDoc("Issue formal PDF debit notes for billing adjustments, returned goods, or supplier corrections without uploading data.", "Documents upward adjustments or vendor return charges cleanly."),
   "sales-order": bizDoc("Generate itemized PDF sales orders with order numbers, requested delivery dates, and tax calculations.", "Confirms customer order details before fulfillment or invoicing."),
-  "work-order": bizDoc("Prepare PDF maintenance and service work orders detailing tasks, labor hours, and material costs.", "Useful for field technicians, agencies, and repair shops."),
-  "service-agreement": bizDoc("Draft and export a printable PDF client service agreement with scope, fees, and signature blocks.", "Customize deliverables and payment terms before saving."),
-  "nda-generator": bizDoc("Generate a clean Non-Disclosure Agreement PDF for confidential client, vendor, or hiring discussions.", "Includes party details, term dates, and signature lines."),
-  "employment-offer-letter": bizDoc("Create formal PDF job offer letters with role, compensation, start date, and candidate acceptance lines.", "Streamlines hiring paperwork for small businesses."),
+  "work-order": bizTemplate(
+    "Prepare PDF maintenance and service work orders detailing tasks, labor hours, parts, and material costs.",
+    "Facility & Building Maintenance Work Order, Field Technician Repair Sheet, IT / Equipment Service Order, and Contractor Job Completion Form with sign-off lines.",
+    "Exports clean printable job sheets for field technicians, agencies, and repair shops."
+  ),
+  "service-agreement": bizTemplate(
+    "Draft and export a printable PDF client service agreement with scope, fees, IP terms, and signature blocks.",
+    "Freelance Consulting Agreement, Monthly Retainer Contract, Creative / Design Services Agreement, and Technical Implementation Statement of Work.",
+    "Customize deliverables and payment milestones before saving your PDF contract."
+  ),
+  "nda-generator": bizTemplate(
+    "Generate a clean Non-Disclosure Agreement PDF for confidential client, vendor, or hiring discussions.",
+    "Mutual (Two-Way) NDA for partnerships and joint ventures, One-Way (Unilateral) NDA for contractors, employees, and vendors, and Investor / Pitch Confidentiality Agreement.",
+    "Includes party details, confidentiality duration, governing law, and dual signature lines."
+  ),
+  "employment-offer-letter": bizTemplate(
+    "Create formal PDF job offer letters with role, compensation, start date, and candidate acceptance lines.",
+    "Full-Time Salaried Offer Letter, Part-Time / Hourly Employment Offer, Paid Internship Offer Letter, and Fixed-Term Contract Offer.",
+    "Streamlines HR hiring paperwork and exports ready-to-sign A4 PDFs."
+  ),
   "pay-stub-generator": bizDoc("Generate itemized employee PDF pay stubs showing gross earnings, deductions, and net take-home pay.", "Use negative rates for withholdings to compute exact net pay."),
   "mileage-log": bizDoc("Compile business mileage reimbursement logs with trip dates, distance, per-mile rate, and printable PDF export.", "Simplifies monthly expense submissions for drivers and sales teams."),
   "rent-receipt": bizDoc("Issue printable PDF rent receipts for landlords, property managers, and tenants.", "Records rental period, property details, and payment confirmation."),
@@ -134,19 +182,71 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "refund-policy-generator": bizUtil("Generate a clear e-commerce Return & Refund Policy with configurable return windows.", "Helps set clear customer expectations before checkout."),
   "invoice-number-generator": bizUtil("Generate sequential invoice numbers, PO numbers, or batch IDs with custom prefixes and zero padding.", "Export up to 200 formatted IDs at once as a text list."),
   "sku-generator": bizUtil("Generate consistent e-commerce SKU lists from category, brand, item, and variant codes.", "Standardizes product catalog naming across warehouses and stores."),
-  "business-card-maker": bizUtil("Design a printable business card live on canvas and export a high-resolution 1050x600 PNG.", "Customize name, role, company, contact info, and accent color."),
-  "id-card-generator": bizUtil("Design single or bulk business and employee ID cards using 24+ templates with custom photos, company logo, QR code, and barcode.", "Export high-resolution 1x/2x/3x PNG, JPG, WebP images or CR80 & A4 print-ready PDFs."),
-  "marriage-card-generator": bizUtil("Create elegant marriage and wedding invitation cards with 32+ cultural and modern templates in 32+ languages including Hindi, Nepali, and English.", "Customize couple names, ceremony motifs, photo, date, venue, and export in 1x/2x/3x PNG, JPG, WebP, or print-ready PDF."),
-  "email-templates": bizUtil("Access 42+ ready-to-use professional email templates for job applications, job offers, leave & WFH requests, daily standups, and client billing.", "Fill in dynamic placeholders once, customize the text, and copy or open directly in your email client."),
-  "company-letterhead": bizUtil("Design corporate A4 letterheads with your company logo, contact header, footer, and optional watermark.", "Export blank printable stationery or a complete formatted letter as PDF or PNG."),
-  "experience-letter": bizUtil("Generate official HR experience certificates, relieving letters, or combined letters with employee tenure and signatory details.", "Exports crisp A4 PDF or PNG documents in seconds."),
-  "salary-slip-generator": bizUtil("Create itemized monthly employee salary slips and payslips with automatic gross, deduction, and net pay calculations.", "Export a clean corporate payslip as A4 PDF or PNG."),
-  "resume-builder": bizUtil("Build a polished, ATS-friendly or modern executive resume/CV with live A4 preview.", "Add work history, education, and skills, then export to PDF or PNG with zero watermarks."),
-  "resignation-letter": bizUtil("Generate formal or brief resignation letters using 24+ templates for two-week notice, immediate exit, career moves, or personal reasons.", "Copy with one click, launch your email app, or download as an A4 PDF."),
-  "cover-letter": bizUtil("Write ATS-friendly, recruiter-verified cover letters using 24+ proven templates for tech, business, entry-level, and referral job applications.", "Customize your target role and key achievement, then copy, email, or export as A4 PDF."),
-  "restaurant-menu-maker": bizUtil("Create printable restaurant, cafe, bakery, pizza, bar, and Asian/Nepali food menus with 42+ real-world templates and a digital QR code.", "Customize sections, dishes, prices, and dietary tags, then export in 1x/2x/3x PDF, PNG, JPG, or WebP."),
-  "promotional-poster-maker": bizUtil("Design high-converting promotional posters, flash sale flyers, event banners, and social graphics with 30+ templates and a scan-to-claim QR code.", "Pick A4 Print, IG 4:5, Story 9:16, or Square 1:1 and export in 1x/2x/3x Print PDF, PNG, JPG, or WebP."),
-  "wifi-qr-card": bizUtil("Create a scannable Wi-Fi guest QR code poster with network name, password, and encryption type as PNG or SVG.", "Lets guests or customers join Wi-Fi without typing long passwords."),
+  "business-card-maker": bizTemplate(
+    "Design a printable 3.5×2 inch business and visiting card live on canvas with logo, contact details, and optional QR code.",
+    "Minimalist Corporate Visiting Card, Bold Creative / Agency Card, Executive Dark Mode Card, QR vCard Contact Card, and Small Business / Retail Card.",
+    "Export high-resolution 1050×600 PNG images or print-ready PDF cards."
+  ),
+  "id-card-generator": bizTemplate(
+    "Design single or bulk business, school, and event ID cards using 24+ templates with custom photos, company logo, QR code, and barcode.",
+    "Corporate Employee ID Badge, School & University Student ID Card, Conference & VIP Event Pass, Security & Contractor Access Badge, Healthcare / Staff ID, and Club Membership Card.",
+    "Export high-resolution 1×/2×/3× PNG, JPG, WebP images or CR80 & A4 print-ready PDFs."
+  ),
+  "marriage-card-generator": bizTemplate(
+    "Create elegant marriage and wedding invitation cards with 32+ cultural and modern templates in 32+ languages including Hindi, Nepali, and English.",
+    "Traditional Hindu & Nepali Vivah Patrika, Royal Gold & Maroon Heritage Card, Modern Minimalist Floral Invite, Reception & Sangeet Party Card, Engagement / Ring Ceremony Card, and Digital WhatsApp Portrait Card.",
+    "Customize couple names, ceremony motifs, photo, date, venue, and export in 1×/2×/3× PNG, JPG, WebP, or print-ready PDF."
+  ),
+  "email-templates": bizTemplate(
+    "Access 42+ ready-to-use professional email templates with live dynamic placeholders and one-click copy.",
+    "Job Application & Follow-Up Emails, Formal Job Offer & Onboarding Replies, Leave / Sick Day / WFH Requests, Daily Standup & Status Updates, Client Cold Outreach, and Overdue Invoice / Billing Follow-Ups.",
+    "Fill in names and dates once, customize any line, and copy or open directly in your email client."
+  ),
+  "company-letterhead": bizTemplate(
+    "Design corporate A4 letterheads with your company logo, contact header, footer, and optional watermark.",
+    "Modern Minimalist Corporate Letterhead, Classic Executive Bordered Stationery, Bold Colored-Header Brand Letterhead, Legal / Consulting Formal Letterhead, and Blank Printable Stationery.",
+    "Export blank stationery or a complete formatted official letter as PDF or PNG."
+  ),
+  "experience-letter": bizTemplate(
+    "Generate official HR experience certificates, relieving letters, or combined letters with employee tenure and signatory details.",
+    "Standard Work Experience Certificate, Formal Relieving Letter, Combined Experience & Relieving Letter, and Internship Completion Letter.",
+    "Exports crisp A4 PDF or PNG documents ready for HR signature and stamp."
+  ),
+  "salary-slip-generator": bizTemplate(
+    "Create itemized monthly employee salary slips and payslips with automatic gross, deduction, and net pay calculations.",
+    "Standard Corporate Monthly Payslip, Startup / Tech Detailed Earnings & PF Breakdown, Hourly / Shift-Based Pay Stub, and Contractor Payout Statement.",
+    "Export a clean itemized payslip as A4 PDF or PNG."
+  ),
+  "resume-builder": bizTemplate(
+    "Build a polished, ATS-friendly or modern executive resume/CV with live A4 preview and local auto-save drafts.",
+    "Clean ATS Single-Column Resume, Modern Two-Column Tech CV, Executive Leadership Resume, Minimalist Academic CV, and Entry-Level / Fresher Graduate Resume.",
+    "Add work history, education, and skills, then export to text-selectable PDF or PNG with zero watermarks."
+  ),
+  "resignation-letter": bizTemplate(
+    "Generate formal or brief resignation letters using 24+ templates for every career transition.",
+    "Standard Two-Week Notice Resignation, Immediate Exit / Short-Notice Letter, Career Growth & New Opportunity Resignation, Relocation / Personal Reasons Letter, and Retirement Notice.",
+    "Copy with one click, launch your email app, or download as an A4 PDF."
+  ),
+  "cover-letter": bizTemplate(
+    "Write ATS-friendly, recruiter-verified cover letters using 24+ proven templates tailored to your target role.",
+    "Software & Tech Engineering Cover Letter, Business & Marketing Application, Entry-Level / Recent Graduate Letter, Internal Referral Cover Letter, and Career-Switch Narrative Letter.",
+    "Customize your target role and key achievement, then copy, email, or export as A4 PDF."
+  ),
+  "restaurant-menu-maker": bizTemplate(
+    "Create printable restaurant, cafe, bakery, pizza, bar, and Asian/Nepali food menus with 42+ real-world templates and a digital QR code.",
+    "Classic Fine Dining & Bistro Menu, Modern Cafe & Coffee Shop Board, Burger & Fast-Food Dark Grid, Italian Pizza & Pasta Menu, Bakery & Dessert Display, Bar & Cocktail List, Asian / Nepali Thakali & Momo Menu, and Table-Tent QR Digital Menu.",
+    "Customize sections, dishes, prices, and dietary tags, then export in 1×/2×/3× PDF, PNG, JPG, or WebP."
+  ),
+  "promotional-poster-maker": bizTemplate(
+    "Design high-converting promotional posters, flash sale flyers, event banners, and social graphics with 30+ templates and a scan-to-claim QR code.",
+    "Flash Sale & Percentage Discount Flyer, Grand Opening & Store Launch Banner, Concert & Local Event Poster, Restaurant & Cafe Weekend Special, Workshop / Webinar Promo, and Social Media Story (9:16) & Feed (4:5 / 1:1) Ads.",
+    "Pick A4 Print, IG 4:5, Story 9:16, or Square 1:1 and export in 1×/2×/3× Print PDF, PNG, JPG, or WebP."
+  ),
+  "wifi-qr-card": bizTemplate(
+    "Create a scannable Wi-Fi guest QR code poster with network name, password, and encryption type.",
+    "Cafe & Restaurant Table-Tent Wi-Fi Sign, Airbnb / Hotel Guest Room Welcome Card, Office Reception Guest Wi-Fi Poster, and Minimalist Home Wi-Fi Fridge Card.",
+    "Export as crisp PNG or scalable SVG so guests connect in one camera scan."
+  ),
   "upi-qr-generator": bizUtil("Generate standard UPI payment QR codes with VPA, payee name, amount, and note as PNG or SVG.", "Works with standard UPI-compatible payment apps."),
   "whatsapp-link-generator": bizUtil("Build click-to-chat WhatsApp wa.me links with pre-filled messages and matching QR codes.", "Ideal for customer support pages, flyers, and packaging inserts."),
   "mailto-link-generator": bizUtil("Create pre-filled mailto: links with To, CC, Subject, Body, and scannable QR codes.", "Makes it effortless for visitors to email your team with structured subjects."),
@@ -156,13 +256,37 @@ const BUSINESS_GUIDES: ToolGuideMap = {
   "email-subject-checker": bizUtil("Test email subject lines for character length, mobile truncation, and common spam trigger words.", "Shows a realistic 38-character mobile inbox preview."),
   "working-days-calculator": bizUtil("Count business working days between two dates while excluding weekends and custom holidays.", "Useful for SLA estimates, project timelines, and leave planning."),
   // 20 Daily Business Tools
-  "timesheet-report": bizDoc("Log daily or weekly employee and contractor hours and export a printable PDF timesheet.", "Calculates total hours and optional pay automatically."),
-  "leave-request-form": bizDoc("Create printable PDF employee PTO, vacation, or sick leave request forms with sign-off lines.", "Keeps HR approval records consistent and tidy."),
-  "petty-cash-voucher": bizDoc("Record small office cash disbursements and generate printable PDF petty cash vouchers.", "Includes custodian, recipient, and approval signature lines."),
+  "timesheet-report": bizTemplate(
+    "Log daily or weekly employee and contractor hours and export a printable PDF timesheet.",
+    "Weekly Mon–Fri Timesheet, Bi-Weekly Payroll Log, Monthly Contractor Billable Hours Sheet, and Overtime & Project Task Breakdown.",
+    "Calculates total regular and overtime hours automatically for PDF export."
+  ),
+  "leave-request-form": bizTemplate(
+    "Create printable PDF employee PTO, vacation, or sick leave request forms with sign-off lines.",
+    "Annual / Vacation PTO Form, Sick & Medical Leave Application, Casual / Emergency Leave Request, and Unpaid Leave Approval Form.",
+    "Keeps HR approval records consistent and ready for signature."
+  ),
+  "petty-cash-voucher": bizTemplate(
+    "Record small office cash disbursements and generate printable PDF petty cash vouchers.",
+    "Office Supplies & Stationery Voucher, Local Travel / Courier Cash Slip, Refreshments & Misc Expense Voucher, and Reimbursement Petty Cash Form.",
+    "Includes custodian, recipient, and approval signature lines."
+  ),
   "payment-voucher": bizDoc("Create formal printable PDF payment vouchers with payee details, itemized expenses, tax, and approval sign-off lines.", "Ideal for accounts payable, vendor settlements, and audit trails."),
-  "payment-reminder": bizDoc("Issue polite, formal PDF overdue invoice payment reminder notices directly in your browser.", "Helps accounts receivable follow up professionally."),
-  "certificate-of-completion": bizDoc("Generate printable PDF completion certificates for training, onboarding, or client milestones.", "Customize recipient, course/project title, and completion date."),
-  "visitor-pass-badge": bizDoc("Create printable PDF visitor check-in records and temporary pass sheets for offices and events.", "Tracks host, visitor company, and access zone."),
+  "payment-reminder": bizTemplate(
+    "Issue polite, formal PDF overdue invoice payment reminder notices directly in your browser.",
+    "Friendly First Payment Nudge, 7-Day / 14-Day Overdue Follow-Up, and Final Payment Notice with invoice reference and balance due.",
+    "Helps accounts receivable follow up professionally."
+  ),
+  "certificate-of-completion": bizTemplate(
+    "Generate printable PDF completion certificates for training, onboarding, or client milestones.",
+    "Online Course & Bootcamp Certificate, Corporate Training & Onboarding Award, Workshop Participation Certificate, and Student Achievement Award.",
+    "Customize recipient, course/project title, date, and signatory for instant landscape PDF export."
+  ),
+  "visitor-pass-badge": bizTemplate(
+    "Create printable PDF visitor check-in records and temporary pass sheets for offices and events.",
+    "Front-Desk Office Visitor Badge, Contractor & Maintenance Pass, VIP & Speaker Event Badge, and Press / Media Access Pass.",
+    "Tracks host, visitor company, date, and access zone locally."
+  ),
   "daily-sales-reconciliation": bizCalc("Reconcile opening register float, cash sales, payouts, and counted drawer cash to spot over/short variance.", "Speeds up end-of-day retail register closing."),
   "break-even-roas": bizCalc("Calculate the exact minimum Return on Ad Spend (ROAS) needed to break even after COGS and fees.", "Shows both break-even ROAS multiplier and maximum allowable CPA."),
   "shopify-fee-calculator": bizCalc("Estimate net profit and margin on Shopify orders after payment processing, COGS, and shipping.", "Helps store owners verify margins before running discounts."),

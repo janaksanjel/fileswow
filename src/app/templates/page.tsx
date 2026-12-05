@@ -14,6 +14,7 @@ const TEMPLATE_TOOL_SLUGS = new Set([
   "resignation-letter",
   "cover-letter",
   "restaurant-menu-maker",
+  "promotional-poster-maker",
   "business-card-maker",
   "certificate-of-completion",
   "visitor-pass-badge",

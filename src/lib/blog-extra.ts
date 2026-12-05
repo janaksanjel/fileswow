@@ -1,6 +1,8 @@
 import type { BlogPost } from "./blog";
+import { TEMPLATE_BLOG_POSTS } from "./blog-templates";
 
 export const EXTRA_BLOG_POSTS: BlogPost[] = [
+  ...TEMPLATE_BLOG_POSTS,
   {
     slug: "why-some-pdfs-cannot-be-edited",
     title: "Why Some PDFs Cannot Be Edited (and What to Do About It)",

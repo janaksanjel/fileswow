@@ -171,6 +171,82 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Free Restaurant Menu Maker (42+ Designs)",
     desc: "Design printable restaurant, cafe, bar & takeout menus with 42+ real-world templates, QR menu link, and 300+ DPI PDF or PNG export.",
   },
+  "promotional-poster-maker": {
+    title: "Free Promotional Poster & Flyer Maker (30+)",
+    desc: "Design sale flyers, grand opening banners, event posters & social graphics with 30+ templates, QR codes, and print-ready PDF, PNG, JPG, or WebP export.",
+  },
+  "business-card-maker": {
+    title: "Free Business Card Maker Online (PDF/PNG)",
+    desc: "Design printable 3.5x2 inch corporate, creative, dark mode & QR visiting cards live on canvas. Export high-res PNG or print-ready PDF with zero watermarks.",
+  },
+  "certificate-of-completion": {
+    title: "Free Certificate of Completion Maker (PDF)",
+    desc: "Create printable course, workshop, corporate training & achievement certificates with recipient name, date, seal & signature. Instant browser PDF export.",
+  },
+  "visitor-pass-badge": {
+    title: "Free Visitor Pass & Event Badge Maker (PDF)",
+    desc: "Generate printable office visitor badges, contractor passes, VIP event badges & press credentials with host, date & QR verification — 100% locally.",
+  },
+  "shipping-label-maker": {
+    title: "Free Shipping Label Maker Online (PDF)",
+    desc: "Create printable 4x6 thermal and A4 package shipping labels with From/To addresses, weight, tracking number & QR code. Runs 100% in your browser.",
+  },
+  "quote-generator": {
+    title: "Free Quote & Estimate Generator Online (PDF)",
+    desc: "Create client-ready project quotes, agency proposals & wholesale price estimates with validity dates, tax math & terms. Export crisp A4 PDFs locally.",
+  },
+  "purchase-order": {
+    title: "Free Purchase Order (PO) Generator Online",
+    desc: "Generate formal supplier Purchase Orders with PO numbers, vendor details, shipping address, SKUs, unit costs & approval signature — instant PDF download.",
+  },
+  "proforma-invoice": {
+    title: "Free Proforma Invoice Generator Online",
+    desc: "Create preliminary Proforma Invoices for international quotes, customs declarations, sample shipments & advance payments. Export clean A4 PDFs free.",
+  },
+  "employment-offer-letter": {
+    title: "Free Employment Offer Letter Generator (PDF)",
+    desc: "Draft formal full-time, part-time, internship & contract job offer letters with role, salary, start date & dual signature blocks. Instant PDF export.",
+  },
+  "nda-generator": {
+    title: "Free NDA (Non-Disclosure Agreement) Maker",
+    desc: "Generate Mutual (Two-Way) or One-Way Non-Disclosure Agreements with party details, confidentiality term, governing law & signatures — instant PDF.",
+  },
+  "service-agreement": {
+    title: "Free Service Agreement & Contract Maker",
+    desc: "Create freelance consulting, monthly retainer & creative client service agreements with scope of work, fees & signature blocks as a printable PDF.",
+  },
+  "work-order": {
+    title: "Free Work Order Generator Online (PDF)",
+    desc: "Prepare maintenance, repair & field-service work orders with job ID, technician, labor hours, parts cost & customer sign-off. Export printable PDF free.",
+  },
+  "timesheet-report": {
+    title: "Free Timesheet Report Generator Online (PDF)",
+    desc: "Log weekly, bi-weekly, or monthly employee & contractor hours with automatic overtime and total calculations. Export clean printable PDF timesheets.",
+  },
+  "leave-request-form": {
+    title: "Free Leave Request Form Generator (PDF)",
+    desc: "Create printable annual PTO, sick, casual & unpaid employee leave request forms with dates, reason & manager approval sign-off in your browser.",
+  },
+  "petty-cash-voucher": {
+    title: "Free Petty Cash Voucher Generator (PDF)",
+    desc: "Generate numbered office petty cash disbursement vouchers for supplies, courier & travel expenses with custodian and approval signature lines.",
+  },
+  "payment-reminder": {
+    title: "Free Payment Reminder Generator (PDF/Text)",
+    desc: "Send polite first nudges, overdue follow-ups & final invoice payment reminders with invoice number, due date & balance due. Copy or export PDF free.",
+  },
+  "wifi-qr-card": {
+    title: "Free WiFi QR Card Generator (PNG/SVG)",
+    desc: "Create printable cafe, Airbnb, office & home guest Wi-Fi QR code posters with network name & password so guests connect in one scan — 100% local.",
+  },
+  "unicode-to-preeti": {
+    title: "Nepali Unicode to Preeti Converter Free",
+    desc: "Convert Nepali Unicode (Mangal/Nirmala UI) to Preeti font and back with Romanized Nepali typing, voice typing, real Preeti preview & Word (.docx) export.",
+  },
+  "image-studio": {
+    title: "Image Studio — Free Online Photo Editor",
+    desc: "Edit photos in your browser with Lightroom-style sliders, AI background removal, custom backgrounds, draggable layers, crop & live-size PNG/JPG/WebP export.",
+  },
   // Developer flagships
   "json-formatter": {
     title: "JSON Formatter & Validator Online Free",
