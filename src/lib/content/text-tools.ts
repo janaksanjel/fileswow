@@ -109,6 +109,14 @@ const TEXT_GUIDES: ToolGuideMap = {
       { q: "Does it support multi-byte emoji?", a: "Yes, surrogate pairs and multi-code-point emoji are decoded into their exact U+XXXX code points." },
     ]
   ),
+  "unicode-to-preeti": enrichTextGuide(
+    "Convert modern Nepali Unicode (Mangal & Nirmala UI) to Preeti font instantly — or swap to convert Preeti back to Unicode — with Nepali voice typing and .docx export.",
+    "Essential for Nepali typing in Microsoft Word, Adobe Photoshop, InDesign, and government or print layouts that require Preeti font without broken characters.",
+    [
+      { q: "Does it handle Nepali conjuncts and hraswo eekar (ि) properly?", a: "Yes — hraswo eekar (ि), repha (र्), half-letters, and conjuncts like क्ष, त्र, ज्ञ, श्र, रु, and रू are automatically reordered for Preeti font." },
+      { q: "Can I download the converted text as a Word (.docx) file?", a: "Yes — use the Download Word menu to export either Unicode (.docx) or Preeti-formatted (.docx) directly in your browser." },
+    ]
+  ),
   "case-converter": enrichTextGuide(
     "Switch text between UPPER, lower, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case, and path/case.",
     "Ideal for converting headings, refactoring variable names, and normalizing messy spreadsheet labels.",

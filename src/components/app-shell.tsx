@@ -81,6 +81,7 @@ const SIDEBAR_CATEGORIES: Array<{
     label: "Text",
     href: "/text-tools",
     tools: [
+      { slug: "unicode-to-preeti", name: "Unicode to Preeti" },
       { slug: "p2p-text", name: "P2P Text & Chat" },
       { slug: "text-to-pdf", name: "Text to PDF" },
       { slug: "side-by-side-diff", name: "Side-by-Side Diff" },

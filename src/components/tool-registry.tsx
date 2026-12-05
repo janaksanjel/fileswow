@@ -257,6 +257,7 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "whitespace-visualizer": dynamic(() => import("./tools/text-analysis-tools").then((m) => ({ default: (p: ToolUIProps) => <m.TextAnalysisTool {...p} kind="whitespace-visualizer" /> })), { ssr: false }) as any,
   "unicode-inspector": dynamic(() => import("./tools/text-analysis-tools").then((m) => ({ default: (p: ToolUIProps) => <m.TextAnalysisTool {...p} kind="unicode-inspector" /> })), { ssr: false }) as any,
   // Text Case, Cleaning & Extractors
+  "unicode-to-preeti": dynamic(() => import("./tools/unicode-to-preeti"), { ssr: false }) as any,
   "case-converter": dynamic(() => import("./tools/text-transform-tools").then((m) => ({ default: (p: ToolUIProps) => <m.TextTransformTool {...p} kind="case-converter" /> })), { ssr: false }) as any,
   "camel-case": dynamic(() => import("./tools/text-transform-tools").then((m) => ({ default: (p: ToolUIProps) => <m.TextTransformTool {...p} kind="camel-case" /> })), { ssr: false }) as any,
   "pascal-case": dynamic(() => import("./tools/text-transform-tools").then((m) => ({ default: (p: ToolUIProps) => <m.TextTransformTool {...p} kind="pascal-case" /> })), { ssr: false }) as any,

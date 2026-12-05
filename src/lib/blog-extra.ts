@@ -489,4 +489,160 @@ export const EXTRA_BLOG_POSTS: BlogPost[] = [
     ],
     related: ["rotate-pdf", "organize-pdf", "reorder-pdf-pages", "delete-pdf-pages"],
   },
+  {
+    slug: "how-to-convert-nepali-unicode-to-preeti-online",
+    title: "How to Convert Nepali Unicode to Preeti Font Online Free (With Roman Typing & Word Export)",
+    shortTitle: "Unicode to Preeti Guide",
+    description:
+      "Convert Nepali Unicode (Mangal & Nirmala UI) to Preeti font and Preeti back to Unicode without broken characters. Includes Romanized Nepali typing, voice dictation, and .docx export.",
+    keyword: "unicode to preeti converter",
+    keywords: [
+      "unicode to preeti converter",
+      "nepali unicode to preeti",
+      "preeti to unicode converter",
+      "romanized nepali typing",
+      "nepali voice typing online",
+      "download preeti word docx",
+    ],
+    category: "text",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    author: "FilesWow Editorial Team",
+    intro: [
+      "Whether you are preparing an official Nepali application (निवेदन), formatting a notice in Microsoft Word, or designing a poster in Adobe Photoshop or InDesign, Preeti remains the most widely required legacy Nepali font. Meanwhile, modern phones and browsers type in Nepali Unicode (Mangal or Nirmala UI).",
+      "FilesWow's Unicode to Preeti Converter bridges both worlds directly in your browser. Type in Romanized English (like 'namaste' or 'nepali'), speak using Nepali voice typing, or paste existing Unicode text — then copy real Preeti-rendered output or export a ready-to-open .docx Word file in one click.",
+    ],
+    sections: [
+      {
+        h2: "How to convert Nepali Unicode to Preeti without broken characters",
+        paragraphs: [
+          "Simple character-by-character replacement breaks Nepali words because Preeti reorders vowel signs like hraswo eekar (ि) before the consonant cluster and places repha (र्) after the syllable. FilesWow's converter handles syllable reordering, half-letters, and conjuncts like क्ष, त्र, ज्ञ, श्र, रु, and रू automatically.",
+        ],
+        steps: [
+          "Open the Unicode to Preeti Converter on FilesWow.",
+          "Type directly in Romanized English (press Space or Tab to accept Nepali suggestions), use the red microphone for Nepali voice typing, or paste Unicode text.",
+          "Preview the live Preeti output on the right in real Preeti font, or toggle Raw Code to inspect the underlying ASCII string.",
+          "Click the Copy icon for Photoshop/InDesign, or open Download Word to save Unicode (.docx) or Preeti (.docx).",
+        ],
+      },
+      {
+        h2: "Converting Preeti back to Unicode (and typing faster with autocomplete)",
+        paragraphs: [
+          "Need to turn an old Preeti Word document into modern Unicode for websites, email, or social media? Click the Swap (⇄) button in the center header to switch to Preeti → Unicode mode instantly.",
+        ],
+        bullets: [
+          "Romanized Nepali suggestions: type English phonetics like 'kathmandu', 'dhanyabad', or 'nivedan' and press Space.",
+          "Devanagari prefix autocomplete & next-word prediction for faster official drafting.",
+          "One-click Nepali templates (निवेदन, सूचना, शुभकामना) and quick special-character bar (।, ॥, ०–९, क्ष, त्र, ज्ञ).",
+          "Auto-saved locally in your browser so refreshing the page never loses your work.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why does Preeti text look like English letters when pasted into Notepad?",
+        a: "Preeti is an ASCII-mapped legacy font. To see Nepali script in Microsoft Word, Photoshop, or InDesign, select the pasted text and change the font family to Preeti — or use Download Word → Download Preeti (.docx) to pre-apply the Preeti font.",
+      },
+      {
+        q: "Does the converter handle hraswo eekar (ि) and repha (र्) properly?",
+        a: "Yes. Both Unicode → Preeti and Preeti → Unicode automatically reorder ि (l) and र् ({) around consonant clusters.",
+      },
+      {
+        q: "Is my Nepali text uploaded to a server?",
+        a: "No. All transliteration, Preeti conversion, and .docx generation run 100% locally inside your browser.",
+      },
+    ],
+    related: ["unicode-to-preeti", "text-to-pdf", "case-converter", "word-counter"],
+  },
+  {
+    slug: "edit-photos-online-free-without-photoshop",
+    title: "How to Edit Photos Online Free Without Installing Photoshop (Image Studio Guide)",
+    shortTitle: "Edit Photos Online Free",
+    description:
+      "Crop, color-grade, remove or replace backgrounds, add draggable photo & text layers, and export PNG, JPG, WebP, or PDF with live file-size preview — 100% in your browser.",
+    keyword: "free online photo editor",
+    keywords: [
+      "free online photo editor",
+      "image studio online",
+      "remove image background online free",
+      "add background to photo",
+      "browser photo editor no upload",
+    ],
+    category: "image",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    author: "FilesWow Editorial Team",
+    intro: [
+      "Quick photo edits shouldn't require a heavy desktop subscription or uploading private photos to unknown cloud servers. FilesWow Image Studio gives you an Adobe-inspired 3-pane workspace — right inside your browser tab.",
+      "From exposure, highlights, shadows, and live RGB histograms to AI background removal, custom gradient or bokeh photo backgrounds, draggable layers, and fullscreen editing, everything runs locally on your device with automatic session saving.",
+    ],
+    sections: [
+      {
+        h2: "Key features inside FilesWow Image Studio",
+        paragraphs: [
+          "Drop any JPEG, PNG, WebP, AVIF, or GIF image — or press Ctrl + V to paste a screenshot straight from your clipboard.",
+        ],
+        bullets: [
+          "Light, Color & Detail: Exposure, Brightness, Contrast, Highlights, Shadows, Vibrance, Temperature, Clarity, Sharpness, Vignette, and Grain with a live RGB histogram.",
+          "AI & Quick Background Removal: Isolate subjects onto a transparent canvas, then add solid colors, custom gradients, or a blurred bokeh background photo.",
+          "Photoshop-Style Layers & Duplicate: Drag and drop extra images onto the canvas, resize/rotate overlays, duplicate any layer (Ctrl + D), and pan freely.",
+          "Smart Export Popup: Choose PNG, JPG, WebP, or PDF, adjust quality and 0.5×–3× resolution scale, and inspect the exact output file size before downloading.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Will my edits disappear if I accidentally reload the page?",
+        a: "No. Image Studio automatically saves your active photo, layers, and adjustments locally in IndexedDB so refreshing restores your workspace.",
+      },
+      {
+        q: "Can I remove a photo background and add a new one?",
+        a: "Yes. Open the Background tool to run AI Background Removal (or Quick Solid/White BG Removal), then pick a transparent, solid color, gradient, or custom photo background.",
+      },
+    ],
+    related: ["image-studio", "background-remove-image", "compress-image", "resize-image"],
+  },
+  {
+    slug: "pdf-studio-edit-merge-sign-pdf-online",
+    title: "PDF Studio: How to Merge, Reorder, Rotate, Sign & Export PDFs in Your Browser",
+    shortTitle: "PDF Studio Guide",
+    description:
+      "Use FilesWow PDF Studio to combine PDFs and images, drag-reorder pages, rotate, annotate, add watermarks, preview live output file size, and work in fullscreen — zero uploads.",
+    keyword: "pdf studio online",
+    keywords: [
+      "pdf studio online",
+      "edit merge sign pdf free",
+      "browser pdf editor no upload",
+      "combine reorder rotate pdf pages",
+    ],
+    category: "pdf",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    author: "FilesWow Editorial Team",
+    intro: [
+      "Handling real-world PDFs rarely means doing just one thing. Usually you need to combine two PDFs, drop in a scanned JPG, delete a blank page, rotate a sideways sheet, sign page three, and export a compact file with a clean filename.",
+      "PDF Studio brings all of those actions into a single visual workbench with local auto-save, fullscreen mode, and a smart Export modal that calculates your exact PDF file size before you download.",
+    ],
+    sections: [
+      {
+        h2: "Complete PDF workflow in one visual workspace",
+        paragraphs: [
+          "Everything runs client-side in your browser using pdf-lib and PDF.js, so confidential contracts, IDs, and invoices never touch an external server.",
+        ],
+        steps: [
+          "Drop one or more PDFs and images into PDF Studio.",
+          "Drag page thumbnails to reorder, rotate sideways pages, delete unwanted sheets, or click Annotate & Sign on any page.",
+          "Toggle Fullscreen mode for large multi-page packets; your progress auto-saves locally.",
+          "Click Export PDF to rename the file, choose All or Selected pages, pick Compact or Standard optimization, and download.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does PDF Studio save my work if I refresh the browser?",
+        a: "Yes. Loaded documents, page order, rotations, annotations, and watermark settings are auto-saved locally in IndexedDB until you click Clear.",
+      },
+    ],
+    related: ["pdf-studio", "merge-pdf", "sign-pdf", "compress-pdf"],
+  },
 ];

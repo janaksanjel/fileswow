@@ -50,6 +50,7 @@ export const CORE_INDEXED_TOOL_SLUGS = new Set<string>([
   "png-to-jpg",
   "webp-to-jpg",
   // Flagship Text & Cross-format tools
+  "unicode-to-preeti",
   "text-to-pdf",
   "p2p-text",
   "side-by-side-diff",
