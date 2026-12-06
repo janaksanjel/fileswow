@@ -113,7 +113,7 @@ export function OnboardingModal() {
               </p>
             </div>
 
-            <div className="space-y-2.5" role="radiogroup" aria-label="Language options">
+            <div className="space-y-2 max-h-72 overflow-y-auto pr-1 notranslate" role="radiogroup" aria-label="Language options">
               {LOCALES.map((item) => {
                 const selected = item.code === locale;
                 return (
@@ -130,8 +130,11 @@ export function OnboardingModal() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="shrink-0 leading-none" aria-hidden="true">
-                        <UiIcon name={item.flag} size={22} />
+                      <span
+                        className="shrink-0 inline-flex items-center justify-center w-8 h-6 rounded bg-bg-warm border border-border-base font-mono text-[11px] font-bold text-text-secondary"
+                        aria-hidden="true"
+                      >
+                        {item.badge}
                       </span>
                       <div className="min-w-0">
                         <span className="block text-[14px] sm:text-[14.5px] font-semibold text-text-primary truncate">

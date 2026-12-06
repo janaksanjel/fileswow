@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LOCALES, useI18n } from "@/lib/i18n";
-import { UiIcon } from "@/components/ui-icon";
 
 interface LanguageSwitcherProps {
   direction?: "up" | "down";
@@ -55,8 +54,13 @@ export function LanguageSwitcher({ direction = "up", compact = false, onGradient
             : "gap-2.5 h-11 px-4 rounded-xl shadow-[var(--elevation-sm)]"
         }`}
       >
-        <span className="leading-none" aria-hidden="true">
-          <UiIcon name={current.flag} size={compact ? 16 : 18} />
+        <span
+          className={`inline-flex items-center justify-center px-1 py-0.5 rounded font-mono text-[10px] font-bold leading-none ${
+            onGradient ? "bg-white/20 text-white" : "bg-bg-elevated text-text-secondary"
+          }`}
+          aria-hidden="true"
+        >
+          {current.badge}
         </span>
         <span
           className={
@@ -87,7 +91,7 @@ export function LanguageSwitcher({ direction = "up", compact = false, onGradient
         <ul
           role="listbox"
           aria-label={t("footer.selectLanguage")}
-          className={`absolute ${menuPos} w-48 rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-xl)] overflow-hidden z-50 p-1.5 animate-fade-in-up`}
+          className={`notranslate absolute ${menuPos} w-56 max-h-72 overflow-y-auto rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-xl)] z-50 p-1.5 animate-fade-in-up`}
         >
           {LOCALES.map((l) => {
             const selected = l.code === locale;
@@ -107,8 +111,11 @@ export function LanguageSwitcher({ direction = "up", compact = false, onGradient
                       : "text-text-secondary hover:bg-bg-elevated hover:text-text-primary font-medium"
                   }`}
                 >
-                  <span className="leading-none" aria-hidden="true">
-                    <UiIcon name={l.flag} size={17} />
+                  <span
+                    className="inline-flex items-center justify-center w-6 h-5 rounded bg-bg-warm border border-border-base font-mono text-[10px] font-bold text-text-secondary shrink-0"
+                    aria-hidden="true"
+                  >
+                    {l.badge}
                   </span>
                   <span className="text-[13px]">{l.label}</span>
                   {selected && (

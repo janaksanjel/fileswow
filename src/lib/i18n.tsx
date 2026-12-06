@@ -20,21 +20,43 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 
-export type Locale = "en" | "es" | "pt";
+export type Locale =
+  | "en"
+  | "hi"
+  | "ne"
+  | "es"
+  | "pt"
+  | "zh"
+  | "ja"
+  | "ko"
+  | "ru"
+  | "fr"
+  | "de"
+  | "ar";
 
 export const LOCALES: ReadonlyArray<{
   code: Locale;
   label: string;
-  /** SVG icon name rendered by <UiIcon /> (no emoji). */
-  flag: "flagUS" | "flagES" | "flagPT";
+  badge: string;
 }> = [
-  { code: "en", label: "English", flag: "flagUS" },
-  { code: "es", label: "Español", flag: "flagES" },
-  { code: "pt", label: "Português", flag: "flagPT" },
+  { code: "en", label: "English", badge: "US" },
+  { code: "hi", label: "हिन्दी (Hindi)", badge: "IN" },
+  { code: "ne", label: "नेपाली (Nepali)", badge: "NP" },
+  { code: "es", label: "Español", badge: "ES" },
+  { code: "pt", label: "Português", badge: "BR" },
+  { code: "zh", label: "中文 (Chinese)", badge: "CN" },
+  { code: "ja", label: "日本語 (Japanese)", badge: "JP" },
+  { code: "ko", label: "한국어 (Korean)", badge: "KR" },
+  { code: "ru", label: "Русский", badge: "RU" },
+  { code: "fr", label: "Français", badge: "FR" },
+  { code: "de", label: "Deutsch", badge: "DE" },
+  { code: "ar", label: "العربية", badge: "SA" },
 ];
 
 /* ─── English base — the source of truth for keys ─────────────── */
@@ -355,9 +377,95 @@ const pt: Partial<Record<MessageKey, string>> = {
   "home.ctaTry": "Experimentar Juntar PDF",
 };
 
-const DICTIONARIES: Record<Locale, Partial<Record<MessageKey, string>>> = { en, es, pt };
+const DICTIONARIES: Record<Locale, Partial<Record<MessageKey, string>>> = {
+  en,
+  es,
+  pt,
+  hi: {},
+  ne: {},
+  zh: {},
+  ja: {},
+  ko: {},
+  ru: {},
+  fr: {},
+  de: {},
+  ar: {},
+};
 
 const STORAGE_KEY = "fw-locale";
+const CACHE_PREFIX = "fw-tx-v1-";
+const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "TEXTAREA", "INPUT", "SELECT", "OPTION"]);
+
+const originalTextMap = new WeakMap<Text, string>();
+const memoryCache = new Map<string, Map<string, string>>();
+
+function getLocaleCache(locale: Locale): Map<string, string> {
+  let map = memoryCache.get(locale);
+  if (map) return map;
+  map = new Map<string, string>();
+  try {
+    const raw = window.localStorage.getItem(`${CACHE_PREFIX}${locale}`);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      for (const [k, v] of Object.entries(parsed)) map.set(k, v);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  memoryCache.set(locale, map);
+  return map;
+}
+
+function saveLocaleCache(locale: Locale, map: Map<string, string>) {
+  try {
+    const entries = Array.from(map.entries()).slice(-600);
+    window.localStorage.setItem(`${CACHE_PREFIX}${locale}`, JSON.stringify(Object.fromEntries(entries)));
+  } catch {
+    // ignore quota
+  }
+}
+
+function shouldSkipElement(el: Element | null): boolean {
+  let cur: Element | null = el;
+  while (cur) {
+    if (SKIP_TAGS.has(cur.tagName)) return true;
+    if (cur.getAttribute("contenteditable") === "true") return true;
+    if (cur.classList?.contains("notranslate")) return true;
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
+function collectTranslatableNodes(): Text[] {
+  const nodes: Text[] = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode();
+  while (node) {
+    const textNode = node as Text;
+    if (!shouldSkipElement(textNode.parentElement)) {
+      const raw = originalTextMap.get(textNode) ?? textNode.nodeValue ?? "";
+      const trimmed = raw.trim();
+      if (trimmed.length >= 2 && /[a-zA-Z]/.test(trimmed)) {
+        if (!originalTextMap.has(textNode)) originalTextMap.set(textNode, raw);
+        nodes.push(textNode);
+      }
+    }
+    node = walker.nextNode();
+  }
+  return nodes;
+}
+
+async function fetchBatchTranslations(strings: string[], targetLang: Locale): Promise<string[]> {
+  const tl = targetLang === "zh" ? "zh-CN" : targetLang;
+  const sep = "\n@@FW@@\n";
+  const joined = strings.join(sep);
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(joined)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("translate failed");
+  const data = (await res.json()) as Array<Array<[string]>>;
+  const translatedFull = (data[0] || []).map((chunk) => chunk[0]).join("");
+  return translatedFull.split(/\s*@@FW@@\s*/);
+}
 
 /* ─── Context ─────────────────────────────────────────────────── */
 
@@ -369,21 +477,23 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
+const VALID_LOCALES = new Set<string>(LOCALES.map((l) => l.code));
+
 function isLocale(value: string | null): value is Locale {
-  return value === "en" || value === "es" || value === "pt";
+  return Boolean(value && VALID_LOCALES.has(value));
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // "en" matches the server render; the effect below syncs the saved choice
-  // after hydration to avoid a mismatch.
   const [locale, setLocaleState] = useState<Locale>("en");
+  const pathname = usePathname();
+  const translatingRef = useRef(false);
 
-  // Initial language detection from URL pathname (/en, /es, /pt) or localStorage or browser
+  // Initial language detection from URL pathname or localStorage or browser
   useEffect(() => {
     queueMicrotask(() => {
       if (typeof window !== "undefined") {
         const path = window.location.pathname;
-        const match = path.match(/^\/(en|es|pt)(?=\/|$)/);
+        const match = path.match(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/);
         if (match && isLocale(match[1])) {
           setLocaleState(match[1]);
           try {
@@ -399,19 +509,127 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         return;
       }
       const nav = navigator.language?.slice(0, 2);
-      if (nav === "es" || nav === "pt") setLocaleState(nav);
+      if (isLocale(nav)) setLocaleState(nav);
     });
   }, []);
 
-  // Update document html lang attribute
+  // Update document html lang & dir attribute
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
   }, [locale]);
+
+  // Full-site DOM translation across all pages (with cache + English restore)
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const runTranslation = async () => {
+      if (cancelled || translatingRef.current) return;
+      translatingRef.current = true;
+      try {
+        const nodes = collectTranslatableNodes();
+        if (locale === "en") {
+          for (const n of nodes) {
+            const orig = originalTextMap.get(n);
+            if (orig !== undefined && n.nodeValue !== orig) {
+              n.nodeValue = orig;
+            }
+          }
+          return;
+        }
+
+        const cache = getLocaleCache(locale);
+        const missingSet = new Set<string>();
+
+        for (const n of nodes) {
+          const orig = originalTextMap.get(n) ?? n.nodeValue ?? "";
+          const trimmed = orig.trim();
+          const cached = cache.get(trimmed);
+          if (cached) {
+            const lead = orig.match(/^\s*/)?.[0] || "";
+            const trail = orig.match(/\s*$/)?.[0] || "";
+            const nextVal = `${lead}${cached}${trail}`;
+            if (n.nodeValue !== nextVal) n.nodeValue = nextVal;
+          } else {
+            missingSet.add(trimmed);
+          }
+        }
+
+        const missing = Array.from(missingSet);
+        if (missing.length === 0) return;
+
+        // Group into safe URL-length batches (~1400 chars per batch)
+        const batches: string[][] = [];
+        let cur: string[] = [];
+        let curLen = 0;
+        for (const s of missing) {
+          if (cur.length > 0 && curLen + s.length > 1400) {
+            batches.push(cur);
+            cur = [];
+            curLen = 0;
+          }
+          cur.push(s);
+          curLen += s.length + 10;
+        }
+        if (cur.length) batches.push(cur);
+
+        for (const batch of batches.slice(0, 12)) {
+          if (cancelled) break;
+          try {
+            const translated = await fetchBatchTranslations(batch, locale);
+            if (translated.length === batch.length) {
+              batch.forEach((src, i) => {
+                if (translated[i]) cache.set(src, translated[i].trim());
+              });
+            }
+          } catch {
+            // network or rate-limit fallback: leave English for uncached nodes
+          }
+        }
+        saveLocaleCache(locale, cache);
+
+        if (!cancelled) {
+          for (const n of collectTranslatableNodes()) {
+            const orig = originalTextMap.get(n) ?? n.nodeValue ?? "";
+            const cached = cache.get(orig.trim());
+            if (cached) {
+              const lead = orig.match(/^\s*/)?.[0] || "";
+              const trail = orig.match(/\s*$/)?.[0] || "";
+              const nextVal = `${lead}${cached}${trail}`;
+              if (n.nodeValue !== nextVal) n.nodeValue = nextVal;
+            }
+          }
+        }
+      } finally {
+        translatingRef.current = false;
+      }
+    };
+
+    const schedule = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        void runTranslation();
+      }, 180);
+    };
+
+    schedule();
+    const mo = new MutationObserver(() => {
+      if (!translatingRef.current) schedule();
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+      mo.disconnect();
+    };
+  }, [locale, pathname]);
 
   // Sync with browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
-      const match = window.location.pathname.match(/^\/(en|es|pt)(?=\/|$)/);
+      const match = window.location.pathname.match(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/);
       if (match && isLocale(match[1])) {
         setLocaleState(match[1]);
       } else {
@@ -424,7 +642,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Update locale and update URI (/en, /es, /pt) in the address bar
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     try {
@@ -435,18 +652,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const currentPath = window.location.pathname;
       const search = window.location.search || "";
       const hash = window.location.hash || "";
-
-      // Remove any existing /en, /es, /pt prefix
-      const cleanPath = currentPath.replace(/^\/(en|es|pt)(?=\/|$)/, "") || "/";
-
-      // Build target localized URL
-      let targetPath: string;
-      if (next === "en") {
-        targetPath = cleanPath === "/" ? "/en" : `/en${cleanPath}`;
-      } else {
-        targetPath = cleanPath === "/" ? `/${next}` : `/${next}${cleanPath}`;
-      }
-
+      const cleanPath =
+        currentPath.replace(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/, "") || "/";
+      const targetPath = cleanPath === "/" ? `/${next}` : `/${next}${cleanPath}`;
       const newUrl = `${targetPath}${search}${hash}`;
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ locale: next }, "", newUrl);
