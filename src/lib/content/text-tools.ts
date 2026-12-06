@@ -109,6 +109,14 @@ const TEXT_GUIDES: ToolGuideMap = {
       { q: "Does it support multi-byte emoji?", a: "Yes, surrogate pairs and multi-code-point emoji are decoded into their exact U+XXXX code points." },
     ]
   ),
+  "text-studio": enrichTextGuide(
+    "All-in-one text studio combining line cleanup, case conversion, regex find & replace, URL/email/phone extraction, PII redaction, live Markdown preview, line diffing, and TXT/MD/HTML/PDF/DOCX export.",
+    "Replaces dozens of single-purpose tabs with one fast, locally auto-saved workbench with Undo/Redo and Fullscreen mode.",
+    [
+      { q: "Does Text Studio save my work if I reload the page?", a: "Yes — your text and filename are auto-saved locally in your browser." },
+      { q: "Which export formats are supported?", a: "Export directly as .txt, .md, .html, .pdf, or .docx with zero server uploads." },
+    ]
+  ),
   "unicode-to-preeti": enrichTextGuide(
     "Convert modern Nepali Unicode (Mangal & Nirmala UI) to Preeti font instantly — or swap to convert Preeti back to Unicode — with Nepali voice typing and .docx export.",
     "Essential for Nepali typing in Microsoft Word, Adobe Photoshop, InDesign, and government or print layouts that require Preeti font without broken characters.",

@@ -247,6 +247,10 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Image Studio — Free Online Photo Editor",
     desc: "Edit photos in your browser with Lightroom-style sliders, AI background removal, custom backgrounds, draggable layers, crop & live-size PNG/JPG/WebP export.",
   },
+  "text-studio": {
+    title: "Text Studio — All-in-One Text Workbench",
+    desc: "Clean, sort, dedupe, case-convert, regex find & replace, extract URLs/emails, redact PII, preview Markdown, diff lines & export TXT/MD/HTML/PDF/DOCX locally.",
+  },
   // Developer flagships
   "json-formatter": {
     title: "JSON Formatter & Validator Online Free",

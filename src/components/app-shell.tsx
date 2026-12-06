@@ -81,6 +81,7 @@ const SIDEBAR_CATEGORIES: Array<{
     label: "Text",
     href: "/text-tools",
     tools: [
+      { slug: "text-studio", name: "Text Studio" },
       { slug: "unicode-to-preeti", name: "Unicode to Preeti" },
       { slug: "p2p-text", name: "P2P Text & Chat" },
       { slug: "text-to-pdf", name: "Text to PDF" },
@@ -451,7 +452,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     t.slug !== "id-card-generator" &&
                     t.slug !== "marriage-card-generator"
                   : t.category === menu.category
-            );
+            ).sort((a, b) => {
+              if (menu.category === "text") {
+                if (a.slug === "text-studio") return -1;
+                if (b.slug === "text-studio") return 1;
+              }
+              return 0;
+            });
 
             return (
               <div key={menu.category}>
