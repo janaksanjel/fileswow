@@ -314,19 +314,28 @@ function StudioHero() {
     return `mailto:fileswow.contact@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const liveMatches = useMemo(() => {
     const q = heroQuery.trim();
     return q ? searchTools(q, 6) : [];
   }, [heroQuery]);
 
-  const handleHeroSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const navigateHero = () => {
     if (liveMatches.length > 0) {
-      router.push(`/tools/${liveMatches[0].tool.slug}`);
+      const target = liveMatches[Math.min(activeIndex, liveMatches.length - 1)] ?? liveMatches[0];
+      setFocused(false);
+      router.push(`/tools/${target.tool.slug}`);
       return;
     }
     const q = heroQuery.trim();
+    setFocused(false);
     router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
+  };
+
+  const handleHeroSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigateHero();
   };
 
   return (
@@ -361,9 +370,28 @@ function StudioHero() {
                 <input
                   type="search"
                   value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
+                  onChange={(e) => {
+                    setHeroQuery(e.target.value);
+                    setActiveIndex(0);
+                    setFocused(true);
+                  }}
                   onFocus={() => setFocused(true)}
                   onBlur={() => setTimeout(() => setFocused(false), 160)}
+                  onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing) return;
+                    if (e.key === "ArrowDown" && liveMatches.length > 0) {
+                      e.preventDefault();
+                      setActiveIndex((i) => (i + 1) % liveMatches.length);
+                    } else if (e.key === "ArrowUp" && liveMatches.length > 0) {
+                      e.preventDefault();
+                      setActiveIndex((i) => (i - 1 + liveMatches.length) % liveMatches.length);
+                    } else if (e.key === "Escape") {
+                      setFocused(false);
+                    } else if (e.key === "Enter") {
+                      e.preventDefault();
+                      navigateHero();
+                    }
+                  }}
                   placeholder={`Find any of ${ALL_TOOLS.length} tools — e.g. "PDF Studio", "Invoice", "JWT"`}
                   aria-label="Find a tool"
                   className="flex-1 bg-transparent font-mono text-[13px] font-medium text-text-primary placeholder:text-text-tertiary outline-none min-w-0 pr-2"
@@ -378,11 +406,13 @@ function StudioHero() {
 
               {focused && liveMatches.length > 0 && (
                 <div className="absolute left-0 right-0 top-full mt-1.5 z-20 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[6px_6px_0px_var(--shadow-color)] overflow-hidden divide-y-2 divide-border-strong">
-                  {liveMatches.map(({ tool }) => (
+                  {liveMatches.map(({ tool }, idx) => (
                     <Link
                       key={tool.slug}
                       href={`/tools/${tool.slug}`}
-                      className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-bg-warm transition-colors"
+                      className={`flex items-center gap-3 px-3.5 py-2.5 transition-colors ${
+                        idx === activeIndex ? "bg-bg-warm" : "hover:bg-bg-warm"
+                      }`}
                     >
                       <ToolIcon name={tool.slug} size={18} className="shrink-0" />
                       <div className="min-w-0 flex-1">

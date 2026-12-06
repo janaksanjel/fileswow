@@ -418,7 +418,7 @@ function getLocaleCache(locale: Locale): Map<string, string> {
 
 function saveLocaleCache(locale: Locale, map: Map<string, string>) {
   try {
-    const entries = Array.from(map.entries()).slice(-600);
+    const entries = Array.from(map.entries()).slice(-2000);
     window.localStorage.setItem(`${CACHE_PREFIX}${locale}`, JSON.stringify(Object.fromEntries(entries)));
   } catch {
     // ignore quota
@@ -559,12 +559,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         const missing = Array.from(missingSet);
         if (missing.length === 0) return;
 
-        // Group into safe URL-length batches (~1400 chars per batch)
+        // Group into larger URL-safe batches (~2200 chars) and run in parallel
         const batches: string[][] = [];
         let cur: string[] = [];
         let curLen = 0;
         for (const s of missing) {
-          if (cur.length > 0 && curLen + s.length > 1400) {
+          if (cur.length > 0 && curLen + s.length > 2200) {
             batches.push(cur);
             cur = [];
             curLen = 0;
@@ -574,22 +574,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         }
         if (cur.length) batches.push(cur);
 
-        for (const batch of batches.slice(0, 12)) {
-          if (cancelled) break;
-          try {
-            const translated = await fetchBatchTranslations(batch, locale);
-            if (translated.length === batch.length) {
-              batch.forEach((src, i) => {
-                if (translated[i]) cache.set(src, translated[i].trim());
-              });
-            }
-          } catch {
-            // network or rate-limit fallback: leave English for uncached nodes
-          }
-        }
-        saveLocaleCache(locale, cache);
-
-        if (!cancelled) {
+        const applyCacheToDom = () => {
+          if (cancelled) return;
           for (const n of collectTranslatableNodes()) {
             const orig = originalTextMap.get(n) ?? n.nodeValue ?? "";
             const cached = cache.get(orig.trim());
@@ -600,22 +586,44 @@ export function I18nProvider({ children }: { children: ReactNode }) {
               if (n.nodeValue !== nextVal) n.nodeValue = nextVal;
             }
           }
+        };
+
+        // Run up to 6 batches concurrently and update DOM progressively
+        for (let i = 0; i < batches.length; i += 6) {
+          if (cancelled) break;
+          const chunk = batches.slice(i, i + 6);
+          await Promise.all(
+            chunk.map(async (batch) => {
+              try {
+                const translated = await fetchBatchTranslations(batch, locale);
+                if (translated.length === batch.length) {
+                  batch.forEach((src, idx) => {
+                    if (translated[idx]) cache.set(src, translated[idx].trim());
+                  });
+                }
+              } catch {
+                // ignore failed batch
+              }
+            })
+          );
+          applyCacheToDom();
         }
+        saveLocaleCache(locale, cache);
       } finally {
         translatingRef.current = false;
       }
     };
 
-    const schedule = () => {
+    const schedule = (delay = 40) => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         void runTranslation();
-      }, 180);
+      }, delay);
     };
 
-    schedule();
+    schedule(10);
     const mo = new MutationObserver(() => {
-      if (!translatingRef.current) schedule();
+      if (!translatingRef.current) schedule(100);
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
