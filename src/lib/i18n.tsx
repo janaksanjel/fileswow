@@ -455,16 +455,31 @@ function collectTranslatableNodes(): Text[] {
   return nodes;
 }
 
+async function fetchSingleTranslation(text: string, tl: string): Promise<string> {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("translate failed");
+  const data = (await res.json()) as Array<Array<[string]>>;
+  return (data[0] || []).map((chunk) => chunk[0]).join("").trim();
+}
+
 async function fetchBatchTranslations(strings: string[], targetLang: Locale): Promise<string[]> {
   const tl = targetLang === "zh" ? "zh-CN" : targetLang;
-  const sep = "\n@@FW@@\n";
-  const joined = strings.join(sep);
+  const normalized = strings.map((s) => s.replace(/\r?\n+/g, " ").trim());
+  const joined = normalized.join("\n");
   const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(joined)}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error("translate failed");
   const data = (await res.json()) as Array<Array<[string]>>;
   const translatedFull = (data[0] || []).map((chunk) => chunk[0]).join("");
-  return translatedFull.split(/\s*@@FW@@\s*/);
+  const parts = translatedFull.split(/\r?\n/);
+  if (parts.length === strings.length) {
+    return parts;
+  }
+  // Fallback: translate each item individually in parallel if line count differed
+  return Promise.all(
+    normalized.map((item) => fetchSingleTranslation(item, tl).catch(() => item))
+  );
 }
 
 /* ─── Context ─────────────────────────────────────────────────── */
@@ -488,12 +503,21 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const translatingRef = useRef(false);
 
-  // Initial language detection from URL pathname or localStorage or browser
+  // Initial language detection from ?lang= query, URL pathname, localStorage, or browser
   useEffect(() => {
     queueMicrotask(() => {
       if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        if (isLocale(qLang)) {
+          setLocaleState(qLang);
+          try {
+            window.localStorage.setItem(STORAGE_KEY, qLang);
+          } catch {}
+          return;
+        }
         const path = window.location.pathname;
-        const match = path.match(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/);
+        const match = path.match(/^\/(en|es|pt)(?=\/|$)/);
         if (match && isLocale(match[1])) {
           setLocaleState(match[1]);
           try {
@@ -513,10 +537,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Update document html lang & dir attribute
+  // Update document html lang attribute (keep layout LTR so sidebar & UI never flip)
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
   }, [locale]);
 
   // Full-site DOM translation across all pages (with cache + English restore)
@@ -637,14 +660,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   // Sync with browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
-      const match = window.location.pathname.match(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/);
-      if (match && isLocale(match[1])) {
-        setLocaleState(match[1]);
-      } else {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (isLocale(saved)) setLocaleState(saved);
-        else setLocaleState("en");
+      const qLang = new URLSearchParams(window.location.search).get("lang");
+      if (isLocale(qLang)) {
+        setLocaleState(qLang);
+        return;
       }
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (isLocale(saved)) setLocaleState(saved);
+      else setLocaleState("en");
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
@@ -657,16 +680,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {}
 
     if (typeof window !== "undefined") {
-      const currentPath = window.location.pathname;
-      const search = window.location.search || "";
-      const hash = window.location.hash || "";
-      const cleanPath =
-        currentPath.replace(/^\/(en|hi|ne|es|pt|zh|ja|ko|ru|fr|de|ar)(?=\/|$)/, "") || "/";
-      const targetPath = cleanPath === "/" ? `/${next}` : `/${next}${cleanPath}`;
-      const newUrl = `${targetPath}${search}${hash}`;
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState({ locale: next }, "", newUrl);
+      const url = new URL(window.location.href);
+      if (next === "en") {
+        url.searchParams.delete("lang");
+      } else {
+        url.searchParams.set("lang", next);
       }
+      window.history.replaceState({ locale: next }, "", url.toString());
     }
   }, []);
 

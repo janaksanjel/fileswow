@@ -5,6 +5,7 @@ import { LOCALES, useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-provider";
 import { UiIcon } from "@/components/ui-icon";
 import { BrandLogo } from "@/components/brand-logo";
+import { CountryFlag } from "@/components/language-switcher";
 
 const ONBOARDING_STORAGE_KEY = "fileswow-onboarded";
 export const USER_NAME_STORAGE_KEY = "fileswow-user-name";
@@ -130,12 +131,7 @@ export function OnboardingModal() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className="shrink-0 inline-flex items-center justify-center w-8 h-6 rounded bg-bg-warm border border-border-base font-mono text-[11px] font-bold text-text-secondary"
-                        aria-hidden="true"
-                      >
-                        {item.badge}
-                      </span>
+                      <CountryFlag code={item.badge} size={24} />
                       <div className="min-w-0">
                         <span className="block text-[14px] sm:text-[14.5px] font-semibold text-text-primary truncate">
                           {item.label}
