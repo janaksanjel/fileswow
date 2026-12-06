@@ -645,13 +645,8 @@ const uiIcons = {
       size,
       className,
       <>
-        <defs>
-          <clipPath id="ui-flag-us">
-            <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
-          </clipPath>
-        </defs>
-        <g clipPath="url(#ui-flag-us)">
-          <rect x="3" y="5.5" width="18" height="13" fill="#fff" />
+        <g>
+          <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#fff" />
           <rect x="3" y="5.5" width="18" height="1.86" fill="#EF4444" />
           <rect x="3" y="9.21" width="18" height="1.86" fill="#EF4444" />
           <rect x="3" y="12.93" width="18" height="1.86" fill="#EF4444" />

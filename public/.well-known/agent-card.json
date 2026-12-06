@@ -1,0 +1,30 @@
+{
+  "name": "FilesWow.com",
+  "description": "500+ free client-side PDF, Word, Image, Text, Business, and Developer tools running locally in the browser with zero server uploads.",
+  "url": "https://www.fileswow.com",
+  "documentationUrl": "https://www.fileswow.com/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "pdf-tools",
+      "name": "PDF Tools",
+      "description": "Merge, split, compress, rotate, watermark, sign, OCR, and convert PDFs in the browser.",
+      "url": "https://www.fileswow.com/pdf-tools"
+    },
+    {
+      "id": "text-studio",
+      "name": "Text Studio",
+      "description": "Rich browser document editor with tables, custom Roman/Arabic page numbers, and DOCX/PDF export.",
+      "url": "https://www.fileswow.com/tools/text-studio"
+    },
+    {
+      "id": "image-tools",
+      "name": "Image Tools",
+      "description": "Compress, resize, crop, convert, and remove image backgrounds locally.",
+      "url": "https://www.fileswow.com/image-tools"
+    }
+  ]
+}

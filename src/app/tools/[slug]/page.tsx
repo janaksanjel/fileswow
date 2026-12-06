@@ -248,8 +248,8 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Edit photos in your browser with Lightroom-style sliders, AI background removal, custom backgrounds, draggable layers, crop & live-size PNG/JPG/WebP export.",
   },
   "text-studio": {
-    title: "Text Studio — All-in-One Text Workbench",
-    desc: "Clean, sort, dedupe, case-convert, regex find & replace, extract URLs/emails, redact PII, preview Markdown, diff lines & export TXT/MD/HTML/PDF/DOCX locally.",
+    title: "Text Studio — Free Online Document & Text Editor",
+    desc: "Write, format, and edit documents in your browser with rich styles, tables, custom page numbers (Roman/Arabic), DOCX & PDF import/export, voice dictation, regex find/replace, and JSON/Base64 tools.",
   },
   // Developer flagships
   "json-formatter": {

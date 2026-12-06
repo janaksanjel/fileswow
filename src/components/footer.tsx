@@ -28,7 +28,7 @@ export function Footer() {
     ["Business Tools", "/business-tools"],
     ["Developer Tools", "/developer-tools"],
     [t("footer.transfer"), "/transfer"],
-    [t("footer.allTools"), "/search"],
+    [t("footer.allTools"), "/all-tools"],
   ];
 
   const legalLinks: Array<[string, string]> = [

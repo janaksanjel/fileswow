@@ -1,5 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 import { ThemeProvider } from "@/lib/theme-provider";
 import { I18nProvider } from "@/lib/i18n";
 import { AppShell } from "@/components/app-shell";
@@ -23,11 +38,11 @@ const OG_IMAGE = absoluteUrl("/opengraph-image");
 
 export const metadata: Metadata = {
   title: {
-    default: "FilesWow.com — Free PDF, Word, Image, Business & Developer Tools",
+    default: "FilesWow — Free PDF, Word, Image & Text Tools",
     template: "%s | FilesWow.com",
   },
   description:
-    `${TOOL_COUNT} free PDF, Word, image, text, business, and developer tools. Merge, split, compress, convert, format, and calculate — entirely in your browser. No upload required. 100% private.`,
+    `${TOOL_COUNT} free PDF, Word, image & text tools. Merge, split, compress, and convert right in your browser — no upload, 100% private.`,
   keywords: [
     "free PDF tools",
     "online PDF editor",
@@ -77,7 +92,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       "x-default": absoluteUrl("/"),
-      en: absoluteUrl("/en"),
+      en: absoluteUrl("/"),
       es: absoluteUrl("/es"),
       pt: absoluteUrl("/pt"),
     },
@@ -130,13 +145,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": absoluteUrl("/#organization"),
     name: SITE_NAME,
     url: absoluteUrl("/"),
     logo: absoluteUrl("/favicon.svg"),
     sameAs: [
       "https://www.producthunt.com/products/fileswow-com",
       "https://www.producthunt.com/posts/fileswow-com",
+      "https://www.tiktok.com/@fileswow",
+      "https://x.com/fileswow",
     ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kathmandu",
+      addressRegion: "Bagmati",
+      addressCountry: "NP",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -148,8 +172,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
     name: SITE_NAME,
     url: absoluteUrl("/"),
+    publisher: { "@id": absoluteUrl("/#organization") },
     description: `${TOOL_COUNT} free PDF, Word, and image tools. Processed entirely in your browser.`,
     inLanguage: "en",
     // Google Sitelinks Search Box: branded searches render an inline search
@@ -167,7 +193,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": absoluteUrl("/#software"),
     name: "FilesWow.com",
+    publisher: { "@id": absoluteUrl("/#organization") },
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web Browser",
     url: SITE_URL,
@@ -184,6 +212,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -196,18 +225,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script {...jsonLdProps(organizationJsonLd)} />
         <script {...jsonLdProps(websiteJsonLd)} />
         <script {...jsonLdProps(softwareJsonLd)} />
+        <link rel="llms" href="/llms.txt" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         {/* Preconnect to third-party origins the browser will contact anyway —
             shaves 100–300ms off first paint on every page (Core Web Vitals). */}
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        />
         {/* Google Analytics loads only after cookie consent — see AnalyticsConsentGate */}
         <AnalyticsConsentGate />
         {/* Google Search Console verification — set GSC_VERIFICATION to the full `google-site-verification` meta content value */}

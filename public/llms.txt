@@ -1,0 +1,24 @@
+# FilesWow.com
+
+> Free, 100% client-side PDF, Word, Image, Text, Business, and Developer tools. All file processing runs locally in the user's browser with zero server uploads, no account required, and complete privacy.
+
+## Core Architecture & Trust
+- **Zero Server Upload**: Files are processed in-browser using WebAssembly, Canvas, pdf-lib, pdfjs-dist, docx, mammoth, and native Web APIs.
+- **No Sign-up & Free**: Every tool is free to use without watermarks or registration.
+- **Contact**: fileswow.contact@gmail.com
+
+## Flagship Studios
+- [PDF Studio](https://fileswow.com/tools/pdf-studio): Full-featured browser PDF editor — merge, split, compress, annotate, sign, reorder, watermark, and export PDFs locally.
+- [Text Studio](https://fileswow.com/tools/text-studio): Rich online document & text editor — formatted pages, tables, headers/footers, custom page numbers (Roman & Arabic), voice dictation, read aloud, regex find/replace, Base64/JSON/SHA-256, and DOCX/PDF/HTML/MD/TXT export.
+- [Image Studio](https://fileswow.com/tools/image-studio): Browser photo editor with AI background removal, filters, crop, resize, layers, and PNG/JPG/WebP export.
+- [P2P File & Text Transfer](https://fileswow.com/transfer): Direct encrypted WebRTC browser-to-browser transfer without cloud storage.
+
+## Category Hubs
+- [PDF Tools](https://fileswow.com/pdf-tools): Merge, split, compress, rotate, protect, unlock, OCR, and convert PDFs.
+- [Word Tools](https://fileswow.com/word-tools): Convert Word to PDF, merge/split DOCX, Word to HTML/Text, and protect documents.
+- [Image Tools](https://fileswow.com/image-tools): Compress, resize, crop, convert JPG/PNG/WebP/HEIC, and remove backgrounds.
+- [Text Tools](https://fileswow.com/text-tools): Document editor, case converter, Unicode to Preeti, diff checker, word counter, and text cleaners.
+- [Business Tools](https://fileswow.com/business-tools): Invoice generator, receipt maker, QR code generator, salary & profit margin calculators.
+- [Developer Tools](https://fileswow.com/developer-tools): JSON formatter, regex tester, JWT decoder, Base64 encoder, UUID generator, and code diff.
+- [Templates](https://fileswow.com/templates): Free resume/CV, letterhead, ID card, wedding invitation, and salary slip generators.
+- [Guides](https://fileswow.com/guides) & [Blog](https://fileswow.com/blog): Step-by-step tutorials and privacy-first document workflows.
