@@ -2257,7 +2257,7 @@ export function TransferClient() {
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="text-text-primary">Overall progress</span>
               <span className="text-text-secondary">
-                {formatBytes(receivedBytes)} / {formatBytes(manifestSize)} · {pct}%
+                {formatBytes(joinPhase === "done" ? Math.max(receivedBytes, manifestSize) : receivedBytes)} / {formatBytes(manifestSize)} · {pct}%
               </span>
             </div>
             <div className="h-2.5 bg-bg-elevated border border-border-base rounded-full overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
@@ -2297,7 +2297,7 @@ export function TransferClient() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-[13px] font-medium text-text-primary truncate">{f.name}</span>
                       <span className="block text-[11px] text-text-tertiary">
-                        {formatBytes(f.received)} / {formatBytes(f.size)}
+                        {formatBytes(f.done ? f.size : f.received)} / {formatBytes(f.size)}
                         {f.savedToDisk && !f.done ? " · streaming to disk" : ""}
                       </span>
                     </span>
