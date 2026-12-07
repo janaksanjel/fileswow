@@ -724,7 +724,7 @@ function romanToDevanagariCore(word: string, longI = false, longA = false): stri
   return out;
 }
 
-function getRomanNepaliCandidates(word: string): string[] {
+export function getRomanNepaliCandidates(word: string): string[] {
   const lower = word.toLowerCase();
   if (!lower || !/^[a-z]+$/i.test(lower)) return [];
 

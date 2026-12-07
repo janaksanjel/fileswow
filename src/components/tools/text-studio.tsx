@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { ToolUIProps } from "@/components/tool-registry";
 import { useToolStep } from "@/components/tool-step-context";
 import { useTheme } from "@/lib/theme-provider";
+import { getRomanNepaliCandidates } from "@/components/tools/unicode-to-preeti";
 
 type RibbonTab = "home" | "insert" | "layout" | "review" | "tools" | "view";
 type SidePane = "none" | "find" | "tools" | "inspect" | "diff" | "outline";
@@ -305,6 +306,11 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
   const [speaking, setSpeaking] = useState(false);
   const [dictating, setDictating] = useState(false);
 
+  // Typing Language (English default, Nepali, Hindi) & Suggestions
+  const [typingLang, setTypingLang] = useState<"en" | "ne" | "hi">("en");
+  const [nepaliSug, setNepaliSug] = useState<{ word: string; candidates: string[] } | null>(null);
+  const [nepaliIdx, setNepaliIdx] = useState(0);
+
   // Find & Replace
   const [findQuery, setFindQuery] = useState("");
   const [replaceQuery, setReplaceQuery] = useState("");
@@ -490,6 +496,81 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
       insertHtmlAtCursor(sanitizePastedHtml(html));
     }
   };
+
+  const updateNepaliSuggestion = useCallback(() => {
+    if (typingLang === "en" || !editorRef.current) {
+      setNepaliSug(null);
+      return;
+    }
+    const sel = window.getSelection();
+    if (!sel || !sel.isCollapsed || sel.rangeCount === 0) {
+      setNepaliSug(null);
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    if (!editorRef.current.contains(range.startContainer) || range.startContainer.nodeType !== Node.TEXT_NODE) {
+      setNepaliSug(null);
+      return;
+    }
+    const before = (range.startContainer.textContent || "").slice(0, range.startOffset);
+    const m = before.match(/([a-zA-Z]+)$/);
+    if (!m) {
+      setNepaliSug(null);
+      return;
+    }
+    const word = m[1];
+    const fallback = getRomanNepaliCandidates(word);
+    if (fallback.length === 0) {
+      setNepaliSug(null);
+      return;
+    }
+    setNepaliSug({ word, candidates: fallback });
+    setNepaliIdx(0);
+    if (typingLang === "hi") {
+      void fetch(
+        `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8`
+      )
+        .then((r) => r.json())
+        .then((data) => {
+          if (Array.isArray(data) && data[0] === "SUCCESS" && Array.isArray(data[1]?.[0]?.[1])) {
+            const hiList = (data[1][0][1] as string[]).slice(0, 5);
+            if (hiList.length > 0) setNepaliSug({ word, candidates: hiList });
+          }
+        })
+        .catch(() => {
+          // keep Devanagari fallback
+        });
+    }
+  }, [typingLang]);
+
+  const commitNepaliCandidate = useCallback(
+    (cand: string, addSpace = true) => {
+      if (!nepaliSug || !editorRef.current) return;
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (range.startContainer.nodeType !== Node.TEXT_NODE) return;
+      const textNode = range.startContainer as Text;
+      const endOff = range.startOffset;
+      const startOff = Math.max(0, endOff - nepaliSug.word.length);
+      const insertText = `${cand}${addSpace ? " " : ""}`;
+      const r = document.createRange();
+      r.setStart(textNode, startOff);
+      r.setEnd(textNode, endOff);
+      r.deleteContents();
+      const newNode = document.createTextNode(insertText);
+      r.insertNode(newNode);
+      const nextRange = document.createRange();
+      nextRange.setStart(newNode, insertText.length);
+      nextRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+      setNepaliSug(null);
+      setNepaliIdx(0);
+      syncFromEditor(true);
+    },
+    [nepaliSug, syncFromEditor]
+  );
 
   const handlePainterClick = () => {
     if (painterStyle) {
@@ -803,7 +884,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
     const rec = new SR();
     rec.continuous = true;
     rec.interimResults = false;
-    rec.lang = "en-US";
+    rec.lang = typingLang === "ne" ? "ne-NP" : typingLang === "hi" ? "hi-IN" : "en-US";
     rec.onresult = (e) => {
       let chunk = "";
       for (let i = 0; i < e.results.length; i++) {
@@ -1267,12 +1348,68 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
         }}
       />
 
-      {/* 1. FilesWow Studio Title & Quick Access Bar */}
-      <div className="bg-[#0f172a] text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-border-strong">
-        <div className="flex items-center gap-1.5">
-          <span className="font-mono text-xs font-extrabold tracking-tight px-1.5 py-0.5 rounded bg-accent text-white">
+      {/* 1. FilesWow Studio Title Bar */}
+      <div className="bg-[#0f172a] text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-mono text-xs font-extrabold tracking-tight px-1.5 py-0.5 rounded bg-accent text-white shrink-0">
             FW
           </span>
+          <input
+            type="text"
+            value={fileName}
+            onChange={(e) => setFileName(e.target.value)}
+            aria-label="Document title"
+            className="bg-white/10 hover:bg-white/20 focus:bg-white focus:text-[#111827] text-white text-xs font-semibold px-2.5 py-1 rounded outline-none w-36 sm:w-52 transition-colors"
+          />
+          <button
+            type="button"
+            disabled={history.length === 0}
+            onClick={handleUndo}
+            title="Undo"
+            className="px-1.5 py-1 rounded hover:bg-white/15 disabled:opacity-40 text-xs font-bold cursor-pointer"
+          >
+            ↶
+          </button>
+          <button
+            type="button"
+            disabled={redoStack.length === 0}
+            onClick={handleRedo}
+            title="Redo"
+            className="px-1.5 py-1 rounded hover:bg-white/15 disabled:opacity-40 text-xs font-bold cursor-pointer"
+          >
+            ↷
+          </button>
+          <button
+            type="button"
+            onClick={handlePrint}
+            title="Print Document"
+            className="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-semibold cursor-pointer"
+          >
+            Print
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1.5 ml-auto">
+          <button
+            type="button"
+            onClick={() => setExportOpen(true)}
+            className="px-2.5 py-1 rounded bg-accent text-white hover:opacity-90 text-[11px] font-extrabold cursor-pointer"
+          >
+            Save / Export
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((f) => !f)}
+            className="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-semibold cursor-pointer"
+          >
+            {isFullscreen ? "Exit" : "Fullscreen"}
+          </button>
+        </div>
+      </div>
+
+      {/* 1b. Quick Actions & Language Strip */}
+      <div className="bg-[#1e293b] text-white px-3 py-1 flex flex-wrap items-center justify-between gap-2 border-b border-border-strong">
+        <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
             onClick={() => applyHtmlContent("<p><br></p>")}
@@ -1326,44 +1463,23 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
           >
             Page #
           </button>
-          <button
-            type="button"
-            disabled={history.length === 0}
-            onClick={handleUndo}
-            title="Undo"
-            className="px-2 py-1 rounded hover:bg-white/15 disabled:opacity-40 text-xs font-bold cursor-pointer"
+          <select
+            value={typingLang}
+            onChange={(e) => {
+              setTypingLang(e.target.value as "en" | "ne" | "hi");
+              setNepaliSug(null);
+            }}
+            aria-label="Typing language"
+            title="Choose typing language (English, Nepali, or Hindi)"
+            className="px-2 py-1 rounded bg-white/15 text-white text-[11px] font-semibold outline-none cursor-pointer [&>option]:text-[#111827] [&>option]:bg-white"
           >
-            ↶
-          </button>
-          <button
-            type="button"
-            disabled={redoStack.length === 0}
-            onClick={handleRedo}
-            title="Redo"
-            className="px-2 py-1 rounded hover:bg-white/15 disabled:opacity-40 text-xs font-bold cursor-pointer"
-          >
-            ↷
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            title="Print Document"
-            className="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-semibold cursor-pointer"
-          >
-            Print
-          </button>
+            <option value="en">Lang: English</option>
+            <option value="ne">Lang: नेपाली (Nepali)</option>
+            <option value="hi">Lang: हिन्दी (Hindi)</option>
+          </select>
         </div>
 
-        {/* Document Title */}
-        <input
-          type="text"
-          value={fileName}
-          onChange={(e) => setFileName(e.target.value)}
-          aria-label="Document title"
-          className="bg-white/10 hover:bg-white/20 focus:bg-white focus:text-[#111827] text-white text-center text-xs font-semibold px-3 py-1 rounded outline-none w-40 sm:w-56 transition-colors"
-        />
-
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 ml-auto">
           <button
             type="button"
             onClick={toggleSpeak}
@@ -1389,20 +1505,6 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
             className="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-semibold cursor-pointer"
           >
             {copied ? "Copied!" : "Copy"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setExportOpen(true)}
-            className="px-2.5 py-1 rounded bg-accent text-white hover:opacity-90 text-[11px] font-extrabold cursor-pointer"
-          >
-            Save / Export
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsFullscreen((f) => !f)}
-            className="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-semibold cursor-pointer"
-          >
-            {isFullscreen ? "Exit" : "Fullscreen"}
           </button>
         </div>
       </div>
@@ -1802,6 +1904,46 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
         </div>
       )}
 
+      {/* Nepali / Hindi Romanized Typing & Live Suggestions Strip */}
+      {typingLang !== "en" && (
+        <div className="bg-emerald-500/10 border-b border-border-strong px-3 py-1.5 flex flex-wrap items-center gap-2 text-xs notranslate">
+          <span className="font-mono text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+            {typingLang === "hi" ? "हिन्दी Roman:" : "नेपाली Roman:"}
+          </span>
+          {nepaliSug ? (
+            <>
+              <span className="font-mono text-[11px] text-text-secondary">
+                {nepaliSug.word} →
+              </span>
+              {nepaliSug.candidates.map((cand, idx) => (
+                <button
+                  key={`${cand}-${idx}`}
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    commitNepaliCandidate(cand, true);
+                  }}
+                  className={`px-2 py-0.5 rounded border text-xs font-semibold cursor-pointer ${
+                    idx === nepaliIdx
+                      ? "bg-emerald-600 text-white border-emerald-700"
+                      : "bg-bg-surface text-text-primary border-border-strong hover:border-emerald-600"
+                  }`}
+                >
+                  {idx + 1}. {cand}
+                </button>
+              ))}
+              <span className="text-[10.5px] font-mono text-text-tertiary ml-auto">
+                Space / Enter / 1-{nepaliSug.candidates.length} to select
+              </span>
+            </>
+          ) : (
+            <span className="text-[11.5px] text-text-secondary">
+              Type English letters (e.g. <strong>janak</strong> → जनक, <strong>namaste</strong> → नमस्ते) and press <strong>Space</strong>
+            </span>
+          )}
+        </div>
+      )}
+
       {/* 4. Main Workspace: Word Desk + Paper Canvas + Optional Right Pane */}
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         {/* Desk Area */}
@@ -1953,9 +2095,46 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                 contentEditable
                 suppressContentEditableWarning
                 spellCheck={spellCheck}
-                onInput={() => syncFromEditor(true)}
+                onInput={() => {
+                  syncFromEditor(true);
+                  updateNepaliSuggestion();
+                }}
+                onKeyUp={updateNepaliSuggestion}
                 onMouseUp={applyPainterToSelection}
                 onKeyDown={(e) => {
+                  if (typingLang !== "en" && nepaliSug) {
+                    if (e.key === " " || e.key === "Enter" || e.key === "Tab") {
+                      e.preventDefault();
+                      commitNepaliCandidate(
+                        nepaliSug.candidates[nepaliIdx] ?? nepaliSug.candidates[0],
+                        e.key !== "Enter"
+                      );
+                      return;
+                    }
+                    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                      e.preventDefault();
+                      setNepaliIdx((i) => (i + 1) % nepaliSug.candidates.length);
+                      return;
+                    }
+                    if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                      e.preventDefault();
+                      setNepaliIdx((i) => (i - 1 + nepaliSug.candidates.length) % nepaliSug.candidates.length);
+                      return;
+                    }
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      setNepaliSug(null);
+                      return;
+                    }
+                    if (/^[1-5]$/.test(e.key)) {
+                      const pick = nepaliSug.candidates[Number(e.key) - 1];
+                      if (pick) {
+                        e.preventDefault();
+                        commitNepaliCandidate(pick, true);
+                        return;
+                      }
+                    }
+                  }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
                     e.preventDefault();
                     setExportOpen(true);
