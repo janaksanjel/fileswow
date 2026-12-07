@@ -27,18 +27,9 @@ import {
 import { usePathname } from "next/navigation";
 
 export type Locale =
-  | "en"
-  | "hi"
-  | "ne"
-  | "es"
-  | "pt"
-  | "zh"
-  | "ja"
-  | "ko"
-  | "ru"
-  | "fr"
-  | "de"
-  | "ar";
+  | "en" | "hi" | "ne" | "es" | "pt" | "zh" | "ja" | "ko" | "ru" | "fr"
+  | "de" | "ar" | "bn" | "ur" | "id" | "vi" | "th" | "tr" | "it" | "nl"
+  | "pl" | "uk" | "fa" | "ms" | "tl" | "sv" | "no" | "da" | "el" | "he";
 
 export const LOCALES: ReadonlyArray<{
   code: Locale;
@@ -56,7 +47,25 @@ export const LOCALES: ReadonlyArray<{
   { code: "ru", label: "Русский", badge: "RU" },
   { code: "fr", label: "Français", badge: "FR" },
   { code: "de", label: "Deutsch", badge: "DE" },
-  { code: "ar", label: "العربية", badge: "SA" },
+  { code: "ar", label: "العربية (Arabic)", badge: "SA" },
+  { code: "bn", label: "বাংলা (Bengali)", badge: "BD" },
+  { code: "ur", label: "اردو (Urdu)", badge: "PK" },
+  { code: "id", label: "Bahasa Indonesia", badge: "ID" },
+  { code: "vi", label: "Tiếng Việt", badge: "VN" },
+  { code: "th", label: "ไทย (Thai)", badge: "TH" },
+  { code: "tr", label: "Türkçe", badge: "TR" },
+  { code: "it", label: "Italiano", badge: "IT" },
+  { code: "nl", label: "Nederlands", badge: "NL" },
+  { code: "pl", label: "Polski", badge: "PL" },
+  { code: "uk", label: "Українська", badge: "UA" },
+  { code: "fa", label: "فارسی (Persian)", badge: "IR" },
+  { code: "ms", label: "Bahasa Melayu", badge: "MY" },
+  { code: "tl", label: "Filipino", badge: "PH" },
+  { code: "sv", label: "Svenska", badge: "SE" },
+  { code: "no", label: "Norsk", badge: "NO" },
+  { code: "da", label: "Dansk", badge: "DK" },
+  { code: "el", label: "Ελληνικά (Greek)", badge: "GR" },
+  { code: "he", label: "עברית (Hebrew)", badge: "IL" },
 ];
 
 /* ─── English base — the source of truth for keys ─────────────── */
@@ -377,19 +386,10 @@ const pt: Partial<Record<MessageKey, string>> = {
   "home.ctaTry": "Experimentar Juntar PDF",
 };
 
-const DICTIONARIES: Record<Locale, Partial<Record<MessageKey, string>>> = {
+const DICTIONARIES: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
   en,
   es,
   pt,
-  hi: {},
-  ne: {},
-  zh: {},
-  ja: {},
-  ko: {},
-  ru: {},
-  fr: {},
-  de: {},
-  ar: {},
 };
 
 const STORAGE_KEY = "fw-locale";
@@ -691,7 +691,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: MessageKey) => DICTIONARIES[locale][key] ?? en[key],
+    (key: MessageKey) => DICTIONARIES[locale]?.[key] ?? en[key],
     [locale],
   );
 

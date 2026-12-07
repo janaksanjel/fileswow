@@ -110,6 +110,145 @@ export function CountryFlag({ code, size = 18 }: { code: string; size?: number }
           <rect x="5" y="10.5" width="14" height="1.2" rx="0.6" fill="#ffffff" />
         </>
       )}
+      {code === "BD" && (
+        <>
+          <rect width="24" height="18" fill="#006a4e" />
+          <circle cx="11" cy="9" r="4.5" fill="#f42a41" />
+        </>
+      )}
+      {code === "PK" && (
+        <>
+          <rect width="24" height="18" fill="#01411c" />
+          <rect width="6" height="18" fill="#ffffff" />
+          <circle cx="15" cy="9" r="4" fill="#ffffff" />
+          <circle cx="16.3" cy="8.2" r="3.4" fill="#01411c" />
+        </>
+      )}
+      {code === "ID" && (
+        <>
+          <rect y="0" width="24" height="9" fill="#dc2626" />
+          <rect y="9" width="24" height="9" fill="#ffffff" />
+        </>
+      )}
+      {code === "VN" && (
+        <>
+          <rect width="24" height="18" fill="#da251d" />
+          <polygon points="12,4 13.3,7.8 17.2,7.8 14.1,10.1 15.2,13.8 12,11.6 8.8,13.8 9.9,10.1 6.8,7.8 10.7,7.8" fill="#ffff00" />
+        </>
+      )}
+      {code === "TH" && (
+        <>
+          <rect y="0" width="24" height="3" fill="#dc2626" />
+          <rect y="3" width="24" height="3" fill="#ffffff" />
+          <rect y="6" width="24" height="6" fill="#1e3a8a" />
+          <rect y="12" width="24" height="3" fill="#ffffff" />
+          <rect y="15" width="24" height="3" fill="#dc2626" />
+        </>
+      )}
+      {code === "TR" && (
+        <>
+          <rect width="24" height="18" fill="#e30a17" />
+          <circle cx="10" cy="9" r="4.2" fill="#ffffff" />
+          <circle cx="11.3" cy="9" r="3.3" fill="#e30a17" />
+          <circle cx="14.5" cy="9" r="1.2" fill="#ffffff" />
+        </>
+      )}
+      {code === "IT" && (
+        <>
+          <rect x="0" width="8" height="18" fill="#16a34a" />
+          <rect x="8" width="8" height="18" fill="#ffffff" />
+          <rect x="16" width="8" height="18" fill="#dc2626" />
+        </>
+      )}
+      {code === "NL" && (
+        <>
+          <rect y="0" width="24" height="6" fill="#ae1c28" />
+          <rect y="6" width="24" height="6" fill="#ffffff" />
+          <rect y="12" width="24" height="6" fill="#21468b" />
+        </>
+      )}
+      {code === "PL" && (
+        <>
+          <rect y="0" width="24" height="9" fill="#ffffff" />
+          <rect y="9" width="24" height="9" fill="#dc143c" />
+        </>
+      )}
+      {code === "UA" && (
+        <>
+          <rect y="0" width="24" height="9" fill="#0057b7" />
+          <rect y="9" width="24" height="9" fill="#ffd700" />
+        </>
+      )}
+      {code === "IR" && (
+        <>
+          <rect y="0" width="24" height="6" fill="#239f40" />
+          <rect y="6" width="24" height="6" fill="#ffffff" />
+          <rect y="12" width="24" height="6" fill="#da0000" />
+          <circle cx="12" cy="9" r="1.6" fill="#da0000" />
+        </>
+      )}
+      {code === "MY" && (
+        <>
+          <rect width="24" height="18" fill="#ffffff" />
+          <rect y="0" width="24" height="2.6" fill="#cc0001" />
+          <rect y="5.2" width="24" height="2.6" fill="#cc0001" />
+          <rect y="10.4" width="24" height="2.6" fill="#cc0001" />
+          <rect y="15.4" width="24" height="2.6" fill="#cc0001" />
+          <rect width="12" height="10" fill="#010066" />
+          <circle cx="6" cy="5" r="2.6" fill="#ffcc00" />
+        </>
+      )}
+      {code === "PH" && (
+        <>
+          <rect y="0" width="24" height="9" fill="#0038a8" />
+          <rect y="9" width="24" height="9" fill="#ce1126" />
+          <polygon points="0,0 10,9 0,18" fill="#ffffff" />
+          <circle cx="3.8" cy="9" r="1.6" fill="#fcd116" />
+        </>
+      )}
+      {code === "SE" && (
+        <>
+          <rect width="24" height="18" fill="#006aa7" />
+          <rect x="7" width="3" height="18" fill="#fecc00" />
+          <rect y="7.5" width="24" height="3" fill="#fecc00" />
+        </>
+      )}
+      {code === "NO" && (
+        <>
+          <rect width="24" height="18" fill="#ba0c2f" />
+          <rect x="6" width="5" height="18" fill="#ffffff" />
+          <rect y="6.5" width="24" height="5" fill="#ffffff" />
+          <rect x="7" width="3" height="18" fill="#00205b" />
+          <rect y="7.5" width="24" height="3" fill="#00205b" />
+        </>
+      )}
+      {code === "DK" && (
+        <>
+          <rect width="24" height="18" fill="#c60c30" />
+          <rect x="7" width="3" height="18" fill="#ffffff" />
+          <rect y="7.5" width="24" height="3" fill="#ffffff" />
+        </>
+      )}
+      {code === "GR" && (
+        <>
+          <rect width="24" height="18" fill="#0d5eaf" />
+          <rect y="4" width="24" height="2.5" fill="#ffffff" />
+          <rect y="9" width="24" height="2.5" fill="#ffffff" />
+          <rect y="14" width="24" height="2.5" fill="#ffffff" />
+          <rect width="10" height="10" fill="#0d5eaf" />
+          <rect x="4" width="2" height="10" fill="#ffffff" />
+          <rect y="4" width="10" height="2" fill="#ffffff" />
+        </>
+      )}
+      {code === "IL" && (
+        <>
+          <rect width="24" height="18" fill="#ffffff" />
+          <rect y="2" width="24" height="2.5" fill="#0038b8" />
+          <rect y="13.5" width="24" height="2.5" fill="#0038b8" />
+          <polygon points="12,5.5 15,11 9,11" fill="none" stroke="#0038b8" strokeWidth="1" />
+          <polygon points="12,12.5 15,7 9,7" fill="none" stroke="#0038b8" strokeWidth="1" />
+        </>
+      )}
     </svg>
   );
 }
