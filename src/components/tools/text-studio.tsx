@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ToolUIProps } from "@/components/tool-registry";
 import { useToolStep } from "@/components/tool-step-context";
+import { useTheme } from "@/lib/theme-provider";
 
 type RibbonTab = "home" | "insert" | "layout" | "review" | "tools" | "view";
 type SidePane = "none" | "find" | "tools" | "inspect" | "diff" | "outline";
@@ -254,7 +255,14 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
   const [zoom, setZoom] = useState(100);
   const [showRuler, setShowRuler] = useState(true);
   const [spellCheck, setSpellCheck] = useState(true);
+  const { theme } = useTheme();
   const [pageBg, setPageBg] = useState<"#ffffff" | "#fdfbf7" | "#1e293b">("#ffffff");
+  const [pageBgOverride, setPageBgOverride] = useState(false);
+
+  useEffect(() => {
+    if (pageBgOverride) return;
+    setPageBg(theme === "dark" ? "#1e293b" : "#ffffff");
+  }, [theme, pageBgOverride]);
   const [watermark, setWatermark] = useState("");
   const [pageBorder, setPageBorder] = useState<PageBorder>("none");
   const [showHeader, setShowHeader] = useState(false);
@@ -1400,7 +1408,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
       </div>
 
       {/* 2. Word Ribbon Tab Bar */}
-      <div className="bg-[#f3f4f6] dark:bg-bg-warm border-b border-border-base px-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-bg-warm border-b border-border-base px-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-0.5 overflow-x-auto">
           {(
             [
@@ -1672,9 +1680,9 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
             </div>
             <div className="flex items-center gap-1 pr-2 border-r border-border-base">
               <span className="text-[11px] font-semibold text-text-secondary">Paper:</span>
-              <button type="button" onClick={() => setPageBg("#ffffff")} className="w-6 h-6 rounded border border-border-strong bg-white cursor-pointer" title="White Paper" />
-              <button type="button" onClick={() => setPageBg("#fdfbf7")} className="w-6 h-6 rounded border border-border-strong bg-[#fdfbf7] cursor-pointer" title="Warm Cream" />
-              <button type="button" onClick={() => setPageBg("#1e293b")} className="w-6 h-6 rounded border border-border-strong bg-[#1e293b] cursor-pointer" title="Dark Slate" />
+              <button type="button" onClick={() => { setPageBgOverride(true); setPageBg("#ffffff"); }} className="w-6 h-6 rounded border border-border-strong bg-white cursor-pointer" title="White Paper" />
+              <button type="button" onClick={() => { setPageBgOverride(true); setPageBg("#fdfbf7"); }} className="w-6 h-6 rounded border border-border-strong bg-[#fdfbf7] cursor-pointer" title="Warm Cream" />
+              <button type="button" onClick={() => { setPageBgOverride(true); setPageBg("#1e293b"); }} className="w-6 h-6 rounded border border-border-strong bg-[#1e293b] cursor-pointer" title="Dark Slate" />
             </div>
             <div className="flex items-center gap-1.5 pr-2 border-r border-border-base">
               <span className="text-[11px] font-semibold text-text-secondary">Watermark:</span>
@@ -1811,7 +1819,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
             );
             setCurrentPage(pg);
           }}
-          className={`flex-1 min-w-0 bg-[#e5e7eb] dark:bg-[#0f172a] overflow-auto flex flex-col items-center p-4 sm:p-6 ${
+          className={`flex-1 min-w-0 bg-bg-elevated overflow-auto flex flex-col items-center p-4 sm:p-6 ${
             isFullscreen ? "h-full" : "min-h-[540px] max-h-[720px]"
           }`}
         >
@@ -1821,7 +1829,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
               style={{
                 width: typeof pageWidthPx === "number" ? `${Math.round((pageWidthPx * zoom) / 100)}px` : "100%",
               }}
-              className="mb-2 h-5 bg-white dark:bg-bg-surface border border-border-strong flex items-end justify-between px-2 font-mono text-[9px] text-text-tertiary select-none shrink-0"
+              className="mb-2 h-5 bg-bg-surface border border-border-strong flex items-end justify-between px-2 font-mono text-[9px] text-text-tertiary select-none shrink-0"
             >
               {["0", "1", "2", "3", "4", "5", "6", "7", "8"].map((n) => (
                 <span key={n} className="border-l border-border-strong pl-0.5 leading-none pb-0.5">
@@ -1868,7 +1876,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                 transform: viewMode === "print" && zoom !== 100 ? `scale(${zoom / 100})` : undefined,
                 transformOrigin: "top center",
               }}
-              className={`relative overflow-hidden isolate shadow-[0_4px_20px_rgba(0,0,0,0.16)] border border-[#cbd5e1] outline-none shrink-0 flex flex-col ${
+              className={`relative overflow-hidden isolate shadow-[0_4px_20px_rgba(0,0,0,0.16)] border border-border-strong outline-none shrink-0 flex flex-col ${
                 pageBorder === "thin"
                   ? "ring-1 ring-inset ring-slate-500"
                   : pageBorder === "double"
@@ -2129,7 +2137,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
       </div>
 
       {/* 5. Microsoft Word Bottom Status Bar */}
-      <div className="bg-[#f3f4f6] dark:bg-bg-warm border-t border-border-strong px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-text-secondary">
+      <div className="bg-bg-warm border-t border-border-strong px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-text-secondary">
         <div className="flex flex-wrap items-center gap-3">
           <span>Page {Math.min(currentPage, viewMode === "print" ? visualPages : stats.pages)} of {viewMode === "print" ? visualPages : stats.pages}</span>
           <span>{stats.words} words</span>
