@@ -358,16 +358,16 @@ function StudioHero() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-elevated border border-border-base text-[11.5px] font-semibold tracking-tight text-text-secondary mb-5">
               <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
-              <span>Client-Side Workbench · {ALL_TOOLS.length} Tools · Zero Server Storage</span>
+              <span>{ALL_TOOLS.length} Tools · 100% On-Device · Zero Uploads</span>
             </div>
 
-            <h1 className="text-[clamp(2.2rem,4.6vw,3.35rem)] font-bold tracking-[-0.035em] leading-[1.06] text-text-primary [text-wrap:balance] mb-4">
-              Private File, Business &amp; Dev Tools —{" "}
-              <span className="text-accent">Built Into Your Browser.</span>
+            <h1 className="text-[clamp(2.25rem,4.7vw,3.45rem)] font-bold tracking-[-0.035em] leading-[1.06] text-text-primary [text-wrap:balance] mb-4">
+              Every file tool you need.{" "}
+              <span className="text-accent">Private by design.</span>
             </h1>
 
-            <p className="text-[15.5px] font-normal text-text-secondary max-w-[54ch] leading-relaxed mb-6">
-              Convert documents, run PDF Studio, generate watermark-free invoices, and format code locally on your device. No queues, no accounts, no uploads.
+            <p className="text-[16px] font-normal text-text-secondary max-w-[52ch] leading-relaxed mb-6">
+              Edit PDFs, write documents, create watermark-free invoices, and format code right in your browser — fast, free, and never uploaded.
             </p>
 
             {/* Instant Tool Search (Spotlight Style + Winter Snow Rim) */}
