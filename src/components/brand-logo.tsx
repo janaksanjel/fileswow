@@ -1,4 +1,11 @@
-import React from "react";
+"use client";
+
+import React, { useState, useSyncExternalStore } from "react";
+import {
+  subscribeSettings,
+  getSettingsSnapshot,
+  getEmptySettingsSnapshot,
+} from "@/lib/settings";
 
 interface BrandMarkProps {
   size?: number;
@@ -150,9 +157,49 @@ export function BrandLogo({
   className = "",
   textClassName = "text-lg",
 }: BrandLogoProps) {
+  const settings = useSyncExternalStore(
+    subscribeSettings,
+    getSettingsSnapshot,
+    getEmptySettingsSnapshot
+  );
+  const [cracked, setCracked] = useState(false);
+
+  const handleCrack = () => {
+    if (!settings.winterSnow || cracked) return;
+    setCracked(true);
+    setTimeout(() => setCracked(false), 6000);
+  };
+
   return (
-    <span className={`inline-flex items-center gap-2 shrink-0 ${className}`}>
-      <BrandMark size={size} className="shrink-0" />
+    <span
+      onPointerDown={handleCrack}
+      className={`relative inline-flex items-center gap-2 shrink-0 ${className}`}
+    >
+      <span className="relative inline-flex shrink-0">
+        <BrandMark size={size} className="shrink-0" />
+        {/* Winter snow cap resting on top of the logo mark — cracks & drops when clicked */}
+        {settings.winterSnow && (
+          <svg
+            width={Math.round(size * 0.9)}
+            height={Math.round(size * 0.34)}
+            viewBox="0 0 36 14"
+            fill="none"
+            aria-hidden="true"
+            className={`pointer-events-none absolute -top-1 left-0.5 drop-shadow-[0_1px_1px_rgba(15,23,42,0.18)] transition-all duration-300 ${
+              cracked
+                ? "translate-y-4 opacity-0 scale-90 rotate-6"
+                : "translate-y-0 opacity-100 scale-100"
+            }`}
+          >
+            <path
+              d="M2 8.5C2 5 6.5 2 11.5 2.5C14.5 2.8 16.5 4.2 19.5 3.6C23 2.9 26 4.5 27.5 6.8C29 9 27 11.5 24 10.5C21.5 9.6 19.5 11.8 16.5 10.5C14 9.4 11.5 11.5 8.5 10C5.5 8.5 3.5 11 2 8.5Z"
+              fill="#F8FAFC"
+              stroke="#BAE6FD"
+              strokeWidth="1.1"
+            />
+          </svg>
+        )}
+      </span>
       {!iconOnly && (
         <span className={`font-bold tracking-tight text-text-primary leading-none ${textClassName}`}>
           Files<span className="text-[#087CF5]">Wow</span>

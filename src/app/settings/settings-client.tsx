@@ -10,6 +10,7 @@ import {
   getEmptySettingsSnapshot,
   setSidebarCollapsed,
   setRememberRecentFiles,
+  setWinterSnow,
   getLocalStorageBytes,
   formatStorageSize,
 } from "@/lib/settings";
@@ -204,6 +205,21 @@ export function SettingsClient() {
               );
             })}
           </div>
+        </section>
+
+        {/* ─── Winter Snow ─────────────────────────────────────── */}
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-[16px] font-semibold text-text-primary">Winter snow animation</h2>
+            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
+              Show falling snow, snow caps on the logo and search bar, and click-to-drop snow across the site.
+            </p>
+          </div>
+          <ToggleSwitch
+            checked={settings.winterSnow}
+            onChange={setWinterSnow}
+            label="Show winter snow animation"
+          />
         </section>
 
         {/* ─── Recent files ────────────────────────────────────── */}

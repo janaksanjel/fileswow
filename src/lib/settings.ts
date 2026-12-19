@@ -2,15 +2,18 @@
 
 const SIDEBAR_COLLAPSED_KEY = "fileswow-sidebar-collapsed";
 const REMEMBER_RECENT_FILES_KEY = "fileswow-remember-recent-files";
+const WINTER_SNOW_KEY = "fileswow-winter-snow";
 
 export interface AppSettings {
   sidebarCollapsed: boolean;
   rememberRecentFiles: boolean;
+  winterSnow: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
   sidebarCollapsed: false,
   rememberRecentFiles: true,
+  winterSnow: true,
 };
 
 const listeners = new Set<() => void>();
@@ -23,7 +26,11 @@ function notify(): void {
 
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => {
-    if (e.key === SIDEBAR_COLLAPSED_KEY || e.key === REMEMBER_RECENT_FILES_KEY) {
+    if (
+      e.key === SIDEBAR_COLLAPSED_KEY ||
+      e.key === REMEMBER_RECENT_FILES_KEY ||
+      e.key === WINTER_SNOW_KEY
+    ) {
       notify();
     }
   });
@@ -41,7 +48,9 @@ export function getSettingsSnapshot(): AppSettings {
     const collapsed = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true";
     const rememberRaw = window.localStorage.getItem(REMEMBER_RECENT_FILES_KEY);
     const rememberRecentFiles = rememberRaw === null ? true : rememberRaw !== "false";
-    cachedSettings = { sidebarCollapsed: collapsed, rememberRecentFiles };
+    const snowRaw = window.localStorage.getItem(WINTER_SNOW_KEY);
+    const winterSnow = snowRaw === null ? true : snowRaw !== "false";
+    cachedSettings = { sidebarCollapsed: collapsed, rememberRecentFiles, winterSnow };
     return cachedSettings;
   } catch {
     return DEFAULT_SETTINGS;
@@ -66,6 +75,16 @@ export function setRememberRecentFiles(remember: boolean): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(REMEMBER_RECENT_FILES_KEY, String(remember));
+  } catch {
+    // Ignore storage errors
+  }
+  notify();
+}
+
+export function setWinterSnow(enabled: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(WINTER_SNOW_KEY, String(enabled));
   } catch {
     // Ignore storage errors
   }
