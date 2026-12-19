@@ -339,30 +339,30 @@ function StudioHero() {
   };
 
   return (
-    <section className="border-b-2 border-border-strong bg-bg-surface py-8 sm:py-12" aria-label="Workspace overview">
+    <section className="border-b border-border-base bg-bg-surface py-8 sm:py-12" aria-label="Workspace overview">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Original FilesWow Editorial Workbench Intro */}
+          {/* Left: Apple HIG Workbench Intro */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[11px] font-bold uppercase tracking-wider text-text-primary mb-5 shadow-[2px_2px_0px_var(--shadow-color)]">
-              <span className="w-2 h-2 bg-accent inline-block" aria-hidden="true" />
-              <span>CLIENT-SIDE WORKBENCH · {ALL_TOOLS.length} TOOLS · ZERO SERVER STORAGE</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-elevated border border-border-base text-[11.5px] font-semibold tracking-tight text-text-secondary mb-5">
+              <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
+              <span>Client-Side Workbench · {ALL_TOOLS.length} Tools · Zero Server Storage</span>
             </div>
 
-            <h1 className="text-[clamp(2.2rem,4.6vw,3.35rem)] font-bold tracking-[-0.04em] leading-[1.0] text-text-primary [text-wrap:balance] mb-4">
+            <h1 className="text-[clamp(2.2rem,4.6vw,3.35rem)] font-bold tracking-[-0.035em] leading-[1.06] text-text-primary [text-wrap:balance] mb-4">
               Private File, Business &amp; Dev Tools —{" "}
-              <span className="text-accent underline decoration-2 underline-offset-4">Built Into Your Browser.</span>
+              <span className="text-accent">Built Into Your Browser.</span>
             </h1>
 
-            <p className="text-[15.5px] font-medium text-text-secondary max-w-[54ch] leading-relaxed mb-6">
+            <p className="text-[15.5px] font-normal text-text-secondary max-w-[54ch] leading-relaxed mb-6">
               Convert documents, run PDF Studio, generate watermark-free invoices, and format code locally on your device. No queues, no accounts, no uploads.
             </p>
 
-            {/* Instant Tool Search */}
+            {/* Instant Tool Search (Spotlight Style) */}
             <form onSubmit={handleHeroSubmit} className="relative max-w-xl mb-5">
-              <div className="flex items-stretch h-12 rounded-xs bg-bg-input border-2 border-border-strong shadow-[4px_4px_0px_var(--shadow-color)] focus-within:border-accent transition-colors">
-                <div className="flex items-center pl-3.5 pr-2 text-text-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
+              <div className="flex items-center h-12 rounded-2xl bg-bg-elevated border border-border-base focus-within:bg-bg-surface focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle transition-all pr-1.5">
+                <div className="flex items-center pl-4 pr-2.5 text-text-tertiary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8" />
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                   </svg>
@@ -394,32 +394,32 @@ function StudioHero() {
                   }}
                   placeholder={`Find any of ${ALL_TOOLS.length} tools — e.g. "PDF Studio", "Invoice", "JWT"`}
                   aria-label="Find a tool"
-                  className="flex-1 bg-transparent font-mono text-[13px] font-medium text-text-primary placeholder:text-text-tertiary outline-none min-w-0 pr-2"
+                  className="flex-1 bg-transparent text-[14px] font-medium text-text-primary placeholder:text-text-tertiary outline-none min-w-0 pr-2"
                 />
                 <button
                   type="submit"
-                  className="px-3 sm:px-5 bg-accent hover:bg-accent-hover text-text-on-accent font-mono text-[11.5px] sm:text-[12.5px] font-bold uppercase tracking-wider border-l-2 border-border-strong transition-colors cursor-pointer shrink-0"
+                  className="h-9 px-4 sm:px-5 rounded-xl bg-accent hover:bg-accent-hover text-text-on-accent text-[13px] font-semibold transition-colors cursor-pointer shrink-0"
                 >
-                  LAUNCH →
+                  Launch
                 </button>
               </div>
 
               {focused && liveMatches.length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-1.5 z-20 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[6px_6px_0px_var(--shadow-color)] overflow-hidden divide-y-2 divide-border-strong">
+                <div className="absolute left-0 right-0 top-full mt-2 z-20 rounded-2xl bg-bg-surface/95 backdrop-blur-xl border border-border-base shadow-[var(--elevation-lg)] overflow-hidden divide-y divide-border-base">
                   {liveMatches.map(({ tool }, idx) => (
                     <Link
                       key={tool.slug}
                       href={`/tools/${tool.slug}`}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 transition-colors ${
-                        idx === activeIndex ? "bg-bg-warm" : "hover:bg-bg-warm"
+                      className={`flex items-center gap-3 px-4 py-2.5 transition-colors ${
+                        idx === activeIndex ? "bg-accent-subtle" : "hover:bg-bg-elevated"
                       }`}
                     >
                       <ToolIcon name={tool.slug} size={18} className="shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <span className="block text-[13.5px] font-bold text-text-primary truncate">{tool.name}</span>
-                        <span className="block text-[11.5px] text-text-secondary truncate">{tool.description}</span>
+                        <span className="block text-[13.5px] font-semibold text-text-primary truncate">{tool.name}</span>
+                        <span className="block text-[12px] text-text-secondary truncate">{tool.description}</span>
                       </div>
-                      <span className="text-[10.5px] font-mono font-bold uppercase px-1.5 py-0.5 bg-bg-elevated border border-border-strong text-text-primary shrink-0">
+                      <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-bg-elevated text-text-secondary shrink-0">
                         {tool.category}
                       </span>
                     </Link>
@@ -432,10 +432,10 @@ function StudioHero() {
           {/* Right: Individual Sponsor Placeholder Slots */}
           <div className="lg:col-span-5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-tertiary">
+              <span className="text-[11.5px] font-semibold uppercase tracking-wider text-text-tertiary">
                 Sponsor Slots · Available
               </span>
-              <Link href="/contact" className="font-mono text-[11px] font-bold uppercase text-accent hover:underline">
+              <Link href="/contact" className="text-[12px] font-semibold text-accent hover:underline">
                 Advertise →
               </Link>
             </div>
@@ -443,17 +443,17 @@ function StudioHero() {
             {/* Tier 1: 1 Big Placeholder ($20/day) */}
             <a
               href={buildAdMailto("Top Featured Slot ($20/day)")}
-              className="group block p-4 rounded-xs border-2 border-dashed border-border-strong/60 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors"
+              className="group block p-4 rounded-2xl border border-dashed border-border-strong bg-bg-base/70 hover:bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-text-tertiary">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">
                   Sponsor Placeholder · Top
                 </span>
-                <span className="font-mono text-[10px] font-bold uppercase text-accent">
+                <span className="text-[11px] font-semibold text-accent">
                   $20/day · Open
                 </span>
               </div>
-              <span className="block text-[14.5px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate">
+              <span className="block text-[14.5px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate">
                 + Your Brand Here (Featured Slot)
               </span>
               <span className="block text-[12px] text-text-tertiary mt-0.5 truncate">
@@ -470,12 +470,12 @@ function StudioHero() {
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className="group p-3 rounded-xs border-2 border-dashed border-border-strong/60 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors"
+                  className="group p-3 rounded-2xl border border-dashed border-border-strong bg-bg-base/70 hover:bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
                 >
-                  <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
+                  <span className="block text-[11px] font-semibold text-accent">
                     {slot.tag}
                   </span>
-                  <span className="block text-[13px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate mt-0.5">
+                  <span className="block text-[13px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate mt-0.5">
                     {slot.title}
                   </span>
                   <span className="block text-[11.5px] text-text-tertiary truncate mt-0.5">
@@ -495,12 +495,12 @@ function StudioHero() {
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className="group p-2 rounded-xs border-2 border-dashed border-border-strong/50 bg-bg-warm/40 hover:bg-bg-warm hover:border-accent transition-colors text-center"
+                  className="group p-2.5 rounded-xl border border-dashed border-border-strong bg-bg-base/70 hover:bg-bg-surface hover:border-accent transition-all text-center"
                 >
-                  <span className="block font-mono text-[9.5px] font-bold uppercase text-accent">
+                  <span className="block text-[10.5px] font-semibold text-accent">
                     {slot.tag}
                   </span>
-                  <span className="block text-[11.5px] font-bold text-text-secondary group-hover:text-accent transition-colors truncate mt-0.5">
+                  <span className="block text-[11.5px] font-semibold text-text-secondary group-hover:text-accent transition-colors truncate mt-0.5">
                     {slot.title}
                   </span>
                 </a>
@@ -510,7 +510,7 @@ function StudioHero() {
             {/* Email Only Sponsor CTA Card */}
             <a
               href={buildAdMailto("Sponsor Slot (Top $20/day · Mid $10/day · Bottom $5/day)")}
-              className="group flex items-center gap-4 p-4 rounded-md bg-[#dcebff] text-[#101A30] border-2 border-[#101A30] shadow-[4px_4px_0px_#101A30] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_#101A30] transition-all"
+              className="group flex items-center gap-4 p-4 rounded-2xl bg-accent-subtle border border-accent/25 hover:border-accent hover:shadow-[var(--elevation-md)] transition-all"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -518,20 +518,20 @@ function StudioHero() {
                 alt="FilesWow Contact"
                 width={64}
                 height={64}
-                className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#101A30] bg-white shrink-0"
+                className="w-14 h-14 rounded-full object-cover object-top border border-border-base bg-white shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#334155]">
-                  WANT ONE OF THESE SLOTS?
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+                  Want one of these slots?
                 </span>
-                <span className="block text-[20px] sm:text-[22px] font-black tracking-tight leading-tight text-[#101A30] mt-0.5">
-                  EMAIL US
+                <span className="block text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight text-text-primary mt-0.5">
+                  Email Us
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[12.5px] font-bold text-[#087CF5] group-hover:underline mt-0.5 truncate">
+                <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent group-hover:underline mt-0.5 truncate">
                   fileswow.contact@gmail.com →
                 </span>
-                <span className="block text-[11.5px] font-medium text-[#334155] mt-0.5">
-                  if you want these slots
+                <span className="block text-[11.5px] text-text-secondary mt-0.5">
+                  Direct booking for sponsor slots
                 </span>
               </div>
             </a>
@@ -575,7 +575,7 @@ function WorkflowSuitesSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
           <h2 className="heading-md text-text-primary">What do you want to work on today?</h2>
-          <Link href="/search" className="font-mono text-[12px] font-bold uppercase text-accent hover:underline">
+          <Link href="/all-tools" className="text-[13px] font-semibold text-accent hover:underline">
             Browse all {ALL_TOOLS.length} tools →
           </Link>
         </div>
@@ -584,14 +584,14 @@ function WorkflowSuitesSection() {
           {WORKFLOW_SUITES.map((suite) => (
             <div
               key={suite.title}
-              className="rounded-xs border-2 border-border-strong bg-bg-surface p-5 shadow-[3px_3px_0px_var(--shadow-color)] flex flex-col justify-between gap-4"
+              className="rounded-2xl border border-border-base bg-bg-surface p-5 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className={`w-2.5 h-2.5 rounded-full ${suite.dot}`} aria-hidden="true" />
-                  <h3 className="text-[16px] font-bold text-text-primary">{suite.title}</h3>
+                  <h3 className="text-[16px] font-semibold text-text-primary">{suite.title}</h3>
                 </div>
-                <p className="text-[12.5px] text-text-secondary leading-relaxed mb-4">
+                <p className="text-[13px] text-text-secondary leading-relaxed mb-4">
                   {suite.desc}
                 </p>
 
@@ -603,7 +603,7 @@ function WorkflowSuitesSection() {
                       <Link
                         key={slug}
                         href={`/tools/${slug}`}
-                        className="flex items-center gap-2 p-2 rounded-xs border border-border-strong/60 bg-bg-warm hover:border-accent transition-colors min-w-0"
+                        className="flex items-center gap-2 p-2.5 rounded-xl border border-border-base bg-bg-base/60 hover:bg-bg-elevated hover:border-accent/40 transition-colors min-w-0"
                       >
                         <ToolIcon name={tool.slug} size={16} className="shrink-0" />
                         <span className="text-[12px] font-semibold text-text-primary truncate">{tool.name}</span>
@@ -615,7 +615,7 @@ function WorkflowSuitesSection() {
 
               <Link
                 href={suite.href}
-                className="inline-flex items-center justify-between px-3 py-2 rounded-xs border-2 border-border-strong bg-bg-warm hover:bg-bg-elevated font-mono text-[11.5px] font-bold uppercase text-text-primary transition-colors"
+                className="inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-bg-elevated hover:bg-bg-hover text-[12px] font-semibold text-accent transition-colors"
               >
                 <span>{suite.cta}</span>
                 <span>→</span>
@@ -803,9 +803,9 @@ function QuickShortcutsSection() {
                 <Link
                   href={`/tools/${tool.slug}`}
                   draggable={false}
-                  className="flex items-center gap-3 p-3 sm:p-3.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all cursor-grab active:cursor-grabbing select-none"
+                  className="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-[var(--elevation-md)] transition-all cursor-grab active:cursor-grabbing select-none"
                 >
-                  <span className="w-11 h-11 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+                  <span className="w-11 h-11 rounded-xl bg-bg-elevated flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
                     <ToolIcon name={tool.slug} size={24} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -1010,17 +1010,17 @@ function RecentFilesSection() {
                   ? `/transfer?recentFileId=${encodeURIComponent(file.id)}`
                   : `/tools/${file.toolSlug}?recentFileId=${encodeURIComponent(file.id)}`
               }
-              className="group flex items-center gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:border-accent hover:bg-bg-surface transition-all min-w-0"
+              className="group flex items-center gap-3 p-3 rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:shadow-[var(--elevation-md)] hover:border-accent/40 transition-all min-w-0"
             >
               {file.thumbDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={file.thumbDataUrl}
                   alt=""
-                  className="w-10 h-10 rounded-xs object-cover border border-border-strong shrink-0 bg-white"
+                  className="w-10 h-10 rounded-xl object-cover border border-border-base shrink-0 bg-white"
                 />
               ) : (
-                <span className="w-10 h-10 rounded-xs bg-bg-surface border border-border-strong flex items-center justify-center font-mono text-[10.5px] font-bold uppercase text-accent shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-bg-elevated flex items-center justify-center font-mono text-[10.5px] font-semibold uppercase text-accent shrink-0">
                   {file.ext.slice(0, 4)}
                 </span>
               )}
@@ -1066,9 +1066,9 @@ function RecentlyUsedSection() {
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:shadow-[var(--elevation-md)] hover:-translate-y-0.5 transition-all"
             >
-              <span className="w-11 h-11 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+              <span className="w-11 h-11 rounded-xl bg-bg-elevated flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
                 <ToolIcon name={tool.slug} size={24} />
               </span>
               <span className="min-w-0 flex-1">
@@ -1112,7 +1112,7 @@ function PopularTools() {
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xs bg-bg-warm border-2 border-border-strong self-start" role="group" aria-label="Filter popular tools">
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-bg-elevated self-start" role="group" aria-label="Filter popular tools">
             {CHIPS.map((c) => {
               const active = chip === c.id;
               return (
@@ -1124,10 +1124,10 @@ function PopularTools() {
                     setChip(c.id);
                     setShowAll(false);
                   }}
-                  className={`px-3 py-1.5 min-h-8 rounded-xs font-mono text-[12px] font-bold uppercase tracking-wide transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-8 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-text-primary text-bg-surface"
-                      : "text-text-secondary hover:text-text-primary hover:bg-bg-surface"
+                      ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
+                      : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
                   {t(CHIP_LABEL_KEYS[c.id])}

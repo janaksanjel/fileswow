@@ -124,9 +124,9 @@ export function SettingsClient() {
       </nav>
 
       {/* Header */}
-      <header className="pb-6 mb-7 border-b-2 border-border-strong">
-        <div className="inline-flex items-center gap-2 px-2 py-0.5 mb-3 rounded-xs bg-bg-warm border border-border-strong font-mono text-[11px] font-bold uppercase text-text-primary">
-          <span>PREFERENCES // LOCAL BROWSER</span>
+      <header className="pb-6 mb-7 border-b border-border-base">
+        <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-bg-elevated text-[11.5px] font-semibold text-text-secondary">
+          <span>Preferences · Local Browser</span>
         </div>
         <h1 className="text-[clamp(1.75rem,3.5vw,2.4rem)] font-bold tracking-[-0.03em] text-text-primary">
           Profile &amp; Settings
@@ -137,16 +137,16 @@ export function SettingsClient() {
       </header>
 
       {clearedBanner && (
-        <div className="mb-6 px-4 py-3 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] font-mono text-[12.5px] font-bold text-success">
-          ALL LOCAL DATA &amp; PREFERENCES RESET.
+        <div className="mb-6 px-4 py-3 rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] text-[13px] font-semibold text-success">
+          All local data and preferences reset.
         </div>
       )}
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* ─── Profile ─────────────────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6">
           <div className="flex items-center gap-3.5 mb-4">
-            <span className="w-11 h-11 rounded-xs bg-accent text-text-on-accent border-2 border-border-strong flex items-center justify-center font-mono text-[18px] font-bold shrink-0">
+            <span className="w-11 h-11 rounded-full bg-accent text-text-on-accent flex items-center justify-center text-[18px] font-bold shrink-0">
               {initial}
             </span>
             <div>
@@ -173,15 +173,15 @@ export function SettingsClient() {
         </section>
 
         {/* ─── Theme ───────────────────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-[16px] font-bold text-text-primary">Theme</h2>
+            <h2 className="text-[16px] font-semibold text-text-primary">Theme</h2>
             <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              Light is the default. Dark keeps the same bold borders and colors. System follows your device.
+              Light is the default. Dark uses Apple grouped dark surfaces. System follows your device.
             </p>
           </div>
           <div
-            className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong shrink-0 self-start sm:self-center"
+            className="inline-flex p-1 rounded-xl bg-bg-elevated shrink-0 self-start sm:self-center"
             role="group"
             aria-label="Theme mode"
           >
@@ -193,9 +193,9 @@ export function SettingsClient() {
                   type="button"
                   aria-pressed={active}
                   onClick={(e) => setMode(opt, { x: e.clientX, y: e.clientY })}
-                  className={`px-3.5 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold capitalize transition-all cursor-pointer ${
                     active
-                      ? "bg-text-primary text-bg-surface"
+                      ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
                       : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
@@ -207,9 +207,9 @@ export function SettingsClient() {
         </section>
 
         {/* ─── Recent files ────────────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6 flex items-center justify-between gap-4">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-[16px] font-bold text-text-primary">Recent files</h2>
+            <h2 className="text-[16px] font-semibold text-text-primary">Recent files</h2>
             <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
               Remember the names, sizes and small thumbnails of files you open so they appear on the dashboard and in Recent.
             </p>
@@ -222,9 +222,9 @@ export function SettingsClient() {
         </section>
 
         {/* ─── Sidebar ─────────────────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6 flex items-center justify-between gap-4">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-[16px] font-bold text-text-primary">Sidebar</h2>
+            <h2 className="text-[16px] font-semibold text-text-primary">Sidebar</h2>
             <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
               Collapse the sidebar to icons for more room. You can also toggle it from the sidebar itself.
             </p>
@@ -237,11 +237,11 @@ export function SettingsClient() {
         </section>
 
         {/* ─── Recently used tools ─────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[16px] font-bold text-text-primary">Recently used tools</h2>
-              <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-bg-warm border border-border-strong text-text-primary">
+              <h2 className="text-[16px] font-semibold text-text-primary">Recently used tools</h2>
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-bg-elevated text-text-secondary">
                 {recentTools.length}
               </span>
             </div>
@@ -266,9 +266,9 @@ export function SettingsClient() {
         </section>
 
         {/* ─── Local data ──────────────────────────────────────── */}
-        <section className="rounded-xs bg-bg-surface border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-[16px] font-bold text-text-primary">Local data</h2>
+            <h2 className="text-[16px] font-semibold text-text-primary">Local data</h2>
             <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
               <strong className="font-mono text-text-primary">{formatStorageSize(storageBytes)}</strong>{" "}
               stored by this app in this browser. Includes saved projects, favorites ({favorites.length}), history and preferences.
@@ -303,13 +303,13 @@ function ToggleSwitch({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex items-center w-12 h-7 rounded-xs border-2 border-border-strong transition-colors cursor-pointer shrink-0 ${
-        checked ? "bg-accent" : "bg-bg-warm"
+      className={`relative inline-flex items-center w-[51px] h-[31px] rounded-full transition-colors duration-200 cursor-pointer shrink-0 ${
+        checked ? "bg-[var(--success)]" : "bg-bg-elevated"
       }`}
     >
       <span
-        className={`inline-block w-4 h-4 rounded-xs bg-bg-surface border-2 border-border-strong transition-transform duration-150 ${
-          checked ? "translate-x-6" : "translate-x-1"
+        className={`inline-block w-[27px] h-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-transform duration-200 ${
+          checked ? "translate-x-[22px]" : "translate-x-[2px]"
         }`}
       />
     </button>

@@ -730,9 +730,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       <div className="min-h-screen flex bg-bg-base overflow-x-clip">
-        {/* Desktop Persistent Collapsible Sidebar */}
+        {/* Desktop Persistent Collapsible Sidebar (macOS Liquid Glass) */}
         <aside
-          className={`hidden lg:block shrink-0 border-r-2 border-border-strong bg-bg-surface sticky top-0 h-screen transition-[width] duration-150 ${
+          className={`hidden lg:block shrink-0 border-r border-border-base bg-bg-surface/80 backdrop-blur-xl sticky top-0 h-screen transition-[width] duration-200 ${
             collapsed ? "w-[68px]" : "w-64"
           }`}
         >
@@ -760,8 +760,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Right Workspace Column: Top Bar + Main + Footer */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Top Bar */}
-          <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 bg-bg-surface border-b-2 border-border-strong transition-colors duration-150 relative">
+          {/* Top Bar (Apple Liquid Glass) */}
+          <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 bg-bg-surface/75 backdrop-blur-xl border-b border-border-base transition-colors duration-200 relative">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               {/* Mobile drawer button */}
               <button
@@ -865,17 +865,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center justify-center sm:justify-start gap-2 h-9 w-9 sm:w-56 px-0 sm:px-3 text-[13px] font-medium text-text-primary bg-bg-input hover:bg-bg-warm rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 h-9 w-9 sm:w-64 px-0 sm:px-3.5 text-[13px] font-medium text-text-secondary bg-bg-elevated hover:bg-bg-hover rounded-full border border-border-base transition-all cursor-pointer"
                 aria-label="Search tools (Ctrl+K)"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-text-primary shrink-0" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-text-tertiary shrink-0" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
                 <span className="hidden sm:inline flex-1 text-left">Search tools…</span>
-                <span className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-xs text-[11px] font-mono font-bold bg-bg-elevated text-text-primary border border-border-strong">
+                <kbd className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-bg-surface text-text-secondary border border-border-base shadow-[var(--elevation-sm)]">
                   ⌘K
-                </span>
+                </kbd>
               </button>
 
               <LanguageSwitcher direction="down" compact />
@@ -910,10 +910,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Main Content Area */}
           <main className="flex-1 min-w-0 relative" id="main-content">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 tool-wallpaper-pattern z-0"
-            />
             <div className="relative">{children}</div>
           </main>
 
@@ -945,10 +941,10 @@ function SidebarLink({
     <Link
       href={href}
       title={collapsed ? label : undefined}
-      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xs text-[13.5px] transition-colors ${
+      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
         active
-          ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
-          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
+          ? "bg-accent-subtle text-accent font-semibold"
+          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated"
       } ${collapsed ? "justify-center" : ""}`}
     >
       <span className="shrink-0">{icon}</span>

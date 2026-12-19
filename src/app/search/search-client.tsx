@@ -56,7 +56,7 @@ export function SearchClient() {
   return (
     <div>
       <div className="relative max-w-2xl">
-        <div className="flex items-center gap-3 px-4 sm:px-5 h-14 bg-bg-input border-2 border-border-strong rounded-xs shadow-[4px_4px_0px_var(--shadow-color)] transition-all duration-150 focus-within:border-accent">
+        <div className="flex items-center gap-3 px-4 sm:px-5 h-13 bg-bg-surface border border-border-base rounded-2xl shadow-[var(--elevation-sm)] transition-all duration-150 focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle">
           <svg
             width="18"
             height="18"
@@ -130,14 +130,14 @@ export function SearchClient() {
                 type="button"
                 onClick={() => open(result)}
                 onMouseEnter={() => setSelectedIdx(i)}
-                className={`group w-full text-left flex items-start gap-3.5 p-4 rounded-xs bg-bg-surface border-2 transition-all cursor-pointer ${
+                className={`group w-full text-left flex items-start gap-3.5 p-4 rounded-2xl bg-bg-surface border transition-all cursor-pointer ${
                   i === selectedIdx
-                    ? "border-accent shadow-[5px_5px_0px_var(--accent)] -translate-x-[1.5px] -translate-y-[1.5px]"
-                    : "border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] hover:border-accent hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] hover:shadow-[5px_5px_0px_var(--shadow-color)]"
+                    ? "border-accent shadow-[var(--elevation-md)] -translate-y-0.5 ring-2 ring-accent-subtle"
+                    : "border-border-base shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] hover:-translate-y-0.5"
                 }`}
               >
                 <span
-                  className={`w-12 h-12 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${categoryTile(
+                  className={`w-12 h-12 rounded-xl border border-border-base flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${categoryTile(
                     result.tool.category
                   )}`}
                 >

@@ -43,10 +43,10 @@ export function RecentClient() {
       </nav>
 
       {/* Header */}
-      <header className="pb-6 mb-7 border-b-2 border-border-strong flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <header className="pb-6 mb-7 border-b border-border-base flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-2 py-0.5 mb-3 rounded-xs bg-bg-warm border border-border-strong font-mono text-[11px] font-bold uppercase text-text-primary">
-            <span>LOCAL HISTORY // {recentTools.length} {recentTools.length === 1 ? "TOOL" : "TOOLS"}</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-bg-elevated text-[11.5px] font-semibold text-text-secondary">
+            <span>Local History · {recentTools.length} {recentTools.length === 1 ? "Tool" : "Tools"}</span>
           </div>
           <h1 className="text-[clamp(1.75rem,3.5vw,2.4rem)] font-bold tracking-[-0.03em] text-text-primary">
             Recently Used Tools
@@ -69,8 +69,8 @@ export function RecentClient() {
 
       {/* Content */}
       {recentTools.length === 0 ? (
-        <div className="rounded-xs border-2 border-dashed border-border-strong bg-bg-surface p-8 sm:p-12 text-center">
-          <div className="w-12 h-12 mx-auto mb-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-center text-accent shadow-[2px_2px_0px_var(--shadow-color)]">
+        <div className="rounded-2xl border border-dashed border-border-strong bg-bg-surface p-8 sm:p-12 text-center shadow-[var(--elevation-sm)]">
+          <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-bg-elevated flex items-center justify-center text-accent">
             <svg
               width="20"
               height="20"

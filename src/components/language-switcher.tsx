@@ -300,7 +300,7 @@ export function LanguageSwitcher({ direction = "up", compact = false, onGradient
             : "border-border-base bg-bg-surface hover:border-border-strong hover:bg-bg-elevated"
         } ${
           compact
-            ? "gap-1.5 h-9 px-2.5 rounded-lg"
+            ? "gap-1.5 h-9 px-3 rounded-full"
             : "gap-2.5 h-11 px-4 rounded-xl shadow-[var(--elevation-sm)]"
         }`}
       >

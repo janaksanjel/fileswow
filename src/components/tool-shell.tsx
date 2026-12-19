@@ -122,12 +122,12 @@ export function ToolShell({
         <span className="text-text-secondary truncate max-w-[200px] sm:max-w-none">{tool.name}</span>
       </nav>
 
-      {/* Unified Raw Tool Window */}
-      <div className="rounded-xs border-2 border-border-strong bg-bg-surface shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden mb-6 sm:mb-8">
-        <div className="px-3.5 sm:px-6 py-3.5 sm:py-4 border-b-2 border-border-strong bg-bg-warm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      {/* Unified Apple Tool Window */}
+      <div className="rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] overflow-hidden mb-6 sm:mb-8">
+        <div className="px-3.5 sm:px-6 py-4 sm:py-5 border-b border-border-base bg-bg-base/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
             <span
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xs border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] flex items-center justify-center shrink-0 ${categoryTile(
+              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-border-base shadow-[var(--elevation-sm)] flex items-center justify-center shrink-0 ${categoryTile(
                 tool.category
               )}`}
             >
@@ -150,16 +150,16 @@ export function ToolShell({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide text-text-primary shrink-0">
+          <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold text-text-primary shrink-0">
             <button
               type="button"
               onClick={() => toggleFavorite(tool.slug)}
               aria-pressed={favorited}
               title={favorited ? "Remove from favorites" : "Add to favorites"}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border-2 border-border-strong transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
                 favorited
-                  ? "bg-accent text-text-on-accent"
-                  : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
+                  ? "bg-accent text-text-on-accent border-transparent shadow-[var(--elevation-sm)]"
+                  : "bg-bg-surface text-text-primary border-border-base hover:bg-bg-elevated"
               }`}
             >
               <svg
@@ -168,22 +168,23 @@ export function ToolShell({
                 viewBox="0 0 24 24"
                 fill={favorited ? "currentColor" : "none"}
                 stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="square"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
-              <span>{favorited ? "FAVORITED" : "FAVORITE"}</span>
+              <span>{favorited ? "Favorited" : "Favorite"}</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-bg-surface border-2 border-border-strong">
-              <span className="w-2 h-2 bg-success shrink-0" aria-hidden="true" />
-              <span>{tool.slug === "p2p-text" ? "P2P WEBRTC" : "LOCAL BROWSER"}</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-surface border border-border-base text-text-secondary">
+              <span className="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true" />
+              <span>{tool.slug === "p2p-text" ? "P2P WebRTC" : "Local Browser"}</span>
               {tool.slug !== "p2p-text" && tool.slug !== "pdf-create-from-url" && (
                 <>
-                  <span className="text-text-tertiary" aria-hidden="true">{"//"}</span>
-                  <span className="text-text-secondary">NO UPLOAD</span>
+                  <span className="text-text-tertiary" aria-hidden="true">·</span>
+                  <span>No Upload</span>
                 </>
               )}
             </span>

@@ -507,22 +507,22 @@ export function CategoryHubClient({
 
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
             <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
-              <span className={`hidden sm:flex w-13 h-13 rounded-xs border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] items-center justify-center shrink-0 mt-0.5 ${tile}`}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+              <span className={`hidden sm:flex w-13 h-13 rounded-2xl border border-border-base shadow-[var(--elevation-sm)] items-center justify-center shrink-0 mt-0.5 ${tile}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {CATEGORY_GLYPHS[category]}
                 </svg>
               </span>
               <div className="min-w-0">
                 <h1 className="text-[clamp(1.85rem,3.6vw,2.5rem)] font-bold tracking-[-0.03em] text-text-primary leading-tight mb-1.5">{title}</h1>
                 <p className="text-[14.5px] text-text-secondary max-w-2xl leading-relaxed">{subtitle}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-mono font-bold uppercase">
-                  <span className="px-2.5 py-0.5 rounded-xs border-2 border-border-strong bg-bg-warm text-accent-ink">
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent-subtle text-accent-ink">
                     {count} {count === 1 ? "Tool" : "Tools"}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-xs border border-border-strong bg-bg-warm text-text-secondary">
+                  <span className="px-2.5 py-0.5 rounded-full bg-bg-elevated text-text-secondary">
                     100% Browser
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-xs border border-border-strong bg-bg-warm text-text-secondary">
+                  <span className="px-2.5 py-0.5 rounded-full bg-bg-elevated text-text-secondary">
                     No Upload · Free
                   </span>
                 </div>
@@ -571,43 +571,43 @@ export function CategoryHubClient({
         </div>
       </section>
 
-      {/* ─── Unified Sticky Filter & Sort Bar ────────────────────── */}
+      {/* ─── Unified Sticky Filter & Sort Bar (Liquid Glass) ──── */}
       <nav
         aria-label="Filter and sort tools"
-        className="sticky top-16 z-20 bg-bg-warm/95 backdrop-blur border-b-2 border-border-strong"
+        className="sticky top-16 z-20 bg-bg-surface/80 backdrop-blur-xl border-b border-border-base"
       >
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 py-2.5">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full sm:flex-wrap pb-0.5 sm:pb-0">
             <button
               type="button"
               onClick={() => setActiveSub("all")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xs border-2 text-[12px] font-mono font-bold uppercase whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                 activeSub === "all"
-                  ? "bg-text-primary text-bg-surface border-border-strong"
-                  : "bg-bg-surface text-text-secondary border-border-strong/40 hover:border-border-strong hover:text-text-primary"
+                  ? "bg-accent text-text-on-accent shadow-[var(--elevation-sm)]"
+                  : "bg-bg-elevated text-text-secondary hover:bg-bg-hover hover:text-text-primary"
               }`}
             >
-              All <span className="opacity-70">{tools.length}</span>
+              All <span className="opacity-75">{tools.length}</span>
             </button>
             {sections.map((s) => (
               <button
                 key={s.subCat}
                 type="button"
                 onClick={() => setActiveSub(s.subCat)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xs border-2 text-[12px] font-mono font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                   activeSub === s.subCat
-                    ? "bg-text-primary text-bg-surface border-border-strong"
-                    : "bg-bg-surface text-text-secondary border-border-strong/40 hover:border-border-strong hover:text-text-primary"
+                    ? "bg-accent text-text-on-accent shadow-[var(--elevation-sm)]"
+                    : "bg-bg-elevated text-text-secondary hover:bg-bg-hover hover:text-text-primary"
                 }`}
               >
                 {s.label}
-                <span className="opacity-70">{s.tools.length}</span>
+                <span className="opacity-75">{s.tools.length}</span>
               </button>
             ))}
           </div>
 
           {results === null && (
-            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xs bg-bg-surface border-2 border-border-strong shrink-0 self-start sm:self-auto max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Sort tools">
+            <div className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-bg-elevated shrink-0 self-start sm:self-auto max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Sort tools">
               {(
                 [
                   ["recommended", "Recommended"],
@@ -621,9 +621,9 @@ export function CategoryHubClient({
                   type="button"
                   aria-pressed={sortBy === id}
                   onClick={() => setSortBy(id)}
-                  className={`px-2.5 py-1 rounded-xs font-mono text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                     sortBy === id
-                      ? "bg-text-primary text-bg-surface"
+                      ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
                       : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
@@ -697,17 +697,17 @@ export function CategoryHubClient({
                       key={s.subCat}
                       type="button"
                       onClick={() => setActiveSub(s.subCat)}
-                      className="group text-left p-5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm shadow-[3px_3px_0px_var(--shadow-color)] hover:shadow-[5px_5px_0px_var(--shadow-color)] transition-all cursor-pointer flex items-start gap-4"
+                      className="group text-left p-5 rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] hover:shadow-[var(--elevation-md)] hover:border-accent/40 transition-all cursor-pointer flex items-start gap-4"
                     >
-                      <span className={`w-14 h-14 rounded-xs border-2 border-border-strong flex items-center justify-center shrink-0 ${tile}`}>
+                      <span className={`w-14 h-14 rounded-xl border border-border-base flex items-center justify-center shrink-0 ${tile}`}>
                         <SubCategorySvg subCat={s.subCat} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[16px] font-bold text-text-primary group-hover:text-accent transition-colors truncate">
+                          <span className="text-[16px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate">
                             {s.label}
                           </span>
-                          <span className="px-2 py-0.5 rounded-xs border border-border-strong bg-bg-warm font-mono text-[11px] font-bold text-text-secondary shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-bg-elevated text-[11px] font-semibold text-text-secondary shrink-0">
                             {s.tools.length}
                           </span>
                         </div>

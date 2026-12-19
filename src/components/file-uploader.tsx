@@ -611,7 +611,7 @@ export function FileUploader({
       )}
 
       {!hasFiles && settings.rememberRecentFiles && compatibleRecentFiles.length > 0 && (
-        <div className="mt-3 p-3 rounded-xs border border-border-base bg-bg-surface">
+        <div className="mt-3 p-3 rounded-2xl border border-border-base bg-bg-surface">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary">
               Restore from Recent Files
@@ -631,7 +631,7 @@ export function FileUploader({
             {compatibleRecentFiles.slice(0, 5).map((rf) => (
               <div
                 key={rf.id}
-                className="inline-flex items-center rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary transition-colors max-w-[240px]"
+                className="inline-flex items-center rounded-full border border-border-base bg-bg-elevated hover:border-accent text-[12px] font-semibold text-text-primary transition-colors max-w-[240px]"
               >
                 <button
                   type="button"

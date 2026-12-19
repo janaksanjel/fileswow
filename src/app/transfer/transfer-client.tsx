@@ -2090,7 +2090,7 @@ export function TransferClient() {
             )}
 
             {(phase === "connected" || phase === "transferring") && (
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xs border-2 border-danger bg-danger/10 text-danger text-xs font-bold">
+              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-danger/25 bg-danger/[0.06] text-danger text-xs font-semibold">
                 <span aria-hidden="true">⚠</span>
                 <span>Transfer in progress — Do not reload or close this page, or the transfer will stop.</span>
               </div>
@@ -2213,7 +2213,7 @@ export function TransferClient() {
       </div>
 
       {(joinPhase === "connecting" || joinPhase === "connected" || joinPhase === "transferring") && (
-        <div className="mb-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xs border-2 border-danger bg-danger/10 text-danger text-xs font-bold">
+        <div className="mb-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-danger/25 bg-danger/[0.06] text-danger text-xs font-semibold">
           <span aria-hidden="true">⚠</span>
           <span>Receiving in progress — Do not reload or close this page, or the transfer will be cancelled.</span>
         </div>

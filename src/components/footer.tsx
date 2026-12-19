@@ -42,7 +42,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t-2 border-border-strong bg-bg-warm text-text-secondary">
+    <footer className="border-t border-border-base bg-bg-surface text-text-secondary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-8">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
           {/* Brand + language */}
