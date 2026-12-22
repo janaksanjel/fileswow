@@ -506,14 +506,19 @@ export function TransferClient() {
     setLog((prev) => [...prev.slice(-40), { id, ts: Date.now(), text, tone }]);
   }, []);
 
-  // Countdown ticker for code expiry + elapsed time
+  // Countdown ticker for code expiry + elapsed time (only active when waiting or transferring)
   useEffect(() => {
+    const active =
+      phase === "waiting" ||
+      phase === "transferring" ||
+      joinPhase === "transferring";
+    if (!active) return;
     const t = window.setInterval(() => {
       setElapsedTick((v) => v + 1);
       setNowTs(Date.now());
     }, 1000);
     return () => window.clearInterval(t);
-  }, []);
+  }, [phase, joinPhase]);
 
   useEffect(() => {
     filesRef.current = files;
@@ -577,9 +582,10 @@ export function TransferClient() {
     };
   }, [clearTimers]);
 
-  // Tell the other device immediately when this tab actually closes.
+  // Tell the other device when this tab actually closes (skip bfcache hides).
   useEffect(() => {
-    const onHide = () => {
+    const onHide = (e: PageTransitionEvent) => {
+      if (e.persisted) return;
       try {
         connRef.current?.close();
         peerRef.current?.destroy();
@@ -1212,6 +1218,15 @@ export function TransferClient() {
           resolve(r);
         };
         peer.on("open", () => settle("open"));
+        peer.on("disconnected", () => {
+          if (!intentionallyClosedRef.current && !peer.destroyed) {
+            try {
+              peer.reconnect();
+            } catch {
+              /* noop */
+            }
+          }
+        });
         peer.on("connection", (conn) => {
           const meta = conn.metadata as { turbo?: boolean } | null | undefined;
           if (meta?.turbo && connRef.current) {
@@ -1550,6 +1565,16 @@ export function TransferClient() {
           destroyPeer();
         }
       }, JOIN_TIMEOUT_MS);
+
+      peer.on("disconnected", () => {
+        if (!intentionallyClosedRef.current && !peer.destroyed) {
+          try {
+            peer.reconnect();
+          } catch {
+            /* noop */
+          }
+        }
+      });
 
       peer.on("open", () => {
         const conn = peer.connect(`fw-tx-${code6}`, { reliable: true, serialization: "raw" });

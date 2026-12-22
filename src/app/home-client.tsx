@@ -315,18 +315,6 @@ function StudioHero() {
   };
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [searchSnowCracked, setSearchSnowCracked] = useState(false);
-  const settings = useSyncExternalStore(
-    subscribeSettings,
-    getSettingsSnapshot,
-    getEmptySettingsSnapshot
-  );
-
-  const crackSearchSnow = () => {
-    if (!settings.winterSnow || searchSnowCracked) return;
-    setSearchSnowCracked(true);
-    setTimeout(() => setSearchSnowCracked(false), 6000);
-  };
 
   const liveMatches = useMemo(() => {
     const q = heroQuery.trim();
@@ -370,23 +358,8 @@ function StudioHero() {
               Edit PDFs, write documents, create watermark-free invoices, and format code right in your browser — fast, free, and never uploaded.
             </p>
 
-            {/* Instant Tool Search (Spotlight Style + Winter Snow Rim) */}
-            <form onSubmit={handleHeroSubmit} onPointerDown={crackSearchSnow} className="relative max-w-xl mb-5">
-              {/* Soft snow resting along the top border — cracks & drops when clicked */}
-              {settings.winterSnow && (
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -top-1.5 left-5 right-6 h-2.5 z-10 flex items-end justify-between overflow-hidden transition-all duration-300 ${
-                    searchSnowCracked
-                      ? "translate-y-4 opacity-0 scale-y-50"
-                      : "translate-y-0 opacity-100 scale-y-100"
-                  }`}
-                >
-                  <span className="w-16 h-2 rounded-full bg-gradient-to-b from-white to-sky-100/90 border border-sky-200/70 shadow-xs" />
-                  <span className="w-24 h-2.5 rounded-full bg-gradient-to-b from-white to-sky-100/90 border border-sky-200/70 shadow-xs" />
-                  <span className="w-14 h-2 rounded-full bg-gradient-to-b from-white to-sky-100/90 border border-sky-200/70 shadow-xs" />
-                </div>
-              )}
+            {/* Instant Tool Search (Spotlight Style) */}
+            <form onSubmit={handleHeroSubmit} className="relative max-w-xl mb-5">
               <div className="flex items-center h-12 rounded-2xl bg-bg-elevated border border-border-base focus-within:bg-bg-surface focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle transition-all pr-1.5">
                 <div className="flex items-center pl-4 pr-2.5 text-text-tertiary">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

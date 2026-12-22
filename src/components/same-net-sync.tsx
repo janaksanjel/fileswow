@@ -471,7 +471,7 @@ export function SameNetSync() {
     <div>
     <section className="mb-8 sm:mb-10 rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] overflow-hidden">
       {/* Header + Toolbar */}
-      <div className="px-3.5 sm:px-6 py-3.5 sm:py-4 border-b border-border-base bg-bg-warm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="px-3.5 sm:px-6 py-3.5 border-b border-border-base bg-bg-base/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-text-primary">
             <span className="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true" />
@@ -497,7 +497,7 @@ export function SameNetSync() {
             type="button"
             onClick={handleCopy}
             disabled={!hasContent}
-            className="btn-secondary px-3 py-1.5 text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-8 px-3 rounded-full border border-border-base bg-bg-surface hover:bg-bg-elevated text-text-primary text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Copy with exact formatting preserved"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -510,7 +510,7 @@ export function SameNetSync() {
           <button
             type="button"
             onClick={() => setShowUrls((v) => !v)}
-            className={`px-3 py-1.5 rounded-xl border text-[12px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`h-8 px-3 rounded-full border text-[12px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               showUrls
                 ? "bg-accent text-text-on-accent border-accent"
                 : "bg-bg-surface hover:bg-bg-elevated text-text-primary border-border-base"
@@ -526,7 +526,7 @@ export function SameNetSync() {
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
-            className="btn-secondary px-3 py-1.5 text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-8 px-3.5 rounded-full bg-accent hover:bg-accent-hover text-text-on-accent text-[12px] font-semibold inline-flex items-center gap-1.5 shadow-[var(--elevation-sm)] transition-colors cursor-pointer"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -540,7 +540,7 @@ export function SameNetSync() {
             type="button"
             onClick={handleDownloadText}
             disabled={!hasContent}
-            className="btn-secondary px-3 py-1.5 text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-8 px-3 rounded-full border border-border-base bg-bg-surface hover:bg-bg-elevated text-text-primary text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -558,7 +558,7 @@ export function SameNetSync() {
             }}
             title="Re-scan same network devices"
             aria-label="Re-scan network"
-            className="w-8 h-8 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-elevated text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full border border-border-base bg-bg-surface hover:bg-bg-elevated text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors cursor-pointer"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10" />

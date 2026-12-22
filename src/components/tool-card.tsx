@@ -28,7 +28,7 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
 
   return (
     <div
-      className="group relative rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-[var(--elevation-md)] active:scale-[0.99] transition-all duration-150 select-none"
+      className="group relative rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-[var(--elevation-md)] active:scale-[0.99] transition-[transform,box-shadow,border-color] duration-150 select-none will-change-transform"
       style={{ animationDelay: `${Math.min(index, 12) * 15}ms` }}
     >
       <Link href={`/tools/${tool.slug}`} className="flex items-start gap-3.5 p-4 pr-11">

@@ -502,6 +502,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
   const pathname = usePathname();
   const translatingRef = useRef(false);
+  const hasTranslatedRef = useRef(false);
 
   // Initial language detection from ?lang= query, URL pathname, localStorage, or browser
   useEffect(() => {
@@ -542,8 +543,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Full-site DOM translation across all pages (with cache + English restore)
+  // Full-site DOM translation across all pages (with cache + zero-overhead English idle)
   useEffect(() => {
+    if (locale === "en" && !hasTranslatedRef.current) {
+      return;
+    }
+
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -559,8 +564,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
               n.nodeValue = orig;
             }
           }
+          hasTranslatedRef.current = false;
           return;
         }
+        hasTranslatedRef.current = true;
 
         const cache = getLocaleCache(locale);
         const missingSet = new Set<string>();
@@ -645,6 +652,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     };
 
     schedule(10);
+    if (locale === "en") {
+      return () => {
+        cancelled = true;
+        if (timer) clearTimeout(timer);
+      };
+    }
+
     const mo = new MutationObserver(() => {
       if (!translatingRef.current) schedule(100);
     });

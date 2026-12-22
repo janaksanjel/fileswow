@@ -21,7 +21,6 @@ import { AppShell } from "@/components/app-shell";
 import { CookieConsentBanner } from "@/components/cookie-consent";
 import { AnalyticsConsentGate } from "@/components/analytics-consent-gate";
 import { SupportBot } from "@/components/support-bot";
-import { WinterSnow } from "@/components/winter-snow";
 import { SITE_URL, SITE_NAME, absoluteUrl, jsonLdProps, TOOL_COUNT } from "@/lib/site";
 
 export const viewport: Viewport = {
@@ -263,7 +262,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ThemeProvider>
           <I18nProvider>
-            <WinterSnow />
             <AppShell>{children}</AppShell>
             <CookieConsentBanner />
             <SupportBot />

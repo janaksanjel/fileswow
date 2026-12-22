@@ -117,6 +117,27 @@ const SIDEBAR_CATEGORIES: Array<{
   },
 ];
 
+const CATEGORY_TOOLS_MAP: Record<string, typeof ALL_TOOLS> = Object.fromEntries(
+  SIDEBAR_CATEGORIES.map((menu) => [
+    menu.category,
+    ALL_TOOLS.filter((t) =>
+      menu.category === "text"
+        ? t.category === "text" || t.slug.includes("text")
+        : menu.category === "business"
+          ? t.category === "business" &&
+            t.slug !== "id-card-generator" &&
+            t.slug !== "marriage-card-generator"
+          : t.category === menu.category
+    ).sort((a, b) => {
+      if (menu.category === "text") {
+        if (a.slug === "text-studio") return -1;
+        if (b.slug === "text-studio") return 1;
+      }
+      return 0;
+    }),
+  ])
+);
+
 function CategoryIcon({ category }: { category: ToolCategory }) {
   if (category === "pdf") {
     return (
@@ -444,21 +465,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               selectedMenu === "templates" && activeTool
                 ? false
                 : activeCategory === menu.category;
-            const catTools = ALL_TOOLS.filter((t) =>
-              menu.category === "text"
-                ? t.category === "text" || t.slug.includes("text")
-                : menu.category === "business"
-                  ? t.category === "business" &&
-                    t.slug !== "id-card-generator" &&
-                    t.slug !== "marriage-card-generator"
-                  : t.category === menu.category
-            ).sort((a, b) => {
-              if (menu.category === "text") {
-                if (a.slug === "text-studio") return -1;
-                if (b.slug === "text-studio") return 1;
-              }
-              return 0;
-            });
+            const catTools = CATEGORY_TOOLS_MAP[menu.category] ?? [];
 
             return (
               <div key={menu.category}>
