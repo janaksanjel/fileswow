@@ -1320,7 +1320,35 @@ html.a11y-big-cursor * {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 10-6 1.5L9 20z' fill='%23030A17' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E") 4 2, auto !important;
 }
 
-/* ─── Global Mobile Responsiveness & Overflow Safety ─────────── */
+/* ─── Global Mobile Responsiveness & Native Touch Feel ───────── */
+button,
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.sidebar-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Prevent iOS Safari auto-zoom when tapping inputs/search fields */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="number"],
+  input[type="password"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

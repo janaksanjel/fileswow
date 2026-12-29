@@ -651,7 +651,7 @@ export function CategoryHubClient({
               </button>
             </div>
             {results.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                 {results.map((tool, i) => (
                   <ToolCard key={tool.slug} tool={tool} index={i} />
                 ))}
@@ -670,7 +670,7 @@ export function CategoryHubClient({
           </section>
         ) : sortedFlatTools !== null ? (
           <section aria-label="Sorted tools" className="mb-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
               {sortedFlatTools.map((tool, i) => (
                 <ToolCard key={tool.slug} tool={tool} index={i} />
               ))}
@@ -694,7 +694,7 @@ export function CategoryHubClient({
                     {popularTools.length} {popularTools.length === 1 ? "tool" : "tools"}
                   </span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                   {popularTools.map((tool, i) => (
                     <ToolCard key={tool.slug} tool={tool} index={i} />
                   ))}
@@ -724,7 +724,7 @@ export function CategoryHubClient({
                       {section.tools.length}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                     {section.tools.map((tool, i) => (
                       <ToolCard key={tool.slug} tool={tool} index={i} />
                     ))}

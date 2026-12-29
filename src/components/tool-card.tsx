@@ -37,23 +37,24 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
       className={`group relative rounded-[22px] bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] tool-card-glow-${glowIdx} hover:border-border-strong hover:-translate-y-0.5 hover:shadow-[var(--elevation-lg)] active:scale-[0.985] transition-[transform,box-shadow,border-color] duration-200 select-none overflow-hidden`}
       style={{ animationDelay: `${Math.min(index, 12) * 15}ms` }}
     >
-      <Link href={`/tools/${tool.slug}`} className="flex flex-col h-full p-5 pt-6">
-        <div className="flex items-center justify-center h-20 mb-3 transition-transform duration-200 group-hover:scale-110">
-          <ToolIcon name={tool.slug} size={78} />
+      <Link href={`/tools/${tool.slug}`} className="flex flex-col h-full p-3.5 pt-4 sm:p-5 sm:pt-6 min-w-0">
+        <div className="flex items-center justify-center h-14 sm:h-20 mb-2.5 sm:mb-3 transition-transform duration-200 group-hover:scale-110">
+          <ToolIcon name={tool.slug} size={58} className="sm:hidden" />
+          <ToolIcon name={tool.slug} size={78} className="hidden sm:block" />
         </div>
 
-        <div className="mt-auto">
-          <div className="flex items-center gap-2">
-            <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-text-primary group-hover:text-accent-ink transition-colors truncate">
+        <div className="mt-auto min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h3 className="text-[13.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-text-primary group-hover:text-accent-ink transition-colors truncate">
               {tool.name}
             </h3>
             {tierLabel && (
-              <span className="text-[10px] font-semibold uppercase text-text-secondary bg-bg-elevated px-2 py-0.5 rounded-full shrink-0">
+              <span className="hidden sm:inline-flex text-[10px] font-semibold uppercase text-text-secondary bg-bg-elevated px-2 py-0.5 rounded-full shrink-0">
                 {tierLabel}
               </span>
             )}
           </div>
-          <p className="text-[12.5px] text-text-secondary leading-snug line-clamp-2 mt-1">
+          <p className="text-[11.5px] sm:text-[12.5px] text-text-secondary leading-snug line-clamp-2 mt-0.5 sm:mt-1">
             {tool.description}
           </p>
         </div>

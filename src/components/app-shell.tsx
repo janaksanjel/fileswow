@@ -932,7 +932,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Floating Liquid Glass Bottom Tab Bar (iOS 26 style) */}
       <nav
         aria-label="Primary sections"
-        className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 apple-glass border border-[var(--glass-border)] rounded-[28px] p-1 flex items-center justify-around gap-0.5 w-[min(94vw,400px)] shadow-[0_8px_32px_rgba(0,0,0,0.16)]"
+        className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 apple-glass border border-[var(--glass-border)] rounded-[28px] p-1 flex items-center justify-around gap-0.5 w-[min(95vw,410px)] shadow-[0_8px_32px_rgba(0,0,0,0.18)]"
         style={{ bottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
       >
         {[

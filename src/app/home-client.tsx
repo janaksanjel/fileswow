@@ -459,7 +459,7 @@ function StudioHero() {
             {/* Tier 1: Top Featured Slot ($20/day) */}
             <a
               href={buildAdMailto("Top Featured Slot ($20/day)")}
-              className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface tool-card-glow-1 hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
+              className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
@@ -480,13 +480,13 @@ function StudioHero() {
             {/* Tier 2: 2 Medium Placeholders ($10/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
-                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day", glow: "tool-card-glow-4" },
-                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day", glow: "tool-card-glow-5" },
+                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
+                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className={`group p-3.5 rounded-[18px] border border-dashed border-border-strong bg-bg-surface ${slot.glow} hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all`}
+                  className="group p-3.5 rounded-[18px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
                 >
                   <span className="block text-[11px] font-semibold text-accent-ink">
                     {slot.tag}
@@ -504,14 +504,14 @@ function StudioHero() {
             {/* Tier 3: 3 Small Placeholders ($5/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { tag: "Slot 04 · $5/day", title: "+ Ad Spot", glow: "tool-card-glow-2" },
-                { tag: "Slot 05 · $5/day", title: "+ Ad Spot", glow: "tool-card-glow-3" },
-                { tag: "Slot 06 · $5/day", title: "+ Book →", glow: "tool-card-glow-6" },
+                { tag: "Slot 04 · $5/day", title: "+ Ad Spot" },
+                { tag: "Slot 05 · $5/day", title: "+ Ad Spot" },
+                { tag: "Slot 06 · $5/day", title: "+ Book →" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className={`group p-2.5 rounded-[14px] border border-dashed border-border-strong bg-bg-surface ${slot.glow} hover:border-accent transition-all text-center`}
+                  className="group p-2.5 rounded-[14px] border border-dashed border-border-strong bg-bg-surface hover:border-accent transition-all text-center"
                 >
                   <span className="block text-[10.5px] font-semibold text-accent-ink">
                     {slot.tag}
@@ -526,7 +526,7 @@ function StudioHero() {
             {/* Email Only Sponsor CTA Card */}
             <a
               href={buildAdMailto("Sponsor Slot (Top $20/day · Mid $10/day · Bottom $5/day)")}
-              className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-7 shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
+              className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-1 shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -597,12 +597,10 @@ function WorkflowSuitesSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {WORKFLOW_SUITES.map((suite, i) => {
-            const suiteGlow = i === 0 ? "tool-card-glow-0" : i === 1 ? "tool-card-glow-2" : "tool-card-glow-5";
-            return (
+          {WORKFLOW_SUITES.map((suite) => (
             <div
               key={suite.title}
-              className={`rounded-[22px] border border-border-base bg-bg-surface ${suiteGlow} p-5 sm:p-6 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-5`}
+              className="rounded-[22px] border border-border-base bg-bg-surface p-5 sm:p-6 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-5"
             >
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
@@ -641,8 +639,7 @@ function WorkflowSuitesSection() {
                 <span>{suite.cta}</span>
               </Link>
             </div>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>
@@ -1173,7 +1170,7 @@ function PopularTools() {
 
         <div
           key={chip}
-          className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in-up"
+          className="grid gap-2.5 sm:gap-3 grid-cols-2 lg:grid-cols-3 animate-fade-in-up"
         >
           {visible.map((tool, i) => (
             <ToolCard key={tool.slug} tool={tool} index={i} />

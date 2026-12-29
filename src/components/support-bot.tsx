@@ -452,7 +452,7 @@ export function SupportBot() {
         <div
           role="dialog"
           aria-label={`${BOT_NAME} support chat`}
-          className="fixed bottom-[4.75rem] left-3 right-3 sm:left-auto sm:right-5 sm:w-[376px] z-50 flex flex-col rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-xl)] overflow-hidden sm:h-[540px] h-[min(70vh,540px)] animate-fade-in-up"
+          className="fixed bottom-[8.5rem] lg:bottom-[4.75rem] left-3 right-3 sm:left-auto sm:right-5 sm:w-[376px] z-50 flex flex-col rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-xl)] overflow-hidden sm:h-[540px] h-[min(70vh,540px)] animate-fade-in-up"
         >
           {/* Header — calm translucent Apple-style bar */}
           <div className="flex items-center gap-3 px-4 py-3 bg-bg-surface/90 backdrop-blur-xl border-b border-border-base text-text-primary shrink-0">
@@ -592,7 +592,7 @@ export function SupportBot() {
       {/* Floating button — calm, elevated surface */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-4 right-4 sm:right-5 z-50 w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-bg-surface border border-border-strong text-text-primary shadow-[var(--elevation-lg)] flex items-center justify-center hover:border-accent hover:text-accent hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        className="fixed bottom-[5.25rem] lg:bottom-5 right-4 sm:right-5 z-50 w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-bg-surface border border-border-strong text-text-primary shadow-[var(--elevation-lg)] flex items-center justify-center hover:border-accent hover:text-accent hover:scale-105 active:scale-95 transition-all cursor-pointer"
         aria-label={open ? "Close support chat" : "Open support chat"}
         title={`Need help? Chat with ${BOT_NAME}`}
       >
