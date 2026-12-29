@@ -348,18 +348,20 @@ export function SameNetSync() {
     };
   }, [applyRemoteContent, attachConnection, reconnectTick, showRemoteTyping]);
 
+  const syncTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (syncTimerRef.current !== null) window.clearTimeout(syncTimerRef.current);
+    };
+  }, []);
+
   const emitEditorChange = useCallback(() => {
     const el = editorRef.current;
     if (!el) return;
-    const nextHtml = el.innerHTML;
-    const nextText = el.innerText;
-    setHtml(nextHtml);
-    setText(nextText);
-    saveDraft(nextHtml, nextText);
-    setLastSyncedLabel("just now");
 
     const now = Date.now();
-    if (now - lastTypingSentRef.current > 350) {
+    if (now - lastTypingSentRef.current > 600) {
       lastTypingSentRef.current = now;
       let senderName: string | undefined;
       try {
@@ -369,7 +371,21 @@ export function SameNetSync() {
       }
       broadcastToPeers({ kind: "typing", senderName });
     }
-    broadcastToPeers({ kind: "content", html: nextHtml, text: nextText });
+
+    // Debounce heavy state updates, localStorage writes, and full-HTML peer broadcasts
+    // so typing large documents or inline images stays 60fps with zero stutter.
+    if (syncTimerRef.current !== null) window.clearTimeout(syncTimerRef.current);
+    syncTimerRef.current = window.setTimeout(() => {
+      const current = editorRef.current;
+      if (!current) return;
+      const nextHtml = current.innerHTML;
+      const nextText = current.innerText;
+      setHtml(nextHtml);
+      setText(nextText);
+      saveDraft(nextHtml, nextText);
+      setLastSyncedLabel("just now");
+      broadcastToPeers({ kind: "content", html: nextHtml, text: nextText });
+    }, 250);
   }, [broadcastToPeers]);
 
   // Preserves exact HTML + plain text formatting when copying
