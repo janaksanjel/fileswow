@@ -26,8 +26,12 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Drop PDFs or images to reorder, rotate, delete, merge, annotate, sign, and watermark pages in your browser — 100% private, zero uploads.",
   },
   "split-pdf": {
-    title: "Split PDF Into Multiple Files & Pages Online",
-    desc: "Split a PDF into multiple files or separate pages online free. Extract custom page ranges or split every page in your browser — no upload, instant download.",
+    title: "Split PDF Into Multiple Files Online Free",
+    desc: "How to split PDF pages into multiple separate files in seconds — free, no limit, no upload. Extract custom ranges or split every page privately in your browser.",
+  },
+  "extract-images-from-pdf": {
+    title: "Extract Images From PDF Online Free",
+    desc: "Extract all embedded images from any PDF in full original quality online free. Preview each image, download individually or as a ZIP — no upload, 100% private.",
   },
   "split-pdf-by-size": {
     title: "Split PDF by File Size Online Free",
@@ -46,12 +50,12 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Extract specific pages or page ranges from PDF online for free. Save extracted pages as a new standalone PDF document with zero quality loss.",
   },
   "merge-pdf": {
-    title: "Merge PDF Online Free — Combine PDF Files",
-    desc: "Combine multiple PDF files into one document online for free. Reorder pages, preview output, and save instantly. 100% private in your browser.",
+    title: "Merge PDF Online Free, No Limit",
+    desc: "Combine multiple PDF files into one document online free with no limit. Reorder pages, preview output, and save instantly — 100% private, zero uploads.",
   },
   "compress-pdf": {
-    title: "Compress PDF Online Free (Reduce File Size)",
-    desc: "Reduce PDF file size online for free while maintaining sharp text and high image quality. Runs entirely on your device with no server upload.",
+    title: "Compress PDF Online Free, No Limit",
+    desc: "Reduce PDF file size online free with no limit while keeping text sharp. Runs 100% on your device with no server upload or watermarks.",
   },
   "pdf-to-word": {
     title: "Convert PDF to Word Online Free (DOCX)",
@@ -97,9 +101,17 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     title: "Convert Text to PDF Online Free",
     desc: "Convert plain text notes and documents into formatted PDF files online for free. Customize font, line spacing, margins, and download instantly.",
   },
+  "merge-word": {
+    title: "Merge Word Documents Free (Keep Format)",
+    desc: "Combine multiple Word (DOCX) documents without losing formatting or page numbers. Free, unlimited, no upload — runs 100% privately in your browser.",
+  },
+  "word-to-markdown": {
+    title: "Word to Markdown (MD) Converter Free",
+    desc: "Convert Microsoft Word (DOCX) documents to clean Markdown (.md) online free. Preserves headings, lists, links, and tables — no upload required.",
+  },
   "add-page-numbers-pdf": {
-    title: "Add Page Numbers to PDF Online Free",
-    desc: "Add page numbers to your PDF online for free. Choose position, numbering style (Page X of Y, starting number), and skip cover pages. 100% private.",
+    title: "How to Add Page Numbers to PDF Free",
+    desc: "Add or insert page numbers to any PDF online free. Choose position, style (Page X of Y, starting number), and skip cover pages — 100% private, no upload.",
   },
   "insert-pdf-pages": {
     title: "Insert Pages into PDF Online Free",
@@ -132,8 +144,8 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
   },
   // Template flagships (≤ 44 chars so + " | FilesWow.com" ≤ 60 chars)
   "id-card-generator": {
-    title: "Free Business ID Card Generator (24+)",
-    desc: "Design single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG, JPG, WebP, or print-ready PDF export.",
+    title: "Free ID & Student Card Maker Online",
+    desc: "Design single or bulk employee, business & student ID cards online free with 24+ templates, QR/barcode & print-ready PNG/JPG/PDF export — no watermark.",
   },
   "marriage-card-generator": {
     title: "Marriage & Wedding Card Maker (36+)",
@@ -176,8 +188,8 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Design sale flyers, grand opening banners, event posters & social graphics with 30+ templates, QR codes, and print-ready PDF, PNG, JPG, or WebP export.",
   },
   "business-card-maker": {
-    title: "Free Business Card Maker Online (PDF/PNG)",
-    desc: "Design printable 3.5x2 inch corporate, creative, dark mode & QR visiting cards live on canvas. Export high-res PNG or print-ready PDF with zero watermarks.",
+    title: "Free Visiting & Business Card Maker",
+    desc: "Design printable business cards and visiting cards online free. Corporate, creative, dark mode & QR styles — export HD PNG or PDF with zero watermarks.",
   },
   "certificate-of-completion": {
     title: "Free Certificate of Completion Maker (PDF)",
@@ -208,8 +220,8 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Draft formal full-time, part-time, internship & contract job offer letters with role, salary, start date & dual signature blocks. Instant PDF export.",
   },
   "nda-generator": {
-    title: "Free NDA (Non-Disclosure Agreement) Maker",
-    desc: "Generate Mutual (Two-Way) or One-Way Non-Disclosure Agreements with party details, confidentiality term, governing law & signatures — instant PDF.",
+    title: "Free NDA Generator & Agreement Maker",
+    desc: "Create Mutual or One-Way Non-Disclosure Agreements (confidentiality contracts) online free. Add parties, terms, governing law & signatures — instant PDF download.",
   },
   "service-agreement": {
     title: "Free Service Agreement & Contract Maker",
@@ -244,12 +256,12 @@ const HIGH_INTENT_METADATA: Record<string, { title: string; desc: string }> = {
     desc: "Convert Nepali Unicode (Mangal/Nirmala UI) to Preeti font and back with Romanized Nepali typing, voice typing, real Preeti preview & Word (.docx) export.",
   },
   "image-studio": {
-    title: "Image Studio — Free Online Photo Editor",
-    desc: "Edit photos in your browser with Lightroom-style sliders, AI background removal, custom backgrounds, draggable layers, crop & live-size PNG/JPG/WebP export.",
+    title: "Free Online Photo Editor (No Login)",
+    desc: "Edit photos online free like desktop Photoshop — layers, sliders, AI background removal, crop, filters & HD PNG/JPG/WebP export right in your browser.",
   },
   "text-studio": {
-    title: "Text Studio — Free Online Document & Text Editor",
-    desc: "Write, format, and edit documents in your browser with rich styles, tables, custom page numbers (Roman/Arabic), DOCX & PDF import/export, voice dictation, regex find/replace, and JSON/Base64 tools.",
+    title: "Text Studio — Free Online Doc Editor",
+    desc: "Write, format, and edit documents in your browser with rich styles, tables, page numbers, DOCX & PDF import/export, voice dictation, and regex find/replace.",
   },
   // Developer flagships
   "json-formatter": {
@@ -367,25 +379,112 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     }
   }
 
-  const description = custom?.desc ?? `${tool.description} Processed entirely in your browser. No upload required. 100% private and free.`;
+function buildToolKeywords(name: string, slug: string, categoryLabel: string): string[] {
+  const lower = name.toLowerCase();
+  const slugPhrase = slug.replace(/-/g, " ");
+  const set = new Set<string>([
+    name,
+    slugPhrase,
+    `${lower} online`,
+    `${lower} online free`,
+    `${lower} free`,
+    `${lower} free no limit`,
+    `${lower} unlimited free`,
+    `${lower} no upload`,
+    `${lower} without watermark`,
+    `${lower} no signup`,
+    `${lower} no login`,
+    `${lower} no registration`,
+    `${lower} in browser`,
+    `${lower} fast and free`,
+    `${lower} private and secure`,
+    `how to ${lower}`,
+    `how to ${lower} for free`,
+    `best free ${lower}`,
+    `free ${lower} tool`,
+    `safe ${lower} online`,
+    `${lower} on mobile`,
+    `${lower} on iphone and android`,
+    `${lower} on mac and windows`,
+    `${categoryLabel.toLowerCase()} tool online free`,
+    `${slugPhrase} online free`,
+    "FilesWow",
+    "FilesWow.com",
+  ]);
+
+  // Format alias expansions for real-world Google searches
+  if (lower.includes("jpg")) set.add(lower.replace(/\bjpg\b/g, "jpeg") + " online free");
+  if (lower.includes("jpeg")) set.add(lower.replace(/\bjpeg\b/g, "jpg") + " online free");
+  if (lower.includes("word")) {
+    set.add(lower.replace(/\bword\b/g, "docx") + " online free");
+    set.add(lower.replace(/\bword\b/g, "doc") + " online free");
+  }
+  if (lower.includes("docx")) set.add(lower.replace(/\bdocx\b/g, "word") + " online free");
+  if (lower.includes("excel")) {
+    set.add(lower.replace(/\bexcel\b/g, "xlsx") + " online free");
+    set.add(lower.replace(/\bexcel\b/g, "spreadsheet") + " online free");
+  }
+  if (lower.includes("powerpoint")) set.add(lower.replace(/\bpowerpoint\b/g, "pptx") + " online free");
+  if (lower.includes("png")) set.add(`${lower} transparent free`);
+  if (lower.includes("webp")) set.add(`${lower} converter free`);
+  if (lower.includes("heic")) set.add("iphone photo converter online free");
+
+  // High-volume action/intent variants
+  if (slug.includes("merge")) {
+    set.add("combine pdf files online free");
+    set.add("join pdf files free no limit");
+    set.add("merge documents online free");
+  }
+  if (slug.includes("split")) {
+    set.add("split pdf pages into separate files");
+    set.add("split pdf pages in half");
+    set.add("separate pdf pages online free");
+    set.add("extract pages from pdf free");
+  }
+  if (slug.includes("compress")) {
+    set.add(`reduce ${lower.replace("compress ", "")} file size online free`);
+    set.add(`shrink ${lower.replace("compress ", "")} size free`);
+    set.add(`optimize ${lower.replace("compress ", "")} for email`);
+  }
+  if (slug.includes("sign")) set.add("sign document online free no account");
+  if (slug.includes("watermark")) set.add("add watermark online free no signup");
+  if (slug.includes("protect") || slug.includes("lock")) set.add("password protect file online free");
+  if (slug.includes("unlock")) set.add("remove password from pdf online free");
+  if (slug.includes("background-remove")) {
+    set.add("remove background from image free no watermark");
+    set.add("free ai background remover online");
+  }
+  if (slug.includes("invoice")) set.add("free invoice maker pdf no watermark");
+  if (slug.includes("receipt")) set.add("free receipt maker pdf online");
+  if (slug.includes("resume")) set.add("free ats resume builder pdf no signup");
+  if (slug.includes("qr")) set.add("free qr code maker png svg");
+  if (slug.includes("json")) set.add("format and validate json online free");
+  if (slug.includes("regex")) set.add("test regular expression online free");
+  if (slug.includes("jwt")) set.add("decode jwt token locally free");
+  if (slug.includes("diff")) set.add("compare text and code side by side free");
+  if (slug.includes("unicode-to-preeti")) {
+    set.add("nepali unicode to preeti converter online free");
+    set.add("preeti to unicode converter");
+  }
+
+  return Array.from(set);
+}
+
+  const description =
+    custom?.desc ??
+    `${tool.description} Use ${tool.name} online free with no limit, no upload, and no watermark — 100% private in your browser.`;
 
   const canonicalUrl = DUPLICATE_CANONICALS[slug]
     ? absoluteUrl(DUPLICATE_CANONICALS[slug])
     : toolUrl(tool.slug);
   const shouldNoindex = NOINDEX_TOOL_SLUGS.has(slug);
+  const keywords = buildToolKeywords(tool.name, tool.slug, categoryLabel);
 
   return {
     title,
     description,
     ...(shouldNoindex ? { robots: { index: false, follow: true } } : {}),
-    keywords: [
-      tool.name,
-      `${tool.name} online`,
-      `free ${tool.name.toLowerCase()}`,
-      `browser ${tool.name.toLowerCase()}`,
-      `${categoryLabel.toLowerCase()} tool`,
-      "FilesWow",
-    ],
+    keywords,
     openGraph: {
       title: `${typeof title === "string" ? title : tool.name} | FilesWow.com`,
       description,
@@ -458,6 +557,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       url: absoluteUrl("/"),
     },
     featureList: tool.howItWorks.join(", "),
+    keywords: `${tool.name}, ${tool.name} online free, free no limit, no upload, ${categoryLabel.toLowerCase()}, FilesWow`,
   };
 
   // HowTo schema

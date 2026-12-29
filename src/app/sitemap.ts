@@ -10,7 +10,7 @@ import { CORE_INDEXED_TOOL_SLUGS, NOINDEX_TOOL_SLUGS } from "@/lib/seo-index";
 /**
  * Keep lastmod accurate and bump only when tool/content pages actually change.
  */
-const CONTENT_LAST_UPDATED = "2026-12-06";
+const CONTENT_LAST_UPDATED = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;

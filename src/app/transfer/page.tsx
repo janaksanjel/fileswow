@@ -9,9 +9,9 @@ const SITE_NAME = "FilesWow.com";
 
 // Primary keyword cluster: "send files online / file transfer" head terms,
 // plus long-tails for "without app", "large files", "phone to PC" intent.
-const TITLE = "File Transfer Online Free — Send Files Up to 50 GB With a Code";
+const TITLE = "File Transfer Online Free — Up to 50 GB";
 const DESCRIPTION =
-  "Free online file transfer up to 50 GB. Send files PC to PC or phone to PC using a 6-digit code or QR — peer-to-peer, end-to-end encrypted, no upload, no sign-up.";
+  "File transfer online free up to 50 GB. Send files online PC to PC or phone to PC via 6-digit code, QR, or link — no email, no upload, no sign-up, encrypted P2P.";
 
 export const metadata: Metadata = {
   title: TITLE,
