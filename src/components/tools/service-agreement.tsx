@@ -131,7 +131,7 @@ function AgreementMiniPreview({ tpl }: { tpl: AgreementTemplate }) {
       )}
       {(tpl.layout === "corporate-band" || tpl.layout === "executive-gold") && (
         <div
-          className="w-full h-6 rounded-xs flex items-center justify-between px-1.5"
+          className="w-full h-6 rounded-xl flex items-center justify-between px-1.5"
           style={{ backgroundColor: tpl.primary, borderBottom: `2px solid ${tpl.accent}` }}
         >
           <span className="w-8 h-1.5 rounded-full bg-white/85" />
@@ -146,7 +146,7 @@ function AgreementMiniPreview({ tpl }: { tpl: AgreementTemplate }) {
       )}
 
       <div className={`space-y-1.5 ${tpl.layout === "left-stripe" ? "pl-2" : ""}`}>
-        <div className="h-4 rounded-xs p-1 flex items-center justify-between" style={{ backgroundColor: tpl.tint }}>
+        <div className="h-4 rounded-xl p-1 flex items-center justify-between" style={{ backgroundColor: tpl.tint }}>
           <div className="w-12 h-1 rounded-full bg-slate-500/60" />
           <div className="w-5 h-1 rounded-full bg-slate-400/60" />
         </div>
@@ -155,7 +155,7 @@ function AgreementMiniPreview({ tpl }: { tpl: AgreementTemplate }) {
           <div className="w-11/12 h-1 rounded-full bg-slate-300" />
           <div className="w-4/5 h-1 rounded-full bg-slate-300" />
         </div>
-        <div className="space-y-1 border border-slate-200 rounded-xs p-1">
+        <div className="space-y-1 border border-slate-200 rounded-xl p-1">
           <div className="flex justify-between">
             <span className="w-10 h-1 rounded-full bg-slate-400" />
             <span className="w-4 h-1 rounded-full bg-slate-600" />

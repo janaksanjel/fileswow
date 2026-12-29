@@ -174,9 +174,9 @@ export function DevNetworkTool({
           )}
         </div>
         {httpRes && (
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
             <span className="font-mono text-[12px] font-bold text-accent">{httpRes.status}</span>
-            <pre className="p-3 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12px] overflow-x-auto max-h-72">
+            <pre className="p-3 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12px] overflow-x-auto max-h-72">
               {httpRes.body}
             </pre>
           </div>
@@ -215,9 +215,9 @@ export function DevNetworkTool({
       <div className="space-y-4">
         {kind === "curl-converter" ? (
           <>
-            <div className="inline-flex flex-wrap p-1 rounded-xs bg-bg-warm border-2 border-border-strong">
+            <div className="inline-flex flex-wrap p-1 rounded-xl bg-bg-warm border border-border-base">
               {(["fetch", "axios", "python", "go", "php"] as const).map((t) => (
-                <button key={t} type="button" onClick={() => setCurlTarget(t)} className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${curlTarget === t ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
+                <button key={t} type="button" onClick={() => setCurlTarget(t)} className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${curlTarget === t ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
                   {t}
                 </button>
               ))}
@@ -232,14 +232,14 @@ export function DevNetworkTool({
             <input type="url" value={urlInput} onChange={(e) => setUrlInput(e.target.value)} className="input flex-1 font-mono text-[13px]" />
           </div>
         )}
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
           <div className="flex justify-between items-center">
             <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">Generated Code</span>
             <button type="button" onClick={() => copyVal(generated)} className="btn-primary !min-h-7 px-3 py-0.5 text-[11.5px]">
               {copied ? "Copied ✓" : "Copy"}
             </button>
           </div>
-          <pre className="p-3 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12.5px] overflow-x-auto">{generated}</pre>
+          <pre className="p-3 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12.5px] overflow-x-auto">{generated}</pre>
         </div>
       </div>
     );
@@ -255,7 +255,7 @@ export function DevNetworkTool({
     return (
       <div className="space-y-4">
         <input type="search" value={filterQ} onChange={(e) => setFilterQ(e.target.value)} placeholder="Filter by code, name or description..." className="input" />
-        <div className="rounded-xs border-2 border-border-strong divide-y divide-border-strong bg-bg-surface">
+        <div className="rounded-xl border border-border-base divide-y divide-border-strong bg-bg-surface">
           {rows.map((r) => (
             <div key={String(r[0])} className="p-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
               <span className="font-mono text-[13px] font-bold text-accent shrink-0 sm:w-44">{r[0]}</span>
@@ -298,14 +298,14 @@ export function DevNetworkTool({
       <div className="space-y-4">
         <input type="url" value={urlInput} onChange={(e) => setUrlInput(e.target.value)} className="input font-mono text-[13px]" />
         {(kind === "url-cleaner" || kind === "utm-cleaner") ? (
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
             <span className="font-mono text-[13px] break-all text-text-primary">{parsedInfo.clean}</span>
             <button type="button" onClick={() => copyVal(parsedInfo.clean)} className="btn-primary !min-h-8 px-3 py-1 text-[12px] shrink-0">
               {copied ? "Copied ✓" : "Copy"}
             </button>
           </div>
         ) : (
-          <div className="rounded-xs border-2 border-border-strong divide-y divide-border-strong bg-bg-surface">
+          <div className="rounded-xl border border-border-base divide-y divide-border-strong bg-bg-surface">
             {parsedInfo.parts.map(([k, v], i) => (
               <div key={i} className="p-3 flex justify-between gap-4 font-mono text-[12.5px]">
                 <span className="font-bold text-text-secondary">{k}</span>
@@ -335,7 +335,7 @@ export function DevNetworkTool({
             + Add Parameter
           </button>
         </div>
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
           <code className="font-mono text-[13px] break-all">{out || "(empty)"}</code>
           <button type="button" onClick={() => copyVal(out)} className="btn-primary !min-h-8 px-3 py-1 text-[12px]">{copied ? "Copied ✓" : "Copy"}</button>
         </div>
@@ -349,7 +349,7 @@ export function DevNetworkTool({
     return (
       <div className="space-y-4">
         <input type="text" value={ipv6Input} onChange={(e) => setIpv6Input(e.target.value)} className="input font-mono" />
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-1">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-1">
           <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">Expanded 128-bit Address</p>
           <p className="font-mono text-[16px] font-bold text-accent break-all">{expanded}</p>
         </div>
@@ -372,7 +372,7 @@ export function DevNetworkTool({
               ["Binary", num.toString(2).padStart(32, "0")],
               ["IPv4-Mapped IPv6", `::ffff:${ipStart.trim()}`],
             ].map(([l, v]) => (
-              <div key={l} className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong">
+              <div key={l} className="p-3.5 rounded-xl bg-bg-warm border border-border-base">
                 <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{l}</p>
                 <p className="font-mono text-[14px] font-bold text-text-primary mt-0.5 break-all">{v}</p>
               </div>
@@ -408,7 +408,7 @@ export function DevNetworkTool({
           <input type="text" value={ipStart} onChange={(e) => setIpStart(e.target.value)} className="input font-mono" />
           <input type="text" value={ipEnd} onChange={(e) => setIpEnd(e.target.value)} className="input font-mono" />
         </div>
-        <pre className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[13px]">
+        <pre className="p-4 rounded-xl bg-bg-warm border border-border-base font-mono text-[13px]">
           {cidrs.length > 0 ? cidrs.join("\n") : "Enter a valid IPv4 start and end range."}
         </pre>
       </div>
@@ -445,7 +445,7 @@ export function DevNetworkTool({
       {ipNum === null ? (
         <p className="font-mono text-danger text-sm">Invalid CIDR notation (e.g. 192.168.1.0/24)</p>
       ) : kind === "cidr-splitter" ? (
-        <pre className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[13px] max-h-72 overflow-y-auto">
+        <pre className="p-4 rounded-xl bg-bg-warm border border-border-base font-mono text-[13px] max-h-72 overflow-y-auto">
           {splitSubnets.length > 0 ? splitSubnets.join("\n") : `Choose a target prefix > /${prefix}`}
         </pre>
       ) : (
@@ -458,7 +458,7 @@ export function DevNetworkTool({
             ["Last Usable", prefix >= 31 ? intToIp(bcast) : intToIp((bcast - 1) >>> 0)],
             ["Usable Hosts", usableHosts.toLocaleString()],
           ].map(([l, v]) => (
-            <div key={l} className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong">
+            <div key={l} className="p-3.5 rounded-xl bg-bg-warm border border-border-base">
               <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{l}</p>
               <p className="font-mono text-[14px] font-bold text-text-primary mt-0.5">{v}</p>
             </div>

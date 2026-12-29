@@ -631,7 +631,7 @@ export default function ExperienceLetterTool({ onProcessing, onError }: ToolUIPr
               role="dialog"
               aria-modal="true"
               aria-label="Choose Experience Letter Template"
-              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border-2 border-border-strong shadow-2xl overflow-hidden"
+              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border border-border-base shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-4 sm:px-6 py-3.5 border-b border-border-base bg-bg-warm flex items-center justify-between gap-3 shrink-0">

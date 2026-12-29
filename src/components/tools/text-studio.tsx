@@ -1318,7 +1318,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
       className={
         isFullscreen
           ? "fixed inset-0 z-[9990] w-screen max-w-full box-border bg-bg-base flex flex-col overflow-hidden"
-          : "border-2 border-border-strong rounded-xs overflow-hidden bg-bg-surface shadow-[3px_3px_0px_var(--shadow-color)] flex flex-col"
+          : "border border-border-base rounded-xl overflow-hidden bg-bg-surface shadow-[var(--elevation-sm)] flex flex-col"
       }
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -1575,7 +1575,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
       </div>
 
       {/* 3. Ribbon Commands Strip */}
-      <div className="bg-bg-surface border-b-2 border-border-strong px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
+      <div className="bg-bg-surface border-b border-border-base px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
         {ribbonTab === "home" && (
           <>
             {/* Font Family & Size */}
@@ -1845,7 +1845,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
 
       {/* Page Number Customizer Strip (when opened) */}
       {pageNumPanelOpen && (
-        <div className="bg-bg-warm border-b-2 border-border-strong px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
+        <div className="bg-bg-warm border-b border-border-base px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
           <label className="flex items-center gap-1 font-bold cursor-pointer">
             <input type="checkbox" checked={pageNumEnabled} onChange={(e) => setPageNumEnabled(e.target.checked)} className="accent-accent" />
             Show Page #
@@ -1884,7 +1884,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
 
       {/* Templates Strip (when opened) */}
       {templatesOpen && (
-        <div className="bg-bg-warm border-b-2 border-border-strong px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
+        <div className="bg-bg-warm border-b border-border-base px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
           <span className="font-mono text-[10px] font-extrabold uppercase text-text-tertiary">Choose Word Template:</span>
           {WORD_TEMPLATES.map((tpl) => (
             <button
@@ -1993,9 +1993,9 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                   key={idx}
                   className={
                     row.type === "add"
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-xs"
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-xl"
                       : row.type === "del"
-                      ? "bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-xs line-through"
+                      ? "bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-xl line-through"
                       : "px-2 py-0.5 text-text-secondary"
                   }
                 >
@@ -2169,7 +2169,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
 
         {/* Optional Toggleable Right Side Pane */}
         {sidePane !== "none" && (
-          <aside className="w-full lg:w-80 border-t-2 lg:border-t-0 lg:border-l-2 border-border-strong bg-bg-surface p-3.5 space-y-3 overflow-y-auto shrink-0 max-h-[360px] lg:max-h-[720px]">
+          <aside className="w-full lg:w-80 border-t-2 lg:border-t-0 lg:border-l border-border-base bg-bg-surface p-3.5 space-y-3 overflow-y-auto shrink-0 max-h-[360px] lg:max-h-[720px]">
             <div className="flex items-center justify-between pb-2 border-b border-border-base">
               <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-accent">
                 {sidePane === "find"
@@ -2348,10 +2348,10 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
         typeof document !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[10000] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="w-full max-w-sm bg-bg-surface border-2 border-border-strong rounded-xs p-5 space-y-4 shadow-[6px_6px_0px_var(--shadow-color)]">
+            <div className="w-full max-w-sm bg-bg-surface border border-border-base rounded-xl p-5 space-y-4 shadow-[var(--elevation-md)]">
               <div className="flex items-center justify-between">
                 <h3 className="font-mono text-sm font-extrabold uppercase tracking-wider">Save &amp; Export Document</h3>
-                <button type="button" onClick={() => setExportOpen(false)} className="px-2 py-0.5 border border-border-strong rounded-xs text-xs font-bold cursor-pointer">×</button>
+                <button type="button" onClick={() => setExportOpen(false)} className="px-2 py-0.5 border border-border-strong rounded-xl text-xs font-bold cursor-pointer">×</button>
               </div>
               <div className="space-y-1.5">
                 <label className="block font-mono text-[10px] font-bold uppercase text-text-tertiary">File Name</label>
@@ -2365,7 +2365,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                       key={fmt}
                       type="button"
                       onClick={() => setExportFmt(fmt)}
-                      className={`py-2 rounded-xs border-2 border-border-strong font-mono text-xs font-bold uppercase cursor-pointer ${
+                      className={`py-2 rounded-xl border border-border-base font-mono text-xs font-bold uppercase cursor-pointer ${
                         exportFmt === fmt ? "bg-accent text-white" : "bg-bg-warm"
                       }`}
                     >
@@ -2378,7 +2378,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                 type="button"
                 disabled={exporting}
                 onClick={() => void handleExport()}
-                className="w-full py-2.5 rounded-xs border-2 border-border-strong bg-accent text-white font-mono text-xs font-extrabold uppercase tracking-wider cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl border border-border-base bg-accent text-white font-mono text-xs font-extrabold uppercase tracking-wider cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {exporting && (
                   <span className="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -2392,7 +2392,7 @@ export default function TextStudioTool({ onError }: ToolUIProps) {
                     setExportOpen(false);
                     handlePrint();
                   }}
-                  className="w-full py-2 rounded-xs border border-border-strong bg-bg-warm hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer"
+                  className="w-full py-2 rounded-xl border border-border-strong bg-bg-warm hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer"
                 >
                   Or Save Crisp Vector PDF (Print Dialog)
                 </button>

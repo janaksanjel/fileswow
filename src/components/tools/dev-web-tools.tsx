@@ -193,7 +193,7 @@ export function DevWebTool({
             title="Live Preview"
             sandbox=""
             srcDoc={srcDoc}
-            className="w-full h-[280px] rounded-xs border-2 border-border-strong bg-white"
+            className="w-full h-[280px] rounded-xl border border-border-base bg-white"
           />
         </div>
       </div>
@@ -227,7 +227,7 @@ export function DevWebTool({
           </button>
         </div>
         <textarea rows={8} value={code} onChange={(e) => setCode(e.target.value)} className="input !min-h-[190px] font-mono text-[13px]" />
-        <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[12.5px] space-y-1">
+        <div className="p-3.5 rounded-xl bg-bg-warm border border-border-base font-mono text-[12.5px] space-y-1">
           <p className="text-[10.5px] font-bold uppercase text-text-tertiary mb-1">Console Output</p>
           {jsLogs.length === 0 ? (
             <p className="text-text-tertiary">Click Run Code to execute locally.</p>
@@ -251,20 +251,20 @@ export function DevWebTool({
     return (
       <div className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
             <label className="block font-mono text-[11px] font-bold uppercase text-text-secondary">
               {kind === "contrast-checker" ? "Text / Foreground Color" : "Pick Color"}
             </label>
             <div className="flex items-center gap-3">
-              <input type="color" value={fgHex} onChange={(e) => setFgHex(e.target.value)} className="w-12 h-11 rounded-xs border-2 border-border-strong cursor-pointer" />
+              <input type="color" value={fgHex} onChange={(e) => setFgHex(e.target.value)} className="w-12 h-11 rounded-xl border border-border-base cursor-pointer" />
               <input type="text" value={fgHex} onChange={(e) => setFgHex(e.target.value)} className="input font-mono" />
             </div>
           </div>
           {kind === "contrast-checker" && (
-            <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+            <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
               <label className="block font-mono text-[11px] font-bold uppercase text-text-secondary">Background Color</label>
               <div className="flex items-center gap-3">
-                <input type="color" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="w-12 h-11 rounded-xs border-2 border-border-strong cursor-pointer" />
+                <input type="color" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="w-12 h-11 rounded-xl border border-border-base cursor-pointer" />
                 <input type="text" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="input font-mono" />
               </div>
             </div>
@@ -278,7 +278,7 @@ export function DevWebTool({
               ["RGB", `rgb(${r}, ${g}, ${b})`],
               ["HSL", `hsl(${h}, ${s}%, ${l}%)`],
             ].map(([label, val]) => (
-              <div key={label} className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-2">
+              <div key={label} className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-2">
                 <div>
                   <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{label}</p>
                   <p className="font-mono text-[14px] font-bold text-text-primary mt-0.5">{val}</p>
@@ -289,22 +289,22 @@ export function DevWebTool({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="p-6 rounded-xs border-2 border-border-strong" style={{ backgroundColor: bgHex, color: fgHex }}>
+            <div className="p-6 rounded-xl border border-border-base" style={{ backgroundColor: bgHex, color: fgHex }}>
               <p className="text-xl font-bold">Sample Heading Text (18px Bold)</p>
               <p className="text-sm mt-1">Normal body copy preview against your selected background.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
                 <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">Contrast Ratio</p>
                 <p className="font-mono text-[24px] font-bold text-accent">{ratio.toFixed(2)}:1</p>
               </div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
                 <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">WCAG AA (4.5:1)</p>
                 <p className={`font-mono text-[20px] font-bold ${ratio >= 4.5 ? "text-success" : "text-danger"}`}>
                   {ratio >= 4.5 ? "PASS ✓" : "FAIL ✕"}
                 </p>
               </div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
                 <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">WCAG AAA (7:1)</p>
                 <p className={`font-mono text-[20px] font-bold ${ratio >= 7 ? "text-success" : "text-danger"}`}>
                   {ratio >= 7 ? "PASS ✓" : "FAIL ✕"}
@@ -330,7 +330,7 @@ export function DevWebTool({
           <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Min Viewport</label><input type="number" value={minVw} onChange={(e) => setMinVw(Number(e.target.value))} className="input font-mono" /></div>
           <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Max Viewport</label><input type="number" value={maxVw} onChange={(e) => setMaxVw(Number(e.target.value))} className="input font-mono" /></div>
         </div>
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
           <code className="font-mono text-[14px] font-bold text-accent">{clampStr}</code>
           <button type="button" onClick={() => copyVal(clampStr)} className="btn-primary !min-h-8 px-3 py-1 text-[12px]">{copied ? "Copied ✓" : "Copy"}</button>
         </div>
@@ -365,26 +365,26 @@ export function DevWebTool({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {kind === "px-to-rem" && (
             <>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">REM</p><p className="font-mono text-[22px] font-bold text-accent">{(pxVal / Math.max(1, rootPx)).toFixed(4)}rem</p></div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">EM</p><p className="font-mono text-[22px] font-bold">{(pxVal / Math.max(1, rootPx)).toFixed(4)}em</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">REM</p><p className="font-mono text-[22px] font-bold text-accent">{(pxVal / Math.max(1, rootPx)).toFixed(4)}rem</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">EM</p><p className="font-mono text-[22px] font-bold">{(pxVal / Math.max(1, rootPx)).toFixed(4)}em</p></div>
             </>
           )}
           {kind === "viewport-calculator" && (
             <>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">VW</p><p className="font-mono text-[22px] font-bold text-accent">{((pxVal / Math.max(1, vpW)) * 100).toFixed(3)}vw</p></div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">VH</p><p className="font-mono text-[22px] font-bold">{((pxVal / Math.max(1, vpH)) * 100).toFixed(3)}vh</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">VW</p><p className="font-mono text-[22px] font-bold text-accent">{((pxVal / Math.max(1, vpW)) * 100).toFixed(3)}vw</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">VH</p><p className="font-mono text-[22px] font-bold">{((pxVal / Math.max(1, vpH)) * 100).toFixed(3)}vh</p></div>
             </>
           )}
           {kind === "grid-calculator" && (
             <>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">Nearest {gridBase}px</p><p className="font-mono text-[22px] font-bold text-accent">{Math.round(pxVal / Math.max(1, gridBase)) * Math.max(1, gridBase)}px</p></div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">Multiplier</p><p className="font-mono text-[22px] font-bold">{(pxVal / Math.max(1, gridBase)).toFixed(2)}×</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">Nearest {gridBase}px</p><p className="font-mono text-[22px] font-bold text-accent">{Math.round(pxVal / Math.max(1, gridBase)) * Math.max(1, gridBase)}px</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">Multiplier</p><p className="font-mono text-[22px] font-bold">{(pxVal / Math.max(1, gridBase)).toFixed(2)}×</p></div>
             </>
           )}
           {kind === "golden-ratio" && (
             <>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">× φ (1.618)</p><p className="font-mono text-[22px] font-bold text-accent">{(pxVal * 1.6180339).toFixed(2)}px</p></div>
-              <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">÷ φ (0.618)</p><p className="font-mono text-[22px] font-bold">{(pxVal / 1.6180339).toFixed(2)}px</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">× φ (1.618)</p><p className="font-mono text-[22px] font-bold text-accent">{(pxVal * 1.6180339).toFixed(2)}px</p></div>
+              <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">÷ φ (0.618)</p><p className="font-mono text-[22px] font-bold">{(pxVal / 1.6180339).toFixed(2)}px</p></div>
             </>
           )}
         </div>
@@ -461,8 +461,8 @@ export function DevWebTool({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Width</label><input type="number" value={phW} onChange={(e) => setPhW(Number(e.target.value))} className="input font-mono" /></div>
             <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Height</label><input type="number" value={phH} onChange={(e) => setPhH(Number(e.target.value))} className="input font-mono" /></div>
-            <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Background</label><input type="color" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="w-full h-11 rounded-xs border-2 border-border-strong" /></div>
-            <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Text</label><input type="color" value={fgHex} onChange={(e) => setFgHex(e.target.value)} className="w-full h-11 rounded-xs border-2 border-border-strong" /></div>
+            <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Background</label><input type="color" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="w-full h-11 rounded-xl border border-border-base" /></div>
+            <div><label className="block font-mono text-[11px] font-bold uppercase mb-1">Text</label><input type="color" value={fgHex} onChange={(e) => setFgHex(e.target.value)} className="w-full h-11 rounded-xl border border-border-base" /></div>
           </div>
         )}
         <button type="button" onClick={downloadCanvas} className="btn-primary">

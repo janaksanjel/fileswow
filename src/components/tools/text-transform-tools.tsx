@@ -379,7 +379,7 @@ export function TextTransformTool({
               key={id}
               type="button"
               onClick={() => setCaseMode(id)}
-              className={`px-2.5 py-1 rounded-xs border-2 border-border-strong font-mono text-[11.5px] font-bold cursor-pointer ${
+              className={`px-2.5 py-1 rounded-xl border border-border-base font-mono text-[11.5px] font-bold cursor-pointer ${
                 caseMode === id ? "bg-text-primary text-bg-surface" : "bg-bg-warm text-text-primary"
               }`}
             >
@@ -390,7 +390,7 @@ export function TextTransformTool({
       )}
 
       {kind === "sort-lines" && (
-        <div className="inline-flex flex-wrap p-1 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="inline-flex flex-wrap p-1 rounded-xl bg-bg-warm border border-border-base">
           {(
             [
               ["az", "A → Z"],
@@ -403,7 +403,7 @@ export function TextTransformTool({
               key={id}
               type="button"
               onClick={() => setSortMode(id)}
-              className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
+              className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
                 sortMode === id ? "bg-text-primary text-bg-surface" : "text-text-secondary"
               }`}
             >
@@ -414,11 +414,11 @@ export function TextTransformTool({
       )}
 
       {kind === "line-numbers" && (
-        <div className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="inline-flex p-1 rounded-xl bg-bg-warm border border-border-base">
           <button
             type="button"
             onClick={() => setLineNumMode("add")}
-            className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
+            className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
               lineNumMode === "add" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
             }`}
           >
@@ -427,7 +427,7 @@ export function TextTransformTool({
           <button
             type="button"
             onClick={() => setLineNumMode("remove")}
-            className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
+            className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
               lineNumMode === "remove" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
             }`}
           >
@@ -447,7 +447,7 @@ export function TextTransformTool({
       )}
 
       {kind === "text-cleaner" && (
-        <div className="flex flex-wrap gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong text-[13px] font-medium">
+        <div className="flex flex-wrap gap-3 p-3 rounded-xl bg-bg-warm border border-border-base text-[13px] font-medium">
           <label className="inline-flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked={cleanTrim} onChange={(e) => setCleanTrim(e.target.checked)} />
             <span>Trim lines</span>
@@ -472,7 +472,7 @@ export function TextTransformTool({
       )}
 
       {kind === "find-replace" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-bg-warm border border-border-base">
           <div>
             <label className="block font-mono text-[11px] font-bold uppercase text-text-secondary mb-1">
               Find
@@ -509,7 +509,7 @@ export function TextTransformTool({
       )}
 
       {kind === "text-redactor" && (
-        <div className="flex flex-wrap gap-4 p-3 rounded-xs bg-bg-warm border-2 border-border-strong text-[13px] font-medium">
+        <div className="flex flex-wrap gap-4 p-3 rounded-xl bg-bg-warm border border-border-base text-[13px] font-medium">
           <label className="inline-flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked={redactEmails} onChange={(e) => setRedactEmails(e.target.checked)} />
             <span>Emails</span>

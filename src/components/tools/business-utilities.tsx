@@ -118,7 +118,7 @@ export function UtmBuilderTool({}: ToolUIProps) {
         </div>
       </div>
 
-      <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] space-y-3">
+      <div className="p-4 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             Generated Campaign URL
@@ -132,7 +132,7 @@ export function UtmBuilderTool({}: ToolUIProps) {
             {copied ? "Copied ✓" : "Copy URL"}
           </button>
         </div>
-        <p className="font-mono text-[13px] break-all text-text-primary bg-bg-surface p-3 rounded-xs border border-border-strong">
+        <p className="font-mono text-[13px] break-all text-text-primary bg-bg-surface p-3 rounded-xl border border-border-strong">
           {builtUrl || "Enter a valid destination URL above."}
         </p>
       </div>
@@ -278,7 +278,7 @@ export function AmountInWordsTool({}: ToolUIProps) {
         </div>
       </div>
 
-      <div className="p-5 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] space-y-3">
+      <div className="p-5 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             Written Amount

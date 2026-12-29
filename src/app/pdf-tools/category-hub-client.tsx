@@ -492,7 +492,7 @@ export function CategoryHubClient({
   return (
     <div ref={rootRef}>
       {/* ─── Page header ─────────────────────────────────────────── */}
-      <section className="bg-bg-surface border-b-2 border-border-strong pt-6 sm:pt-8 pb-6">
+      <section className="bg-bg-surface border-b border-border-base pt-6 sm:pt-8 pb-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs font-medium text-text-tertiary mb-4" aria-label="Breadcrumb">
@@ -560,7 +560,7 @@ export function CategoryHubClient({
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[11px] font-bold uppercase text-accent hover:underline cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-semibold text-accent-ink hover:underline cursor-pointer"
                   >
                     Clear
                   </button>
@@ -574,7 +574,7 @@ export function CategoryHubClient({
       {/* ─── Unified Sticky Filter & Sort Bar (Liquid Glass) ──── */}
       <nav
         aria-label="Filter and sort tools"
-        className="sticky top-16 z-20 bg-bg-surface/80 backdrop-blur-xl border-b border-border-base"
+        className="sticky top-14 z-20 apple-glass border-b border-border-base"
       >
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 py-2.5">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full sm:flex-wrap pb-0.5 sm:pb-0">
@@ -687,7 +687,7 @@ export function CategoryHubClient({
               <section className="mb-10 sm:mb-12" aria-label="Browse sub-categories">
                 <div className="flex items-baseline justify-between gap-3 mb-4">
                   <h2 className="heading-md text-text-primary">Browse Categories</h2>
-                  <span className="font-mono text-[11.5px] font-bold uppercase text-text-tertiary">
+                  <span className="text-[12px] font-medium text-text-tertiary">
                     {sections.length} Categories
                   </span>
                 </div>

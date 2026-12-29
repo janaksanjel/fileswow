@@ -123,7 +123,7 @@ export function ToolShell({
       </nav>
 
       {/* Unified Apple Tool Window */}
-      <div className="rounded-2xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] overflow-hidden mb-6 sm:mb-8">
+      <div className="rounded-[24px] border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-hidden mb-6 sm:mb-8">
         <div className="px-3.5 sm:px-6 py-4 sm:py-5 border-b border-border-base bg-bg-base/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
             <span
@@ -156,7 +156,7 @@ export function ToolShell({
               onClick={() => toggleFavorite(tool.slug)}
               aria-pressed={favorited}
               title={favorited ? "Remove from favorites" : "Add to favorites"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
                 favorited
                   ? "bg-accent text-text-on-accent border-transparent shadow-[var(--elevation-sm)]"
                   : "bg-bg-surface text-text-primary border-border-base hover:bg-bg-elevated"
@@ -348,7 +348,7 @@ export function ToolShell({
         >
           {relatedPost && (
             <div className="rounded-2xl border border-border-base bg-bg-surface p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent mb-2">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-accent-ink mb-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                   <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
@@ -365,7 +365,7 @@ export function ToolShell({
               </p>
               <Link
                 href={`/blog/${relatedPost.slug}`}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-ink hover:underline"
               >
                 Read the complete step-by-step tutorial →
               </Link>
@@ -387,7 +387,7 @@ export function ToolShell({
               </p>
               <Link
                 href={`/guides/${relatedGuide.slug}`}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-ink hover:underline"
               >
                 Read reference guide →
               </Link>
@@ -403,8 +403,8 @@ export function ToolShell({
       {/* Related tools */}
       {tool.relatedSlugs.length > 0 && relatedTools.length > 0 && (
         <section>
-          <div className="flex items-center gap-3 mb-5">
-            <h2 className="text-[13px] font-bold uppercase tracking-widest text-text-secondary whitespace-nowrap">
+          <div className="flex items-center gap-3 mb-4">
+            <h2 className="text-[12px] font-semibold uppercase tracking-wider text-text-secondary whitespace-nowrap">
               Continue with
             </h2>
             <div className="flex-1 h-px bg-border-base" aria-hidden="true" />

@@ -56,7 +56,7 @@ export function SearchClient() {
   return (
     <div>
       <div className="relative max-w-2xl">
-        <div className="flex items-center gap-3 px-4 sm:px-5 h-13 bg-bg-surface border border-border-base rounded-2xl shadow-[var(--elevation-sm)] transition-all duration-150 focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle">
+        <div className="flex items-center gap-3 px-5 h-13 bg-bg-surface border border-border-base rounded-full shadow-[var(--elevation-sm)] transition-all duration-150 focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle">
           <svg
             width="18"
             height="18"

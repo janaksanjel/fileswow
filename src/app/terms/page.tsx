@@ -46,7 +46,7 @@ export default function TermsPage() {
           </p>
         </header>
 
-        <div className="rounded-2xl border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
           <h2 className="heading-md text-text-primary pt-4">
             Acceptance of Terms
@@ -114,7 +114,7 @@ export default function TermsPage() {
             and verifying all processed output before relying on it — see our{" "}
             <Link
               href="/disclaimer"
-              className="font-semibold text-accent hover:underline underline-offset-2"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Disclaimer
             </Link>{" "}
@@ -144,14 +144,14 @@ export default function TermsPage() {
             Questions about these terms? Visit our{" "}
             <Link
               href="/contact"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               contact page
             </Link>{" "}
             or email{" "}
             <a
               href="mailto:fileswow.contact@gmail.com"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               fileswow.contact@gmail.com
             </a>

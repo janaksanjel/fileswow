@@ -1130,7 +1130,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
       />
 
       {/* Pro Nepali Studio Utility Bar */}
-      <div className="px-3 py-2 rounded-xs border-2 border-border-strong bg-bg-warm flex flex-wrap items-center justify-between gap-2 shadow-[2px_2px_0px_var(--shadow-color)]">
+      <div className="px-3 py-2 rounded-xl border border-border-base bg-bg-warm flex flex-wrap items-center justify-between gap-2 shadow-[var(--elevation-sm)]">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary mr-1">
             Templates:
@@ -1150,7 +1150,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                 setDirection("uni2preeti");
                 setInputText(txt);
               }}
-              className="px-2 py-1 rounded-xs border border-border-strong bg-bg-surface hover:bg-bg-elevated text-[11px] font-semibold text-text-primary cursor-pointer"
+              className="px-2 py-1 rounded-xl border border-border-strong bg-bg-surface hover:bg-bg-elevated text-[11px] font-semibold text-text-primary cursor-pointer"
             >
               {lbl}
             </button>
@@ -1161,11 +1161,11 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
           <button
             type="button"
             onClick={() => txtInputRef.current?.click()}
-            className="px-2.5 py-1 rounded-xs border border-border-strong bg-bg-surface hover:bg-bg-elevated text-[11px] font-mono font-bold uppercase cursor-pointer"
+            className="px-2.5 py-1 rounded-xl border border-border-strong bg-bg-surface hover:bg-bg-elevated text-[11px] font-mono font-bold uppercase cursor-pointer"
           >
             ↑ Upload .txt
           </button>
-          <div className="inline-flex items-center border border-border-strong rounded-xs bg-bg-surface overflow-hidden">
+          <div className="inline-flex items-center border border-border-strong rounded-xl bg-bg-surface overflow-hidden">
             <button
               type="button"
               onClick={() => setFontSizePx((s) => Math.max(14, s - 2))}
@@ -1189,7 +1189,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
           <button
             type="button"
             onClick={() => setShowGuide((v) => !v)}
-            className={`px-2.5 py-1 rounded-xs border border-border-strong text-[11px] font-mono font-bold uppercase cursor-pointer ${
+            className={`px-2.5 py-1 rounded-xl border border-border-strong text-[11px] font-mono font-bold uppercase cursor-pointer ${
               showGuide ? "bg-text-primary text-bg-surface" : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
             }`}
           >
@@ -1199,7 +1199,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
             title={isFullscreen ? "Exit Fullscreen (Esc)" : "Fullscreen Mode"}
-            className={`px-2.5 py-1 rounded-xs border border-border-strong text-[11px] font-mono font-bold uppercase cursor-pointer ${
+            className={`px-2.5 py-1 rounded-xl border border-border-strong text-[11px] font-mono font-bold uppercase cursor-pointer ${
               isFullscreen ? "bg-text-primary text-bg-surface" : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
             }`}
           >
@@ -1210,7 +1210,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
 
       {/* Main Two-Pane Converter Card */}
       <div
-        className={`rounded-xs border-2 border-border-strong bg-bg-surface shadow-[4px_4px_0px_var(--shadow-color)] overflow-visible ${
+        className={`rounded-xl border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-visible ${
           isFullscreen ? "flex-1 flex flex-col min-h-0" : ""
         }`}
       >
@@ -1225,7 +1225,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
             onClick={handleSwap}
             title="Swap Unicode ↔ Preeti"
             aria-label="Swap conversion direction"
-            className="hidden md:flex absolute left-1/2 top-4 -translate-x-1/2 z-10 w-8 h-8 rounded-full border-2 border-border-strong bg-bg-surface hover:bg-bg-warm items-center justify-center text-text-primary shadow-[2px_2px_0px_var(--shadow-color)] cursor-pointer transition-transform hover:scale-105"
+            className="hidden md:flex absolute left-1/2 top-4 -translate-x-1/2 z-10 w-8 h-8 rounded-full border border-border-base bg-bg-surface hover:bg-bg-warm items-center justify-center text-text-primary shadow-[var(--elevation-sm)] cursor-pointer transition-transform hover:scale-105"
           >
             ⇄
           </button>
@@ -1264,7 +1264,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                     type="button"
                     onClick={() => setRomanTyping((v) => !v)}
                     title="Toggle Romanized Nepali typing suggestions"
-                    className={`px-2 py-1 rounded-xs border border-border-base text-[11px] font-mono font-semibold cursor-pointer ${
+                    className={`px-2 py-1 rounded-xl border border-border-base text-[11px] font-mono font-semibold cursor-pointer ${
                       romanTyping
                         ? "bg-[#087CF5]/10 text-[#087CF5] border-[#087CF5]/40"
                         : "bg-bg-base text-text-tertiary"
@@ -1276,7 +1276,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                 <button
                   type="button"
                   onClick={handleSwap}
-                  className="md:hidden px-2 py-1 rounded-xs border border-border-base bg-bg-base text-[11px] font-mono font-bold cursor-pointer"
+                  className="md:hidden px-2 py-1 rounded-xl border border-border-base bg-bg-base text-[11px] font-mono font-bold cursor-pointer"
                 >
                   ⇄ Swap
                 </button>
@@ -1284,7 +1284,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                   <button
                     type="button"
                     onClick={() => setInputText("")}
-                    className="px-2 py-1 rounded-xs border border-border-base bg-bg-base hover:text-danger text-[11px] font-mono font-bold uppercase cursor-pointer"
+                    className="px-2 py-1 rounded-xl border border-border-base bg-bg-base hover:text-danger text-[11px] font-mono font-bold uppercase cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1316,7 +1316,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
 
               {/* Pro Nepali Autocomplete & Transliteration Popup */}
               {activeSuggestion && (
-                <div className="absolute left-4 top-14 z-30 w-64 rounded-xs border-2 border-border-strong bg-bg-surface shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
+                <div className="absolute left-4 top-14 z-30 w-64 rounded-xl border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-hidden">
                   <div className="px-3 py-1.5 border-b border-border-base bg-bg-warm/60 flex items-center justify-between text-xs gap-2">
                     <span className="font-mono font-semibold text-text-primary truncate">
                       {activeSuggestion.label}
@@ -1413,7 +1413,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                       e.preventDefault();
                       insertAtCursor(ch);
                     }}
-                    className="px-1.5 py-0.5 rounded-xs border border-border-base bg-bg-surface hover:border-accent text-xs font-medium text-text-primary shrink-0 cursor-pointer"
+                    className="px-1.5 py-0.5 rounded-xl border border-border-base bg-bg-surface hover:border-accent text-xs font-medium text-text-primary shrink-0 cursor-pointer"
                   >
                     {ch}
                   </button>
@@ -1439,7 +1439,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                   disabled={!outputText}
                   onClick={handleCopy}
                   title="Copy converted output"
-                  className="p-1.5 rounded-xs text-text-secondary hover:text-text-primary hover:bg-bg-warm disabled:opacity-40 cursor-pointer inline-flex items-center gap-1"
+                  className="p-1.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-bg-warm disabled:opacity-40 cursor-pointer inline-flex items-center gap-1"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -1452,7 +1452,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                     type="button"
                     onClick={() => setShowRawPreeti((v) => !v)}
                     title="Switch between Preeti font preview and raw ASCII code"
-                    className="px-2 py-0.5 rounded-xs border border-border-base bg-bg-base text-[10px] font-mono font-bold text-text-secondary hover:text-text-primary cursor-pointer"
+                    className="px-2 py-0.5 rounded-xl border border-border-base bg-bg-base text-[10px] font-mono font-bold text-text-secondary hover:text-text-primary cursor-pointer"
                   >
                     {showRawPreeti ? "Preeti Font" : "Raw Code"}
                   </button>
@@ -1465,7 +1465,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                   type="button"
                   disabled={downloadingDocx || !outputText.trim()}
                   onClick={() => setWordMenuOpen((v) => !v)}
-                  className="px-2.5 py-1 rounded-xs border border-border-base bg-bg-surface hover:bg-bg-warm text-xs font-semibold text-text-primary disabled:opacity-45 cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-2.5 py-1 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-xs font-semibold text-text-primary disabled:opacity-45 cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <span className="inline-flex items-center justify-center w-4 h-4 rounded-[2px] bg-[#185abd] text-white text-[9px] font-bold">
                     W
@@ -1475,7 +1475,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
                 </button>
 
                 {wordMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-60 rounded-xs border-2 border-border-strong bg-bg-surface shadow-[4px_4px_0px_var(--shadow-color)] z-30 py-1.5">
+                  <div className="absolute right-0 mt-1.5 w-60 rounded-xl border border-border-base bg-bg-surface shadow-[var(--elevation-md)] z-30 py-1.5">
                     <div className="px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-text-tertiary">
                       EXPORT AS WORD DOC
                     </div>
@@ -1557,7 +1557,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
 
       {/* Collapsible Romanized Nepali Typing Guide */}
       {showGuide && (
-        <div className="shrink-0 p-4 rounded-xs border-2 border-border-strong bg-bg-surface shadow-[3px_3px_0px_var(--shadow-color)] space-y-2.5 max-h-[34vh] overflow-y-auto">
+        <div className="shrink-0 p-4 rounded-xl border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] space-y-2.5 max-h-[34vh] overflow-y-auto">
           <div className="flex items-center justify-between">
             <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-text-primary">
               Romanized Nepali Typing Guide (Type English → Press Space)
@@ -1587,7 +1587,7 @@ export default function UnicodeToPreetiTool({ onError }: ToolUIProps) {
               ["aa → आ / ा", "i / ee → इ / ई"],
               ["u / oo → उ / ऊ", "e / ai → ए / ऐ"],
             ].flat().map((item) => (
-              <div key={item} className="px-2 py-1 rounded-xs bg-bg-warm border border-border-base font-mono text-[11px] text-text-primary">
+              <div key={item} className="px-2 py-1 rounded-xl bg-bg-warm border border-border-base font-mono text-[11px] text-text-primary">
                 {item}
               </div>
             ))}

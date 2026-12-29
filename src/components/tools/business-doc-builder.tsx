@@ -594,14 +594,14 @@ export function BusinessDocBuilder({
   return (
     <div className="space-y-6">
       {/* Edit / Preview Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-border-strong">
-        <div className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="tablist" aria-label="Document view mode">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border-base">
+        <div className="inline-flex p-1 rounded-xl bg-bg-warm border border-border-base" role="tablist" aria-label="Document view mode">
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === "edit"}
             onClick={() => setViewMode("edit")}
-            className={`px-4 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase transition-colors cursor-pointer ${
+            className={`px-4 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase transition-colors cursor-pointer ${
               viewMode === "edit" ? "bg-text-primary text-bg-surface" : "text-text-secondary hover:text-text-primary"
             }`}
           >
@@ -612,7 +612,7 @@ export function BusinessDocBuilder({
             role="tab"
             aria-selected={viewMode === "preview"}
             onClick={() => setViewMode("preview")}
-            className={`px-4 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase transition-colors cursor-pointer ${
+            className={`px-4 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase transition-colors cursor-pointer ${
               viewMode === "preview" ? "bg-text-primary text-bg-surface" : "text-text-secondary hover:text-text-primary"
             }`}
           >
@@ -630,7 +630,7 @@ export function BusinessDocBuilder({
       </div>
 
       {viewMode === "preview" ? (
-        <div className="rounded-xs border-2 border-border-strong bg-white text-[#111111] shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
+        <div className="rounded-xl border border-border-base bg-white text-[#111111] shadow-[var(--elevation-md)] overflow-hidden">
           {/* Top red accent bar mirroring PDF */}
           <div className="h-2 bg-[#dc2626] w-full" />
           <div className="p-6 sm:p-10 space-y-8">
@@ -812,7 +812,7 @@ export function BusinessDocBuilder({
 
       {/* From / To Parties */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2.5">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2.5">
           <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             {meta.fromLabel}
           </p>
@@ -832,7 +832,7 @@ export function BusinessDocBuilder({
           />
         </div>
 
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2.5">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2.5">
           <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             {meta.toLabel}
           </p>
@@ -854,8 +854,8 @@ export function BusinessDocBuilder({
       </div>
 
       {/* Line Items */}
-      <div className="rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden">
-        <div className="px-4 py-2.5 bg-bg-warm border-b-2 border-border-strong flex items-center justify-between">
+      <div className="rounded-xl border border-border-base bg-bg-surface overflow-hidden">
+        <div className="px-4 py-2.5 bg-bg-warm border-b border-border-base flex items-center justify-between">
           <span className="font-mono text-[11px] font-bold uppercase text-text-primary">
             Line Items ({items.length})
           </span>
@@ -920,7 +920,7 @@ export function BusinessDocBuilder({
                   onClick={() => removeItem(item.id)}
                   disabled={items.length <= 1}
                   aria-label="Remove item"
-                  className="w-8 h-8 rounded-xs border border-border-strong bg-bg-warm hover:bg-accent hover:text-text-on-accent disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-xl border border-border-strong bg-bg-warm hover:bg-accent hover:text-text-on-accent disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   ×
                 </button>
@@ -978,7 +978,7 @@ export function BusinessDocBuilder({
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-4 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] space-y-2.5">
+        <div className="lg:col-span-5 p-4 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)] space-y-2.5">
           {!meta.hidePrices ? (
             <>
               <div className="flex justify-between text-[13.5px] text-text-secondary">
@@ -997,7 +997,7 @@ export function BusinessDocBuilder({
                   <span className="font-mono font-semibold text-text-primary">{fmt(taxAmt)}</span>
                 </div>
               )}
-              <div className="pt-2.5 border-t-2 border-border-strong flex justify-between items-baseline">
+              <div className="pt-2.5 border-t border-border-base flex justify-between items-baseline">
                 <span className="font-mono text-[12px] font-bold uppercase text-text-primary">
                   Total
                 </span>

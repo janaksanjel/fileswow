@@ -68,10 +68,10 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
         aria-pressed={favorited}
         aria-label={favorited ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
         title={favorited ? "Remove from favorites" : "Add to favorites"}
-        className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+        className={`absolute top-2.5 right-2.5 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
           favorited
             ? "bg-accent text-text-on-accent shadow-[var(--elevation-sm)]"
-            : "bg-bg-elevated/80 text-text-tertiary hover:bg-bg-hover hover:text-accent opacity-80 group-hover:opacity-100"
+            : "bg-bg-elevated/80 text-text-tertiary hover:bg-bg-hover hover:text-accent-ink opacity-80 group-hover:opacity-100"
         }`}
       >
         <svg

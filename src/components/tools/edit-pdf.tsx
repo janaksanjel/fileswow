@@ -964,7 +964,7 @@ export default function EditPdfTool({ onProcessing, onError }: ToolUIProps) {
                         }}
                         className={`absolute transition-colors ${
                           isEditing
-                            ? "z-20 bg-white ring-2 ring-accent px-0.5 rounded-xs"
+                            ? "z-20 bg-white ring-2 ring-accent px-0.5 rounded-xl"
                             : blk.edited
                               ? "z-10 bg-white border border-accent/40 px-0.5"
                               : "hover:bg-accent/15 hover:outline hover:outline-1 hover:outline-accent/50 cursor-text"

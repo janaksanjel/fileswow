@@ -867,7 +867,7 @@ function TemplateMiniPreview({
             >
               {tpl.badgeText}
             </span>
-            <div className="w-4 h-4 rounded-xs border border-black/15 bg-white" />
+            <div className="w-4 h-4 rounded-xl border border-black/15 bg-white" />
           </div>
         </>
       )}
@@ -1337,7 +1337,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
               role="dialog"
               aria-modal="true"
               aria-label="Choose ID Card Template"
-              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border-2 border-border-strong shadow-2xl overflow-hidden"
+              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border border-border-base shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}

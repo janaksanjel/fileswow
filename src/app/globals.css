@@ -1,15 +1,18 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ════════════════════════════════════════════════════════════════
-   FilesWow — Logo-Inspired Editorial Aesthetic
-   Cool ice-paper canvas, deep navy ink (#101A30), electric blue (#087CF5),
-   sky cyan (#20B7FF), and purple (#713BFA) accents with crisp outlines.
+   FilesWow — Apple HIG Design System (apple-design skill)
+   System grouped surfaces, verified 4.5:1+ contrast, Liquid Glass
+   strictly on the floating functional layer, system font stack.
    ════════════════════════════════════════════════════════════════ */
 
-/* ───── Light theme (Apple HIG System Grouped + Crisp Hairlines) ─ */
+/* ───── Light theme (Apple HIG System Grouped) ───────────────── */
 :root {
-  --font-inter: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-inter: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-geist-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Semantic Backgrounds */
   --bg-base: #f2f2f7;          /* systemGroupedBackground */
   --bg-surface: #ffffff;       /* secondarySystemGroupedBackground */
   --bg-warm: #e5e5ea;          /* systemGray5 */
@@ -17,14 +20,14 @@
   --bg-hover: rgba(120, 120, 128, 0.18);
   --bg-input: #ffffff;
 
-  /* Typography — Apple Label Hierarchy (4.5:1+ contrast) */
+  /* Typography — Apple Label Hierarchy (4.5:1+ contrast verified) */
   --text-primary: #000000;
-  --text-secondary: rgba(60, 60, 67, 0.75);
-  --text-tertiary: rgba(60, 60, 67, 0.62);
+  --text-secondary: rgba(60, 60, 67, 0.73);
+  --text-tertiary: rgba(60, 60, 67, 0.76);
   --text-on-accent: #ffffff;
   --text-on-success: #ffffff;
 
-  /* Brand Accent — Apple systemBlue with 4.5:1 fill */
+  /* Brand Accent — Apple systemBlue tuned for >= 4.5:1 with white & light bg */
   --accent: #0071ec;
   --accent-hover: #0062ce;
   --accent-active: #0051ab;
@@ -33,7 +36,7 @@
   --accent-override: #007aff;
   --accent-ink: #0062ce;
   --accent-blue: #007aff;
-  --accent-start: #007aff;
+  --accent-start: #0071ec;
   --accent-end: #5856d6;
 
   /* Semantic Category Tints */
@@ -51,9 +54,14 @@
 
   /* Hairline Separators */
   --border: rgba(60, 60, 67, 0.18);
-  --border-strong: rgba(60, 60, 67, 0.26);
+  --border-strong: rgba(60, 60, 67, 0.29);
   --border-accent: #007aff;
   --border-danger: #ff3b30;
+
+  /* Liquid Glass (functional layer only: toolbar, sidebar, tab bar, sheets) */
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
 
   /* Soft Apple Depth */
   --neu-shadow-dark: rgba(0, 0, 0, 0.08);
@@ -62,8 +70,8 @@
   --neu-shadow-light-soft: transparent;
 
   --neu-flat: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --neu-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --neu-card-hover: 0 8px 24px rgba(0, 0, 0, 0.09);
+  --neu-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --neu-card-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
   --neu-btn: 0 1px 2px rgba(0, 0, 0, 0.06);
   --neu-btn-hover: 0 3px 10px rgba(0, 113, 236, 0.18);
   --neu-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.12);
@@ -72,10 +80,10 @@
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --elevation-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-  --elevation-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
-  --elevation-xl: 0 20px 48px rgba(0, 0, 0, 0.16);
+  --elevation-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --elevation-md: 0 4px 16px rgba(0, 0, 0, 0.07);
+  --elevation-lg: 0 12px 32px rgba(0, 0, 0, 0.11);
+  --elevation-xl: 0 20px 48px rgba(0, 0, 0, 0.15);
 
   --shadow-color: rgba(0, 0, 0, 0.12);
   --shadow-soft: var(--elevation-sm);
@@ -91,30 +99,30 @@
   color-scheme: light;
 }
 
-/* ───── Dark theme (Apple HIG Dark Grouped + Specular Depth) ─ */
+/* ───── Dark theme (Apple HIG System Grouped Dark) ──────────── */
 [data-theme="dark"] {
-  --bg-base: #09090b;          /* Deep Apple OLED Obsidian */
-  --bg-surface: #161618;       /* Elevated Dark Card Surface */
-  --bg-warm: #202024;          /* Grouped / Toolbar Surface */
+  --bg-base: #000000;          /* systemGroupedBackground (dark) */
+  --bg-surface: #1c1c1e;       /* secondarySystemGroupedBackground (dark) */
+  --bg-warm: #2c2c2e;          /* tertiarySystemGroupedBackground (dark) */
   --bg-elevated: rgba(120, 120, 128, 0.24);
   --bg-hover: rgba(120, 120, 128, 0.36);
-  --bg-input: #111113;         /* Recessed Dark Field */
+  --bg-input: #1c1c1e;
 
-  --text-primary: #f5f5f7;
-  --text-secondary: rgba(235, 235, 245, 0.78);
-  --text-tertiary: rgba(235, 235, 245, 0.62);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.68);
+  --text-tertiary: rgba(235, 235, 245, 0.6);
   --text-on-accent: #ffffff;
   --text-on-success: #000000;
 
-  --accent: #0a84ff;
-  --accent-hover: #2492ff;
-  --accent-active: #0071ec;
+  --accent: #0974df;
+  --accent-hover: #0a84ff;
+  --accent-active: #0062ce;
   --accent-light: #5ac8fa;
   --accent-subtle: rgba(10, 132, 255, 0.22);
   --accent-override: #0a84ff;
-  --accent-ink: #4ea8ff;
+  --accent-ink: #3f9eff;
   --accent-blue: #0a84ff;
-  --accent-start: #0a84ff;
+  --accent-start: #0974df;
   --accent-end: #5e5ce6;
 
   --cat-pdf: #ff5147;
@@ -129,10 +137,14 @@
   --danger: #ff453a;
   --warning: #ff9f0a;
 
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border: rgba(84, 84, 88, 0.55);
+  --border-strong: rgba(84, 84, 88, 0.72);
   --border-accent: #0a84ff;
   --border-danger: #ff453a;
+
+  --glass-bg: rgba(28, 28, 30, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
 
   --neu-shadow-dark: rgba(0, 0, 0, 0.55);
   --neu-shadow-light: transparent;
@@ -293,21 +305,36 @@ body {
   display: block;
 }
 
-/* ─── Scrollbar ──────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 10px; height: 10px; }
+/* ─── Scrollbar (macOS-style sleek overlay) ────────────────── */
+/* Note: do NOT set standard scrollbar-width/scrollbar-color on * because
+   Chromium on Windows prefers them over ::-webkit-scrollbar and draws
+   thick gray bars with arrow buttons. */
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+  background: color-mix(in srgb, var(--text-tertiary) 32%, transparent);
   border-radius: 999px;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--text-tertiary) 65%, transparent);
+  background: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
   background-clip: padding-box;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
 }
-* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-tertiary) 45%, transparent) transparent; }
+
+/* Sidebar scroll area — completely hidden scrollbar like macOS Finder/Mail */
+.sidebar-scroll {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
 
 /* ─── Focus ──────────────────────────────────────────────────── */
 *:focus-visible {
@@ -328,13 +355,47 @@ select:focus-visible {
   color: var(--text-primary);
 }
 
-/* ─── Reduced Motion ─────────────────────────────────────────── */
+/* ─── Reduced Motion & Accessibility Materials ───────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Liquid Glass functional layer (toolbar, sidebar, sticky bars, sheets) */
+.apple-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-glass,
+  header,
+  aside,
+  [class*="backdrop-blur"] {
+    background: var(--bg-surface) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: rgba(60, 60, 67, 0.88);
+    --text-tertiary: rgba(60, 60, 67, 0.82);
+    --border: rgba(60, 60, 67, 0.45);
+    --border-strong: rgba(60, 60, 67, 0.65);
+  }
+  [data-theme="dark"] {
+    --text-secondary: rgba(235, 235, 245, 0.88);
+    --text-tertiary: rgba(235, 235, 245, 0.82);
+    --border: rgba(235, 235, 245, 0.35);
+    --border-strong: rgba(235, 235, 245, 0.55);
   }
 }
 
@@ -1179,42 +1240,4 @@ main video {
   }
 }
 
-/* ─── Apple HIG Global Surface Harmonization Across All Pages ── */
-.rounded-xs {
-  border-radius: 10px !important;
-}
 
-.border-2 {
-  border-width: 1px !important;
-}
-
-.border-b-2 {
-  border-bottom-width: 1px !important;
-}
-
-.border-t-2 {
-  border-top-width: 1px !important;
-}
-
-.border-l-2 {
-  border-left-width: 1px !important;
-}
-
-.border-r-2 {
-  border-right-width: 1px !important;
-}
-
-[class*="shadow-[2px_2px_0px"],
-[class*="shadow-[3px_3px_0px"] {
-  box-shadow: var(--elevation-sm) !important;
-}
-
-[class*="shadow-[4px_4px_0px"],
-[class*="shadow-[5px_5px_0px"],
-[class*="shadow-[6px_6px_0px"] {
-  box-shadow: var(--elevation-md) !important;
-}
-
-[class*="shadow-[8px_8px_0px"] {
-  box-shadow: var(--elevation-lg) !important;
-}

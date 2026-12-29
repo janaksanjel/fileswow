@@ -133,7 +133,7 @@ export default function GuidesIndexPage() {
         {/* Cross-link to tools */}
         <p className="mt-10 text-[13px] text-text-secondary">
           Looking for the tools themselves?{" "}
-          <Link href="/" className="text-accent font-semibold hover:underline">
+          <Link href="/" className="text-accent-ink font-semibold hover:underline">
             Browse all {TOOL_COUNT} free tools
           </Link>{" "}
           — every guide links to the tools that do the job.

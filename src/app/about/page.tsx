@@ -95,31 +95,31 @@ export default function AboutPage() {
                 <li>
                   <strong className="text-text-primary">Templates &amp; Visual Generators:</strong>{" "}
                   Design and export high-resolution{" "}
-                  <Link href="/tools/id-card-generator" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/id-card-generator" className="text-accent-ink hover:underline font-medium">
                     Business ID Cards (24+ templates &amp; bulk CSV)
                   </Link>
                   ,{" "}
-                  <Link href="/tools/marriage-card-generator" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/marriage-card-generator" className="text-accent-ink hover:underline font-medium">
                     Marriage &amp; Wedding Cards (36+ templates &amp; 32+ languages including English, Hindi &amp; Nepali)
                   </Link>
                   ,{" "}
-                  <Link href="/tools/resume-builder" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/resume-builder" className="text-accent-ink hover:underline font-medium">
                     ATS-friendly Resumes &amp; CVs (42+ templates with local draft auto-save)
                   </Link>
                   ,{" "}
-                  <Link href="/tools/company-letterhead" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/company-letterhead" className="text-accent-ink hover:underline font-medium">
                     Company Letterheads (24+ designs)
                   </Link>
                   ,{" "}
-                  <Link href="/tools/experience-letter" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/experience-letter" className="text-accent-ink hover:underline font-medium">
                     Experience &amp; Relieving Letters
                   </Link>
                   ,{" "}
-                  <Link href="/tools/salary-slip-generator" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/salary-slip-generator" className="text-accent-ink hover:underline font-medium">
                     Salary Slips / Payslips
                   </Link>
                   , and{" "}
-                  <Link href="/tools/email-templates" className="text-accent hover:underline font-medium">
+                  <Link href="/tools/email-templates" className="text-accent-ink hover:underline font-medium">
                     42+ Professional Email Templates
                   </Link>
                   .
@@ -151,7 +151,7 @@ export default function AboutPage() {
           </div>
 
           <aside className="lg:col-span-5 space-y-4">
-            <div className="rounded-2xl border border-border-base bg-bg-surface p-5 space-y-4">
+            <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 space-y-4">
               <h2 className="heading-sm text-text-primary">
                 What Makes FilesWow Different
               </h2>

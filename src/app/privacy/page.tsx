@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           </p>
         </header>
 
-        <div className="rounded-2xl border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
           <h2 className="heading-md text-text-primary pt-4">Overview</h2>
           <p>
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
               href="https://www.google.com/settings/ads"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Google Ads Settings
             </a>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
               href="https://www.aboutads.info/choices/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               www.aboutads.info
             </a>
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Google&apos;s Privacy &amp; Terms
             </a>
@@ -214,7 +214,7 @@ export default function PrivacyPage() {
             at{" "}
             <a
               href="mailto:fileswow.contact@gmail.com"
-              className="font-bold text-text-primary underline decoration-accent decoration-[3px] underline-offset-2 hover:bg-accent-subtle transition-colors"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               fileswow.contact@gmail.com
             </a>

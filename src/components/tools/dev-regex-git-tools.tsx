@@ -149,11 +149,11 @@ export function DevRegexGitTool({
         </div>
         {regexErr && <p className="font-mono text-danger text-sm">{regexErr}</p>}
         <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} className="input font-mono text-[13px]" />
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
           <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             {kind === "regex-splitter" ? `Split Parts (${matches.length})` : `Matches (${matches.length})`}
           </span>
-          <pre className="p-3 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12.5px] max-h-56 overflow-y-auto">
+          <pre className="p-3 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12.5px] max-h-56 overflow-y-auto">
             {matches.join("\n") || "(no matches)"}
           </pre>
         </div>
@@ -166,7 +166,7 @@ export function DevRegexGitTool({
     return (
       <div className="space-y-4">
         <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} className="input font-mono text-[13px]" />
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
           <code className="font-mono text-[13px] break-all">{escaped}</code>
           <button type="button" onClick={() => copyVal(escaped)} className="btn-primary !min-h-8 px-3 py-1 text-[12px]">{copied ? "Copied ✓" : "Copy"}</button>
         </div>
@@ -181,7 +181,7 @@ export function DevRegexGitTool({
     return (
       <div className="space-y-4">
         <input type="search" value={filterQ} onChange={(e) => setFilterQ(e.target.value)} placeholder="Filter..." className="input" />
-        <div className="rounded-xs border-2 border-border-strong divide-y divide-border-strong bg-bg-surface">
+        <div className="rounded-xl border border-border-base divide-y divide-border-strong bg-bg-surface">
           {filtered.map(([label, val]) => (
             <div key={label} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="font-bold text-[13.5px] text-text-primary">{label}</span>
@@ -206,7 +206,7 @@ export function DevRegexGitTool({
           <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} className="input font-mono text-[12.5px]" />
           <textarea rows={6} value={textB} onChange={(e) => setTextB(e.target.value)} className="input font-mono text-[12.5px]" />
         </div>
-        <div className="rounded-xs border-2 border-border-strong bg-bg-surface divide-y divide-border-strong/30 font-mono text-[12.5px]">
+        <div className="rounded-xl border border-border-base bg-bg-surface divide-y divide-border-strong/30 font-mono text-[12.5px]">
           {Array.from({ length: max }, (_, i) => {
             const same = aLines[i] === bLines[i];
             if (same) return <div key={i} className="px-3 py-1 text-text-secondary">  {aLines[i]}</div>;
@@ -230,7 +230,7 @@ export function DevRegexGitTool({
         <input type="text" value={cronExpr} onChange={(e) => setCronExpr(e.target.value)} className="input font-mono text-[16px]" />
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {labels.map((l, i) => (
-            <div key={l} className="p-3 rounded-xs bg-bg-warm border-2 border-border-strong text-center">
+            <div key={l} className="p-3 rounded-xl bg-bg-warm border border-border-base text-center">
               <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{l}</p>
               <p className="font-mono text-[18px] font-bold text-accent mt-1">{parts[i] ?? "*"}</p>
             </div>
@@ -257,7 +257,7 @@ export function DevRegexGitTool({
             ["Group", 3],
             ["Public", 0],
           ].map(([label, shift]) => (
-            <div key={String(label)} className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+            <div key={String(label)} className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
               <p className="font-mono text-[11px] font-bold uppercase">{label}</p>
               {[
                 ["Read", 4],
@@ -276,8 +276,8 @@ export function DevRegexGitTool({
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">Octal</p><p className="font-mono text-[24px] font-bold text-accent">{octalStr}</p></div>
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[11px] uppercase text-text-secondary">Symbolic</p><p className="font-mono text-[24px] font-bold">{sym}</p></div>
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">Octal</p><p className="font-mono text-[24px] font-bold text-accent">{octalStr}</p></div>
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[11px] uppercase text-text-secondary">Symbolic</p><p className="font-mono text-[24px] font-bold">{sym}</p></div>
         </div>
       </div>
     );
@@ -291,7 +291,7 @@ export function DevRegexGitTool({
           {Object.keys(GITIGNORE_TEMPLATES).map((s) => {
             const active = gitStacks.includes(s);
             return (
-              <button key={s} type="button" onClick={() => setGitStacks((p) => (active ? p.filter((x) => x !== s) : [...p, s]))} className={`px-3 py-1.5 rounded-xs border-2 border-border-strong font-mono text-[12px] font-bold cursor-pointer ${active ? "bg-text-primary text-bg-surface" : "bg-bg-warm"}`}>
+              <button key={s} type="button" onClick={() => setGitStacks((p) => (active ? p.filter((x) => x !== s) : [...p, s]))} className={`px-3 py-1.5 rounded-xl border border-border-base font-mono text-[12px] font-bold cursor-pointer ${active ? "bg-text-primary text-bg-surface" : "bg-bg-warm"}`}>
                 {s}
               </button>
             );
@@ -332,7 +332,7 @@ export function DevRegexGitTool({
             <span>Breaking Change (!)</span>
           </label>
         )}
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
           <code className="font-mono text-[14px] font-bold text-accent">{out}</code>
           <button type="button" onClick={() => copyVal(out)} className="btn-primary !min-h-8 px-3 py-1 text-[12px]">{copied ? "Copied ✓" : "Copy"}</button>
         </div>
@@ -370,7 +370,7 @@ export function DevRegexGitTool({
               ["Pre-release", pa.pre],
               ["Build", pa.build],
             ].map(([l, v]) => (
-              <div key={l} className="p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
+              <div key={l} className="p-3 rounded-xl bg-bg-warm border border-border-base">
                 <p className="font-mono text-[10px] uppercase text-text-secondary">{l}</p>
                 <p className="font-mono text-[16px] font-bold text-accent">{v}</p>
               </div>
@@ -378,7 +378,7 @@ export function DevRegexGitTool({
           </div>
         )}
         {kind === "semver-calculator" && (
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[15px] font-bold">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base font-mono text-[15px] font-bold">
             Comparison: {cmp}
           </div>
         )}
@@ -408,7 +408,7 @@ export function DevRegexGitTool({
     return (
       <div className="space-y-4">
         <input type="url" value={ghUrl} onChange={(e) => setGhUrl(e.target.value)} className="input font-mono text-[13px]" />
-        <div className="rounded-xs border-2 border-border-strong divide-y divide-border-strong bg-bg-surface">
+        <div className="rounded-xl border border-border-base divide-y divide-border-strong bg-bg-surface">
           {info.map(([k, v]) => (
             <div key={k} className="p-3 flex justify-between gap-4 font-mono text-[12.5px]">
               <span className="font-bold text-text-secondary">{k}</span>
@@ -445,7 +445,7 @@ export function DevRegexGitTool({
         )}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {rows.map(([l, v]) => (
-            <div key={l} className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+            <div key={l} className="p-4 rounded-xl bg-bg-warm border border-border-base">
               <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{l}</p>
               <p className="font-mono text-[15px] font-bold text-text-primary mt-1">{v}</p>
             </div>
@@ -457,7 +457,7 @@ export function DevRegexGitTool({
 
   if (kind === "keyboard-tester") {
     return (
-      <div className="p-8 rounded-xs bg-bg-warm border-2 border-border-strong text-center space-y-3">
+      <div className="p-8 rounded-xl bg-bg-warm border border-border-base text-center space-y-3">
         <p className="font-mono text-[12px] font-bold uppercase text-text-secondary">Press any key on your keyboard</p>
         <p className="font-mono text-[36px] font-bold text-accent">{lastKey ? lastKey.key : "—"}</p>
         {lastKey && (
@@ -472,10 +472,10 @@ export function DevRegexGitTool({
   if (kind === "ascii-table") {
     const rows = Array.from({ length: 95 }, (_, idx) => idx + 32);
     return (
-      <div className="rounded-xs border-2 border-border-strong overflow-hidden">
+      <div className="rounded-xl border border-border-base overflow-hidden">
         <div className="max-h-96 overflow-y-auto">
           <table className="w-full text-left border-collapse font-mono text-[12.5px]">
-            <thead className="sticky top-0 bg-bg-warm border-b-2 border-border-strong">
+            <thead className="sticky top-0 bg-bg-warm border-b border-border-base">
               <tr>
                 <th className="px-3 py-2">Dec</th>
                 <th className="px-3 py-2">Hex</th>
@@ -511,7 +511,7 @@ export function DevRegexGitTool({
   return (
     <div className="space-y-4">
       {kind === "unix-timestamp" && (
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">Current Unix Epoch (Seconds)</p>
             <p className="font-mono text-[28px] font-bold text-accent">{nowSec}</p>
@@ -527,8 +527,8 @@ export function DevRegexGitTool({
       </div>
       {validDate && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[10.5px] uppercase text-text-secondary">ISO 8601 (UTC)</p><p className="font-mono text-[13.5px] font-bold mt-1">{d.toISOString()}</p></div>
-          <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong"><p className="font-mono text-[10.5px] uppercase text-text-secondary">Local Time</p><p className="font-mono text-[13.5px] font-bold mt-1">{d.toLocaleString()}</p></div>
+          <div className="p-3.5 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[10.5px] uppercase text-text-secondary">ISO 8601 (UTC)</p><p className="font-mono text-[13.5px] font-bold mt-1">{d.toISOString()}</p></div>
+          <div className="p-3.5 rounded-xl bg-bg-warm border border-border-base"><p className="font-mono text-[10.5px] uppercase text-text-secondary">Local Time</p><p className="font-mono text-[13.5px] font-bold mt-1">{d.toLocaleString()}</p></div>
         </div>
       )}
     </div>

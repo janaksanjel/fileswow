@@ -120,7 +120,7 @@ export function BusinessQrTool({
       <div className="lg:col-span-7 space-y-4">
         {mode === "qr-generator" ? (
           <>
-            <div className="inline-flex flex-wrap p-1 rounded-xs bg-bg-warm border-2 border-border-strong">
+            <div className="inline-flex flex-wrap p-1 rounded-xl bg-bg-warm border border-border-base">
               {(
                 [
                   ["url", "URL / Text"],
@@ -133,7 +133,7 @@ export function BusinessQrTool({
                   key={id}
                   type="button"
                   onClick={() => setQrTab(id)}
-                  className={`px-3 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase cursor-pointer ${
                     qrTab === id ? "bg-text-primary text-bg-surface" : "text-text-secondary"
                   }`}
                 >
@@ -307,7 +307,7 @@ export function BusinessQrTool({
               type="color"
               value={fgColor}
               onChange={(e) => setFgColor(e.target.value)}
-              className="w-full h-10 rounded-xs border-2 border-border-strong bg-bg-input cursor-pointer p-1"
+              className="w-full h-10 rounded-xl border border-border-base bg-bg-input cursor-pointer p-1"
             />
           </div>
           <div>
@@ -318,7 +318,7 @@ export function BusinessQrTool({
               type="color"
               value={bgColor}
               onChange={(e) => setBgColor(e.target.value)}
-              className="w-full h-10 rounded-xs border-2 border-border-strong bg-bg-input cursor-pointer p-1"
+              className="w-full h-10 rounded-xl border border-border-base bg-bg-input cursor-pointer p-1"
             />
           </div>
           <div>
@@ -339,8 +339,8 @@ export function BusinessQrTool({
       </div>
 
       {/* Preview + Download */}
-      <div className="lg:col-span-5 p-5 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] flex flex-col items-center">
-        <div className="w-52 h-52 p-3 rounded-xs bg-white border-2 border-border-strong flex items-center justify-center mb-4">
+      <div className="lg:col-span-5 p-5 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)] flex flex-col items-center">
+        <div className="w-52 h-52 p-3 rounded-xl bg-white border border-border-base flex items-center justify-center mb-4">
           {pngUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={pngUrl} alt="Generated QR Code" className="w-full h-full object-contain" />

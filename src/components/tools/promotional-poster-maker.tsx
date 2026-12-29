@@ -167,12 +167,12 @@ function PosterMiniPreview({ tpl }: { tpl: PosterTemplate }) {
 
       <div className="relative z-10 flex items-center justify-between pt-1 border-t border-current/15">
         <span
-          className="px-2 py-0.5 rounded-xs text-[6px] font-bold text-white"
+          className="px-2 py-0.5 rounded-xl text-[6px] font-bold text-white"
           style={{ backgroundColor: tpl.primary }}
         >
           {tpl.defaultCta}
         </span>
-        <span className="w-3.5 h-3.5 rounded-xs bg-current opacity-20" />
+        <span className="w-3.5 h-3.5 rounded-xl bg-current opacity-20" />
       </div>
     </div>
   );

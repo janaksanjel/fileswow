@@ -38,7 +38,7 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface text-[12px] font-mono font-bold uppercase cursor-pointer hover:bg-bg-warm"
+      className="px-3 py-1.5 rounded-xl border border-border-base bg-bg-surface text-[12px] font-mono font-bold uppercase cursor-pointer hover:bg-bg-warm"
     >
       {copied ? "Copied!" : label}
     </button>
@@ -82,7 +82,7 @@ function QrPreviewBox({ payload, filename }: { payload: string; filename: string
   }, [payload]);
 
   return (
-    <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface flex flex-col items-center gap-3">
+    <div className="p-4 rounded-xl border border-border-base bg-bg-surface flex flex-col items-center gap-3">
       {pngUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={pngUrl} alt="QR Code" className="w-44 h-44 border border-border-default bg-white p-1" />
@@ -105,7 +105,7 @@ function QrPreviewBox({ payload, filename }: { payload: string; filename: string
           <button
             type="button"
             onClick={() => downloadText(`${filename}.svg`, svgStr, "image/svg+xml")}
-            className="px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-warm text-[12px] font-mono font-bold uppercase cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-border-base bg-bg-warm text-[12px] font-mono font-bold uppercase cursor-pointer"
           >
             Download SVG
           </button>
@@ -321,10 +321,10 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
         </div>
         <div className="flex items-center gap-3">
           <label className="font-mono text-[12px] font-bold uppercase">Accent Color</label>
-          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-9 w-12 cursor-pointer border-2 border-border-strong" />
+          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-9 w-12 cursor-pointer border border-border-base" />
           <CopyBtn text={sigHtml} label="Copy HTML" />
         </div>
-        <div className="p-6 rounded-xs border-2 border-border-strong bg-white text-[#111]" dangerouslySetInnerHTML={{ __html: sigHtml }} />
+        <div className="p-6 rounded-xl border border-border-base bg-white text-[#111]" dangerouslySetInnerHTML={{ __html: sigHtml }} />
         <textarea className="input font-mono text-[12px] min-h-[120px]" readOnly value={sigHtml} />
       </div>
     );
@@ -447,7 +447,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
         </div>
         <div className="flex items-center gap-3">
           <label className="font-mono text-[12px] font-bold uppercase">Accent</label>
-          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-9 w-12 border-2 border-border-strong cursor-pointer" />
+          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-9 w-12 border border-border-base cursor-pointer" />
           <button
             type="button"
             onClick={() => {
@@ -464,7 +464,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
             Download PNG (1050×600)
           </button>
         </div>
-        <canvas ref={cardCanvasRef} className="w-full max-w-[540px] border-2 border-border-strong rounded-xs" />
+        <canvas ref={cardCanvasRef} className="w-full max-w-[540px] border border-border-base rounded-xl" />
       </div>
     );
   }
@@ -605,15 +605,15 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Relative Lift (B vs A)</div>
             <div className="text-[22px] font-bold font-mono text-primary">{lift >= 0 ? "+" : ""}{lift.toFixed(2)}%</div>
           </div>
-          <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Conv. Rates</div>
             <div className="text-[18px] font-bold font-mono">{(rateA * 100).toFixed(2)}% vs {(rateB * 100).toFixed(2)}%</div>
           </div>
-          <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">95% Significance (z={z.toFixed(2)})</div>
             <div className="text-[18px] font-bold font-mono">{significant ? "Significant ✓" : "Not Significant"}</div>
           </div>
@@ -630,19 +630,19 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
       <div className="space-y-4">
         <input className="input text-[15px]" value={emailSubj} onChange={(e) => setEmailSubj(e.target.value)} placeholder="Type your email subject line..." />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-3 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Characters</div>
             <div className="text-[20px] font-bold font-mono">{emailSubj.length} <span className="text-[12px] text-text-muted">/ 50 ideal</span></div>
           </div>
-          <div className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-3 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Words</div>
             <div className="text-[20px] font-bold font-mono">{words}</div>
           </div>
-          <div className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-3 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Mobile Preview</div>
             <div className="text-[13px] font-mono truncate">{emailSubj.slice(0, 38)}{emailSubj.length > 38 ? "…" : ""}</div>
           </div>
-          <div className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+          <div className="p-3 rounded-xl border border-border-base bg-bg-surface">
             <div className="font-mono text-[11px] uppercase text-text-muted">Spam Triggers</div>
             <div className="text-[16px] font-bold font-mono">{foundSpam.length === 0 ? "Clean ✓" : foundSpam.join(", ")}</div>
           </div>
@@ -666,12 +666,12 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
               <input className="input" value={it.topic} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, topic: e.target.value } : x)))} placeholder="Topic" />
               <input className="input" value={it.owner} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, owner: e.target.value } : x)))} placeholder="Owner" />
               <input type="number" className="input font-mono" value={it.mins} onChange={(e) => setAgendaItems((prev) => prev.map((x, j) => (j === idx ? { ...x, mins: Number(e.target.value) } : x)))} placeholder="Mins" />
-              <button type="button" onClick={() => setAgendaItems((prev) => prev.filter((_, j) => j !== idx))} className="px-3 py-1.5 rounded-xs border-2 border-border-strong font-mono text-[12px] cursor-pointer">✕</button>
+              <button type="button" onClick={() => setAgendaItems((prev) => prev.filter((_, j) => j !== idx))} className="px-3 py-1.5 rounded-xl border border-border-base font-mono text-[12px] cursor-pointer">✕</button>
             </div>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setAgendaItems((prev) => [...prev, { topic: "New Topic", owner: "Team", mins: 10 }])} className="px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">+ Add Topic</button>
+          <button type="button" onClick={() => setAgendaItems((prev) => [...prev, { topic: "New Topic", owner: "Team", mins: 10 }])} className="px-3 py-1.5 rounded-xl border border-border-base bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">+ Add Topic</button>
           <span className="font-mono text-[12px] font-bold px-2">Total: {totalMins} min</span>
           <CopyBtn text={md} label="Copy Markdown" />
           <button type="button" onClick={() => downloadText("meeting-agenda.md", md)} className="btn-primary text-[12px]">Download .MD</button>
@@ -689,7 +689,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
           {krs.map((kr, idx) => {
             const pct = kr.target > 0 ? Math.min(100, (kr.current / kr.target) * 100) : 0;
             return (
-              <div key={idx} className="p-3 rounded-xs border-2 border-border-strong bg-bg-surface space-y-2">
+              <div key={idx} className="p-3 rounded-xl border border-border-base bg-bg-surface space-y-2">
                 <div className="grid grid-cols-1 sm:grid-cols-[1fr_110px_110px] gap-2">
                   <input className="input" value={kr.title} onChange={(e) => setKrs((p) => p.map((x, j) => (j === idx ? { ...x, title: e.target.value } : x)))} />
                   <input type="number" className="input font-mono" value={kr.current} onChange={(e) => setKrs((p) => p.map((x, j) => (j === idx ? { ...x, current: Number(e.target.value) } : x)))} />
@@ -705,7 +705,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
             );
           })}
         </div>
-        <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface flex items-center justify-between">
+        <div className="p-4 rounded-xl border border-border-base bg-bg-surface flex items-center justify-between">
           <span className="font-mono text-[12px] font-bold uppercase">Overall Objective Score</span>
           <span className="text-[24px] font-bold font-mono text-primary">{avgPct.toFixed(1)}%</span>
         </div>
@@ -748,7 +748,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
     const mins = Math.floor(timerSec / 60);
     const secs = timerSec % 60;
     return (
-      <div className="p-6 rounded-xs border-2 border-border-strong bg-bg-surface text-center space-y-5">
+      <div className="p-6 rounded-xl border border-border-base bg-bg-surface text-center space-y-5">
         <div className="font-mono text-[12px] font-bold uppercase text-text-muted">
           Focus Sessions Completed: {timerSessions}
         </div>
@@ -759,10 +759,10 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
           <button type="button" onClick={() => setTimerRunning((r) => !r)} className="btn-primary">
             {timerRunning ? "Pause" : "Start Focus"}
           </button>
-          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(25 * 60); }} className="px-4 py-2 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
+          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(25 * 60); }} className="px-4 py-2 rounded-xl border border-border-base bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
             25m Work
           </button>
-          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(5 * 60); }} className="px-4 py-2 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
+          <button type="button" onClick={() => { setTimerRunning(false); setTimerSec(5 * 60); }} className="px-4 py-2 rounded-xl border border-border-base bg-bg-warm font-mono text-[12px] font-bold uppercase cursor-pointer">
             5m Break
           </button>
         </div>
@@ -794,7 +794,7 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
         >
           Download Shipping Label PNG
         </button>
-        <canvas ref={labelCanvasRef} className="w-full max-w-[520px] border-2 border-border-strong rounded-xs" />
+        <canvas ref={labelCanvasRef} className="w-full max-w-[520px] border border-border-base rounded-xl" />
       </div>
     );
   }
@@ -811,15 +811,15 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
     const doneCount = items.filter((it) => checks[it]).length;
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between p-3 rounded-xs border-2 border-border-strong bg-bg-surface">
+        <div className="flex items-center justify-between p-3 rounded-xl border border-border-base bg-bg-surface">
           <span className="font-mono text-[12px] font-bold uppercase">Closing Progress: {doneCount} / {items.length}</span>
-          <button type="button" onClick={() => setChecks({})} className="px-3 py-1 rounded-xs border border-border-strong font-mono text-[11px] uppercase cursor-pointer">
+          <button type="button" onClick={() => setChecks({})} className="px-3 py-1 rounded-xl border border-border-strong font-mono text-[11px] uppercase cursor-pointer">
             Reset
           </button>
         </div>
         <div className="space-y-2">
           {items.map((item) => (
-            <label key={item} className="flex items-center gap-3 p-3 rounded-xs border-2 border-border-strong bg-bg-surface cursor-pointer">
+            <label key={item} className="flex items-center gap-3 p-3 rounded-xl border border-border-base bg-bg-surface cursor-pointer">
               <input type="checkbox" checked={Boolean(checks[item])} onChange={(e) => setChecks((p) => ({ ...p, [item]: e.target.checked }))} />
               <span className={checks[item] ? "line-through text-text-muted" : ""}>{item}</span>
             </label>
@@ -867,15 +867,15 @@ export function BusinessMoreTool({ kind }: ToolUIProps & { kind: BusinessMoreKin
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+        <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
           <div className="font-mono text-[11px] uppercase text-text-muted">Business Working Days</div>
           <div className="text-[24px] font-bold font-mono text-primary">{bizDays}</div>
         </div>
-        <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+        <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
           <div className="font-mono text-[11px] uppercase text-text-muted">Total Calendar Days</div>
           <div className="text-[24px] font-bold font-mono">{totalDays}</div>
         </div>
-        <div className="p-4 rounded-xs border-2 border-border-strong bg-bg-surface">
+        <div className="p-4 rounded-xl border border-border-base bg-bg-surface">
           <div className="font-mono text-[11px] uppercase text-text-muted">Weekends + Holidays</div>
           <div className="text-[24px] font-bold font-mono">{Math.max(0, totalDays - bizDays)}</div>
         </div>

@@ -142,7 +142,7 @@ function PassMiniPreview({ tpl }: { tpl: PassTemplate }) {
 
       <div className="relative z-10 flex items-center justify-between px-1 pt-1 border-t border-black/10">
         <span className="text-[5.5px] opacity-70 truncate">{tpl.defaultZone}</span>
-        <span className="w-3.5 h-3.5 rounded-xs bg-current opacity-20 shrink-0" />
+        <span className="w-3.5 h-3.5 rounded-xl bg-current opacity-20 shrink-0" />
       </div>
     </div>
   );

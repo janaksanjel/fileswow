@@ -142,146 +142,164 @@ export function SettingsClient() {
         </div>
       )}
 
-      <div className="space-y-4">
-        {/* ─── Profile ─────────────────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6">
-          <div className="flex items-center gap-3.5 mb-4">
-            <span className="w-11 h-11 rounded-full bg-accent text-text-on-accent flex items-center justify-center text-[18px] font-bold shrink-0">
-              {initial}
-            </span>
-            <div>
-              <h2 className="text-[16px] font-bold text-text-primary">Profile</h2>
-              <p className="text-[13px] text-text-secondary">
-                Display name shown in your workspace header and sidebar. Stored only on this device.
-              </p>
-            </div>
-          </div>
-          <form onSubmit={handleSaveName} className="flex flex-col sm:flex-row gap-2.5 max-w-md">
-            <input
-              type="text"
-              maxLength={32}
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              placeholder="Enter your name"
-              aria-label="Display name"
-              className="input flex-1"
-            />
-            <button type="submit" className="btn-primary shrink-0">
-              {nameSaved ? "Saved ✓" : "Save name"}
-            </button>
-          </form>
-        </section>
-
-        {/* ─── Theme ───────────────────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-[16px] font-semibold text-text-primary">Theme</h2>
-            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              Light is the default. Dark uses Apple grouped dark surfaces. System follows your device.
-            </p>
-          </div>
-          <div
-            className="inline-flex p-1 rounded-xl bg-bg-elevated shrink-0 self-start sm:self-center"
-            role="group"
-            aria-label="Theme mode"
-          >
-            {(["light", "dark", "system"] as ThemeMode[]).map((opt) => {
-              const active = mode === opt;
-              return (
-                <button
-                  key={opt}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={(e) => setMode(opt, { x: e.clientX, y: e.clientY })}
-                  className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold capitalize transition-all cursor-pointer ${
-                    active
-                      ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
-                      : "text-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  {opt}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ─── Recent files ────────────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-[16px] font-semibold text-text-primary">Recent files</h2>
-            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              Remember the names, sizes and small thumbnails of files you open so they appear on the dashboard and in Recent.
-            </p>
-          </div>
-          <ToggleSwitch
-            checked={settings.rememberRecentFiles}
-            onChange={setRememberRecentFiles}
-            label="Remember recent files"
-          />
-        </section>
-
-        {/* ─── Sidebar ─────────────────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-[16px] font-semibold text-text-primary">Sidebar</h2>
-            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              Collapse the sidebar to icons for more room. You can also toggle it from the sidebar itself.
-            </p>
-          </div>
-          <ToggleSwitch
-            checked={settings.sidebarCollapsed}
-            onChange={setSidebarCollapsed}
-            label="Collapse sidebar to icons"
-          />
-        </section>
-
-        {/* ─── Recently used tools ─────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-[16px] font-semibold text-text-primary">Recently used tools</h2>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-bg-elevated text-text-secondary">
-                {recentTools.length}
+      <div className="space-y-7">
+        {/* ─── Profile Section ─────────────────────────────────── */}
+        <div>
+          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+            Profile
+          </p>
+          <section className="rounded-[22px] bg-bg-surface border border-border-base overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 flex items-center gap-3.5 border-b border-border-base">
+              <span className="w-11 h-11 rounded-full bg-accent text-text-on-accent flex items-center justify-center text-[18px] font-semibold shrink-0">
+                {initial}
               </span>
+              <div className="min-w-0">
+                <h2 className="text-[16px] font-semibold text-text-primary leading-tight">
+                  {userName.trim() || "Guest"}
+                </h2>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  Shown in your workspace header and sidebar. Stored only on this device.
+                </p>
+              </div>
             </div>
-            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              The list of tools you opened, used to order search results and the dashboard.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <Link href="/recent" className="btn-secondary !min-h-9 px-3.5 py-1.5 text-[12.5px]">
-              View Recent
-            </Link>
-            {recentTools.length > 0 && (
+            <form onSubmit={handleSaveName} className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                maxLength={32}
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                placeholder="Enter your name"
+                aria-label="Display name"
+                className="input flex-1 max-w-md"
+              />
+              <button type="submit" className="btn-primary shrink-0">
+                {nameSaved ? "Saved ✓" : "Save Name"}
+              </button>
+            </form>
+          </section>
+        </div>
+
+        {/* ─── Appearance & Layout Section ─────────────────────── */}
+        <div>
+          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+            Appearance &amp; Layout
+          </p>
+          <section className="rounded-[22px] bg-bg-surface border border-border-base divide-y divide-border-base overflow-hidden">
+            <div className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[15.5px] font-medium text-text-primary">Theme</h2>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  Light, dark, or match your device setting automatically.
+                </p>
+              </div>
+              <div
+                className="inline-flex p-0.5 rounded-[9px] bg-bg-elevated shrink-0 self-start sm:self-center gap-0.5"
+                role="group"
+                aria-label="Theme mode"
+              >
+                {(["light", "dark", "system"] as ThemeMode[]).map((opt) => {
+                  const active = mode === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={(e) => setMode(opt, { x: e.clientX, y: e.clientY })}
+                      className={`min-h-9 px-3.5 py-1.5 rounded-[7px] text-[13px] font-medium capitalize transition-all cursor-pointer ${
+                        active
+                          ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
+                          : "text-text-secondary hover:text-text-primary"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <h2 className="text-[15.5px] font-medium text-text-primary">Compact Sidebar</h2>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  Collapse the sidebar to icons for extra workspace room.
+                </p>
+              </div>
+              <ToggleSwitch
+                checked={settings.sidebarCollapsed}
+                onChange={setSidebarCollapsed}
+                label="Collapse sidebar to icons"
+              />
+            </div>
+          </section>
+        </div>
+
+        {/* ─── Privacy & Local Data Section ────────────────────── */}
+        <div>
+          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+            Privacy &amp; Local Storage
+          </p>
+          <section className="rounded-[22px] bg-bg-surface border border-border-base divide-y divide-border-base overflow-hidden">
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <h2 className="text-[15.5px] font-medium text-text-primary">Remember Recent Files</h2>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  Save file names, sizes, and small thumbnails locally for quick access.
+                </p>
+              </div>
+              <ToggleSwitch
+                checked={settings.rememberRecentFiles}
+                onChange={setRememberRecentFiles}
+                label="Remember recent files"
+              />
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-[15.5px] font-medium text-text-primary">Recently Used Tools</h2>
+                  <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-bg-elevated text-text-secondary">
+                    {recentTools.length}
+                  </span>
+                </div>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  Used to surface your frequent tools first in search and home.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Link href="/recent" className="btn-secondary !min-h-9 px-3.5 py-1.5 text-[13px]">
+                  View Recent
+                </Link>
+                {recentTools.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearUsageHistory}
+                    className="btn-secondary !min-h-9 px-3.5 py-1.5 text-[13px] text-accent-ink"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[15.5px] font-medium text-text-primary">Local Browser Data</h2>
+                <p className="text-[13px] text-text-secondary mt-0.5">
+                  <strong className="font-mono text-text-primary">{formatStorageSize(storageBytes)}</strong>{" "}
+                  stored locally ({favorites.length} favorite{favorites.length === 1 ? "" : "s"}, history, and preferences).
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={clearUsageHistory}
-                className="btn-secondary !min-h-9 px-3.5 py-1.5 text-[12.5px] text-accent"
+                onClick={handleClearAllData}
+                className="inline-flex items-center justify-center min-h-9 px-4 py-1.5 rounded-full bg-[var(--danger)] text-white text-[13px] font-semibold hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer shrink-0 self-start sm:self-auto"
               >
-                Clear
+                Clear All Data
               </button>
-            )}
-          </div>
-        </section>
-
-        {/* ─── Local data ──────────────────────────────────────── */}
-        <section className="rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-[16px] font-semibold text-text-primary">Local data</h2>
-            <p className="text-[13px] text-text-secondary mt-0.5 max-w-lg">
-              <strong className="font-mono text-text-primary">{formatStorageSize(storageBytes)}</strong>{" "}
-              stored by this app in this browser. Includes saved projects, favorites ({favorites.length}), history and preferences.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleClearAllData}
-            className="btn-primary !min-h-9 px-4 py-1.5 text-[12.5px] shrink-0 self-start sm:self-auto"
-          >
-            Clear all data
-          </button>
-        </section>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );

@@ -106,7 +106,7 @@ function PayslipMiniPreview({ tpl }: { tpl: PayslipTemplate }) {
       )}
       {(tpl.layout === "navy-header" || tpl.layout === "split-banner" || tpl.layout === "executive-gold") && (
         <div
-          className="w-full h-6 rounded-xs flex items-center justify-between px-1.5"
+          className="w-full h-6 rounded-xl flex items-center justify-between px-1.5"
           style={{ backgroundColor: tpl.primary, borderBottom: `2px solid ${tpl.accent}` }}
         >
           <span className="w-8 h-1.5 rounded-full bg-white/85" />
@@ -121,19 +121,19 @@ function PayslipMiniPreview({ tpl }: { tpl: PayslipTemplate }) {
       )}
 
       <div className={`space-y-1.5 ${tpl.layout === "left-stripe" ? "pl-2" : ""}`}>
-        <div className="h-5 rounded-xs p-1 flex flex-col justify-between" style={{ backgroundColor: tpl.tint }}>
+        <div className="h-5 rounded-xl p-1 flex flex-col justify-between" style={{ backgroundColor: tpl.tint }}>
           <div className="w-16 h-1 rounded-full bg-slate-400/60" />
           <div className="w-12 h-1 rounded-full bg-slate-400/40" />
         </div>
 
         <div className="grid grid-cols-2 gap-1">
-          <div className="space-y-1 border border-slate-200 rounded-xs p-1">
-            <div className="w-full h-1.5 rounded-xs" style={{ backgroundColor: tpl.primary }} />
+          <div className="space-y-1 border border-slate-200 rounded-xl p-1">
+            <div className="w-full h-1.5 rounded-xl" style={{ backgroundColor: tpl.primary }} />
             <div className="w-4/5 h-1 rounded-full bg-slate-300" />
             <div className="w-3/5 h-1 rounded-full bg-slate-300" />
           </div>
-          <div className="space-y-1 border border-slate-200 rounded-xs p-1">
-            <div className="w-full h-1.5 rounded-xs" style={{ backgroundColor: tpl.accent }} />
+          <div className="space-y-1 border border-slate-200 rounded-xl p-1">
+            <div className="w-full h-1.5 rounded-xl" style={{ backgroundColor: tpl.accent }} />
             <div className="w-4/5 h-1 rounded-full bg-slate-300" />
             <div className="w-3/5 h-1 rounded-full bg-slate-300" />
           </div>
@@ -141,7 +141,7 @@ function PayslipMiniPreview({ tpl }: { tpl: PayslipTemplate }) {
       </div>
 
       <div
-        className={`rounded-xs p-1.5 flex items-center justify-between ${tpl.layout === "left-stripe" ? "ml-2" : ""}`}
+        className={`rounded-xl p-1.5 flex items-center justify-between ${tpl.layout === "left-stripe" ? "ml-2" : ""}`}
         style={{ backgroundColor: tpl.primary }}
       >
         <span className="w-10 h-1.5 rounded-full bg-white/80" />

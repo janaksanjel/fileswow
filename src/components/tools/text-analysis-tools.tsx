@@ -200,7 +200,7 @@ export function TextAnalysisTool({
         {kpis.map((k) => (
           <div
             key={k.label}
-            className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
+            className="p-3.5 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)]"
           >
             <p className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">
               {k.label}
@@ -217,7 +217,7 @@ export function TextAnalysisTool({
       </div>
 
       {kind === "reading-time" && (
-        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-bg-warm border border-border-base">
           <label htmlFor="wpm-range" className="font-mono text-[11.5px] font-bold uppercase text-text-primary">
             Reading Speed: {wpm} WPM
           </label>
@@ -261,11 +261,11 @@ export function TextAnalysisTool({
 
       {/* Specialized Output Panels */}
       {kind === "whitespace-visualizer" && (
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
           <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">
             Visualized Characters (· space, → tab, ↵ newline, ⍽ NBSP, ◌ zero-width)
           </p>
-          <pre className="p-3 rounded-xs bg-bg-surface border border-border-strong font-mono text-[13px] whitespace-pre-wrap break-all text-text-primary">
+          <pre className="p-3 rounded-xl bg-bg-surface border border-border-strong font-mono text-[13px] whitespace-pre-wrap break-all text-text-primary">
             {Array.from(text)
               .map((ch) => {
                 if (ch === " ") return "·";
@@ -283,7 +283,7 @@ export function TextAnalysisTool({
       {(kind === "text-analyzer" || kind === "duplicate-word-finder") && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {kind === "duplicate-word-finder" && (
-            <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+            <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
               <p className="font-mono text-[11px] font-bold uppercase text-text-secondary mb-2">
                 Consecutive Doubles ({stats.consecutiveDupes.length})
               </p>
@@ -301,7 +301,7 @@ export function TextAnalysisTool({
             </div>
           )}
 
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
             <p className="font-mono text-[11px] font-bold uppercase text-text-secondary mb-2">
               Most Frequent Words
             </p>
@@ -309,7 +309,7 @@ export function TextAnalysisTool({
               {stats.topWords.map(([w, count]) => (
                 <span
                   key={w}
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12px]"
+                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12px]"
                 >
                   <span className="font-bold text-text-primary">{w}</span>
                   <span className="text-accent font-bold">{count}</span>
@@ -321,7 +321,7 @@ export function TextAnalysisTool({
       )}
 
       {kind === "repeated-phrase-finder" && (
-        <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="p-4 rounded-xl bg-bg-warm border border-border-base">
           <p className="font-mono text-[11px] font-bold uppercase text-text-secondary mb-2">
             Repeated 2–3 Word Phrases ({stats.repeatedPhrases.length})
           </p>
@@ -332,7 +332,7 @@ export function TextAnalysisTool({
               {stats.repeatedPhrases.map(([phrase, count]) => (
                 <span
                   key={phrase}
-                  className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12px]"
+                  className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12px]"
                 >
                   <span className="text-text-primary font-semibold">{phrase}</span>
                   <span className="text-accent font-bold">×{count}</span>
@@ -344,10 +344,10 @@ export function TextAnalysisTool({
       )}
 
       {kind === "unicode-inspector" && unicodeRows.length > 0 && (
-        <div className="rounded-xs border-2 border-border-strong overflow-hidden">
+        <div className="rounded-xl border border-border-base overflow-hidden">
           <div className="max-h-72 overflow-y-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="sticky top-0 bg-bg-warm border-b-2 border-border-strong">
+              <thead className="sticky top-0 bg-bg-warm border-b border-border-base">
                 <tr>
                   <th className="px-3 py-2 font-mono text-[11px] font-bold uppercase">Char</th>
                   <th className="px-3 py-2 font-mono text-[11px] font-bold uppercase">Code Point</th>

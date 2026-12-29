@@ -171,7 +171,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <section className="mb-10 p-5 sm:p-6 rounded-2xl bg-bg-surface border border-border-base">
+        <section className="mb-10 p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base">
           <h2 className="heading-md text-text-primary mb-3">Before you write</h2>
           <ul className="space-y-2.5 body-md text-text-secondary">
             <li className="flex items-start gap-2.5">
@@ -203,7 +203,7 @@ export default function ContactPage() {
               <span>
                 <strong className="text-text-primary">Copyright notices:</strong>{" "}
                 send DMCA notices to{" "}
-                <a href="mailto:fileswow.contact@gmail.com" className="font-semibold text-text-primary underline decoration-accent underline-offset-2 hover:bg-accent-subtle transition-colors">
+                <a href="mailto:fileswow.contact@gmail.com" className="font-medium text-accent-ink hover:underline underline-offset-2">
                   fileswow.contact@gmail.com
                 </a>{" "}
                 with the work&apos;s identification, the URL in question, and
@@ -215,11 +215,11 @@ export default function ContactPage() {
 
         <p className="text-[13px] text-text-secondary">
           Prefer the policies? Read the{" "}
-          <Link href="/privacy" className="font-semibold text-accent hover:underline underline-offset-2">
+          <Link href="/privacy" className="font-medium text-accent-ink hover:underline underline-offset-2">
             Privacy Policy
           </Link>{" "}
           and{" "}
-          <Link href="/terms" className="font-semibold text-accent hover:underline underline-offset-2">
+          <Link href="/terms" className="font-medium text-accent-ink hover:underline underline-offset-2">
             Terms of Service
           </Link>
           .

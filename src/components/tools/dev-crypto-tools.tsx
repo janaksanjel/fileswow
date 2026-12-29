@@ -445,7 +445,7 @@ export function DevCryptoTool({
         {kind === "file-hash" && Object.keys(hashes).length > 0 && (
           <div className="space-y-2.5">
             {Object.entries(hashes).map(([alg, val]) => (
-              <div key={alg} className="p-3 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+              <div key={alg} className="p-3 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{alg}</span>
                   <p className="font-mono text-[12.5px] break-all text-text-primary mt-0.5">{val}</p>
@@ -458,7 +458,7 @@ export function DevCryptoTool({
           </div>
         )}
         {kind === "hex-viewer" && hexDump && (
-          <pre className="p-3 rounded-xs bg-bg-warm border-2 border-border-strong font-mono text-[11.5px] overflow-x-auto max-h-96 text-text-primary">
+          <pre className="p-3 rounded-xl bg-bg-warm border border-border-base font-mono text-[11.5px] overflow-x-auto max-h-96 text-text-primary">
             {hexDump}
           </pre>
         )}
@@ -481,7 +481,7 @@ export function DevCryptoTool({
         </div>
         <div className="space-y-2">
           {Object.entries(hashes).map(([alg, val]) => (
-            <div key={alg} className="p-3 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3">
+            <div key={alg} className="p-3 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <span className="font-mono text-[10.5px] font-bold uppercase text-text-secondary">{alg}</span>
                 <p className="font-mono text-[12.5px] break-all text-text-primary mt-0.5">{val}</p>
@@ -492,7 +492,7 @@ export function DevCryptoTool({
             </div>
           ))}
           {hmacResult && (
-            <div className="p-3 rounded-xs bg-bg-warm border-2 border-accent flex items-center justify-between gap-3">
+            <div className="p-3 rounded-xl bg-bg-warm border-2 border-accent flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <span className="font-mono text-[10.5px] font-bold uppercase text-accent">HMAC-SHA256</span>
                 <p className="font-mono text-[12.5px] break-all text-text-primary mt-0.5">{hmacResult}</p>
@@ -540,7 +540,7 @@ export function DevCryptoTool({
           </div>
         </div>
         {jwtOut && (
-          <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+          <div className="p-3.5 rounded-xl bg-bg-warm border border-border-base space-y-2">
             <div className="flex justify-between items-center">
               <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">Signed JWT</span>
               <button type="button" onClick={() => copyVal(jwtOut)} className="btn-secondary !min-h-7 px-3 py-0.5 text-[11px]">
@@ -563,13 +563,13 @@ export function DevCryptoTool({
           </label>
           <input type="text" value={input} onChange={(e) => setInput(e.target.value)} className="input font-mono text-[15px]" />
         </div>
-        <div className="p-6 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase text-text-secondary">Current 6-Digit Code</p>
             <p className="font-mono text-[38px] font-bold tracking-[0.2em] text-accent">{totpCode}</p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-[13px] font-bold px-3 py-1.5 bg-bg-surface border-2 border-border-strong">
+            <span className="font-mono text-[13px] font-bold px-3 py-1.5 bg-bg-surface border border-border-base">
               {totpRemaining}s
             </span>
             <button type="button" onClick={() => copyVal(totpCode)} className="btn-primary">
@@ -634,13 +634,13 @@ export function DevCryptoTool({
 
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-bg-warm border border-border-base">
           {kind === "uuid-generator" && (
-            <div className="inline-flex p-1 rounded-xs bg-bg-surface border border-border-strong">
-              <button type="button" onClick={() => setDir("encode")} className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold cursor-pointer ${dir === "encode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
+            <div className="inline-flex p-1 rounded-xl bg-bg-surface border border-border-strong">
+              <button type="button" onClick={() => setDir("encode")} className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold cursor-pointer ${dir === "encode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
                 UUID v4
               </button>
-              <button type="button" onClick={() => setDir("decode")} className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold cursor-pointer ${dir === "decode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
+              <button type="button" onClick={() => setDir("decode")} className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold cursor-pointer ${dir === "decode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
                 UUID v7
               </button>
             </div>
@@ -686,11 +686,11 @@ export function DevCryptoTool({
   return (
     <div className="space-y-4">
       {hasDirToggle && (
-        <div className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong">
-          <button type="button" onClick={() => setDir("encode")} className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${dir === "encode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
+        <div className="inline-flex p-1 rounded-xl bg-bg-warm border border-border-base">
+          <button type="button" onClick={() => setDir("encode")} className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${dir === "encode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
             Encode
           </button>
-          <button type="button" onClick={() => setDir("decode")} className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${dir === "decode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
+          <button type="button" onClick={() => setDir("decode")} className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${dir === "decode" ? "bg-text-primary text-bg-surface" : "text-text-secondary"}`}>
             Decode
           </button>
         </div>

@@ -249,14 +249,14 @@ export function TextUnicodeTool({
   if (kind === "lorem-ipsum") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
-          <div className="inline-flex p-1 rounded-xs bg-bg-surface border border-border-strong">
+        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-bg-warm border border-border-base">
+          <div className="inline-flex p-1 rounded-xl bg-bg-surface border border-border-strong">
             {(["paragraphs", "sentences", "words"] as const).map((u) => (
               <button
                 key={u}
                 type="button"
                 onClick={() => setLoremUnit(u)}
-                className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
+                className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
                   loremUnit === u ? "bg-text-primary text-bg-surface" : "text-text-secondary"
                 }`}
               >
@@ -334,7 +334,7 @@ export function TextUnicodeTool({
 
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-4 p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
+        <div className="flex flex-wrap items-center gap-4 p-3 rounded-xl bg-bg-warm border border-border-base">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">
               Width: {asciiWidth} chars
@@ -375,7 +375,7 @@ export function TextUnicodeTool({
                 {copiedKey === "ascii" ? "Copied ✓" : "Copy ASCII"}
               </button>
             </div>
-            <pre className="p-3 rounded-xs border-2 border-border-strong bg-bg-warm font-mono text-[9px] leading-[1.05] overflow-x-auto text-text-primary">
+            <pre className="p-3 rounded-xl border border-border-base bg-bg-warm font-mono text-[9px] leading-[1.05] overflow-x-auto text-text-primary">
               {asciiArt}
             </pre>
           </div>
@@ -415,7 +415,7 @@ export function TextUnicodeTool({
         {cryptoError && (
           <div
             role="alert"
-            className="px-4 py-3 rounded-xs border-2 border-danger bg-danger/[0.06] flex items-center justify-between gap-3"
+            className="px-4 py-3 rounded-xl border-2 border-danger bg-danger/[0.06] flex items-center justify-between gap-3"
           >
             <p className="text-[13px] font-semibold text-danger">{cryptoError}</p>
             <button
@@ -463,7 +463,7 @@ export function TextUnicodeTool({
         </div>
 
         {cryptoOutput && (
-          <div className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong space-y-2">
+          <div className="p-4 rounded-xl bg-bg-warm border border-border-base space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">
                 {isEncrypt ? "Encrypted Base64 Output" : "Decrypted Message"}
@@ -476,7 +476,7 @@ export function TextUnicodeTool({
                 {copiedKey === "crypto" ? "Copied ✓" : "Copy"}
               </button>
             </div>
-            <pre className="p-3 rounded-xs bg-bg-surface border border-border-strong font-mono text-[12.5px] whitespace-pre-wrap break-all text-text-primary">
+            <pre className="p-3 rounded-xl bg-bg-surface border border-border-strong font-mono text-[12.5px] whitespace-pre-wrap break-all text-text-primary">
               {cryptoOutput}
             </pre>
           </div>
@@ -548,7 +548,7 @@ export function TextUnicodeTool({
         {singleStyles.map((s) => (
           <div
             key={s.name}
-            className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between gap-3"
+            className="p-3.5 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between gap-3"
           >
             <div className="min-w-0 flex-1">
               <p className="font-mono text-[10.5px] font-bold uppercase text-text-tertiary">

@@ -55,7 +55,7 @@ export default function DisclaimerPage() {
           </p>
         </header>
 
-        <div className="rounded-2xl border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
           <h2 className="heading-md text-text-primary pt-4">
             Automated Document-Processing Limitations
@@ -125,19 +125,19 @@ export default function DisclaimerPage() {
           <div className="pt-4 flex flex-wrap gap-4 text-[13.5px]">
             <Link
               href="/terms"
-              className="font-semibold text-accent hover:underline underline-offset-2"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Terms of Service
             </Link>
             <Link
               href="/privacy"
-              className="font-semibold text-accent hover:underline underline-offset-2"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Privacy Policy
             </Link>
             <Link
               href="/contact"
-              className="font-semibold text-accent hover:underline underline-offset-2"
+              className="font-medium text-accent-ink hover:underline underline-offset-2"
             >
               Contact Us
             </Link>

@@ -1834,11 +1834,11 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
 
       {!imgEl ? (
         <label
-          className={`block border-2 border-dashed border-border-strong rounded-xs transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[4px_4px_0px_var(--shadow-color)] ${
+          className={`block border-2 border-dashed border-border-strong rounded-xl transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[var(--elevation-md)] ${
             isDraggingFile ? "bg-bg-warm" : "bg-bg-surface hover:bg-bg-warm"
           }`}
         >
-          <div className="w-12 h-12 mx-auto mb-4 rounded-xs border-2 border-border-strong bg-bg-warm flex items-center justify-center text-text-primary">
+          <div className="w-12 h-12 mx-auto mb-4 rounded-xl border border-border-base bg-bg-warm flex items-center justify-center text-text-primary">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <circle cx="8.5" cy="8.5" r="1.5" />
@@ -2010,7 +2010,7 @@ export default function ImageStudioTool({ onError }: ToolUIProps) {
                   {/* Live RGB Histogram */}
                   <div className="p-2.5 rounded-lg bg-bg-base border border-border-base">
                     <div className="text-[10px] font-bold tracking-wider uppercase text-text-tertiary mb-1.5">RGB HISTOGRAM</div>
-                    <canvas ref={histCanvasRef} width={260} height={64} className="w-full h-16 rounded-xs" />
+                    <canvas ref={histCanvasRef} width={260} height={64} className="w-full h-16 rounded-xl" />
                   </div>
 
                   <div className="space-y-2.5">

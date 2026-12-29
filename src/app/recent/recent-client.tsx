@@ -93,10 +93,10 @@ export function RecentClient() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/" className="btn-primary">
-              Browse all tools
+              Browse All Tools
             </Link>
             <Link href="/pdf-tools" className="btn-secondary">
-              PDF Tools
+              Open PDF Tools
             </Link>
           </div>
         </div>

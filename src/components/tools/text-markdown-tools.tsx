@@ -25,7 +25,7 @@ function escapeHtml(str: string): string {
 function inlineMarkdown(text: string): string {
   let s = escapeHtml(text);
   s = s.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 bg-bg-elevated border border-border-strong font-mono text-[0.9em]">$1</code>');
-  s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, '<img src="$2" alt="$1" class="max-w-full my-2 border-2 border-border-strong" />');
+  s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, '<img src="$2" alt="$1" class="max-w-full my-2 border border-border-base" />');
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-accent underline font-semibold">$1</a>');
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -46,7 +46,7 @@ function markdownToSafeHtml(md: string): string {
         inList = false;
       }
       if (!inCode) {
-        out.push('<pre class="p-3 my-3 bg-bg-warm border-2 border-border-strong font-mono text-[12.5px] overflow-x-auto"><code>');
+        out.push('<pre class="p-3 my-3 bg-bg-warm border border-border-base font-mono text-[12.5px] overflow-x-auto"><code>');
         inCode = true;
       } else {
         out.push("</code></pre>");
@@ -91,7 +91,7 @@ function markdownToSafeHtml(md: string): string {
         out.push("</ul>");
         inList = false;
       }
-      out.push('<hr class="my-4 border-t-2 border-border-strong" />');
+      out.push('<hr class="my-4 border-t border-border-base" />');
       continue;
     }
 
@@ -298,8 +298,8 @@ export function TextMarkdownTool({
           </div>
         </div>
 
-        <div className="rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden">
-          <div className="px-4 py-2 bg-bg-warm border-b-2 border-border-strong font-mono text-[11px] font-bold uppercase text-text-primary">
+        <div className="rounded-xl border border-border-base bg-bg-surface overflow-hidden">
+          <div className="px-4 py-2 bg-bg-warm border-b border-border-base font-mono text-[11px] font-bold uppercase text-text-primary">
             Line Diff ({diffRows.filter((r) => r.type === "add").length} added ·{" "}
             {diffRows.filter((r) => r.type === "del").length} removed)
           </div>
@@ -348,7 +348,7 @@ export function TextMarkdownTool({
           />
         ) : (
           <div
-            className="p-6 rounded-xs border-2 border-border-strong bg-bg-surface text-text-primary"
+            className="p-6 rounded-xl border border-border-base bg-bg-surface text-text-primary"
             dangerouslySetInnerHTML={{ __html: safeHtml }}
           />
         )}
@@ -384,7 +384,7 @@ export function TextMarkdownTool({
             Sanitized Live Preview
           </span>
           <div
-            className="p-4 rounded-xs border-2 border-border-strong bg-bg-warm min-h-[300px] max-h-[420px] overflow-y-auto text-text-primary"
+            className="p-4 rounded-xl border border-border-base bg-bg-warm min-h-[300px] max-h-[420px] overflow-y-auto text-text-primary"
             dangerouslySetInnerHTML={{ __html: safeHtml }}
           />
         </div>

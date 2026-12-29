@@ -693,9 +693,9 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             if (e.dataTransfer.files) ingestFiles(e.dataTransfer.files);
           }}
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-border-strong rounded-xs bg-bg-surface hover:bg-bg-warm transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[4px_4px_0px_var(--shadow-color)]"
+          className="border-2 border-dashed border-border-strong rounded-xl bg-bg-surface hover:bg-bg-warm transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[var(--elevation-md)]"
         >
-          <div className="w-12 h-12 mx-auto mb-4 rounded-xs border-2 border-border-strong bg-bg-warm flex items-center justify-center">
+          <div className="w-12 h-12 mx-auto mb-4 rounded-xl border border-border-base bg-bg-warm flex items-center justify-center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
@@ -725,7 +725,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
         </div>
       )}
       {pages.length === 0 && settings.rememberRecentFiles && recentFiles.some((rf) => rf.toolSlug === "pdf-studio") && (
-        <div className="p-3 rounded-xs border border-border-base bg-bg-surface">
+        <div className="p-3 rounded-xl border border-border-base bg-bg-surface">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary">
               Restore from Recent Files
@@ -746,7 +746,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             {recentFiles.filter((rf) => rf.toolSlug === "pdf-studio").slice(0, 5).map((rf) => (
               <div
                 key={rf.id}
-                className="inline-flex items-center rounded-xs border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary max-w-[240px]"
+                className="inline-flex items-center rounded-xl border border-border-strong bg-bg-warm hover:border-accent text-[12px] font-semibold text-text-primary max-w-[240px]"
               >
                 <button
                   type="button"
@@ -775,17 +775,17 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
       )}
       {pages.length > 0 && (
         <div
-          className={`w-full min-w-0 rounded-xs border-2 border-border-strong bg-bg-surface overflow-hidden shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col ${
+          className={`w-full min-w-0 rounded-xl border border-border-base bg-bg-surface overflow-hidden shadow-[var(--elevation-md)] flex flex-col ${
             isFullscreen ? "flex-1 min-h-0" : ""
           }`}
         >
           {/* Pro Studio Top Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-bg-warm border-b-2 border-border-strong">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-bg-warm border-b border-border-base">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="px-2 sm:px-2.5 py-1 rounded-xs border border-border-strong bg-bg-surface font-mono text-[11px] font-bold uppercase text-text-primary">
+              <span className="px-2 sm:px-2.5 py-1 rounded-xl border border-border-strong bg-bg-surface font-mono text-[11px] font-bold uppercase text-text-primary">
                 {pages.length} {pages.length === 1 ? "Page" : "Pages"} · {docs.length} {docs.length === 1 ? "Doc" : "Docs"}
               </span>
-              <div className="inline-flex border-2 border-border-strong rounded-xs overflow-hidden" role="group" aria-label="Thumbnail size">
+              <div className="inline-flex border border-border-base rounded-xl overflow-hidden" role="group" aria-label="Thumbnail size">
                 {(["sm", "md", "lg"] as const).map((z) => (
                   <button
                     key={z}
@@ -804,7 +804,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 disabled={history.length === 0}
                 onClick={undoPages}
                 title="Undo (Ctrl+Z)"
-                className="px-2 sm:px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer disabled:opacity-40"
+                className="px-2 sm:px-2.5 py-1 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer disabled:opacity-40"
               >
                 ↶ Undo
               </button>
@@ -818,7 +818,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   setIsFullscreen(false);
                   void clearPdfSession();
                 }}
-                className="px-2 sm:px-2.5 py-1 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer text-text-secondary hover:text-danger"
+                className="px-2 sm:px-2.5 py-1 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer text-text-secondary hover:text-danger"
               >
                 Clear
               </button>
@@ -828,7 +828,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-2.5 sm:px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-elevated font-mono text-[11px] font-bold uppercase cursor-pointer"
               >
                 + Add Files
               </button>
@@ -836,7 +836,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 type="button"
                 onClick={() => setIsFullscreen((v) => !v)}
                 title={isFullscreen ? "Exit Fullscreen (Esc)" : "Fullscreen Workspace"}
-                className={`px-2.5 py-1.5 rounded-xs border-2 border-border-strong font-mono text-[11px] font-bold uppercase cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`px-2.5 py-1.5 rounded-xl border border-border-base font-mono text-[11px] font-bold uppercase cursor-pointer inline-flex items-center gap-1.5 ${
                   isFullscreen
                     ? "bg-text-primary text-bg-surface"
                     : "bg-bg-surface text-text-primary hover:bg-bg-elevated"
@@ -923,10 +923,10 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                       }}
                       onClick={(e) => toggleSelect(p.id, e.ctrlKey || e.metaKey || e.shiftKey)}
                       onDoubleClick={() => setEditingPageId(p.id)}
-                      className={`group relative rounded-xs border-2 p-2 bg-bg-surface cursor-pointer transition-all select-none ${
+                      className={`group relative rounded-xl border-2 p-2 bg-bg-surface cursor-pointer transition-all select-none ${
                         isSel
-                          ? "border-accent shadow-[3px_3px_0px_var(--shadow-color)]"
-                          : "border-border-strong hover:shadow-[2px_2px_0px_var(--shadow-color)]"
+                          ? "border-accent shadow-[var(--elevation-sm)]"
+                          : "border-border-strong hover:shadow-[var(--elevation-sm)]"
                       }`}
                     >
                       {/* Hover Quick Actions */}
@@ -935,11 +935,11 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="flex gap-1">
-                          <button type="button" onClick={() => rotateOne(p.id, -90)} title="Rotate left" className="w-6 h-6 rounded-xs bg-bg-surface/95 border border-border-strong text-[11px] font-bold hover:bg-bg-warm cursor-pointer">↺</button>
-                          <button type="button" onClick={() => rotateOne(p.id, 90)} title="Rotate right" className="w-6 h-6 rounded-xs bg-bg-surface/95 border border-border-strong text-[11px] font-bold hover:bg-bg-warm cursor-pointer">↻</button>
-                          <button type="button" onClick={() => setEditingPageId(p.id)} title="Annotate / Sign" className="px-1.5 h-6 rounded-xs bg-bg-surface/95 border border-border-strong text-[10px] font-mono font-bold hover:bg-bg-warm cursor-pointer">✎</button>
+                          <button type="button" onClick={() => rotateOne(p.id, -90)} title="Rotate left" className="w-6 h-6 rounded-xl bg-bg-surface/95 border border-border-strong text-[11px] font-bold hover:bg-bg-warm cursor-pointer">↺</button>
+                          <button type="button" onClick={() => rotateOne(p.id, 90)} title="Rotate right" className="w-6 h-6 rounded-xl bg-bg-surface/95 border border-border-strong text-[11px] font-bold hover:bg-bg-warm cursor-pointer">↻</button>
+                          <button type="button" onClick={() => setEditingPageId(p.id)} title="Annotate / Sign" className="px-1.5 h-6 rounded-xl bg-bg-surface/95 border border-border-strong text-[10px] font-mono font-bold hover:bg-bg-warm cursor-pointer">✎</button>
                         </div>
-                        <button type="button" onClick={() => deleteOne(p.id)} title="Delete page" className="w-6 h-6 rounded-xs bg-bg-surface/95 border border-border-strong text-[11px] font-bold text-accent hover:bg-bg-warm cursor-pointer">✕</button>
+                        <button type="button" onClick={() => deleteOne(p.id)} title="Delete page" className="w-6 h-6 rounded-xl bg-bg-surface/95 border border-border-strong text-[11px] font-bold text-accent hover:bg-bg-warm cursor-pointer">✕</button>
                       </div>
 
                       <div className="aspect-[3/4] w-full bg-white border border-border-default flex items-center justify-center overflow-hidden relative shadow-inner">
@@ -1001,7 +1001,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
 
             {/* Right Studio Inspector Sidebar */}
             <aside
-              className={`min-w-0 border-t-2 lg:border-t-0 lg:border-l-2 border-border-strong bg-bg-surface p-3.5 sm:p-4 space-y-4 ${
+              className={`min-w-0 border-t-2 lg:border-t-0 lg:border-l border-border-base bg-bg-surface p-3.5 sm:p-4 space-y-4 ${
                 isFullscreen ? "max-h-[42vh] lg:max-h-none lg:h-full overflow-y-auto" : ""
               }`}
             >
@@ -1015,28 +1015,28 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => rotateSelected(-90)} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={() => rotateSelected(-90)} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     ↺ Rotate left
                   </button>
-                  <button type="button" onClick={() => rotateSelected(90)} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={() => rotateSelected(90)} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     ↻ Rotate right
                   </button>
-                  <button type="button" onClick={duplicateSelected} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={duplicateSelected} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     Duplicate
                   </button>
-                  <button type="button" onClick={deleteSelected} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={deleteSelected} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     Delete
                   </button>
-                  <button type="button" onClick={() => moveSelected(false)} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={() => moveSelected(false)} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     ↑ Move to start
                   </button>
-                  <button type="button" onClick={() => moveSelected(true)} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={() => moveSelected(true)} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     ↓ Move to end
                   </button>
-                  <button type="button" onClick={reversePages} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={reversePages} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     ⇅ Reverse
                   </button>
-                  <button type="button" onClick={insertBlankPage} className="px-2.5 py-1.5 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]">
+                  <button type="button" onClick={insertBlankPage} className="px-2.5 py-1.5 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]">
                     Blank page
                   </button>
                 </div>
@@ -1045,7 +1045,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   type="button"
                   disabled={selectedIds.size === 0 || busy}
                   onClick={() => downloadPdf(pages.filter((p) => selectedIds.has(p.id)), "extracted-pages.pdf")}
-                  className="w-full px-3 py-2 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12.5px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)] disabled:opacity-50"
+                  className="w-full px-3 py-2 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12.5px] font-semibold cursor-pointer shadow-[var(--elevation-sm)] disabled:opacity-50"
                 >
                   ✂ Extract selected to new PDF
                 </button>
@@ -1054,7 +1054,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   <button
                     type="button"
                     onClick={() => setEditingPageId(Array.from(selectedIds)[0])}
-                    className="w-full px-3 py-1.5 rounded-xs border-2 border-border-strong bg-bg-warm hover:bg-bg-elevated text-[12px] font-bold uppercase font-mono cursor-pointer"
+                    className="w-full px-3 py-1.5 rounded-xl border border-border-base bg-bg-warm hover:bg-bg-elevated text-[12px] font-bold uppercase font-mono cursor-pointer"
                   >
                     ✎ Annotate / Sign selected page
                   </button>
@@ -1076,7 +1076,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
               </div>
 
               {/* Watermark Section */}
-              <div className="pt-3 border-t-2 border-border-strong space-y-3">
+              <div className="pt-3 border-t border-border-base space-y-3">
                 <button
                   type="button"
                   onClick={() => setWmOpen((o) => !o)}
@@ -1096,7 +1096,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                         aria-checked={wmEnabled}
                         aria-labelledby="wm-toggle-label"
                         onClick={() => setWmEnabled((v) => !v)}
-                        className={`relative w-11 h-6 rounded-xs border-2 border-border-strong transition-colors cursor-pointer ${
+                        className={`relative w-11 h-6 rounded-xl border border-border-base transition-colors cursor-pointer ${
                           wmEnabled ? "bg-accent/80" : "bg-bg-elevated"
                         }`}
                       >
@@ -1111,7 +1111,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                       <button
                         type="button"
                         onClick={() => setWmScope("selected")}
-                        className={`px-2 py-1 rounded-xs border-2 border-border-strong font-bold uppercase cursor-pointer ${
+                        className={`px-2 py-1 rounded-xl border border-border-base font-bold uppercase cursor-pointer ${
                           wmScope === "selected" ? "bg-text-primary text-bg-surface" : "bg-bg-warm text-text-secondary"
                         }`}
                       >
@@ -1120,7 +1120,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                       <button
                         type="button"
                         onClick={() => setWmScope("all")}
-                        className={`px-2 py-1 rounded-xs border-2 border-border-strong font-bold uppercase cursor-pointer ${
+                        className={`px-2 py-1 rounded-xl border border-border-base font-bold uppercase cursor-pointer ${
                           wmScope === "all" ? "bg-text-primary text-bg-surface" : "bg-bg-warm text-text-secondary"
                         }`}
                       >
@@ -1134,7 +1134,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                     <div>
                       <label className="block text-[11.5px] font-semibold mb-1">Color</label>
                       <div className="flex items-center gap-2">
-                        <input type="color" value={wmColor} onChange={(e) => setWmColor(e.target.value)} className="h-9 w-10 border-2 border-border-strong cursor-pointer" />
+                        <input type="color" value={wmColor} onChange={(e) => setWmColor(e.target.value)} className="h-9 w-10 border border-border-base cursor-pointer" />
                         <input className="input font-mono" value={wmColor} onChange={(e) => setWmColor(e.target.value)} />
                       </div>
                     </div>
@@ -1166,7 +1166,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
               </div>
 
               {/* Documents Section */}
-              <div className="pt-3 border-t-2 border-border-strong space-y-2.5">
+              <div className="pt-3 border-t border-border-base space-y-2.5">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
                   DOCUMENTS
                 </div>
@@ -1183,7 +1183,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full px-3 py-2 rounded-xs border-2 border-border-strong bg-bg-surface hover:bg-bg-warm text-[12.5px] font-semibold cursor-pointer shadow-[2px_2px_0px_var(--shadow-color)]"
+                  className="w-full px-3 py-2 rounded-xl border border-border-base bg-bg-surface hover:bg-bg-warm text-[12.5px] font-semibold cursor-pointer shadow-[var(--elevation-sm)]"
                 >
                   + Add PDFs or images
                 </button>
@@ -1202,8 +1202,8 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
         typeof document !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[9999] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xs border-2 border-border-strong bg-bg-surface shadow-[6px_6px_0px_var(--shadow-color)]">
-              <div className="p-4 border-b-2 border-border-strong bg-bg-warm flex items-center justify-between">
+            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl border border-border-base bg-bg-surface shadow-[var(--elevation-md)]">
+              <div className="p-4 border-b border-border-base bg-bg-warm flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-text-primary">Export PDF</h3>
                   <p className="text-xs text-text-secondary">Rename file, choose pages, and preview output size.</p>
@@ -1211,7 +1211,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                 <button
                   type="button"
                   onClick={() => setExportOpen(false)}
-                  className="px-2.5 py-1 rounded-xs text-xs font-mono font-bold border-2 border-border-strong bg-bg-surface cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold border border-border-base bg-bg-surface cursor-pointer"
                 >
                   ✕
                 </button>
@@ -1241,7 +1241,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                     <button
                       type="button"
                       onClick={() => setExportScope("all")}
-                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border border-border-base text-xs font-bold cursor-pointer ${
                         exportScope === "all" ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
                       }`}
                     >
@@ -1251,7 +1251,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                       type="button"
                       disabled={selectedIds.size === 0}
                       onClick={() => setExportScope("selected")}
-                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer disabled:opacity-40 ${
+                      className={`py-2 px-3 rounded-xl border border-border-base text-xs font-bold cursor-pointer disabled:opacity-40 ${
                         exportScope === "selected" ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
                       }`}
                     >
@@ -1268,7 +1268,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                     <button
                       type="button"
                       onClick={() => setExportCompact(true)}
-                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border border-border-base text-xs font-bold cursor-pointer ${
                         exportCompact ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
                       }`}
                     >
@@ -1277,7 +1277,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                     <button
                       type="button"
                       onClick={() => setExportCompact(false)}
-                      className={`py-2 px-3 rounded-xs border-2 border-border-strong text-xs font-bold cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border border-border-base text-xs font-bold cursor-pointer ${
                         !exportCompact ? "bg-text-primary text-bg-surface" : "bg-bg-base text-text-primary"
                       }`}
                     >
@@ -1286,7 +1286,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xs bg-bg-warm border-2 border-border-strong flex items-center justify-between">
+                <div className="p-3.5 rounded-xl bg-bg-warm border border-border-base flex items-center justify-between">
                   <div>
                     <div className="text-[11px] font-mono uppercase text-text-tertiary">Output Pages &amp; File Size</div>
                     <div className="text-sm font-bold text-text-primary mt-0.5">
@@ -1322,10 +1322,10 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
       {/* Pro Annotate & Sign Modal */}
       {editingPage && (
         <div className="fixed inset-0 z-[9999] bg-black/65 flex items-center justify-center p-3 sm:p-4">
-          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xs border-2 border-border-strong bg-bg-surface p-3.5 sm:p-4 space-y-3 shadow-[6px_6px_0px_var(--shadow-color)]">
+          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl border border-border-base bg-bg-surface p-3.5 sm:p-4 space-y-3 shadow-[var(--elevation-md)]">
             <div className="flex items-center justify-between border-b border-border-base pb-2">
               <h3 className="font-bold text-[15px]">Annotate &amp; Sign — {editingPage.docName}</h3>
-              <button type="button" onClick={() => setEditingPageId(null)} className="px-2.5 py-1 font-mono text-[12px] border-2 border-border-strong rounded-xs cursor-pointer">
+              <button type="button" onClick={() => setEditingPageId(null)} className="px-2.5 py-1 font-mono text-[12px] border border-border-base rounded-xl cursor-pointer">
                 Close
               </button>
             </div>
@@ -1335,14 +1335,14 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                   key={t}
                   type="button"
                   onClick={() => setDrawTool(t)}
-                  className={`px-2.5 py-1 rounded-xs border-2 border-border-strong font-mono uppercase font-bold cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-xl border border-border-base font-mono uppercase font-bold cursor-pointer ${
                     drawTool === t ? "bg-text-primary text-bg-surface" : "bg-bg-warm text-text-secondary"
                   }`}
                 >
                   {t === "pen" ? "✎ Pen / Sign" : t === "highlight" ? "🖍 Highlight" : "T Text"}
                 </button>
               ))}
-              <input type="color" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} className="h-8 w-9 border-2 border-border-strong cursor-pointer" title="Ink color" />
+              <input type="color" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} className="h-8 w-9 border border-border-base cursor-pointer" title="Ink color" />
               <input type="range" min={1} max={10} value={drawWidth} onChange={(e) => setDrawWidth(Number(e.target.value))} title="Stroke size" className="w-24" />
               {drawTool === "text" && (
                 <input
@@ -1360,12 +1360,12 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
                     ctx.clearRect(0, 0, drawCanvasRef.current.width, drawCanvasRef.current.height);
                   }
                 }}
-                className="px-2.5 py-1 border-2 border-border-strong rounded-xs font-mono uppercase cursor-pointer ml-auto"
+                className="px-2.5 py-1 border border-border-base rounded-xl font-mono uppercase cursor-pointer ml-auto"
               >
                 Clear
               </button>
             </div>
-            <div className="relative mx-auto max-h-[60vh] aspect-[3/4] bg-white border-2 border-border-strong overflow-hidden">
+            <div className="relative mx-auto max-h-[60vh] aspect-[3/4] bg-white border border-border-base overflow-hidden">
               {editingPage.thumbUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={editingPage.thumbUrl} alt="Page" className="absolute inset-0 w-full h-full object-contain pointer-events-none" />
@@ -1382,7 +1382,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
               />
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setEditingPageId(null)} className="px-3 py-1.5 border-2 border-border-strong rounded-xs text-[12px] font-mono uppercase cursor-pointer">
+              <button type="button" onClick={() => setEditingPageId(null)} className="px-3 py-1.5 border border-border-base rounded-xl text-[12px] font-mono uppercase cursor-pointer">
                 Cancel
               </button>
               <button type="button" onClick={saveAnnotation} className="btn-primary text-[12px]">

@@ -185,7 +185,7 @@ export function DropZone({
       tabIndex={0}
       aria-label={label}
       className={`
-        group relative w-full flex flex-col rounded-2xl bg-bg-base/70
+        group relative w-full flex flex-col rounded-[22px] bg-bg-base/60
         border border-dashed cursor-pointer select-none
         transition-[border-color,background-color,transform] duration-150 ease-out
         ${

@@ -1230,11 +1230,11 @@ export function BusinessCalculator({
     <div className="space-y-6">
       {/* Mode switchers for Tax & Salary */}
       {(kind === "vat-calculator" || kind === "sales-tax-calculator" || kind === "gst-calculator") && (
-        <div className="inline-flex p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="group">
+        <div className="inline-flex p-1 rounded-xl bg-bg-warm border border-border-base" role="group">
           <button
             type="button"
             onClick={() => setMode("add")}
-            className={`px-3.5 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase cursor-pointer ${
               mode === "add" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
             }`}
           >
@@ -1243,7 +1243,7 @@ export function BusinessCalculator({
           <button
             type="button"
             onClick={() => setMode("remove")}
-            className={`px-3.5 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase cursor-pointer ${
               mode === "remove" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
             }`}
           >
@@ -1253,13 +1253,13 @@ export function BusinessCalculator({
       )}
 
       {kind === "salary-calculator" && (
-        <div className="inline-flex flex-wrap p-1 rounded-xs bg-bg-warm border-2 border-border-strong" role="group">
+        <div className="inline-flex flex-wrap p-1 rounded-xl bg-bg-warm border border-border-base" role="group">
           {(["hour", "week", "month", "year"] as const).map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setSalaryPeriod(p)}
-              className={`px-3.5 py-1.5 rounded-xs font-mono text-[12px] font-bold uppercase cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl font-mono text-[12px] font-bold uppercase cursor-pointer ${
                 salaryPeriod === p ? "bg-text-primary text-bg-surface" : "text-text-secondary"
               }`}
             >
@@ -1330,7 +1330,7 @@ export function BusinessCalculator({
         {result.kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="p-4 rounded-xs bg-bg-warm border-2 border-border-strong shadow-[3px_3px_0px_var(--shadow-color)]"
+            className="p-4 rounded-xl bg-bg-warm border border-border-base shadow-[var(--elevation-sm)]"
           >
             <p className="font-mono text-[11px] font-bold uppercase text-text-secondary mb-1">
               {kpi.label}
@@ -1348,10 +1348,10 @@ export function BusinessCalculator({
 
       {/* Breakdown Table (when applicable) */}
       {result.rows && result.headers && (
-        <div className="rounded-xs border-2 border-border-strong overflow-hidden">
+        <div className="rounded-xl border border-border-base overflow-hidden">
           <div className="max-h-72 overflow-y-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="sticky top-0 bg-bg-warm border-b-2 border-border-strong">
+              <thead className="sticky top-0 bg-bg-warm border-b border-border-base">
                 <tr>
                   {result.headers.map((h) => (
                     <th

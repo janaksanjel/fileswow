@@ -119,14 +119,14 @@ function ShippingMiniPreview({ tpl }: { tpl: ShippingTemplate }) {
       style={{ backgroundColor: tpl.bg, color: tpl.text }}
     >
       {tpl.layout === "brand-header" && (
-        <div className="w-full h-5 rounded-xs flex items-center justify-between px-1.5" style={{ backgroundColor: tpl.primary }}>
+        <div className="w-full h-5 rounded-xl flex items-center justify-between px-1.5" style={{ backgroundColor: tpl.primary }}>
           <span className="w-12 h-1.5 rounded-full bg-white/85" />
           <span className="text-[7px] font-extrabold text-white">{tpl.serviceCode}</span>
         </div>
       )}
       {tpl.layout === "priority-stripe" && (
         <div
-          className="w-full h-4 rounded-xs flex items-center justify-center text-[6px] font-extrabold text-white tracking-wider"
+          className="w-full h-4 rounded-xl flex items-center justify-center text-[6px] font-extrabold text-white tracking-wider"
           style={{ backgroundColor: tpl.accent }}
         >
           {tpl.defaultService}
@@ -159,8 +159,8 @@ function ShippingMiniPreview({ tpl }: { tpl: ShippingTemplate }) {
       </div>
 
       <div className="flex items-center justify-between border-t pt-1 border-black/15">
-        <div className="w-24 h-3 bg-slate-900/80 rounded-xs" />
-        <div className="w-4 h-4 bg-slate-800/20 rounded-xs" />
+        <div className="w-24 h-3 bg-slate-900/80 rounded-xl" />
+        <div className="w-4 h-4 bg-slate-800/20 rounded-xl" />
       </div>
     </div>
   );

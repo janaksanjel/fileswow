@@ -314,9 +314,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const sidebarContent = (isMobile: boolean) => (
-    <div className="flex flex-col h-full bg-bg-surface">
+    <div className="flex flex-col h-full">
       {/* Brand Bar */}
-      <div className="h-16 px-4 flex items-center justify-between border-b-2 border-border-strong shrink-0 bg-bg-surface">
+      <div className="h-14 px-4 flex items-center justify-between border-b border-border-base shrink-0">
         <Link
           href="/"
           className="flex items-center gap-2 min-w-0 hover:opacity-85 transition-opacity"
@@ -390,17 +390,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Scrollable Menu + Sub-menus */}
-      <nav className="flex-1 overflow-y-auto px-2.5 py-3 space-y-5" aria-label="Workspace navigation">
+      <nav className="sidebar-scroll flex-1 overflow-y-auto px-2.5 py-2.5 space-y-3.5" aria-label="Workspace navigation">
         {/* Core Workspace */}
         <div className="space-y-0.5">
           {(!collapsed || isMobile) && (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">
+            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-tertiary">
               Workspace
             </p>
           )}
           <SidebarLink
             href="/"
-            label="All Tools Home"
+            label="Home"
             active={pathname === "/"}
             collapsed={collapsed && !isMobile}
             icon={
@@ -414,22 +414,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <SidebarLink
             href="/favorites"
-            label={`Favorites (${favoriteTools.length})`}
+            label="Favorites"
+            count={favoriteTools.length}
             active={pathname.startsWith("/favorites")}
             collapsed={collapsed && !isMobile}
             icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill={favoriteTools.length > 0 ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill={favoriteTools.length > 0 ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             }
           />
           <SidebarLink
             href="/recent"
-            label={`Recent (${recentTools.length})`}
+            label="Recent"
+            count={recentTools.length}
             active={pathname.startsWith("/recent")}
             collapsed={collapsed && !isMobile}
             icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <polyline points="12 7 12 12 15 15" />
               </svg>
@@ -452,9 +454,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Tools Menu & Sub-menus */}
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           {(!collapsed || isMobile) && (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">
+            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-tertiary">
               Tools
             </p>
           )}
@@ -470,21 +472,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <div key={menu.category}>
                 <div
-                  className={`w-full flex items-center rounded-xs text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center rounded-[10px] text-[13.5px] transition-colors ${
                     isCatActive
-                      ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
-                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
+                      ? "bg-bg-elevated text-accent-ink font-semibold"
+                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
                   <Link
                     href={menu.href}
                     onClick={() => setSelectedMenu(menu.category)}
                     title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : `Open ${menu.label} tools`}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
+                    className={`flex items-center gap-2.5 px-2.5 py-1.5 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
                     }`}
                   >
-                    <span style={{ color: isCatActive ? "var(--accent)" : `var(--cat-${menu.category})` }}>
+                    <span style={{ color: isCatActive ? "var(--accent-ink)" : `var(--cat-${menu.category})` }}>
                       <CategoryIcon category={menu.category} />
                     </span>
                     {(!collapsed || isMobile) && (
@@ -497,7 +499,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       onClick={() => toggleCategory(menu.category)}
                       aria-expanded={isOpen}
                       aria-label={`Toggle ${menu.label} tools submenu`}
-                      className="flex items-center gap-1.5 px-2.5 py-2 cursor-pointer shrink-0 hover:opacity-80"
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
                     >
                       <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
                         {catTools.length}
@@ -523,7 +525,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {/* Scrollable list of ALL tools in this category */}
                 {isOpen && (!collapsed || isMobile) && (
                   <div className="mt-1 ml-3 pl-3 border-l border-border-base py-1">
-                    <div className="max-h-64 overflow-y-auto space-y-0.5 pr-1">
+                    <div className="sidebar-scroll max-h-64 overflow-y-auto space-y-0.5 pr-1">
                       {catTools.map((tool) => {
                         const href = `/tools/${tool.slug}`;
                         const active = pathname === href;
@@ -596,21 +598,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <div>
                 <div
-                  className={`w-full flex items-center rounded-xs text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center rounded-[10px] text-[13.5px] transition-colors ${
                     isTemplatesActive
-                      ? "bg-bg-surface text-accent font-bold border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
-                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-warm"
+                      ? "bg-bg-elevated text-accent-ink font-semibold"
+                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
                   <Link
                     href="/templates"
                     onClick={() => setSelectedMenu("templates")}
                     title={collapsed && !isMobile ? `Templates (${templateTools.length})` : "Open Templates"}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 min-w-0 ${
+                    className={`flex items-center gap-2.5 px-2.5 py-1.5 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
                     }`}
                   >
-                    <span style={{ color: isTemplatesActive ? "var(--accent)" : "var(--cat-image)" }}>
+                    <span style={{ color: isTemplatesActive ? "var(--accent-ink)" : "var(--cat-image)" }}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <path d="M3 9h18" />
@@ -627,7 +629,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       onClick={() => toggleCategory("templates")}
                       aria-expanded={isOpen}
                       aria-label="Toggle Templates tools submenu"
-                      className="flex items-center gap-1.5 px-2.5 py-2 cursor-pointer shrink-0 hover:opacity-80"
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
                     >
                       <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
                         {templateTools.length}
@@ -652,7 +654,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                 {isOpen && (!collapsed || isMobile) && (
                   <div className="mt-1 ml-3 pl-3 border-l border-border-base py-1">
-                    <div className="max-h-64 overflow-y-auto space-y-0.5 pr-1">
+                    <div className="sidebar-scroll max-h-64 overflow-y-auto space-y-0.5 pr-1">
                       {templateTools.map((tool) => {
                         const href = `/tools/${tool.slug}`;
                         const active = pathname === href;
@@ -682,19 +684,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Sidebar Bottom — Profile + Settings */}
-      <div className="p-2.5 border-t-2 border-border-strong bg-bg-warm shrink-0">
+      <div className="p-2.5 border-t border-border-base shrink-0">
         {collapsed && !isMobile ? (
           <Link
             href="/settings"
             title="Profile & Settings"
             aria-label="Profile & Settings"
-            className={`w-full h-10 rounded-xs flex items-center justify-center transition-colors ${
+            className={`w-full h-11 rounded-[10px] flex items-center justify-center transition-colors ${
               pathname.startsWith("/settings")
-                ? "bg-bg-surface text-accent border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
-                : "text-text-primary hover:bg-bg-surface border-2 border-transparent hover:border-border-strong"
+                ? "bg-bg-elevated text-accent-ink"
+                : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated/70"
             }`}
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
@@ -702,26 +704,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ) : (
           <Link
             href="/settings"
-            className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xs border-2 transition-all ${
+            className={`flex items-center justify-between gap-2.5 px-2.5 py-2 min-h-11 rounded-[12px] transition-colors ${
               pathname.startsWith("/settings")
-                ? "bg-bg-surface text-accent border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]"
-                : "bg-bg-surface text-text-primary border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_var(--shadow-color)]"
+                ? "bg-bg-elevated text-accent-ink"
+                : "text-text-primary hover:bg-bg-elevated/70"
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-7 h-7 rounded-xs bg-accent text-text-on-accent border border-border-strong flex items-center justify-center font-mono text-[12px] font-bold shrink-0">
+              <span className="w-8 h-8 rounded-full bg-accent text-text-on-accent flex items-center justify-center text-[13px] font-semibold shrink-0">
                 {userName.trim() ? userName.trim().charAt(0).toUpperCase() : "G"}
               </span>
               <div className="min-w-0">
-                <span className="block text-[12.5px] font-bold truncate">
+                <span className="block text-[13px] font-semibold truncate">
                   {userName.trim() || "Guest"}
                 </span>
-                <span className={`block font-mono text-[10px] uppercase truncate ${pathname.startsWith("/settings") ? "opacity-80" : "text-text-tertiary"}`}>
+                <span className="block text-[11px] text-text-secondary truncate">
                   Settings
                 </span>
               </div>
             </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" className="shrink-0" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-text-secondary" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
@@ -739,8 +741,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex bg-bg-base overflow-x-clip">
         {/* Desktop Persistent Collapsible Sidebar (macOS Liquid Glass) */}
         <aside
-          className={`hidden lg:block shrink-0 border-r border-border-base bg-bg-surface/80 backdrop-blur-xl sticky top-0 h-screen transition-[width] duration-200 ${
-            collapsed ? "w-[68px]" : "w-64"
+          className={`hidden lg:block shrink-0 border-r border-border-base apple-glass sticky top-0 h-screen transition-[width] duration-200 ${
+            collapsed ? "w-[68px]" : "w-[252px]"
           }`}
         >
           {sidebarContent(false)}
@@ -755,7 +757,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-hidden="true"
             />
             <aside
-              className="drawer-panel relative w-72 max-w-[85vw] h-full bg-bg-surface border-r border-border-base shadow-[var(--elevation-xl)] z-10"
+              className="drawer-panel relative w-72 max-w-[85vw] h-full apple-glass border-r border-border-base shadow-[var(--elevation-xl)] z-10"
               role="dialog"
               aria-modal="true"
               aria-label="Tools menu"
@@ -768,7 +770,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Right Workspace Column: Top Bar + Main + Footer */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Top Bar (Apple Liquid Glass) */}
-          <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 bg-bg-surface/75 backdrop-blur-xl border-b border-border-base transition-colors duration-200 relative">
+          <header className="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 apple-glass border-b border-border-base transition-colors duration-200">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               {/* Mobile drawer button */}
               <button
@@ -916,14 +918,106 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Main Content Area */}
-          <main className="flex-1 min-w-0 relative" id="main-content">
+          <main className="flex-1 min-w-0 relative pb-24 lg:pb-0" id="main-content">
             <div className="relative">{children}</div>
           </main>
 
           {/* Footer */}
-          <Footer />
+          <div className="pb-24 lg:pb-0">
+            <Footer />
+          </div>
         </div>
       </div>
+
+      {/* Mobile Floating Liquid Glass Bottom Tab Bar (iOS 26 style) */}
+      <nav
+        aria-label="Primary sections"
+        className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 apple-glass border border-[var(--glass-border)] rounded-[28px] p-1 flex items-center justify-around gap-0.5 w-[min(94vw,400px)] shadow-[0_8px_32px_rgba(0,0,0,0.16)]"
+        style={{ bottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
+      >
+        {[
+          {
+            href: "/",
+            label: "Home",
+            active: pathname === "/",
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill={pathname === "/" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+              </svg>
+            ),
+          },
+          {
+            href: "/all-tools",
+            label: "Tools",
+            active:
+              pathname.startsWith("/all-tools") ||
+              pathname.startsWith("/pdf-tools") ||
+              pathname.startsWith("/word-tools") ||
+              pathname.startsWith("/image-tools") ||
+              pathname.startsWith("/text-tools") ||
+              pathname.startsWith("/business-tools") ||
+              pathname.startsWith("/developer-tools") ||
+              pathname.startsWith("/templates") ||
+              pathname.startsWith("/tools/"),
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="3" width="7" height="7" rx="2" />
+                <rect x="3" y="14" width="7" height="7" rx="2" />
+                <rect x="14" y="14" width="7" height="7" rx="2" />
+              </svg>
+            ),
+          },
+          {
+            href: "/favorites",
+            label: "Saved",
+            active: pathname.startsWith("/favorites"),
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill={pathname.startsWith("/favorites") ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            ),
+          },
+          {
+            href: "/transfer",
+            label: "Transfer",
+            active: pathname.startsWith("/transfer"),
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+            ),
+          },
+          {
+            href: "/settings",
+            label: "Settings",
+            active: pathname.startsWith("/settings"),
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            ),
+          },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.active ? "page" : undefined}
+            className={`flex-1 min-w-[44px] min-h-[48px] px-1 py-1 rounded-[22px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+              item.active
+                ? "bg-bg-elevated text-accent-ink font-semibold"
+                : "text-text-secondary hover:text-text-primary"
+            }`}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </Link>
+        ))}
+      </nav>
 
       {/* First-Visit 2-Step Onboarding (Language & Theme) */}
       <OnboardingModal />
@@ -934,12 +1028,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 function SidebarLink({
   href,
   label,
+  count,
   active,
   collapsed,
   icon,
 }: {
   href: string;
   label: string;
+  count?: number;
   active: boolean;
   collapsed: boolean;
   icon: React.ReactNode;
@@ -948,14 +1044,19 @@ function SidebarLink({
     <Link
       href={href}
       title={collapsed ? label : undefined}
-      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
+      className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-[10px] text-[13.5px] transition-colors ${
         active
-          ? "bg-accent-subtle text-accent font-semibold"
-          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated"
+          ? "bg-accent-subtle text-accent-ink font-semibold"
+          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
       } ${collapsed ? "justify-center" : ""}`}
     >
       <span className="shrink-0">{icon}</span>
-      {!collapsed && <span className="truncate">{label}</span>}
+      {!collapsed && <span className="truncate flex-1">{label}</span>}
+      {!collapsed && typeof count === "number" && (
+        <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums shrink-0">
+          {count}
+        </span>
+      )}
     </Link>
   );
 }

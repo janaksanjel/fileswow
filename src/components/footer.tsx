@@ -59,7 +59,7 @@ export function Footer() {
             </div>
 
             <div className="mt-4">
-              <span className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary mb-2">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-text-tertiary mb-2">
                 Follow Us
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -68,7 +68,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="FilesWow on TikTok"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)] text-[12px] font-mono font-bold text-text-primary hover:border-accent hover:text-accent transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-bg-elevated border border-border-base text-[12.5px] font-medium text-text-primary hover:bg-bg-hover hover:border-border-strong transition-colors"
                 >
                   <svg
                     width="14"
@@ -104,12 +104,12 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t-2 border-border-strong flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="order-2 sm:order-1 font-mono text-[12px] text-text-secondary">
-            &copy; {year} FILESWOW.COM — {t("footer.rights")}
+        <div className="mt-12 pt-6 border-t border-border-base flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="order-2 sm:order-1 text-[12.5px] text-text-secondary">
+            &copy; {year} FilesWow.com — {t("footer.rights")}
           </p>
-          <span className="order-1 sm:order-2 inline-flex items-center gap-2 font-mono text-[11.5px] font-bold uppercase tracking-wider text-text-primary px-3 py-1 rounded-xs bg-bg-surface border-2 border-border-strong shadow-[2px_2px_0px_var(--shadow-color)]">
-            <span className="w-2 h-2 bg-success inline-block" aria-hidden="true" />
+          <span className="order-1 sm:order-2 inline-flex items-center gap-2 text-[12px] font-medium text-text-secondary px-3 py-1 rounded-full bg-bg-elevated">
+            <span className="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true" />
             {t("footer.systems")}
           </span>
         </div>
@@ -127,7 +127,7 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={heading}>
-      <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-text-primary mb-3.5 pb-1.5 border-b border-border-strong">
+      <h3 className="text-[12px] font-semibold uppercase tracking-wider text-text-primary mb-3.5 pb-1.5 border-b border-border-base">
         {heading}
       </h3>
       <ul className="space-y-2">

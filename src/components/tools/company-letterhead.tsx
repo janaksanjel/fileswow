@@ -131,7 +131,7 @@ function LetterheadMiniPreview({ tpl }: { tpl: LetterheadTemplate }) {
       {/* Mini Header */}
       <div className={`relative z-10 flex items-center gap-1.5 pt-2 ${tpl.layout === "left-bar" ? "pl-1.5" : ""}`}>
         <div
-          className="w-4 h-4 rounded-xs shrink-0"
+          className="w-4 h-4 rounded-xl shrink-0"
           style={{ backgroundColor: tpl.layout === "split-header" ? "#ffffff" : tpl.primary }}
         />
         <div className="space-y-1 flex-1">
@@ -458,7 +458,7 @@ export default function CompanyLetterheadTool({ onProcessing, onError }: ToolUIP
               role="dialog"
               aria-modal="true"
               aria-label="Choose Company Letterhead Template"
-              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border-2 border-border-strong shadow-2xl overflow-hidden"
+              className="w-full max-w-5xl max-h-[85dvh] flex flex-col rounded-2xl bg-bg-surface border border-border-base shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-4 sm:px-6 py-3.5 border-b border-border-base bg-bg-warm flex items-center justify-between gap-3 shrink-0">

@@ -497,7 +497,7 @@ export function DevDataTool({
   return (
     <div className="space-y-4">
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3 p-3 rounded-xs bg-bg-warm border-2 border-border-strong">
+      <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-bg-warm border border-border-base">
         {(kind === "json-formatter" || kind === "json-studio" || kind === "json-sort-keys") && (
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] font-bold uppercase text-text-secondary">Indent:</span>
@@ -506,7 +506,7 @@ export function DevDataTool({
                 key={n}
                 type="button"
                 onClick={() => setIndentSize(n)}
-                className={`px-2.5 py-1 rounded-xs border border-border-strong font-mono text-[11.5px] font-bold cursor-pointer ${
+                className={`px-2.5 py-1 rounded-xl border border-border-strong font-mono text-[11.5px] font-bold cursor-pointer ${
                   indentSize === n ? "bg-text-primary text-bg-surface" : "bg-bg-surface"
                 }`}
               >
@@ -542,11 +542,11 @@ export function DevDataTool({
         )}
 
         {kind === "yaml-json" && (
-          <div className="inline-flex p-1 rounded-xs bg-bg-surface border border-border-strong">
+          <div className="inline-flex p-1 rounded-xl bg-bg-surface border border-border-strong">
             <button
               type="button"
               onClick={() => setYamlDir("yaml2json")}
-              className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold cursor-pointer ${
                 yamlDir === "yaml2json" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
               }`}
             >
@@ -555,7 +555,7 @@ export function DevDataTool({
             <button
               type="button"
               onClick={() => setYamlDir("json2yaml")}
-              className={`px-3 py-1 rounded-xs font-mono text-[11.5px] font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-xl font-mono text-[11.5px] font-bold cursor-pointer ${
                 yamlDir === "json2yaml" ? "bg-text-primary text-bg-surface" : "text-text-secondary"
               }`}
             >
@@ -578,13 +578,13 @@ export function DevDataTool({
               />
             </div>
             {kind === "mock-data-generator" && (
-              <div className="inline-flex p-1 rounded-xs bg-bg-surface border border-border-strong">
+              <div className="inline-flex p-1 rounded-xl bg-bg-surface border border-border-strong">
                 {(["json", "csv", "sql", "ts"] as const).map((fmt) => (
                   <button
                     key={fmt}
                     type="button"
                     onClick={() => setMockFormat(fmt)}
-                    className={`px-2.5 py-1 rounded-xs font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-xl font-mono text-[11.5px] font-bold uppercase cursor-pointer ${
                       mockFormat === fmt ? "bg-text-primary text-bg-surface" : "text-text-secondary"
                     }`}
                   >
@@ -604,7 +604,7 @@ export function DevDataTool({
       </div>
 
       {computed.error && (
-        <div role="alert" className="px-4 py-2.5 rounded-xs border-2 border-danger bg-danger/[0.06] font-mono text-[12.5px] font-bold text-danger">
+        <div role="alert" className="px-4 py-2.5 rounded-xl border-2 border-danger bg-danger/[0.06] font-mono text-[12.5px] font-bold text-danger">
           {computed.error}
         </div>
       )}

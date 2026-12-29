@@ -123,13 +123,13 @@ export default function FaqPage() {
           {FAQ_SECTIONS.map((section) => (
             <section key={section.heading} className="space-y-4">
               <h2 className="heading-md text-text-primary">{section.heading}</h2>
-              <div className="space-y-3">
+              <div className="space-y-0 rounded-[22px] border border-border-base bg-bg-surface divide-y divide-border-base overflow-hidden">
                 {section.items.map((item) => (
                   <div
                     key={item.q}
-                    className="rounded-xl border border-border-base bg-bg-surface p-5"
+                    className="p-5"
                   >
-                    <h3 className="text-[15px] font-bold text-text-primary mb-1.5">
+                    <h3 className="text-[15.5px] font-semibold text-text-primary mb-1.5">
                       {item.q}
                     </h3>
                     <p className="text-[14px] leading-relaxed text-text-secondary">

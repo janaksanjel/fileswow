@@ -88,7 +88,7 @@ export function BlogIndexClient({ posts }: { posts: BlogCardItem[] }) {
           />
         </div>
 
-        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-bg-elevated border border-border-base self-start" role="group" aria-label="Filter articles by category">
+        <div className="inline-flex flex-wrap gap-0.5 p-1 rounded-[10px] bg-bg-elevated self-start" role="group" aria-label="Filter articles by category">
           {CATEGORY_TABS.map((tab) => {
             const active = category === tab.id;
             return (
@@ -97,7 +97,7 @@ export function BlogIndexClient({ posts }: { posts: BlogCardItem[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-medium transition-all cursor-pointer ${
+                className={`min-h-9 px-3.5 py-1.5 rounded-[7px] text-[12.5px] font-medium transition-all cursor-pointer ${
                   active
                     ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
                     : "text-text-secondary hover:text-text-primary"
