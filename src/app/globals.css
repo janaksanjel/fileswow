@@ -1130,13 +1130,19 @@ kbd,
   color: var(--accent-ink);
 }
 
-/* ───── Dropzone ──────────────────────────────────────────────────── */
+/* ───── Dropzone (Pro Apple Surface + Dark Jewel Glow) ────────────── */
 .flow-dropzone,
 [role="button"][aria-label*="Drop"] {
-  background: var(--bg-warm) !important;
+  background: var(--bg-base) !important;
   border: 1.5px dashed var(--border-strong) !important;
-  border-radius: var(--radius-xl) !important;
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease !important;
+  border-radius: 22px !important;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease !important;
+}
+
+[data-theme="dark"] .flow-dropzone,
+[data-theme="dark"] [role="button"][aria-label*="Drop"] {
+  background: radial-gradient(110% 90% at 50% 0%, rgba(31, 84, 173, 0.24) 0%, #141620 60%, #10121a 100%) !important;
+  border-color: rgba(120, 175, 255, 0.32) !important;
 }
 
 .dropzone-active,

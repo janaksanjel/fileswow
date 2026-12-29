@@ -177,18 +177,18 @@ export function AutoToolStepBar() {
             type="button"
             disabled={!canJumpBack}
             onClick={() => canJumpBack && ctx.setStep(2)}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-xl text-[12px] sm:text-[12.5px] font-semibold transition-all duration-200 ${
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-[10px] text-[12.5px] font-semibold transition-all duration-200 ${
               state === "active"
-                ? "bg-bg-surface text-accent shadow-sm border border-border-base"
+                ? "bg-bg-surface text-accent-ink shadow-[var(--elevation-sm)]"
                 : state === "done"
                   ? `text-text-primary ${canJumpBack ? "hover:bg-bg-surface/60 cursor-pointer" : ""}`
-                  : "text-text-tertiary opacity-60 cursor-default"
+                  : "text-text-tertiary opacity-70 cursor-default"
             }`}
           >
             <span
               className={`w-5 h-5 rounded-full flex items-center justify-center text-[10.5px] font-bold shrink-0 transition-colors ${
                 state === "done"
-                  ? "bg-success text-white"
+                  ? "bg-[var(--success)] text-white"
                   : state === "active"
                     ? "bg-accent text-text-on-accent"
                     : "bg-bg-surface text-text-tertiary border border-border-base"
@@ -282,26 +282,26 @@ export function AutoToolFinalOutput({
 
       {showFinalOnly && ctx && primary && (
         <>
-          <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-success/[0.06] to-bg-elevated/40 border border-success/25 text-center space-y-5">
-            <div className="flex flex-col items-center gap-3">
-              <span className="flow-check w-13 h-13 rounded-2xl bg-success/15 text-success ring-4 ring-success/10 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <div className="p-7 sm:p-10 rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-sm)]">
+            <div className="flex flex-col items-center gap-3.5">
+              <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_8px_24px_rgba(48,209,88,0.35)] ring-4 ring-[var(--success)]/20 flex items-center justify-center">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </span>
 
-              <div className="space-y-1 max-w-md">
-                <h3 className="text-[17px] sm:text-[18px] font-bold text-text-primary tracking-tight">
-                  {outputs.length === 1 ? "Your file is ready!" : `${outputs.length} files are ready!`}
+              <div className="space-y-2 max-w-md">
+                <h3 className="text-[20px] sm:text-[22px] font-semibold text-text-primary tracking-[-0.02em]">
+                  {outputs.length === 1 ? "Your file is ready" : `${outputs.length} files are ready`}
                 </h3>
-                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface border border-border-base text-[12px] text-text-secondary">
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-elevated/80 border border-border-base text-[12.5px] text-text-secondary">
                   <span className="font-semibold text-text-primary truncate max-w-[220px] sm:max-w-[300px]">
                     {outputs.length === 1 ? primary.filename : `${outputs.length} processed files`}
                   </span>
                   <span className="text-text-tertiary">·</span>
                   <span className="tabular-nums">{formatSize(totalBytes)}</span>
                   <span className="text-text-tertiary hidden sm:inline">·</span>
-                  <span className="text-success font-medium hidden sm:inline">100% private</span>
+                  <span className="text-[var(--success)] font-medium hidden sm:inline">100% private</span>
                 </div>
               </div>
             </div>
@@ -351,22 +351,22 @@ export function AutoToolFinalOutput({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 border-t border-border-base/70 text-[12px]">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3 border-t border-border-base/60 text-[12.5px]">
               {outputs.length > 1 && (
                 <button
                   type="button"
                   onClick={() => setShowAllFiles((v) => !v)}
-                  className="font-semibold text-accent hover:underline cursor-pointer"
+                  className="font-semibold text-accent-ink hover:underline cursor-pointer"
                 >
-                  {showAllFiles ? "Hide individual files" : `Show individual files (${outputs.length})`}
+                  {showAllFiles ? "Hide Individual Files" : `Show Individual Files (${outputs.length})`}
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => ctx.setStep(ctx.hasDropZone ? 2 : 1)}
-                className="font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                className="font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
               >
-                {ctx.hasDropZone ? "← Back to options" : "← Back to edit"}
+                {ctx.hasDropZone ? "← Back to Options" : "← Back to Edit"}
               </button>
               <button
                 type="button"
@@ -374,9 +374,9 @@ export function AutoToolFinalOutput({
                   ctx.clearDownloadOutputs();
                   onResetTool();
                 }}
-                className="font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                className="font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
               >
-                Convert another file
+                Start Another File
               </button>
             </div>
           </div>

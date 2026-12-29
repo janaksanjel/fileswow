@@ -207,12 +207,12 @@ export function DropZone({
       />
 
       {/* Zone proper */}
-      <div className={`flex flex-col items-center justify-center text-center px-4 sm:px-8 transition-all duration-200 ${isDragging ? "min-h-[clamp(150px,26dvh,240px)] py-6" : "min-h-[clamp(140px,24dvh,210px)] py-5"}`}>
+      <div className={`flex flex-col items-center justify-center text-center px-5 sm:px-10 transition-all duration-200 ${isDragging ? "min-h-[clamp(180px,28dvh,260px)] py-8" : "min-h-[clamp(170px,26dvh,240px)] py-7"}`}>
         <span
-          className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 border border-border-base transition-all duration-150 ${
+          className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 border transition-all duration-200 ${
             isDragging
-              ? "bg-accent text-text-on-accent scale-105 shadow-[var(--elevation-md)]"
-              : "bg-bg-surface text-accent shadow-[var(--elevation-sm)] group-hover:-translate-y-0.5"
+              ? "bg-accent text-text-on-accent border-transparent scale-110 shadow-[0_8px_24px_rgba(0,113,236,0.35)]"
+              : "bg-bg-surface text-accent-ink border-border-base shadow-[var(--elevation-md)] group-hover:scale-105 group-hover:-translate-y-0.5"
           }`}
         >
           <svg

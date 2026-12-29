@@ -103,7 +103,7 @@ function StepIndicator({
 }) {
   return (
     <div
-      className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-bg-elevated/85 border border-border-base mb-5 select-none"
+      className="grid grid-cols-3 gap-1 p-1 rounded-[14px] bg-bg-elevated border border-border-base mb-5 select-none"
       role="navigation"
       aria-label={`Step ${current} of 3`}
     >
@@ -117,18 +117,18 @@ function StepIndicator({
             type="button"
             disabled={!canJump}
             onClick={() => canJump && onNavigate?.(s.num)}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-xl text-[12px] sm:text-[12.5px] font-semibold transition-all duration-200 ${
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-[10px] text-[12.5px] font-semibold transition-all duration-200 ${
               state === "active"
-                ? "bg-bg-surface text-accent shadow-sm border border-border-base"
+                ? "bg-bg-surface text-accent-ink shadow-[var(--elevation-sm)]"
                 : state === "done"
                   ? "text-text-primary hover:bg-bg-surface/60 cursor-pointer"
-                  : "text-text-tertiary opacity-60 cursor-default"
+                  : "text-text-tertiary opacity-70 cursor-default"
             }`}
           >
             <span
               className={`w-5 h-5 rounded-full flex items-center justify-center text-[10.5px] font-bold shrink-0 transition-colors ${
                 state === "done"
-                  ? "bg-success text-white"
+                  ? "bg-[var(--success)] text-white"
                   : state === "active"
                     ? "bg-accent text-text-on-accent"
                     : "bg-bg-surface text-text-tertiary border border-border-base"
@@ -370,7 +370,7 @@ export function StepFlow({
               <button
                 onClick={goToOperation}
                 disabled={!hasFiles || (minFiles ? currentFiles.length < minFiles : false)}
-                className="btn-primary w-full sm:flex-1 py-3 group flex items-center justify-center gap-2"
+                className="btn-primary w-full sm:flex-1 py-3 group flex items-center justify-center gap-2 disabled:!opacity-100 disabled:!bg-bg-elevated disabled:!text-text-tertiary disabled:!shadow-none"
               >
                 <span>Continue</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">

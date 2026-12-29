@@ -14,7 +14,6 @@ import { ToolCard } from "./tool-card";
 import { ToolIcon } from "./icon";
 import { AdSlot } from "./ad-unit";
 import { Accordion } from "./ui/accordion";
-import { categoryTile } from "@/lib/category-style";
 import { getToolOperationalDetails } from "@/lib/tool-details";
 import { ShareButtons } from "./share-buttons";
 import { toolUrl } from "@/lib/site";
@@ -66,35 +65,6 @@ export function ToolShell({
   children,
 }: ToolShellProps) {
   const details = getToolOperationalDetails(tool);
-  const categoryHref =
-    tool.category === "pdf"
-      ? "/pdf-tools"
-      : tool.category === "word"
-      ? "/word-tools"
-      : tool.category === "text"
-      ? "/text-tools"
-      : tool.category === "business"
-      ? "/business-tools"
-      : tool.category === "developer"
-      ? "/developer-tools"
-      : tool.category === "templates"
-      ? "/templates"
-      : "/image-tools";
-  const categoryLabel =
-    tool.category === "pdf"
-      ? "PDF Tools"
-      : tool.category === "word"
-      ? "Word Tools"
-      : tool.category === "text"
-      ? "Text Tools"
-      : tool.category === "business"
-      ? "Business Tools"
-      : tool.category === "developer"
-      ? "Developer Tools"
-      : tool.category === "templates"
-      ? "Templates"
-      : "Image Tools";
-
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;
   const favorites = useSyncExternalStore(
     subscribeFavorites,
@@ -104,38 +74,17 @@ export function ToolShell({
   const favorited = favorites.some((t) => t.slug === tool.slug);
 
   return (
-    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-5">
-      {/* Breadcrumb */}
-      <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium text-text-tertiary mb-3 sm:mb-3.5" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-accent transition-colors">
-          Home
-        </Link>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-        <Link href={categoryHref} className="hover:text-accent transition-colors">
-          {categoryLabel}
-        </Link>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-        <span className="text-text-secondary truncate max-w-[200px] sm:max-w-none">{tool.name}</span>
-      </nav>
-
-      {/* Unified Apple Tool Window */}
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7">
+      {/* Unified Pro Tool Window */}
       <div className="rounded-[24px] border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-hidden mb-6 sm:mb-8">
-        <div className="px-3.5 sm:px-6 py-4 sm:py-5 border-b border-border-base bg-bg-base/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
-            <span
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-border-base shadow-[var(--elevation-sm)] flex items-center justify-center shrink-0 ${categoryTile(
-                tool.category
-              )}`}
-            >
-              <ToolIcon name={tool.slug} size={28} />
+        <div className="px-4 sm:px-6 py-5 sm:py-6 border-b border-border-base tool-card-glow-1 bg-bg-base/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <span className="w-14 h-14 flex items-center justify-center shrink-0">
+              <ToolIcon name={tool.slug} size={56} />
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-[19px] sm:text-[22px] font-bold tracking-tight text-text-primary leading-snug">{tool.name}</h1>
+                <h1 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.025em] text-text-primary leading-tight">{tool.name}</h1>
                 {tierLabel && (
                   <span
                     className={`badge badge-mono ${
@@ -146,11 +95,11 @@ export function ToolShell({
                   </span>
                 )}
               </div>
-              <p className="text-[13.5px] text-text-secondary mt-0.5">{tool.description}</p>
+              <p className="text-[14px] text-text-secondary mt-1">{tool.description}</p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold text-text-primary shrink-0">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-text-primary shrink-0">
             <button
               type="button"
               onClick={() => toggleFavorite(tool.slug)}
@@ -159,12 +108,12 @@ export function ToolShell({
               className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
                 favorited
                   ? "bg-accent text-text-on-accent border-transparent shadow-[var(--elevation-sm)]"
-                  : "bg-bg-surface text-text-primary border-border-base hover:bg-bg-elevated"
+                  : "bg-bg-surface/80 text-text-primary border-border-base hover:bg-bg-elevated"
               }`}
             >
               <svg
-                width="12"
-                height="12"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill={favorited ? "currentColor" : "none"}
                 stroke="currentColor"
@@ -175,12 +124,12 @@ export function ToolShell({
               >
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
-              <span>{favorited ? "Favorited" : "Favorite"}</span>
+              <span>{favorited ? "Saved" : "Save"}</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-surface border border-border-base text-text-secondary">
-              <span className="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true" />
-              <span>{tool.slug === "p2p-text" ? "P2P WebRTC" : "Local Browser"}</span>
+            <span className="inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-bg-surface/80 border border-border-base text-text-secondary">
+              <span className="w-2 h-2 rounded-full bg-[var(--success)] shrink-0" aria-hidden="true" />
+              <span>{tool.slug === "p2p-text" ? "P2P WebRTC" : "On-Device"}</span>
               {tool.slug !== "p2p-text" && tool.slug !== "pdf-create-from-url" && (
                 <>
                   <span className="text-text-tertiary" aria-hidden="true">·</span>
@@ -286,9 +235,9 @@ export function ToolShell({
 
       {/* Supported Formats, Use Cases, Limitations & Privacy Handling */}
       <section className="mb-8 sm:mb-9 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4" aria-label="Tool specifications and handling">
-        <div className="p-4 sm:p-5 rounded-xl bg-bg-surface border border-border-base">
-          <h2 className="text-[14px] font-bold text-text-primary mb-3">Supported Formats</h2>
-          <div className="space-y-2.5 text-[13px] text-text-secondary">
+        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-1">
+          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Supported Formats</h2>
+          <div className="space-y-2.5 text-[13.5px] text-text-secondary">
             <div>
               <span className="font-semibold text-text-primary">Input: </span>
               <span>{details.inputFormats.join(", ")}</span>
@@ -300,25 +249,25 @@ export function ToolShell({
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-bg-surface border border-border-base">
-          <h2 className="text-[14px] font-bold text-text-primary mb-3">Privacy &amp; File Handling</h2>
-          <p className="text-[13px] leading-relaxed text-text-secondary">
+        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-2">
+          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Privacy &amp; File Handling</h2>
+          <p className="text-[13.5px] leading-relaxed text-text-secondary">
             {details.privacySummary}
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-bg-surface border border-border-base">
-          <h2 className="text-[14px] font-bold text-text-primary mb-3">Practical Use Cases</h2>
-          <ul className="space-y-1.5 text-[13px] leading-relaxed text-text-secondary list-disc list-inside">
+        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-4">
+          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Practical Use Cases</h2>
+          <ul className="space-y-1.5 text-[13.5px] leading-relaxed text-text-secondary list-disc list-inside">
             {details.useCases.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl bg-bg-surface border border-border-base">
-          <h2 className="text-[14px] font-bold text-text-primary mb-3">Limitations</h2>
-          <ul className="space-y-1.5 text-[13px] leading-relaxed text-text-secondary list-disc list-inside">
+        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-5">
+          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Limitations</h2>
+          <ul className="space-y-1.5 text-[13.5px] leading-relaxed text-text-secondary list-disc list-inside">
             {details.limitations.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
