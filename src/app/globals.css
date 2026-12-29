@@ -365,12 +365,130 @@ select:focus-visible {
   }
 }
 
+/* ─── Tool Card Surface: clean white in light, deep jewel glow in dark ─── */
+.tool-card-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--elevation-sm);
+}
+
+[data-theme="dark"] .tool-card-glow-0 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #9b2646 0%, #3d1424 52%, #13131b 100%);
+  border-color: rgba(255, 130, 165, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 180, 200, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-1 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #1f54ad 0%, #12254d 52%, #0f131d 100%);
+  border-color: rgba(110, 175, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(170, 210, 255, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-2 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #11755d 0%, #0d322b 52%, #0e1518 100%);
+  border-color: rgba(85, 235, 195, 0.28);
+  box-shadow: inset 0 1px 0 rgba(155, 245, 220, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-3 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #9e4714 0%, #3c1e11 52%, #141219 100%);
+  border-color: rgba(255, 175, 105, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 205, 155, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-4 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #5f31a8 0%, #261547 52%, #12111d 100%);
+  border-color: rgba(195, 145, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(215, 185, 255, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-5 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #0f678c 0%, #0e2c3e 52%, #0e141c 100%);
+  border-color: rgba(95, 215, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(165, 232, 255, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-6 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #8f2262 0%, #38122b 52%, #14111b 100%);
+  border-color: rgba(255, 125, 200, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 180, 222, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .tool-card-glow-7 {
+  background-image: radial-gradient(120% 92% at 50% -6%, #333c9e 0%, #191f4b 52%, #10121d 100%);
+  border-color: rgba(150, 165, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(195, 205, 255, 0.22), 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+
+/* ─── 3D Glossy Apple Squircle Icon Tiles (all 510+ tools) ──── */
+.icon-3d {
+  position: relative;
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 10px -2px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  transform: translateZ(0);
+}
+
+.icon-3d::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.icon-3d > svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14));
+}
+
+[data-theme="dark"] .icon-3d {
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(0, 0, 0, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.45),
+    0 6px 14px -3px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .icon-3d::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+}
+
+[data-theme="dark"] .icon-3d > svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.icon-3d-pdf { background-color: color-mix(in srgb, var(--cat-pdf) 18%, var(--bg-surface)); }
+.icon-3d-word { background-color: color-mix(in srgb, var(--cat-word) 18%, var(--bg-surface)); }
+.icon-3d-image { background-color: color-mix(in srgb, var(--cat-image) 18%, var(--bg-surface)); }
+.icon-3d-text { background-color: color-mix(in srgb, var(--cat-text) 10%, var(--bg-surface)); }
+.icon-3d-business { background-color: color-mix(in srgb, var(--cat-business) 18%, var(--bg-surface)); }
+.icon-3d-developer { background-color: color-mix(in srgb, var(--cat-developer) 18%, var(--bg-surface)); }
+.icon-3d-templates { background-color: color-mix(in srgb, var(--cat-image) 18%, var(--bg-surface)); }
+.icon-3d-cross { background-color: color-mix(in srgb, var(--cat-cross) 16%, var(--bg-surface)); }
+
 /* Liquid Glass functional layer (toolbar, sidebar, sticky bars, sheets) */
 .apple-glass {
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+[data-theme="dark"] aside.apple-glass {
+  background-image: radial-gradient(120% 55% at 0% 0%, rgba(31, 84, 173, 0.36) 0%, rgba(20, 20, 30, 0.88) 55%, rgba(12, 12, 18, 0.94) 100%);
+  border-color: rgba(120, 175, 255, 0.16);
 }
 
 @media (prefers-reduced-transparency: reduce) {

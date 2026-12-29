@@ -200,11 +200,13 @@ export function HomeClient() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {BLOG_POSTS.slice(0, 3).map((post) => (
+            {BLOG_POSTS.slice(0, 3).map((post, i) => {
+              const guideGlow = i === 0 ? "tool-card-glow-1" : i === 1 ? "tool-card-glow-2" : "tool-card-glow-4";
+              return (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-[22px] border border-border-base bg-bg-surface p-5 sm:p-6 hover:border-accent/40 hover:shadow-[var(--elevation-sm)] transition-all flex flex-col justify-between"
+                className={`group rounded-[22px] border border-border-base bg-bg-surface ${guideGlow} p-5 sm:p-6 hover:border-border-strong hover:shadow-[var(--elevation-md)] transition-all flex flex-col justify-between`}
               >
                 <div>
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-ink mb-2">
@@ -222,7 +224,8 @@ export function HomeClient() {
                   <span aria-hidden="true">→</span>
                 </span>
               </Link>
-            ))}
+            );
+            })}
           </div>
         </div>
       </section>
@@ -456,7 +459,7 @@ function StudioHero() {
             {/* Tier 1: Top Featured Slot ($20/day) */}
             <a
               href={buildAdMailto("Top Featured Slot ($20/day)")}
-              className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
+              className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface tool-card-glow-1 hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
@@ -477,13 +480,13 @@ function StudioHero() {
             {/* Tier 2: 2 Medium Placeholders ($10/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
-                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
-                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
+                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day", glow: "tool-card-glow-4" },
+                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day", glow: "tool-card-glow-5" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className="group p-3.5 rounded-[18px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
+                  className={`group p-3.5 rounded-[18px] border border-dashed border-border-strong bg-bg-surface ${slot.glow} hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all`}
                 >
                   <span className="block text-[11px] font-semibold text-accent-ink">
                     {slot.tag}
@@ -501,14 +504,14 @@ function StudioHero() {
             {/* Tier 3: 3 Small Placeholders ($5/day each) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { tag: "Slot 04 · $5/day", title: "+ Ad Spot" },
-                { tag: "Slot 05 · $5/day", title: "+ Ad Spot" },
-                { tag: "Slot 06 · $5/day", title: "+ Book →" },
+                { tag: "Slot 04 · $5/day", title: "+ Ad Spot", glow: "tool-card-glow-2" },
+                { tag: "Slot 05 · $5/day", title: "+ Ad Spot", glow: "tool-card-glow-3" },
+                { tag: "Slot 06 · $5/day", title: "+ Book →", glow: "tool-card-glow-6" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
                   href={buildAdMailto(slot.tag)}
-                  className="group p-2.5 rounded-[14px] border border-dashed border-border-strong bg-bg-surface hover:border-accent transition-all text-center"
+                  className={`group p-2.5 rounded-[14px] border border-dashed border-border-strong bg-bg-surface ${slot.glow} hover:border-accent transition-all text-center`}
                 >
                   <span className="block text-[10.5px] font-semibold text-accent-ink">
                     {slot.tag}
@@ -523,7 +526,7 @@ function StudioHero() {
             {/* Email Only Sponsor CTA Card */}
             <a
               href={buildAdMailto("Sponsor Slot (Top $20/day · Mid $10/day · Bottom $5/day)")}
-              className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
+              className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-7 shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -594,10 +597,12 @@ function WorkflowSuitesSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {WORKFLOW_SUITES.map((suite) => (
+          {WORKFLOW_SUITES.map((suite, i) => {
+            const suiteGlow = i === 0 ? "tool-card-glow-0" : i === 1 ? "tool-card-glow-2" : "tool-card-glow-5";
+            return (
             <div
               key={suite.title}
-              className="rounded-[22px] border border-border-base bg-bg-surface p-5 sm:p-6 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-5"
+              className={`rounded-[22px] border border-border-base bg-bg-surface ${suiteGlow} p-5 sm:p-6 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-5`}
             >
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
@@ -636,7 +641,8 @@ function WorkflowSuitesSection() {
                 <span>{suite.cta}</span>
               </Link>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -790,7 +796,7 @@ function QuickShortcutsSection() {
           </div>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
+        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-1 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
           {displayShortcuts.length === 0 ? (
             <div className="py-8 text-center">
               <p className="text-[14px] text-text-secondary mb-3">No pinned tools yet.</p>
@@ -848,8 +854,8 @@ function QuickShortcutsSection() {
                       draggable={false}
                       className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] hover:bg-bg-elevated/80 transition-colors cursor-grab active:cursor-grabbing select-none"
                     >
-                      <span className="w-9 h-9 rounded-[10px] bg-bg-elevated flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
-                        <ToolIcon name={tool.slug} size={20} />
+                      <span className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110">
+                        <ToolIcon name={tool.slug} size={38} />
                       </span>
                       <span className="min-w-0 flex-1 pr-4">
                         <span className="block text-[13.5px] font-medium text-text-primary group-hover:text-accent-ink transition-colors truncate">
@@ -1025,7 +1031,7 @@ function RecentFilesSection() {
           </div>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
+        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-2 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
             {recentFiles.slice(0, 8).map((file) => (
               <Link
@@ -1087,7 +1093,7 @@ function RecentlyUsedSection() {
           </Link>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
+        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-4 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2">
             {recentTools.slice(0, 8).map((tool) => (
               <Link
@@ -1095,8 +1101,8 @@ function RecentlyUsedSection() {
                 href={`/tools/${tool.slug}`}
                 className="group flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] hover:bg-bg-elevated/80 transition-colors"
               >
-                <span className="w-9 h-9 rounded-[10px] bg-bg-elevated flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
-                  <ToolIcon name={tool.slug} size={20} />
+                <span className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110">
+                  <ToolIcon name={tool.slug} size={38} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13.5px] font-medium text-text-primary group-hover:text-accent-ink transition-colors truncate">

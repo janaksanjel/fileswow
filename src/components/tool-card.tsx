@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { ToolDef } from "@/lib/catalog";
 import { ToolIcon } from "./icon";
-import { categoryTile } from "@/lib/category-style";
 import {
   subscribeFavorites,
   getFavoritesSnapshot,
@@ -17,6 +16,12 @@ interface ToolCardProps {
   index?: number;
 }
 
+function pickGlowIndex(slug: string): number {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return h % 8;
+}
+
 export function ToolCard({ tool, index = 0 }: ToolCardProps) {
   const tierLabel = tool.tier === 2 ? "WASM" : tool.tier === 3 ? "BETA" : null;
   const favorites = useSyncExternalStore(
@@ -25,24 +30,21 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
     getEmptyFavoritesSnapshot
   );
   const favorited = favorites.some((t) => t.slug === tool.slug);
+  const glowIdx = pickGlowIndex(tool.slug);
 
   return (
     <div
-      className="group relative rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-[var(--elevation-md)] active:scale-[0.99] transition-[transform,box-shadow,border-color] duration-150 select-none will-change-transform"
+      className={`group relative rounded-[22px] bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] tool-card-glow-${glowIdx} hover:border-border-strong hover:-translate-y-0.5 hover:shadow-[var(--elevation-lg)] active:scale-[0.985] transition-[transform,box-shadow,border-color] duration-200 select-none overflow-hidden`}
       style={{ animationDelay: `${Math.min(index, 12) * 15}ms` }}
     >
-      <Link href={`/tools/${tool.slug}`} className="flex items-start gap-3.5 p-4 pr-11">
-        <span
-          className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-border-base transition-transform duration-150 group-hover:scale-105 ${categoryTile(
-            tool.category
-          )}`}
-        >
-          <ToolIcon name={tool.slug} size={28} />
-        </span>
+      <Link href={`/tools/${tool.slug}`} className="flex flex-col h-full p-5 pt-6">
+        <div className="flex items-center justify-center h-20 mb-3 transition-transform duration-200 group-hover:scale-110">
+          <ToolIcon name={tool.slug} size={78} />
+        </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="mt-auto">
           <div className="flex items-center gap-2">
-            <h3 className="text-[15px] font-semibold tracking-tight text-text-primary group-hover:text-accent transition-colors truncate">
+            <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-text-primary group-hover:text-accent-ink transition-colors truncate">
               {tool.name}
             </h3>
             {tierLabel && (
@@ -68,10 +70,10 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
         aria-pressed={favorited}
         aria-label={favorited ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
         title={favorited ? "Remove from favorites" : "Add to favorites"}
-        className={`absolute top-2.5 right-2.5 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
           favorited
             ? "bg-accent text-text-on-accent shadow-[var(--elevation-sm)]"
-            : "bg-bg-elevated/80 text-text-tertiary hover:bg-bg-hover hover:text-accent-ink opacity-80 group-hover:opacity-100"
+            : "bg-bg-elevated/80 text-text-tertiary hover:bg-bg-hover hover:text-accent-ink opacity-0 group-hover:opacity-100 focus:opacity-100"
         }`}
       >
         <svg

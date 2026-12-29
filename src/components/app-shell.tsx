@@ -540,7 +540,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                 : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated/60"
                             }`}
                           >
-                            <ToolIcon name={tool.slug} size={14} className="shrink-0" />
+                            <ToolIcon name={tool.slug} size={22} className="shrink-0" />
                             <span className="truncate">{tool.name}</span>
                           </Link>
                         );
@@ -669,7 +669,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                 : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated/60"
                             }`}
                           >
-                            <ToolIcon name={tool.slug} size={14} className="shrink-0" />
+                            <ToolIcon name={tool.slug} size={22} className="shrink-0" />
                             <span className="truncate">{tool.name}</span>
                           </Link>
                         );
