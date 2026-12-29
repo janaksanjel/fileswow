@@ -75,6 +75,8 @@ export function SameNetSync() {
   const [copied, setCopied] = useState(false);
   const [showUrls, setShowUrls] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [previewFile, setPreviewFile] = useState<{ name: string; url: string; size: number; mime?: string } | null>(null);
+  const [editorFullScreen, setEditorFullScreen] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [lastSyncedLabel, setLastSyncedLabel] = useState("Listening on your network");
   const [connectedPeers, setConnectedPeers] = useState(0);
@@ -587,40 +589,245 @@ export function SameNetSync() {
         )}
 
         {/* Pro Rich-Text Editor Frame (keeps exact pasted/copied formatting) */}
-        <div className="rounded-2xl border-2 border-accent/35 focus-within:border-accent bg-bg-surface overflow-hidden transition-colors">
-          {/* Formatting Toolbar */}
-          <div className="flex flex-wrap items-center gap-1 px-3 py-2 border-b border-border-base bg-bg-elevated/45">
-            <button type="button" onClick={() => execFormat("bold")} title="Bold" className="px-2 py-1 rounded-lg text-[12px] font-bold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
-              B
+        {/* Pasted & Shared Files Strip (shows immediately above the editor) */}
+        {sharedFiles.length > 0 && (
+          <div className="flex flex-wrap gap-2.5">
+            {sharedFiles.map((f) => {
+              const isImg = /\.(png|jpe?g|webp|gif|bmp|svg|avif)$/i.test(f.name) || Boolean(f.type?.startsWith("image/"));
+              return (
+                <div
+                  key={f.id}
+                  className="flex items-center gap-2.5 p-2 pr-2.5 rounded-[16px] border border-border-base bg-bg-surface shadow-[var(--elevation-sm)] max-w-full"
+                >
+                  {isImg ? (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewFile(f)}
+                      title={`View ${f.name} full screen`}
+                      className="w-11 h-11 rounded-[10px] border border-border-base overflow-hidden shrink-0 bg-bg-base cursor-pointer hover:opacity-90 transition-opacity"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f.url} alt={f.name} className="w-full h-full object-cover" />
+                    </button>
+                  ) : (
+                    <span className="w-11 h-11 rounded-[10px] bg-bg-elevated border border-border-base flex items-center justify-center text-[10.5px] font-semibold uppercase text-text-secondary shrink-0">
+                      {f.name.split(".").pop()?.slice(0, 4) || "FILE"}
+                    </span>
+                  )}
+                  <div className="min-w-0 max-w-[160px] sm:max-w-[210px]">
+                    <p className="text-[12.5px] font-semibold text-text-primary truncate">{f.name}</p>
+                    <p className="text-[11px] text-text-tertiary tabular-nums">{formatSize(f.size)}</p>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {isImg && (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewFile(f)}
+                        title="Full screen"
+                        aria-label={`View ${f.name} full screen`}
+                        className="w-8 h-8 rounded-full bg-bg-elevated hover:bg-bg-hover text-text-primary flex items-center justify-center cursor-pointer"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="15 3 21 3 21 9" />
+                          <polyline points="9 21 3 21 3 15" />
+                          <line x1="21" y1="3" x2="14" y2="10" />
+                          <line x1="3" y1="21" x2="10" y2="14" />
+                        </svg>
+                      </button>
+                    )}
+                    <a
+                      href={f.url}
+                      download={f.name}
+                      title="Download"
+                      aria-label={`Download ${f.name}`}
+                      className="min-h-8 px-3 py-1 rounded-full bg-accent-subtle hover:bg-[rgba(0,122,255,0.2)] text-accent-ink text-[12px] font-semibold inline-flex items-center justify-center shrink-0"
+                    >
+                      Save
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className={editorFullScreen ? "fixed inset-0 z-[130] flex flex-col bg-bg-surface overflow-hidden" : "rounded-[20px] border border-border-base focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle bg-bg-surface overflow-hidden transition-all shadow-[var(--elevation-sm)]"}>
+          {/* Pro Word-Style Formatting Toolbar */}
+          <div className="sidebar-scroll flex items-center gap-0.5 px-2.5 py-2 border-b border-border-base bg-bg-base/70 overflow-x-auto">
+            {/* Undo / Redo */}
+            <button type="button" onClick={() => execFormat("undo")} title="Undo (Ctrl+Z)" aria-label="Undo" className="min-w-7 h-7 px-1.5 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6" /><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" /></svg>
             </button>
-            <button type="button" onClick={() => execFormat("italic")} title="Italic" className="px-2 py-1 rounded-lg text-[12px] italic font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
-              I
+            <button type="button" onClick={() => execFormat("redo")} title="Redo (Ctrl+Y)" aria-label="Redo" className="min-w-7 h-7 px-1.5 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 7v6h-6" /><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" /></svg>
             </button>
-            <button type="button" onClick={() => execFormat("underline")} title="Underline" className="px-2 py-1 rounded-lg text-[12px] underline font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
-              U
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Font Family & Size */}
+            <select
+              aria-label="Font family"
+              defaultValue="Arial"
+              onChange={(e) => execFormat("fontName", e.target.value)}
+              className="h-7 px-1.5 rounded-lg bg-bg-surface border border-border-base text-[11.5px] text-text-primary outline-none cursor-pointer shrink-0"
+            >
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Times New Roman">Times</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Courier New">Mono</option>
+            </select>
+            <select
+              aria-label="Font size"
+              defaultValue="3"
+              onChange={(e) => execFormat("fontSize", e.target.value)}
+              className="h-7 px-1.5 rounded-lg bg-bg-surface border border-border-base text-[11.5px] text-text-primary outline-none cursor-pointer shrink-0"
+            >
+              <option value="2">13px</option>
+              <option value="3">15px</option>
+              <option value="4">18px</option>
+              <option value="5">22px</option>
+              <option value="6">28px</option>
+            </select>
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Headings */}
+            <button type="button" onClick={() => execFormat("formatBlock", "<p>")} title="Normal text" className="h-7 px-2 rounded-lg text-[12px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              P
             </button>
-            <button type="button" onClick={() => execFormat("strikeThrough")} title="Strikethrough" className="px-2 py-1 rounded-lg text-[12px] line-through font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
-              S
+            <button type="button" onClick={() => execFormat("formatBlock", "<h1>")} title="Heading 1" className="h-7 px-2 rounded-lg text-[12px] font-bold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              H1
             </button>
-            <span className="w-px h-4 bg-border-base mx-1" aria-hidden="true" />
-            <button type="button" onClick={() => execFormat("formatBlock", "<h2>")} title="Heading" className="px-2 py-1 rounded-lg text-[11.5px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
+            <button type="button" onClick={() => execFormat("formatBlock", "<h2>")} title="Heading 2" className="h-7 px-2 rounded-lg text-[12px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
               H2
             </button>
-            <button type="button" onClick={() => execFormat("insertUnorderedList")} title="Bullet list" className="px-2 py-1 rounded-lg text-[11.5px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
+            <button type="button" onClick={() => execFormat("formatBlock", "<h3>")} title="Heading 3" className="h-7 px-2 rounded-lg text-[12px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              H3
+            </button>
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Text Styles */}
+            <button type="button" onClick={() => execFormat("bold")} title="Bold (Ctrl+B)" className="min-w-7 h-7 px-1.5 rounded-lg text-[12.5px] font-bold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              B
+            </button>
+            <button type="button" onClick={() => execFormat("italic")} title="Italic (Ctrl+I)" className="min-w-7 h-7 px-1.5 rounded-lg text-[12.5px] italic font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              I
+            </button>
+            <button type="button" onClick={() => execFormat("underline")} title="Underline (Ctrl+U)" className="min-w-7 h-7 px-1.5 rounded-lg text-[12.5px] underline font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              U
+            </button>
+            <button type="button" onClick={() => execFormat("strikeThrough")} title="Strikethrough" className="min-w-7 h-7 px-1.5 rounded-lg text-[12.5px] line-through font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              S
+            </button>
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Text Color & Highlight */}
+            <label title="Text color" className="relative h-7 px-1.5 rounded-lg flex items-center gap-1 text-[11.5px] font-bold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <span className="underline decoration-accent decoration-2">A</span>
+              <input
+                type="color"
+                defaultValue="#0071ec"
+                aria-label="Text color"
+                onChange={(e) => execFormat("foreColor", e.target.value)}
+                className="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer"
+              />
+            </label>
+            <label title="Highlight color" className="relative h-7 px-1.5 rounded-lg flex items-center gap-1 text-[11.5px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <span className="px-0.5 rounded bg-yellow-300/60 text-black text-[10px] font-bold">H</span>
+              <input
+                type="color"
+                defaultValue="#fef08a"
+                aria-label="Highlight color"
+                onChange={(e) => execFormat("hiliteColor", e.target.value)}
+                className="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer"
+              />
+            </label>
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Alignment */}
+            <button type="button" onClick={() => execFormat("justifyLeft")} title="Align left" aria-label="Align left" className="min-w-7 h-7 px-1.5 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="15" y2="12" /><line x1="3" y1="18" x2="18" y2="18" /></svg>
+            </button>
+            <button type="button" onClick={() => execFormat("justifyCenter")} title="Align center" aria-label="Align center" className="min-w-7 h-7 px-1.5 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="6" y1="12" x2="18" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>
+            </button>
+            <button type="button" onClick={() => execFormat("justifyRight")} title="Align right" aria-label="Align right" className="min-w-7 h-7 px-1.5 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="9" y1="12" x2="21" y2="12" /><line x1="6" y1="18" x2="21" y2="18" /></svg>
+            </button>
+
+            <span className="w-px h-4 bg-border-base mx-1 shrink-0" aria-hidden="true" />
+
+            {/* Lists & Blocks */}
+            <button type="button" onClick={() => execFormat("insertUnorderedList")} title="Bullet list" className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer whitespace-nowrap shrink-0">
               • List
             </button>
-            <button type="button" onClick={() => execFormat("insertOrderedList")} title="Numbered list" className="px-2 py-1 rounded-lg text-[11.5px] font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
+            <button type="button" onClick={() => execFormat("insertOrderedList")} title="Numbered list" className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer whitespace-nowrap shrink-0">
               1. List
             </button>
-            <button type="button" onClick={() => execFormat("removeFormat")} title="Clear formatting" className="ml-auto px-2 py-1 rounded-lg text-[11px] font-medium text-text-tertiary hover:text-text-primary hover:bg-bg-surface cursor-pointer">
-              Clear format
+            <button type="button" onClick={() => execFormat("formatBlock", "<blockquote>")} title="Quote" className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              Quote
+            </button>
+            <button type="button" onClick={() => execFormat("formatBlock", "<pre>")} title="Code block" className="h-7 px-2 rounded-lg text-[11.5px] font-mono font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              {"</>"}
+            </button>
+            <button type="button" onClick={() => execFormat("justifyFull")} title="Justify" aria-label="Justify text" className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0">
+              Justify
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const url = window.prompt("Enter URL (https://...)");
+                if (url) execFormat("createLink", url);
+              }}
+              title="Insert link"
+              className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0"
+            >
+              Link
+            </button>
+            <button
+              type="button"
+              onClick={() => execFormat("insertHorizontalRule")}
+              title="Insert divider line"
+              className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0"
+            >
+              HR
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                execFormat(
+                  "insertHTML",
+                  '<table style="width:100%;border-collapse:collapse;margin:8px 0"><tbody><tr><td style="border:1px solid #94a3b8;padding:6px">Cell 1</td><td style="border:1px solid #94a3b8;padding:6px">Cell 2</td></tr><tr><td style="border:1px solid #94a3b8;padding:6px">Cell 3</td><td style="border:1px solid #94a3b8;padding:6px">Cell 4</td></tr></tbody></table><p></p>'
+                )
+              }
+              title="Insert 2×2 table"
+              className="h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-bg-surface cursor-pointer shrink-0"
+            >
+              Table
+            </button>
+
+            <button type="button" onClick={() => execFormat("removeFormat")} title="Clear formatting" className="ml-auto h-7 px-2 rounded-lg text-[11.5px] font-medium text-text-tertiary hover:text-text-primary hover:bg-bg-surface cursor-pointer whitespace-nowrap shrink-0">
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => setEditorFullScreen((v) => !v)}
+              title={editorFullScreen ? "Exit full screen" : "Full screen editor"}
+              aria-label={editorFullScreen ? "Exit full screen" : "Full screen editor"}
+              className="h-7 px-2 rounded-lg inline-flex items-center gap-1 text-[11.5px] font-semibold text-accent-ink hover:bg-accent-subtle cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {editorFullScreen ? "Exit" : "Full Screen"}
             </button>
           </div>
 
           {/* Rich-text editable surface */}
-          <div className="relative">
+          <div className={`relative ${editorFullScreen ? "flex-1 min-h-0 flex flex-col" : ""}`}>
             {!hasContent && (
-              <div className="pointer-events-none absolute top-4 left-4 right-4 text-[14.5px] text-text-tertiary">
+              <div className={`pointer-events-none absolute top-4 ${editorFullScreen ? "left-6 right-6 max-w-4xl mx-auto" : "left-4 right-4"} text-[14.5px] text-text-tertiary`}>
                 Start typing or paste formatted text, code, links, or Ctrl+V files — formatting is preserved when copied…
               </div>
             )}
@@ -629,8 +836,17 @@ export function SameNetSync() {
               contentEditable
               suppressContentEditableWarning
               onInput={emitEditorChange}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && editorFullScreen) {
+                  setEditorFullScreen(false);
+                }
+              }}
               aria-label="Same-network rich text editor"
-              className="rte-content min-h-[220px] sm:min-h-[320px] p-3.5 sm:p-4 text-[14px] sm:text-[14.5px] text-text-primary leading-relaxed overflow-y-auto break-words"
+              className={`rte-content text-[14.5px] text-text-primary leading-relaxed overflow-y-auto break-words ${
+                editorFullScreen
+                  ? "flex-1 min-h-0 w-full max-w-4xl mx-auto px-6 py-5"
+                  : "min-h-[220px] sm:min-h-[320px] p-3.5 sm:p-4"
+              }`}
             />
           </div>
         </div>
@@ -663,32 +879,6 @@ export function SameNetSync() {
           </div>
         )}
 
-        {/* Shared Files List */}
-        {sharedFiles.length > 0 && (
-          <div className="space-y-2">
-            <h3 className="text-[12px] font-semibold uppercase tracking-wider text-text-tertiary">
-              Shared Files ({sharedFiles.length})
-            </h3>
-            <ul className="divide-y divide-border-base rounded-xl border border-border-base bg-bg-surface overflow-hidden">
-              {sharedFiles.map((f) => (
-                <li key={f.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-                  <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-text-primary truncate">{f.name}</p>
-                    <p className="text-[11px] text-text-tertiary">{formatSize(f.size)}</p>
-                  </div>
-                  <a
-                    href={f.url}
-                    download={f.name}
-                    className="btn-secondary px-3 py-1.5 text-[12px] font-semibold shrink-0"
-                  >
-                    Download
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
         {/* Bottom Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px] sm:text-[12px] text-text-tertiary">
           <span className="inline-flex items-center gap-1.5">
@@ -704,6 +894,58 @@ export function SameNetSync() {
           </button>
         </div>
       </div>
+
+      {/* Full-Screen Shared Image Preview Lightbox */}
+      {previewFile && (
+        <div
+          className="fixed inset-0 z-[120] flex flex-col bg-black/85 backdrop-blur-md p-4 sm:p-6"
+          onClick={() => setPreviewFile(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Preview ${previewFile.name}`}
+        >
+          <div
+            className="flex items-center justify-between gap-3 pb-3 text-white shrink-0"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="min-w-0">
+              <p className="text-[14px] font-semibold truncate">{previewFile.name}</p>
+              <p className="text-[12px] text-white/70 tabular-nums">{formatSize(previewFile.size)}</p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={previewFile.url}
+                download={previewFile.name}
+                className="inline-flex items-center justify-center min-h-9 px-4 rounded-full bg-accent text-white text-[12.5px] font-semibold hover:bg-accent-hover transition-colors"
+              >
+                Download
+              </a>
+              <button
+                type="button"
+                onClick={() => setPreviewFile(null)}
+                className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+                aria-label="Close full screen preview"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div
+            className="flex-1 min-h-0 flex items-center justify-center overflow-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={previewFile.url}
+              alt={previewFile.name}
+              className="max-w-full max-h-full rounded-xl shadow-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Upload Modal */}
       {uploadOpen && (

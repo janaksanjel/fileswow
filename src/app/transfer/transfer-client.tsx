@@ -1194,118 +1194,133 @@ export function TransferClient() {
       destroyPeer();
       intentionallyClosedRef.current = false;
 
-      const newCode = generateCode();
-      codeRef.current = newCode;
-      let peer: Peer;
-      try {
-        peer = new Peer(`fw-tx-${newCode}`, { config: { iceServers: ICE_SERVERS, iceCandidatePoolSize: 8 } });
-      } catch {
-        setError("This browser does not support WebRTC, which is required for transfers.");
-        setPhase("failed");
-        return;
-      }
-      peerRef.current = peer;
-      // Live channel list for turbo mode: the main connection plus every extra
-      // parallel channel the receiver opens. Passed BY REFERENCE to the
-      // transport, so channels that finish opening after the ack join in.
-      const liveConns: DataConnection[] = [];
+      const MAX_CODE_ATTEMPTS = 3;
+      let outcome: "open" | "taken" | "fatal" = "fatal";
+      let newCode = "";
+      let liveConns: DataConnection[] = [];
 
-      const outcome = await new Promise<"open" | "taken" | "fatal">((resolve) => {
-        let settled = false;
-        const settle = (r: "open" | "taken" | "fatal") => {
-          if (settled) return;
-          settled = true;
-          resolve(r);
-        };
-        peer.on("open", () => settle("open"));
-        peer.on("disconnected", () => {
-          if (!intentionallyClosedRef.current && !peer.destroyed) {
-            try {
-              peer.reconnect();
-            } catch {
-              /* noop */
+      for (let attemptIdx = 0; attemptIdx < MAX_CODE_ATTEMPTS; attemptIdx++) {
+        destroyPeer();
+        newCode = generateCode();
+        codeRef.current = newCode;
+        liveConns = [];
+        let peer: Peer;
+        try {
+          peer = new Peer(`fw-tx-${newCode}`, { config: { iceServers: ICE_SERVERS, iceCandidatePoolSize: 8 } });
+        } catch {
+          setError("This browser does not support WebRTC, which is required for transfers.");
+          setPhase("failed");
+          return;
+        }
+        peerRef.current = peer;
+
+        outcome = await new Promise<"open" | "taken" | "fatal">((resolve) => {
+          let settled = false;
+          const openTimer = window.setTimeout(() => {
+            if (!settled) {
+              setError("Couldn't reach the connection broker (timed out). Check your internet connection or try disabling VPN/ad blockers.");
+              settle("fatal");
             }
-          }
-        });
-        peer.on("connection", (conn) => {
-          const meta = conn.metadata as { turbo?: boolean } | null | undefined;
-          if (meta?.turbo && connRef.current) {
-            // Receiver's extra turbo channel — register, don't treat as busy.
-            conn.on("open", () => liveConns.push(conn));
-            return;
-          }
-          if (connRef.current) {
-            // Already paired with a device — tell the newcomer why, then drop it.
-            conn.on("open", () => {
+          }, 15_000);
+          const settle = (r: "open" | "taken" | "fatal") => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(openTimer);
+            resolve(r);
+          };
+          peer.on("open", () => settle("open"));
+          peer.on("disconnected", () => {
+            if (!intentionallyClosedRef.current && !peer.destroyed) {
               try {
-                conn.send(JSON.stringify({ t: "cancel", reason: "busy" } satisfies CancelMsg));
+                peer.reconnect();
               } catch {
                 /* noop */
               }
-              window.setTimeout(() => {
-                try { conn.close(); } catch { /* noop */ }
-              }, 250);
-            });
-            return;
-          }
-          connRef.current = conn;
-          conn.on("open", () => {
-            liveConns.push(conn);
-            setPhase("connected");
-            setCodeExpiry(null);
-            if (expiryTimerRef.current !== null) window.clearTimeout(expiryTimerRef.current);
-            try {
-              conn.send(JSON.stringify({ t: "hello", device: deviceName } satisfies HelloMsg));
-            } catch {
-              /* noop */
             }
-            // Turbo negotiation: ask the receiver to open parallel channels,
-            // start transferring on its ack — fall back to single channel.
-            let started = false;
-            const start = (turbo: boolean) => {
-              if (started) return;
-              started = true;
-              const transport = turbo ? new TurboTransport(liveConns, TURBO_HIGH_WATER) : null;
-              if (turbo) addLog(`Turbo mode — ${liveConns.length} parallel channels engaged.`);
-              void sendAllFiles(conn, transport);
-            };
-            const ackTimer = window.setTimeout(() => start(false), TURBO_ACK_TIMEOUT_MS);
-            conn.on("data", (raw: unknown) => {
-              if (typeof raw !== "string") return;
-              try {
-                const msg = JSON.parse(raw) as ControlMsg;
-                if (msg.t === "turbo-ready") {
-                  window.clearTimeout(ackTimer);
-                  start(true);
-                } else if (msg.t === "accept") {
-                  setPeerDevice(msg.device ?? "Other device");
+          });
+          peer.on("connection", (conn) => {
+            const meta = conn.metadata as { turbo?: boolean } | null | undefined;
+            if (meta?.turbo && connRef.current) {
+              conn.on("open", () => liveConns.push(conn));
+              return;
+            }
+            if (connRef.current) {
+              conn.on("open", () => {
+                try {
+                  conn.send(JSON.stringify({ t: "cancel", reason: "busy" } satisfies CancelMsg));
+                } catch {
+                  /* noop */
                 }
+                window.setTimeout(() => {
+                  try { conn.close(); } catch { /* noop */ }
+                }, 250);
+              });
+              return;
+            }
+            connRef.current = conn;
+            conn.on("open", () => {
+              liveConns.push(conn);
+              setPhase("connected");
+              setCodeExpiry(null);
+              if (expiryTimerRef.current !== null) window.clearTimeout(expiryTimerRef.current);
+              try {
+                conn.send(JSON.stringify({ t: "hello", device: deviceName } satisfies HelloMsg));
               } catch {
                 /* noop */
               }
+              let started = false;
+              const start = (turbo: boolean) => {
+                if (started) return;
+                started = true;
+                const transport = turbo ? new TurboTransport(liveConns, TURBO_HIGH_WATER) : null;
+                if (turbo) addLog(`Turbo mode — ${liveConns.length} parallel channels engaged.`);
+                void sendAllFiles(conn, transport);
+              };
+              const ackTimer = window.setTimeout(() => start(false), TURBO_ACK_TIMEOUT_MS);
+              conn.on("data", (raw: unknown) => {
+                if (typeof raw !== "string") return;
+                try {
+                  const msg = JSON.parse(raw) as ControlMsg;
+                  if (msg.t === "turbo-ready") {
+                    window.clearTimeout(ackTimer);
+                    start(true);
+                  } else if (msg.t === "accept") {
+                    setPeerDevice(msg.device ?? "Other device");
+                  }
+                } catch {
+                  /* noop */
+                }
+              });
+              try {
+                conn.send(JSON.stringify({ t: "turbo-hello", channels: TURBO_CHANNELS } satisfies TurboHelloMsg));
+              } catch {
+                window.clearTimeout(ackTimer);
+                start(false);
+              }
             });
-            try {
-              conn.send(JSON.stringify({ t: "turbo-hello", channels: TURBO_CHANNELS } satisfies TurboHelloMsg));
-            } catch {
-              window.clearTimeout(ackTimer);
-              start(false);
+          });
+          peer.on("error", (err) => {
+            if (settled) return;
+            if (err.type === "unavailable-id") settle("taken");
+            else if (err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed" || err.type === "ssl-unavailable") {
+              setError("Couldn't reach the free connection broker. Check your internet connection and try again.");
+              settle("fatal");
+            } else if (err.type === "browser-incompatible") {
+              setError("Your browser doesn't support WebRTC, which is required for transfers.");
+              settle("fatal");
+            } else {
+              setError(`Connection error (${err.type || "unknown"}). Please try again.`);
+              settle("fatal");
             }
           });
         });
-        peer.on("error", (err) => {
-          if (settled) return;
-          if (err.type === "unavailable-id") settle("taken");
-          else if (err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed" || err.type === "ssl-unavailable") {
-            setError("Couldn't reach the free connection broker. Check your internet connection and try again.");
-            settle("fatal");
-          } else if (err.type === "browser-incompatible") {
-            setError("Your browser doesn't support WebRTC, which is required for transfers.");
-            settle("fatal");
-          } else {
-            settle("fatal");
-          }
-        });
-      });
+
+        if (outcome !== "taken") break;
+      }
+
+      if (outcome === "taken") {
+        setError("Couldn't reserve a transfer code right now. Please tap Try Again.");
+      }
 
       if (outcome === "open") {
         setCode(newCode);
@@ -1592,6 +1607,10 @@ export function TransferClient() {
 
       peer.on("error", (err) => {
         if (connRef.current?.open) return;
+        if (joinTimerRef.current !== null) {
+          window.clearTimeout(joinTimerRef.current);
+          joinTimerRef.current = null;
+        }
         if (err.type === "peer-unavailable") {
           setError(`No sender found with code ${code6}. Double-check the code — it expires after 10 minutes.`);
         } else if (err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed" || err.type === "ssl-unavailable") {
