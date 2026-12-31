@@ -164,7 +164,9 @@ export function AutoToolFinalOutput({
 
       {showFinalOnly && ctx && primary && (
         <>
-          <div className="p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
+          <div className="relative">
+            <span className="merge-aura-burst" aria-hidden="true" />
+            <div className="relative z-10 merge-card-pop merge-card-sheen p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
             <div className="flex flex-col items-center gap-3.5">
               <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_8px_24px_rgba(48,209,88,0.35)] ring-4 ring-[var(--success)]/20 flex items-center justify-center">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -260,6 +262,7 @@ export function AutoToolFinalOutput({
               >
                 Start Another File
               </button>
+            </div>
             </div>
           </div>
 

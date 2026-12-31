@@ -89,37 +89,6 @@ export default function DeletePdfPagesTool({ onProcessing, onError }: ToolUIProp
         onDismissError={() => setError(null)}
         renderOperation={() => (
           <div className="space-y-4">
-            {/* Top drawer preview callout banner — matches Split PDF */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-accent/[0.06] border border-accent/20">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center shrink-0">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-[13px] font-bold text-text-primary">
-                    Document has {pageCount} page{pageCount !== 1 ? "s" : ""}
-                  </p>
-                  <p className="text-[11.5px] text-text-secondary">
-                    Inspect high-res pages and zoom before deleting
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(true)}
-                className="btn-primary py-2 px-4 text-[12.5px] shrink-0 flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span>Preview in Right Drawer</span>
-              </button>
-            </div>
-
             <div>
               <label className="block text-sm text-text-secondary mb-2 font-semibold">
                 Pages to delete (comma-separated)

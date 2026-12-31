@@ -277,10 +277,13 @@ export function StepFlow({
       if (files.length === 0) {
         setStep(1);
         onResetFilesOnly();
+      } else if (!directAction && files.length >= (minFiles ?? 1)) {
+        // Skip the extra "Continue →" screen and open the tool workspace directly
+        setStep((prev) => (prev === 1 ? 2 : prev));
       }
       onFilesChanged(files);
     },
-    [onFilesChanged, onResetFilesOnly]
+    [onFilesChanged, onResetFilesOnly, directAction, minFiles]
   );
 
   const goUpload = useCallback(() => setStep(1), []);
@@ -552,7 +555,8 @@ export function StepFlow({
         )}
 
         {step === 2 && (
-          <div key="operation" className="flow-panel-enter space-y-4">
+          <div key="operation" className={`flow-panel-enter space-y-4 ${processing ? "merging-stage-glow rounded-2xl" : ""}`}>
+            <div className={processing ? "relative z-10 space-y-4" : "space-y-4"}>
             {/* Slim, quiet single-line summary bar (no duplicate file chips) */}
             <div className="flex items-center justify-between gap-3 px-1 pb-2.5 border-b border-border-base/70">
               <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-text-primary truncate">
@@ -564,26 +568,29 @@ export function StepFlow({
                 </span>
               </span>
               <div className="flex items-center gap-2 shrink-0">
-                {!multiple && currentFiles.length === 1 && isPreviewableFile(currentFiles[0]) && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveDrawerFile({ file: currentFiles[0], title: currentFiles[0].name })}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-subtle text-[12px] font-semibold text-accent-ink hover:opacity-85 transition-opacity cursor-pointer"
-                    title="Preview uploaded document/image in right drawer"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <span>Preview</span>
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={goUpload}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-bg-elevated hover:bg-bg-hover border border-border-base text-[12px] font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer shrink-0"
+                  title="Back to files"
+                  aria-label="Back to files"
+                  className="w-10 h-10 rounded-full bg-bg-surface border border-border-base text-text-primary hover:border-accent/50 hover:text-accent-ink shadow-[var(--elevation-sm)] hover:scale-105 transition-all flex items-center justify-center cursor-pointer"
                 >
-                  ← Change files
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleFullReset}
+                  title="Start fresh with new file(s)"
+                  aria-label="Start fresh with new file(s)"
+                  className="w-10 h-10 rounded-full bg-accent text-white shadow-md hover:scale-105 transition-transform flex items-center justify-center cursor-pointer"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -618,6 +625,7 @@ export function StepFlow({
                   </>
                 )}
               </button>
+            </div>
             </div>
           </div>
         )}
@@ -716,8 +724,10 @@ function OutputPanel({
     <div className="space-y-4">
       {renderResult?.()}
 
-      {/* Centered, balanced, Liquid Glass Final Download Card */}
-      <div className="p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
+      {/* Centered, balanced, Liquid Glass Final Download Card with Lighting Reveal */}
+      <div className="relative">
+        <span className="merge-aura-burst" aria-hidden="true" />
+        <div className="relative z-10 merge-card-pop merge-card-sheen p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
         <div className="flex flex-col items-center gap-3.5">
           <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_10px_26px_rgba(36,138,61,0.32)] ring-4 ring-[var(--success)]/18 flex items-center justify-center">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -807,6 +817,7 @@ function OutputPanel({
           >
             Convert another file
           </button>
+        </div>
         </div>
       </div>
 
