@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageToolStage } from "@/components/image-tool-stage";
 import { FilePreviewButton } from "@/components/file-preview-button";
 
 import { useState, useCallback } from "react";
@@ -59,29 +60,15 @@ for (let i = 0; i < d.length; i += 4) {
       {!file ? (
         <DropZone accept="image/*" onFilesSelected={handleFile} label="Drop an image to apply sepia tone" />
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center gap-3 p-3 rounded-lg bg-bg-elevated border border-border-base">
-            <div className="flex-1">
-              <p className="text-sm text-text-primary truncate">{file.name}</p>
-              <p className="text-xs text-text-tertiary">{fmt(originalSize)}</p>
-            </div>
-            <FilePreviewButton file={file} />
-            <button onClick={() => { setFile(null); setResult(null); }} className="text-xs text-text-tertiary hover:text-danger transition-colors">Remove</button>
-          </div>
-
-          {result && (
-            <div className="p-4 rounded-xl bg-success/[0.04] border border-success/10">
-              <p className="text-sm text-success mb-1">{<UiIcon name="check" size={14} className="inline align-[-3px] mr-1" />}Done!</p>
-              <DownloadButton blob={result} filename={"processed-" + file.name} />
-            </div>
-          )}
-
-          {!result && (
-            <button onClick={process} disabled={processing} className="btn-primary w-full py-3">
-              {processing ? <span className="flex items-center justify-center gap-2"><span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin-slow" />Processing...</span> : "Apply Effect"}
-            </button>
-          )}
-        </div>
+        <ImageToolStage
+          file={file}
+          result={result}
+          outputFilename={`processed-${file.name}`}
+          processing={processing}
+          actionLabel="Apply Sepia"
+          onProcess={process}
+          onReset={() => { setFile(null); setResult(null); }}
+        />
       )}
     </div>
   );

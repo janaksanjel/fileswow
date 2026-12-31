@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageToolStage } from "@/components/image-tool-stage";
 import { FilePreviewButton } from "@/components/file-preview-button";
 
 import { useState, useCallback } from "react";
@@ -66,38 +67,32 @@ export default function MirrorImageTool({ onProcessing, onError }: ToolUIProps) 
       {!file ? (
         <DropZone accept="image/*" onFilesSelected={handleFile} label="Mirror Image" />
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center gap-3 p-3 rounded-lg bg-bg-elevated border border-border-base">
-            <div className="flex-1">
-              <p className="text-sm text-text-primary truncate">{file.name}</p>
-              <p className="text-xs text-text-tertiary">{fmt(originalSize)}</p>
+        <ImageToolStage
+          file={file}
+          result={result}
+          outputFilename={`modified-${file.name}`}
+          processing={processing}
+          actionLabel="Mirror Image"
+          settingsTitle="Mirror Direction"
+          settingsSlot={
+            <div className="flex flex-col gap-1.5">
+              {modes.map((m: any) => (
+                <button
+                  key={m.v}
+                  type="button"
+                  onClick={() => { setMode(m.v); setResult(null); }}
+                  className={`w-full px-3 py-2 rounded-[10px] text-[12.5px] font-semibold text-left transition-colors cursor-pointer ${
+                    mode === m.v ? "bg-accent text-white" : "bg-bg-elevated text-text-primary hover:bg-bg-hover"
+                  }`}
+                >
+                  {m.l}
+                </button>
+              ))}
             </div>
-            <FilePreviewButton file={file} />
-            <button onClick={() => { setFile(null); setResult(null); }} className="text-xs text-text-tertiary hover:text-danger transition-colors">Remove</button>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {modes.map((m: any) => (
-              <button key={m.v} onClick={() => setMode(m.v)}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                  mode === m.v ? "bg-accent-start text-white" : "bg-bg-elevated text-text-secondary border border-border-base"
-                }`}>{m.l}</button>
-            ))}
-          </div>
-
-          {result && (
-            <div className="p-4 rounded-xl bg-success/[0.04] border border-success/10">
-              <p className="text-sm text-success mb-1">{<UiIcon name="check" size={14} className="inline align-[-3px] mr-1" />}Done!</p>
-              <DownloadButton blob={result} filename={"modified-" + file.name} />
-            </div>
-          )}
-
-          {!result && (
-            <button onClick={process} disabled={processing} className="btn-primary w-full py-3">
-              {processing ? <span className="flex items-center justify-center gap-2"><span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin-slow" />Processing...</span> : "Mirror Image"}
-            </button>
-          )}
-        </div>
+          }
+          onProcess={process}
+          onReset={() => { setFile(null); setResult(null); }}
+        />
       )}
     </div>
   );

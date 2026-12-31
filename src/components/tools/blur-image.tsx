@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageToolStage } from "@/components/image-tool-stage";
 import { FilePreviewButton } from "@/components/file-preview-button";
 
 import { useState, useCallback } from "react";
@@ -69,35 +70,25 @@ for (let y = radius; y < h - radius; y++) {
       {!file ? (
         <DropZone accept="image/*" onFilesSelected={handleFile} label="Drop an image to blur" />
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center gap-3 p-3 rounded-lg bg-bg-elevated border border-border-base">
-            <div className="flex-1">
-              <p className="text-sm text-text-primary truncate">{file.name}</p>
-              <p className="text-xs text-text-tertiary">{fmt(originalSize)}</p>
+        <ImageToolStage
+          file={file}
+          result={result}
+          outputFilename={`adjusted-${file.name}`}
+          processing={processing}
+          actionLabel="Apply Blur"
+          settingsTitle="Blur Settings"
+          settingsSlot={
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[12px] font-semibold">
+                <span className="text-text-secondary">Blur Amount</span>
+                <span className="text-accent-ink tabular-nums">{amount}</span>
+              </div>
+              <input type="range" min={1} max={20} value={amount} onChange={(e) => { setAmount(parseInt(e.target.value)); setResult(null); }} className="w-full accent-[var(--accent)]" />
             </div>
-            <FilePreviewButton file={file} />
-            <button onClick={() => { setFile(null); setResult(null); }} className="text-xs text-text-tertiary hover:text-danger transition-colors">Remove</button>
-          </div>
-
-          <div>
-            <label className="block text-sm text-text-secondary mb-2">Blur Amount: {amount}</label>
-            <input type="range" min={1} max={20} value={amount} onChange={(e) => setAmount(parseInt(e.target.value))} className="w-full accent-accent" />
-          </div>
-
-          {result && (
-            <div className="p-4 rounded-xl bg-success/[0.04] border border-success/10">
-              <p className="text-sm text-success mb-1">{<UiIcon name="check" size={14} className="inline align-[-3px] mr-1" />}Done!</p>
-              <p className="text-xs text-text-tertiary mb-3">{fmt(originalSize)} → {fmt(result.size)}</p>
-              <DownloadButton blob={result} filename={"adjusted-" + file.name} />
-            </div>
-          )}
-
-          {!result && (
-            <button onClick={process} disabled={processing} className="btn-primary w-full py-3">
-              {processing ? <span className="flex items-center justify-center gap-2"><span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin-slow" />Processing...</span> : "Apply Adjustment"}
-            </button>
-          )}
-        </div>
+          }
+          onProcess={process}
+          onReset={() => { setFile(null); setResult(null); }}
+        />
       )}
     </div>
   );
