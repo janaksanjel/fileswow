@@ -387,6 +387,129 @@ select:focus-visible {
   background-size: 100% 100%, 100% 100%, 160px 160px;
 }
 
+/* ─── Merged Card Lighting Combine Animation ─── */
+@keyframes merge-card-pop {
+  0% { opacity: 0; transform: scale(0.84) translateY(8px); }
+  55% { opacity: 1; transform: scale(1.035) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes merge-aura-burst {
+  0% { opacity: 0; transform: scale(0.5); }
+  35% { opacity: 0.9; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.48); }
+}
+
+@keyframes merge-light-sweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+
+.merge-card-pop {
+  animation: merge-card-pop 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.merge-aura-burst {
+  position: absolute;
+  inset: -44px;
+  border-radius: 40px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.62) 0%,
+    rgba(11, 94, 215, 0.34) 34%,
+    rgba(99, 102, 241, 0.22) 52%,
+    rgba(48, 209, 88, 0.20) 68%,
+    transparent 80%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  animation: merge-aura-burst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="dark"] .merge-aura-burst {
+  background: radial-gradient(
+    circle,
+    rgba(96, 210, 255, 0.78) 0%,
+    rgba(10, 132, 255, 0.52) 32%,
+    rgba(139, 92, 246, 0.38) 54%,
+    rgba(48, 209, 88, 0.28) 70%,
+    transparent 84%
+  );
+  filter: blur(26px);
+}
+
+.merge-card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.merge-card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -12% auto -12% 0;
+  width: 68%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.88) 46%,
+    rgba(56, 189, 248, 0.52) 66%,
+    rgba(139, 92, 246, 0.28) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+  animation: merge-light-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes merge-pulse-ring {
+  0%, 100% { opacity: 0.65; transform: scale(0.99); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+.merging-stage-glow {
+  position: relative;
+}
+
+.merging-stage-glow::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 24px;
+  background: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.58) 0%,
+    rgba(11, 94, 215, 0.45) 35%,
+    rgba(139, 92, 246, 0.42) 68%,
+    rgba(48, 209, 88, 0.45) 100%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+  animation: merge-pulse-ring 0.95s ease-in-out infinite;
+}
+
+[data-theme="dark"] .merging-stage-glow::before {
+  inset: -12px;
+  background: linear-gradient(
+    120deg,
+    rgba(96, 210, 255, 0.72) 0%,
+    rgba(10, 132, 255, 0.64) 32%,
+    rgba(139, 92, 246, 0.58) 65%,
+    rgba(48, 209, 88, 0.56) 100%
+  );
+  filter: blur(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merge-card-pop,
+  .merge-aura-burst,
+  .merge-card-sheen::after,
+  .merging-stage-glow::before {
+    animation: none !important;
+  }
+}
+
 /* ─── Liquid Glass Specular Sheen Reflection on Hover ─── */
 .glass-sheen {
   position: relative;

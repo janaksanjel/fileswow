@@ -424,38 +424,43 @@ export function StepFlow({
                   {READY_MESSAGES[outputs[0].blob.size % READY_MESSAGES.length]}
                 </p>
 
-                <div className="group relative w-[132px] sm:w-[146px] rounded-[16px] bg-bg-surface border border-border-base tool-card-glass shadow-[var(--elevation-sm)] p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 hover:-translate-y-0.5">
-                  {/* Single green checkmark tick badge — matches upload card position */}
-                  <span
-                    className="absolute top-2 left-2 z-10 w-5 h-5 rounded-full bg-[var(--success)] text-white flex items-center justify-center shadow-[0_3px_10px_rgba(36,138,61,0.38)]"
-                    aria-label="Merged"
-                  >
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  {/* Eye preview icon on card — matches upload card */}
-                  {(isPreviewableFile(outputs[0].blob) || /\.(pdf|png|jpe?g|webp|svg|gif|bmp|avif)$/i.test(outputs[0].name)) && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveDrawerFile({ file: outputs[0].blob, title: outputs[0].name })}
-                      title={`Preview ${outputs[0].name}`}
-                      aria-label={`Preview ${outputs[0].name}`}
-                      className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-bg-surface/95 border border-border-base text-text-secondary hover:text-accent shadow-xs flex items-center justify-center cursor-pointer"
+                <div className="relative flex items-center justify-center">
+                  {/* Soft glowing radial light burst behind merged card */}
+                  <span className="merge-aura-burst" aria-hidden="true" />
+
+                  <div className="group merge-card-pop merge-card-sheen relative w-[132px] sm:w-[146px] rounded-[16px] bg-bg-surface border border-border-base tool-card-glass shadow-[var(--elevation-md)] p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 hover:-translate-y-0.5">
+                    {/* Single green checkmark tick badge — matches upload card position */}
+                    <span
+                      className="flow-check absolute top-2 left-2 z-30 w-5 h-5 rounded-full bg-[var(--success)] text-white flex items-center justify-center shadow-[0_3px_10px_rgba(36,138,61,0.38)]"
+                      aria-label="Merged"
                     >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                        <circle cx="12" cy="12" r="3" />
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
                       </svg>
-                    </button>
-                  )}
-                  <MergedOutputThumb name={outputs[0].name} blob={outputs[0].blob} />
-                  <p className="mt-2 w-full text-[11.5px] font-semibold text-text-primary truncate" title={outputs[0].name}>
-                    {outputs[0].name}
-                  </p>
-                  <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
-                    {formatSize(outputs[0].blob.size)}
-                  </p>
+                    </span>
+                    {/* Eye preview icon on card — matches upload card */}
+                    {(isPreviewableFile(outputs[0].blob) || /\.(pdf|png|jpe?g|webp|svg|gif|bmp|avif)$/i.test(outputs[0].name)) && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveDrawerFile({ file: outputs[0].blob, title: outputs[0].name })}
+                        title={`Preview ${outputs[0].name}`}
+                        aria-label={`Preview ${outputs[0].name}`}
+                        className="absolute top-1.5 right-1.5 z-30 w-6 h-6 rounded-full bg-bg-surface/95 border border-border-base text-text-secondary hover:text-accent shadow-xs flex items-center justify-center cursor-pointer"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </button>
+                    )}
+                    <MergedOutputThumb name={outputs[0].name} blob={outputs[0].blob} />
+                    <p className="mt-2 w-full text-[11.5px] font-semibold text-text-primary truncate" title={outputs[0].name}>
+                      {outputs[0].name}
+                    </p>
+                    <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
+                      {formatSize(outputs[0].blob.size)}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Bottom status hint — matches Upload box footer line */}
@@ -464,16 +469,20 @@ export function StepFlow({
                 </p>
               </div>
             ) : (
-              <FileUploader
-                key={uploaderResetKey}
-                accept={accept}
-                multiple={multiple}
-                maxFiles={maxFiles}
-                hint={hint}
-                initialFiles={currentFiles}
-                onFilesChanged={handleFilesChanged}
-                onInvalidated={onInvalidated}
-              />
+              <div className={directAction && processing ? "merging-stage-glow rounded-2xl transition-all duration-300" : undefined}>
+                <div className={directAction && processing ? "relative z-10 scale-[0.985] opacity-90 transition-all duration-300" : "relative z-10 transition-all duration-300"}>
+                  <FileUploader
+                    key={uploaderResetKey}
+                    accept={accept}
+                    multiple={multiple}
+                    maxFiles={maxFiles}
+                    hint={hint}
+                    initialFiles={currentFiles}
+                    onFilesChanged={handleFilesChanged}
+                    onInvalidated={onInvalidated}
+                  />
+                </div>
+              </div>
             )}
             {/* Action / Inline Download+Preview Buttons */}
             {hasFiles && (
