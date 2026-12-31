@@ -325,8 +325,8 @@ export default function RichTextEditor({
     | { type: "link"; url: string }
   >(null);
 
-  // Microsoft Word-style Page View (real-time A4 sheet & page breaks)
-  const [pageView, setPageView] = useState(true);
+  // Microsoft Word-style Page View (off by default for a clean full-width editor)
+  const [pageView, setPageView] = useState(false);
   const [pageCount, setPageCount] = useState(1);
   const syncTimerRef = useRef<number | null>(null);
   const lastSelCheckRef = useRef(0);

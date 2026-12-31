@@ -1191,13 +1191,18 @@ export default function P2PTextTool() {
           your messages and files go <strong className="text-text-primary">directly between the two browsers</strong> over an encrypted link.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button onClick={handleHostClick} disabled={busy} className="btn-primary w-full flex flex-col items-start gap-1 p-4 text-left">
-            <span className="flex items-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button
+            onClick={handleHostClick}
+            disabled={busy}
+            className="group w-full flex flex-col items-start gap-1.5 p-5 rounded-[18px] bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] hover:brightness-105 text-white border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_24px_-8px_rgba(11,94,215,0.48)] hover:-translate-y-0.5 active:scale-[0.985] transition-all text-left cursor-pointer disabled:opacity-50"
+          >
+            <span className="flex items-center gap-2 text-[15px] font-semibold">
               {busy && <Spinner light />}
               {busy ? "Creating a room…" : "Create a room"}
+              {!busy && <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>}
             </span>
-            <span className="text-[11px] font-medium opacity-80 normal-case tracking-normal">
+            <span className="text-[12.5px] font-normal text-white/85 leading-snug">
               First device — you&apos;ll get a 4-character code to share.
             </span>
           </button>
@@ -1207,10 +1212,13 @@ export default function P2PTextTool() {
               setError(null);
               setPhase("join");
             }}
-            className="btn-secondary w-full flex flex-col items-start gap-1 p-4 text-left"
+            className="group w-full flex flex-col items-start gap-1.5 p-5 rounded-[18px] bg-bg-surface tool-card-glass border border-border-base hover:border-accent/40 text-text-primary shadow-[var(--elevation-sm)] hover:-translate-y-0.5 active:scale-[0.985] transition-all text-left cursor-pointer"
           >
-            <span className="flex items-center gap-2">Join with a code</span>
-            <span className="text-[11px] font-medium opacity-80 normal-case tracking-normal">
+            <span className="flex items-center gap-2 text-[15px] font-semibold text-accent-ink">
+              <span>Join with a code</span>
+              <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            </span>
+            <span className="text-[12.5px] font-normal text-text-secondary leading-snug">
               Second device — enter the code you received.
             </span>
           </button>

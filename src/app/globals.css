@@ -1340,6 +1340,21 @@ kbd,
 
 } /* end @layer components */
 
+/* Keep primary action buttons compact & centered on desktop across ALL 510+ tools
+   (unlayered so it beats Tailwind v4's @layer utilities w-full, keeping mobile full-width) */
+@media (min-width: 640px) {
+  .btn-primary.w-full {
+    display: flex;
+    width: fit-content;
+    min-width: 210px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 .hero-chip {
   display: inline-flex;
   align-items: center;
