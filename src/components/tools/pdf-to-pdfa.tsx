@@ -62,6 +62,7 @@ export default function PdfToPdfaTool({ onProcessing, onError }: ToolUIProps) {
     <StepFlow
       accept=".pdf"
       maxFiles={1}
+      directAction
       hint="Single PDF document"
       actionLabel="Convert to PDF/A"
       processingLabel="Converting to PDF/A..."

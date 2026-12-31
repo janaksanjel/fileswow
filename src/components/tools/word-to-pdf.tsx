@@ -317,6 +317,7 @@ export default function WordToPdfTool({ onProcessing, onError }: ToolUIProps) {
       accept=".docx"
       multiple
       maxFiles={20}
+      directAction
       hint="DOCX files — preserves exact Word formatting, tables, images & page layout"
       actionLabel={files.length > 1 ? `Convert ${files.length} Files to PDF` : "Convert to PDF"}
       processingLabel={progressMsg || "Converting to PDF…"}

@@ -46,6 +46,7 @@ export default function RepairPdfTool({ onProcessing, onError }: ToolUIProps) {
     <StepFlow
       accept=".pdf"
       maxFiles={1}
+      directAction
       hint="Single PDF document"
       actionLabel="Repair PDF"
       processingLabel="Repairing PDF..."

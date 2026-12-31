@@ -70,6 +70,8 @@ export default function MergeWordTool({ onProcessing, onError }: ToolUIProps) {
     <StepFlow
       accept=".docx,.doc"
       multiple
+      minFiles={2}
+      directAction
       hint="DOCX files · 2 or more"
       actionLabel={`Merge ${files.length || ""} document${files.length === 1 ? "" : "s"}`.trim()}
       processingLabel="Merging..."

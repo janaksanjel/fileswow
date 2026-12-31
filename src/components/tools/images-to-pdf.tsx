@@ -39,6 +39,7 @@ export default function ImagesToPdfTool({ onProcessing, onError }: ToolUIProps) 
       accept="image/*"
       multiple
       maxFiles={50}
+      directAction
       hint="JPG, PNG, WebP and more (up to 50 images)"
       actionLabel={`Convert ${files.length || ""} image${files.length === 1 ? "" : "s"}`.trim()}
       processingLabel="Converting..."

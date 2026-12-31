@@ -100,6 +100,7 @@ export function ImageFormatConverter({
       accept={accept}
       multiple
       maxFiles={50}
+      directAction={!showQuality}
       hint={`${hint} (up to 50 images)`}
       actionLabel={
         files.length > 1 ? `${actionLabel} (${files.length})` : actionLabel

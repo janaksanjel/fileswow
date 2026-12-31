@@ -503,10 +503,27 @@ export function StepFlow({
                 ) : (
                   <button
                     type="button"
-                    onClick={onDownloadAll}
+                    onClick={async () => {
+                      if (onDownloadAll) {
+                        onDownloadAll();
+                        return;
+                      }
+                      const JSZip = (await import("jszip")).default;
+                      const zip = new JSZip();
+                      outputs.forEach((o) => zip.file(o.name, o.blob));
+                      const blob = await zip.generateAsync({ type: "blob" });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = "fileswow-output.zip";
+                      document.body.appendChild(a);
+                      a.click();
+                      document.body.removeChild(a);
+                      URL.revokeObjectURL(url);
+                    }}
                     className="btn-primary px-7 py-2.5 text-[13.5px] font-semibold shadow-md inline-flex items-center gap-2 cursor-pointer"
                   >
-                    Download All ({outputs.length} files)
+                    Download All ({outputs.length} files · ZIP)
                   </button>
                 )}
               </div>
