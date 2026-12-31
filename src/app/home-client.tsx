@@ -295,6 +295,13 @@ const HERO_CATEGORIES = [
     desc: "JSON, regex, crypto, CSS & HTTP tools",
     dotClass: "bg-[var(--cat-developer)]",
   },
+  {
+    href: "/templates",
+    label: "Templates",
+    count: 17,
+    desc: "ID cards, certificates, invoices & letters",
+    dotClass: "bg-[var(--cat-image)]",
+  },
 ];
 
 function StudioHero() {
