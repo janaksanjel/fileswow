@@ -34,7 +34,7 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
 
   return (
     <div
-      className={`group relative rounded-[20px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-${glowIdx} hover:-translate-y-1 active:scale-[0.985] transition-[transform,box-shadow,border-color] duration-200 select-none overflow-hidden`}
+      className={`group glass-sheen relative rounded-[20px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-${glowIdx} hover:-translate-y-1 active:scale-[0.985] transition-[transform,box-shadow,border-color] duration-200 select-none overflow-hidden`}
       style={{ animationDelay: `${Math.min(index, 12) * 15}ms` }}
     >
       <Link href={`/tools/${tool.slug}`} className="flex flex-col h-full p-3.5 pt-4 sm:p-5 sm:pt-6 min-w-0">

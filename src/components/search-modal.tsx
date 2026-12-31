@@ -101,9 +101,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   return (
     <Dialog open={open} onClose={onClose} label="Search tools" className="w-full max-w-xl">
-      <div className="bg-bg-surface/95 backdrop-blur-xl rounded-2xl shadow-[var(--elevation-xl)] border border-border-base overflow-hidden">
+      <div className="apple-glass rounded-[24px] shadow-[var(--elevation-xl)] border border-[var(--glass-border)] overflow-hidden">
         {/* Search input */}
-        <div className="flex items-center gap-3 px-4 sm:px-5 h-14 bg-bg-input/40 border-b border-border-base">
+        <div className="flex items-center gap-3 px-4 sm:px-5 h-14 bg-bg-surface/35 border-b border-border-base">
           <svg
             width="17"
             height="17"

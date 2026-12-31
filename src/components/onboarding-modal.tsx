@@ -70,15 +70,15 @@ export function OnboardingModal() {
         aria-hidden="true"
       />
 
-      {/* Modal Card */}
+      {/* Modal Card (Liquid Glass) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Welcome setup"
-        className="relative z-10 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-bg-surface border border-border-base shadow-[var(--elevation-xl)] animate-fade-in-up"
+        className="relative z-10 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-[24px] apple-glass border border-[var(--glass-border)] shadow-[var(--elevation-xl)] animate-fade-in-up"
       >
         {/* Top bar with logo & 3-step indicator */}
-        <div className="px-4 sm:px-6 pt-5 pb-3.5 border-b border-border-base bg-bg-warm flex items-center justify-between gap-3 sticky top-0 z-10">
+        <div className="px-4 sm:px-6 pt-5 pb-3.5 border-b border-border-base bg-bg-surface/40 backdrop-blur-md flex items-center justify-between gap-3 sticky top-0 z-10">
           <div className="flex items-center min-w-0">
             <BrandLogo size={30} textClassName="text-lg" />
           </div>

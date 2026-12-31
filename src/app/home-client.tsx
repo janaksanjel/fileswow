@@ -277,7 +277,7 @@ const HERO_CATEGORIES = [
   {
     href: "/text-tools",
     label: "Text",
-    count: CATEGORY_COUNTS.text,
+    count: ALL_TOOLS.filter((t) => t.category === "text" || t.slug.includes("text")).length,
     desc: "Diff, format, OCR & P2P utilities",
     dotClass: "bg-[var(--cat-text)]",
   },
@@ -610,7 +610,7 @@ function WorkflowSuitesSection() {
           {WORKFLOW_SUITES.map((suite) => (
             <div
               key={suite.title}
-              className="rounded-[20px] border border-border-base bg-bg-surface tool-card-glass p-5 sm:p-6 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 flex flex-col justify-between gap-5"
+              className="glass-sheen rounded-[20px] border border-border-base bg-bg-surface tool-card-glass p-5 sm:p-6 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 flex flex-col justify-between gap-5"
             >
               <div>
                 <div className="flex items-center gap-2.5 mb-2">

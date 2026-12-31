@@ -390,7 +390,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Scrollable Menu + Sub-menus */}
-      <nav className="sidebar-scroll flex-1 overflow-y-auto px-2.5 py-2.5 space-y-3.5" aria-label="Workspace navigation">
+      <nav className="sidebar-scroll flex-1 overflow-y-auto px-2.5 py-2 space-y-2.5" aria-label="Workspace navigation">
         {/* Core Workspace */}
         <div className="space-y-0.5">
           {(!collapsed || isMobile) && (
@@ -472,21 +472,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <div key={menu.category}>
                 <div
-                  className={`w-full flex items-center rounded-[10px] text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center rounded-[11px] text-[13.5px] border transition-all duration-150 ${
                     isCatActive
-                      ? "bg-bg-elevated text-accent-ink font-semibold"
-                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
+                      ? "bg-gradient-to-r from-[#0b5ed7]/12 to-[#38bdf8]/10 border-[#0b5ed7]/20 dark:from-[#0a84ff]/20 dark:to-[#5e5ce6]/14 dark:border-[#3f9eff]/28 text-accent-ink font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]"
+                      : "border-transparent text-text-secondary font-medium hover:text-text-primary hover:bg-white/65 dark:hover:bg-white/[0.06] hover:border-white/70 dark:hover:border-white/[0.08]"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
                   <Link
                     href={menu.href}
                     onClick={() => setSelectedMenu(menu.category)}
                     title={collapsed && !isMobile ? `${menu.label} (${catTools.length})` : `Open ${menu.label} tools`}
-                    className={`flex items-center gap-2.5 px-2.5 py-1.5 min-w-0 ${
+                    className={`flex items-center gap-2.5 px-2 py-1 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
                     }`}
                   >
-                    <span style={{ color: isCatActive ? "var(--accent-ink)" : `var(--cat-${menu.category})` }}>
+                    <span
+                      className={`w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0 transition-all ${
+                        isCatActive
+                          ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white shadow-[0_3px_10px_-2px_rgba(11,94,215,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                          : "bg-white/80 dark:bg-white/[0.07] border border-border-base shadow-[0_1px_2px_rgba(15,45,90,0.05)]"
+                      }`}
+                      style={isCatActive ? undefined : { color: `var(--cat-${menu.category})` }}
+                    >
                       <CategoryIcon category={menu.category} />
                     </span>
                     {(!collapsed || isMobile) && (
@@ -499,9 +506,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       onClick={() => toggleCategory(menu.category)}
                       aria-expanded={isOpen}
                       aria-label={`Toggle ${menu.label} tools submenu`}
-                      className="flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
+                      className="flex items-center gap-1.5 px-2 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
                     >
-                      <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
+                      <span className="px-1.5 py-0.5 rounded-full bg-white/70 dark:bg-white/[0.07] border border-border-base/80 font-mono text-[10.5px] font-semibold text-text-tertiary tabular-nums leading-none">
                         {catTools.length}
                       </span>
                       <svg
@@ -598,22 +605,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <div>
                 <div
-                  className={`w-full flex items-center rounded-[10px] text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center rounded-[11px] text-[13.5px] border transition-all duration-150 ${
                     isTemplatesActive
-                      ? "bg-bg-elevated text-accent-ink font-semibold"
-                      : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
+                      ? "bg-gradient-to-r from-[#0b5ed7]/12 to-[#38bdf8]/10 border-[#0b5ed7]/20 dark:from-[#0a84ff]/20 dark:to-[#5e5ce6]/14 dark:border-[#3f9eff]/28 text-accent-ink font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]"
+                      : "border-transparent text-text-secondary font-medium hover:text-text-primary hover:bg-white/65 dark:hover:bg-white/[0.06] hover:border-white/70 dark:hover:border-white/[0.08]"
                   } ${collapsed && !isMobile ? "justify-center" : ""}`}
                 >
                   <Link
                     href="/templates"
                     onClick={() => setSelectedMenu("templates")}
                     title={collapsed && !isMobile ? `Templates (${templateTools.length})` : "Open Templates"}
-                    className={`flex items-center gap-2.5 px-2.5 py-1.5 min-w-0 ${
+                    className={`flex items-center gap-2.5 px-2 py-1 min-w-0 ${
                       collapsed && !isMobile ? "justify-center w-full" : "flex-1"
                     }`}
                   >
-                    <span style={{ color: isTemplatesActive ? "var(--accent-ink)" : "var(--cat-image)" }}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <span
+                      className={`w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0 transition-all ${
+                        isTemplatesActive
+                          ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white shadow-[0_3px_10px_-2px_rgba(11,94,215,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                          : "bg-white/80 dark:bg-white/[0.07] border border-border-base shadow-[0_1px_2px_rgba(15,45,90,0.05)]"
+                      }`}
+                      style={isTemplatesActive ? undefined : { color: "var(--cat-image)" }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <path d="M3 9h18" />
                         <path d="M9 21V9" />
@@ -629,9 +643,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       onClick={() => toggleCategory("templates")}
                       aria-expanded={isOpen}
                       aria-label="Toggle Templates tools submenu"
-                      className="flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
+                      className="flex items-center gap-1.5 px-2 py-1.5 cursor-pointer shrink-0 hover:opacity-80"
                     >
-                      <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums">
+                      <span className="px-1.5 py-0.5 rounded-full bg-white/70 dark:bg-white/[0.07] border border-border-base/80 font-mono text-[10.5px] font-semibold text-text-tertiary tabular-nums leading-none">
                         {templateTools.length}
                       </span>
                       <svg
@@ -769,7 +783,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Right Workspace Column: Top Bar + Main + Footer */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Top Bar (Apple Liquid Glass) */}
+          {/* Top Bar (Seamless Apple Liquid Glass) */}
           <header className="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 apple-glass border-b border-border-base transition-colors duration-200">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               {/* Mobile drawer button */}
@@ -1044,16 +1058,24 @@ function SidebarLink({
     <Link
       href={href}
       title={collapsed ? label : undefined}
-      className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-[10px] text-[13.5px] transition-colors ${
+      className={`flex items-center gap-2.5 px-2 py-1 rounded-[11px] text-[13.5px] border transition-all duration-150 ${
         active
-          ? "bg-accent-subtle text-accent-ink font-semibold"
-          : "text-text-secondary font-medium hover:text-text-primary hover:bg-bg-elevated/70"
+          ? "bg-gradient-to-r from-[#0b5ed7]/12 to-[#38bdf8]/10 border-[#0b5ed7]/20 dark:from-[#0a84ff]/20 dark:to-[#5e5ce6]/14 dark:border-[#3f9eff]/28 text-accent-ink font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]"
+          : "border-transparent text-text-secondary font-medium hover:text-text-primary hover:bg-white/65 dark:hover:bg-white/[0.06] hover:border-white/70 dark:hover:border-white/[0.08]"
       } ${collapsed ? "justify-center" : ""}`}
     >
-      <span className="shrink-0">{icon}</span>
+      <span
+        className={`w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0 transition-all ${
+          active
+            ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white shadow-[0_3px_10px_-2px_rgba(11,94,215,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]"
+            : "bg-white/80 dark:bg-white/[0.07] border border-border-base shadow-[0_1px_2px_rgba(15,45,90,0.05)]"
+        }`}
+      >
+        {icon}
+      </span>
       {!collapsed && <span className="truncate flex-1">{label}</span>}
       {!collapsed && typeof count === "number" && (
-        <span className="font-mono text-[11.5px] font-medium text-text-tertiary tabular-nums shrink-0">
+        <span className="px-1.5 py-0.5 rounded-full bg-white/70 dark:bg-white/[0.07] border border-border-base/80 font-mono text-[10.5px] font-semibold text-text-tertiary tabular-nums leading-none shrink-0">
           {count}
         </span>
       )}
