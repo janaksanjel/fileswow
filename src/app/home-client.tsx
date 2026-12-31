@@ -309,7 +309,7 @@ function StudioHero() {
       "",
       `I would like to book the ${slotLabel} on FilesWow.com.`,
       "- Brand / Website URL: ",
-      "- Duration (days): ",
+      "- Duration (weeks): ",
       "- Short Tagline: ",
       "",
       "Please share payment & setup details. Thanks!",
@@ -456,9 +456,9 @@ function StudioHero() {
               </Link>
             </div>
 
-            {/* Tier 1: Top Featured Slot ($20/day) */}
+            {/* Tier 1: Top Featured Slot ($20/week) */}
             <a
-              href={buildAdMailto("Top Featured Slot ($20/day)")}
+              href={buildAdMailto("Top Featured Slot ($20/week)")}
               className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
@@ -466,22 +466,22 @@ function StudioHero() {
                   Sponsor Placeholder · Top
                 </span>
                 <span className="text-[11.5px] font-semibold text-accent-ink">
-                  $20/day · Open
+                  $20/week · Open
                 </span>
               </div>
               <span className="block text-[14.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
                 + Your Brand Here (Featured Slot)
               </span>
               <span className="block text-[12px] text-text-secondary mt-0.5 truncate">
-                Prime placement · zero tracking · $20/day →
+                Prime placement · zero tracking · $20/week →
               </span>
             </a>
 
-            {/* Tier 2: 2 Medium Placeholders ($10/day each) */}
+            {/* Tier 2: 2 Medium Placeholders ($10/week each) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
-                { tag: "Slot 02 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
-                { tag: "Slot 03 · $10/day", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/day" },
+                { tag: "Slot 02 · $10/week", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/week" },
+                { tag: "Slot 03 · $10/week", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/week" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
@@ -501,12 +501,12 @@ function StudioHero() {
               ))}
             </div>
 
-            {/* Tier 3: 3 Small Placeholders ($5/day each) */}
+            {/* Tier 3: 3 Small Placeholders ($5/week each) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { tag: "Slot 04 · $5/day", title: "+ Ad Spot" },
-                { tag: "Slot 05 · $5/day", title: "+ Ad Spot" },
-                { tag: "Slot 06 · $5/day", title: "+ Book →" },
+                { tag: "Slot 04 · $5/week", title: "+ Ad Spot" },
+                { tag: "Slot 05 · $5/week", title: "+ Ad Spot" },
+                { tag: "Slot 06 · $5/week", title: "+ Book →" },
               ].map((slot) => (
                 <a
                   key={slot.tag}
@@ -525,7 +525,7 @@ function StudioHero() {
 
             {/* Email Only Sponsor CTA Card */}
             <a
-              href={buildAdMailto("Sponsor Slot (Top $20/day · Mid $10/day · Bottom $5/day)")}
+              href={buildAdMailto("Sponsor Slot (Top $20/week · Mid $10/week · Bottom $5/week)")}
               className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-1 shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

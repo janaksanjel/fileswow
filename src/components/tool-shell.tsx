@@ -74,7 +74,7 @@ export function ToolShell({
   const favorited = favorites.some((t) => t.slug === tool.slug);
 
   return (
-    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7">
+    <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
       {/* Unified Pro Tool Window */}
       <div className="rounded-[24px] border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-hidden mb-6 sm:mb-8">
         <div className="px-4 sm:px-6 py-5 sm:py-6 border-b border-border-base tool-card-glow-1 bg-bg-base/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
