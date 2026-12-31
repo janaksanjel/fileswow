@@ -124,6 +124,8 @@ interface FileUploaderProps {
   initialFiles?: File[];
   /** When true, show a green checkmark tick on each card instead of numbers */
   completed?: boolean;
+  /** Optional settings popover content rendered behind a top-right gear icon button */
+  settingsSlot?: React.ReactNode;
 }
 
 /* ─── Helpers ──────────────────────────────────────────────────── */
@@ -191,7 +193,9 @@ export function FileUploader({
   simulateUpload = true,
   initialFiles,
   completed = false,
+  settingsSlot,
 }: FileUploaderProps) {
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [items, setItems] = useState<UploadedFile[]>(() =>
     (initialFiles || []).map((file) => ({
       id: nextId(),
@@ -688,6 +692,38 @@ export function FileUploader({
               >
                 Clear all
               </button>
+            )}
+            {settingsSlot && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSettingsOpen((v) => !v);
+                  }}
+                  title="Settings"
+                  aria-label="Conversion settings"
+                  aria-expanded={settingsOpen}
+                  className={`w-10 h-10 rounded-full border shadow-[var(--elevation-sm)] hover:scale-105 transition-all flex items-center justify-center cursor-pointer ${
+                    settingsOpen
+                      ? "bg-accent-subtle border-accent/40 text-accent-ink"
+                      : "bg-bg-surface border-border-base text-text-primary hover:border-accent/50 hover:text-accent-ink"
+                  }`}
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </button>
+                {settingsOpen && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute right-0 top-12 z-30 w-64 p-3.5 rounded-[18px] apple-glass border border-[var(--glass-border)] shadow-[var(--elevation-xl)] text-left animate-fade-in-up"
+                  >
+                    {settingsSlot}
+                  </div>
+                )}
+              </div>
             )}
             {(!maxFiles || items.length < maxFiles) && (
               <button

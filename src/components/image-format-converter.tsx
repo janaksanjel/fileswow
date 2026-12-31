@@ -100,7 +100,26 @@ export function ImageFormatConverter({
       accept={accept}
       multiple
       maxFiles={50}
-      directAction={!showQuality}
+      directAction
+      settingsSlot={
+        showQuality ? (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-[12px] font-semibold">
+              <span className="text-text-secondary">Quality</span>
+              <span className="text-accent-ink tabular-nums">{Math.round(quality * 100)}%</span>
+            </div>
+            <input
+              type="range"
+              min="0.1"
+              max="1"
+              step="0.02"
+              value={quality}
+              onChange={(e) => setQuality(Number(e.target.value))}
+              className="w-full accent-[var(--accent)]"
+            />
+          </div>
+        ) : undefined
+      }
       hint={`${hint} (up to 50 images)`}
       actionLabel={
         files.length > 1 ? `${actionLabel} (${files.length})` : actionLabel

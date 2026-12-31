@@ -31,7 +31,7 @@ export function FilePreviewButton({
         }}
         className={
           className ||
-          "px-2.5 py-1 rounded-md text-[11.5px] font-semibold text-accent hover:bg-accent/10 border border-accent/30 inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
+          "px-3 py-1.5 rounded-full text-[12px] font-semibold bg-accent-subtle text-accent-ink hover:opacity-85 border border-accent/25 inline-flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
         }
         title="Preview in right drawer"
       >

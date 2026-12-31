@@ -65,6 +65,8 @@ export interface StepFlowProps {
   onDismissError?: () => void;
   /** Skip the intermediate Customize step and run directly from Step 1 thumbnails */
   directAction?: boolean;
+  /** Optional settings popover shown behind a gear icon next to the top-right + button */
+  settingsSlot?: React.ReactNode;
 }
 
 export interface StepFlowOperationContext {
@@ -253,6 +255,7 @@ export function StepFlow({
   error,
   onDismissError,
   directAction = false,
+  settingsSlot,
 }: StepFlowProps) {
   const [step, setStep] = useState<Step>(1);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -483,6 +486,7 @@ export function StepFlow({
                     initialFiles={currentFiles}
                     onFilesChanged={handleFilesChanged}
                     onInvalidated={onInvalidated}
+                    settingsSlot={settingsSlot}
                   />
                 </div>
               </div>
@@ -741,41 +745,88 @@ function OutputPanel({
     <div className="space-y-4">
       {renderResult?.()}
 
-      {/* Centered, balanced, Liquid Glass Final Download Card with Lighting Reveal */}
-      <div className="relative">
-        <span className="merge-aura-burst" aria-hidden="true" />
-        <div className="relative z-10 merge-card-pop merge-card-sheen p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
-        <div className="flex flex-col items-center gap-3.5">
-          <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_10px_26px_rgba(36,138,61,0.32)] ring-4 ring-[var(--success)]/18 flex items-center justify-center">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </span>
+      {/* Unified Thumbnail Result Card — identical across ALL PDF, Word, Image & Text tools */}
+      <div className="flow-panel-enter">
+        <div className="relative w-full min-h-[326px] rounded-2xl border border-border-base bg-bg-elevated/45 p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+          {/* Top-right matched circular Back & New (+) buttons */}
+          <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onBack}
+              title={backLabel.replace(/^←\s*/, "")}
+              aria-label={backLabel.replace(/^←\s*/, "")}
+              className="w-10 h-10 rounded-full bg-bg-surface border border-border-base text-text-primary hover:border-accent/50 hover:text-accent-ink shadow-[var(--elevation-sm)] hover:scale-105 transition-all flex items-center justify-center cursor-pointer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={onReset}
+              title="Convert another file"
+              aria-label="Convert another file"
+              className="w-10 h-10 rounded-full bg-accent text-white shadow-md hover:scale-105 transition-transform flex items-center justify-center cursor-pointer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
 
-          <div className="space-y-2 max-w-md">
-            <h3 className="text-[20px] sm:text-[22px] font-semibold text-text-primary tracking-[-0.02em]">
-              {outputs.length === 1 ? "Your file is ready" : `${outputs.length} files are ready`}
-            </h3>
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.07] border border-border-base text-[12.5px] text-text-secondary shadow-[var(--elevation-sm)]">
-              <span className="font-semibold text-text-primary truncate max-w-[220px] sm:max-w-[300px]">
-                {outputs.length === 1 ? outputs[0].name : `${outputs.length} processed files`}
+          <p className="mb-3 text-[13px] font-semibold text-text-primary">
+            {READY_MESSAGES[totalBytes % READY_MESSAGES.length]}
+          </p>
+
+          <div className="relative flex items-center justify-center">
+            <span className="merge-aura-burst" aria-hidden="true" />
+            <div className="group merge-card-pop merge-card-sheen relative w-[132px] sm:w-[146px] rounded-[16px] bg-bg-surface border border-border-base tool-card-glass shadow-[var(--elevation-md)] p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 hover:-translate-y-0.5">
+              <span
+                className="flow-check absolute top-2 left-2 z-30 w-5 h-5 rounded-full bg-[var(--success)] text-white flex items-center justify-center shadow-[0_3px_10px_rgba(36,138,61,0.38)]"
+                aria-label="Ready"
+              >
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
               </span>
-              <span className="text-text-tertiary">·</span>
-              <span className="tabular-nums">{formatSize(totalBytes)}</span>
-              <span className="text-text-tertiary hidden sm:inline">·</span>
-              <span className="text-[var(--success)] font-medium hidden sm:inline">100% private</span>
+              {isPreviewableOutput(currentOutput.name, currentOutput.blob) && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewOutput(currentOutput)}
+                  title={`Preview ${currentOutput.name}`}
+                  aria-label={`Preview ${currentOutput.name}`}
+                  className="absolute top-1.5 right-1.5 z-30 w-6 h-6 rounded-full bg-bg-surface/95 border border-border-base text-text-secondary hover:text-accent shadow-xs flex items-center justify-center cursor-pointer"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              )}
+              <MergedOutputThumb name={currentOutput.name} blob={currentOutput.blob} />
+              <p className="mt-2 w-full text-[11.5px] font-semibold text-text-primary truncate" title={currentOutput.name}>
+                {outputs.length === 1 ? currentOutput.name : `${outputs.length} files`}
+              </p>
+              <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
+                {formatSize(totalBytes)}
+              </p>
             </div>
           </div>
+
+          <p className="mt-3 text-[11.5px] text-text-tertiary">
+            Processed locally on your device{isPreviewableOutput(currentOutput.name, currentOutput.blob) ? " · Tap the eye icon to preview" : ""}
+          </p>
         </div>
 
-        {/* Centered Primary Action Row (Download + Preview side-by-side) */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="flex items-center justify-center mt-5">
           {outputs.length === 1 ? (
             <DownloadButton
               blob={outputs[0].blob}
               filename={outputs[0].name}
               label={`Download ${outputs[0].name}`}
-              className="btn-primary px-6 py-3 text-[13.5px] font-bold shadow-md"
+              className="btn-primary px-7 py-2.5 text-[13.5px] font-semibold shadow-md"
               hidePreview
             />
           ) : (
@@ -783,9 +834,9 @@ function OutputPanel({
               type="button"
               onClick={handleZipAll}
               disabled={zipping}
-              className="btn-primary px-6 py-3 text-[13.5px] font-bold shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-primary px-7 py-2.5 text-[13.5px] font-semibold shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
@@ -793,49 +844,19 @@ function OutputPanel({
               {zipping ? "Creating ZIP…" : `Download All (${outputs.length} files · ZIP)`}
             </button>
           )}
-
-          {isPreviewableOutput(currentOutput.name, currentOutput.blob) && (
-            <button
-              type="button"
-              onClick={() => setPreviewOutput(currentOutput)}
-              className="btn-secondary px-5 py-3 text-[13.5px] font-semibold inline-flex items-center gap-1.5 hover:border-accent hover:text-accent transition-colors cursor-pointer"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <span>Preview</span>
-            </button>
-          )}
         </div>
 
-        {/* Clean footer actions */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 border-t border-border-base/70 text-[12px]">
-          {outputs.length > 1 && (
+        {outputs.length > 1 && (
+          <div className="mt-3 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAllFiles((v) => !v)}
-              className="font-semibold text-accent hover:underline cursor-pointer"
+              className="text-[12px] font-semibold text-accent-ink hover:underline cursor-pointer"
             >
               {showAllFiles ? "Hide individual files" : `Show individual files (${outputs.length})`}
             </button>
-          )}
-          <button
-            type="button"
-            onClick={onBack}
-            className="font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
-          >
-            {backLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onReset}
-            className="font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
-          >
-            Convert another file
-          </button>
-        </div>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Individual file list — collapsed by default when > 1 output */}
