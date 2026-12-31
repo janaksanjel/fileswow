@@ -76,34 +76,6 @@ export function DropZone({
     [onFilesSelected, maxFiles, multiple]
   );
 
-  /* Enhanced paste support (files, screenshots, images) */
-  const handlePasteFromClipboard = useCallback(async (e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    try {
-      if (navigator.clipboard && navigator.clipboard.read) {
-        const items = await navigator.clipboard.read();
-        const newFiles: File[] = [];
-        for (const item of items) {
-          for (const type of item.types) {
-            if (type.startsWith("image/") || type.startsWith("application/pdf") || type.startsWith("text/")) {
-              const blob = await item.getType(type);
-              const ext = type.split("/")[1]?.replace("+xml", "") || "png";
-              const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-              newFiles.push(new File([blob], `pasted-file-${timestamp}.${ext}`, { type, lastModified: Date.now() }));
-            }
-          }
-        }
-        if (newFiles.length > 0) {
-          const accepted = multiple ? newFiles : newFiles.slice(0, 1);
-          onFilesSelected(maxFiles ? accepted.slice(0, maxFiles) : accepted);
-          return;
-        }
-      }
-    } catch {
-      /* clipboard read permission denied */
-    }
-  }, [onFilesSelected, maxFiles, multiple]);
-
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -185,13 +157,13 @@ export function DropZone({
       tabIndex={0}
       aria-label={label}
       className={`
-        group relative w-full flex flex-col rounded-[22px] bg-bg-base/60
-        border border-dashed cursor-pointer select-none
-        transition-[border-color,background-color,transform] duration-150 ease-out
+        group relative w-full flex flex-col rounded-[22px] bg-bg-surface tool-card-glass
+        border-2 border-dashed cursor-pointer select-none shadow-[var(--elevation-md)]
+        transition-[border-color,background-color,box-shadow,transform] duration-200 ease-out
         ${
           isDragging
             ? "dropzone-active border-solid"
-            : "border-border-strong hover:border-accent hover:bg-bg-surface"
+            : "border-border-strong hover:border-accent hover:bg-bg-warm/60"
         }
       `}
     >
@@ -206,13 +178,13 @@ export function DropZone({
         tabIndex={-1}
       />
 
-      {/* Zone proper */}
-      <div className={`flex flex-col items-center justify-center text-center px-5 sm:px-10 transition-all duration-200 ${isDragging ? "min-h-[clamp(180px,28dvh,260px)] py-8" : "min-h-[clamp(170px,26dvh,240px)] py-7"}`}>
+      {/* Zone proper — matches PDF Studio spacious upload layout */}
+      <div className="flex flex-col items-center justify-center text-center p-10 sm:p-16 transition-all duration-200">
         <span
-          className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 border transition-all duration-200 ${
+          className={`w-12 h-12 mx-auto mb-4 rounded-xl flex items-center justify-center border transition-all duration-200 ${
             isDragging
-              ? "bg-accent text-text-on-accent border-transparent scale-110 shadow-[0_8px_24px_rgba(0,113,236,0.35)]"
-              : "bg-bg-surface text-accent-ink border-border-base shadow-[var(--elevation-md)] group-hover:scale-105 group-hover:-translate-y-0.5"
+              ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white border-transparent scale-110 shadow-[0_10px_28px_rgba(11,94,215,0.42)]"
+              : "bg-bg-warm/80 dark:bg-white/[0.07] text-text-primary border-border-base shadow-[var(--elevation-sm)] group-hover:scale-105 group-hover:-translate-y-0.5"
           }`}
         >
           <svg
@@ -221,22 +193,23 @@ export function DropZone({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.75"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
           </svg>
         </span>
 
-        <p className="text-[16px] font-semibold text-text-primary tracking-[-0.01em] mb-1">
+        <p className="text-[20px] font-bold text-text-primary mb-1.5 tracking-[-0.02em]">
           {isDragging ? "Drop file to add" : selectLabel}
         </p>
 
-        <p className="text-[13.5px] text-text-secondary max-w-md mb-5">
+        <p className="text-[13.5px] text-text-secondary max-w-md mx-auto mb-6">
           {description || (
             <>
               <span className="hidden sm:inline">
@@ -249,44 +222,15 @@ export function DropZone({
           )}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 w-full sm:w-auto">
-          <span className="btn-primary w-full sm:w-auto px-5 pointer-events-none">
+        <div className="flex items-center justify-center">
+          <span className="btn-primary px-6 pointer-events-none">
             {isDragging ? "Release to drop" : selectLabel}
           </span>
-          {!isDragging && (
-            <button
-              type="button"
-              onClick={handlePasteFromClipboard}
-              className="btn-ghost w-full sm:w-auto text-[13px]"
-              title="Paste file or image from clipboard (Ctrl+V / ⌘V)"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-              </svg>
-              <span>Paste</span>
-            </button>
-          )}
         </div>
 
         {!isDragging && (
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] text-text-tertiary">
-            {formats.length > 0 && (
-              <>
-                <span className="font-medium text-text-secondary">
-                  {formats.slice(0, 6).join(", ")}
-                  {multiple ? " · Multiple" : ""}
-                </span>
-                <span aria-hidden="true">·</span>
-              </>
-            )}
-            <span className="inline-flex items-center gap-1">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-success shrink-0" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-              Processed locally on your device
-            </span>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
+            Runs in this browser · nothing uploaded
           </p>
         )}
       </div>

@@ -77,14 +77,14 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
       role="status"
       aria-live="polite"
       aria-label={label}
-      className={`absolute inset-0 z-30 flex items-center justify-center p-4 bg-bg-surface/84 backdrop-blur-md transition-opacity duration-200 ${
+      className={`absolute inset-0 z-30 flex items-center justify-center p-4 bg-bg-base/55 backdrop-blur-lg transition-opacity duration-200 ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="w-full max-w-[330px] rounded-3xl bg-bg-elevated/95 border border-border-base/90 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.2)] px-6 py-6 flex flex-col items-center text-center gap-4">
+      <div className="w-full max-w-[348px] rounded-[28px] apple-glass border border-[var(--glass-border)] shadow-[var(--elevation-xl)] px-7 py-7 flex flex-col items-center text-center gap-4">
         {/* FilesWow Brand Badge */}
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-subtle border border-accent/20 text-[10px] font-bold tracking-wider uppercase text-accent">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-subtle border border-accent/20 text-[10.5px] font-semibold tracking-[0.06em] uppercase text-accent-ink">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1e9be0] shadow-[0_0_0_3px_rgba(30,155,224,0.22)] animate-pulse" />
           FilesWow Engine
         </span>
 
@@ -94,7 +94,7 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
             width="96"
             height="96"
             viewBox="0 0 96 96"
-            className="-rotate-90"
+            className="-rotate-90 drop-shadow-[0_4px_12px_rgba(11,94,215,0.18)]"
             aria-hidden="true"
           >
             <circle
@@ -103,8 +103,8 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
               r={RING_RADIUS}
               fill="none"
               stroke="currentColor"
-              strokeWidth="4.5"
-              className="text-border-base"
+              strokeWidth="5"
+              className="text-border-base/80"
             />
             <circle
               cx="48"
@@ -112,7 +112,7 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
               r={RING_RADIUS}
               fill="none"
               stroke="currentColor"
-              strokeWidth="4.5"
+              strokeWidth="5"
               strokeLinecap="round"
               strokeDasharray={RING_CIRCUMFERENCE}
               strokeDashoffset={strokeDashoffset}
@@ -122,7 +122,7 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
 
           {/* Center FilesWow Document + Sparkle Mark */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-11 h-11 rounded-2xl bg-accent-subtle/80 border border-accent/20 flex items-center justify-center text-accent shadow-xs">
+            <div className="w-12 h-12 rounded-[16px] bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white flex items-center justify-center shadow-[0_8px_20px_-4px_rgba(11,94,215,0.48),inset_0_1px_0_rgba(255,255,255,0.35)]">
               <svg
                 width="22"
                 height="22"
@@ -143,30 +143,30 @@ export function ProgressBar({ active, label = "Processing on your device…" }: 
         </div>
 
         {/* Title + Live % */}
-        <div className="space-y-1 min-w-0 w-full">
+        <div className="space-y-1.5 min-w-0 w-full">
           <div className="flex items-center justify-center gap-2">
-            <p className="text-[14.5px] font-bold text-text-primary truncate">
+            <p className="text-[15.5px] font-semibold tracking-[-0.015em] text-text-primary truncate">
               {label}
             </p>
-            <span className="text-[12.5px] font-bold text-accent tabular-nums shrink-0">
+            <span className="px-2 py-0.5 rounded-full bg-accent-subtle text-[12px] font-semibold text-accent-ink tabular-nums shrink-0">
               {percent}%
             </span>
           </div>
 
-          {/* 3-Step Brand Progress Pills */}
-          <div className="flex items-center justify-center gap-1.5 pt-1.5">
+          {/* 3-Step Glass Progress Pills */}
+          <div className="flex items-center justify-center gap-1.5 pt-2">
             {stages.map((st, idx) => {
               const done = idx < stageIndex;
               const current = idx === stageIndex;
               return (
                 <span
                   key={st}
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold transition-all ${
                     current
-                      ? "bg-accent text-white"
+                      ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white shadow-[0_3px_10px_-2px_rgba(11,94,215,0.45)]"
                       : done
-                        ? "bg-success/15 text-success"
-                        : "bg-bg-surface text-text-tertiary border border-border-base"
+                        ? "bg-success/15 text-success border border-success/25"
+                        : "bg-bg-surface/65 text-text-tertiary border border-border-base"
                   }`}
                 >
                   {done ? `✓ ${st}` : st}

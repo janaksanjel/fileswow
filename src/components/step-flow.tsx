@@ -283,17 +283,17 @@ export function StepFlow({
       <div className="mb-4">
         {(step > 1 || (step === 1 && hasFiles)) && (
           <div className="flex items-center justify-between gap-3 mb-3">
-            {step > 1 ? (
+            {step === 3 ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => (s - 1) as Step)}
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                onClick={() => setStep(2)}
+                className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <line x1="19" y1="12" x2="5" y2="12" />
                   <polyline points="12 19 5 12 12 5" />
                 </svg>
-                Back to {step === 2 ? "Upload" : "Customize"}
+                Back to Customize
               </button>
             ) : (
               <span />
@@ -309,12 +309,7 @@ export function StepFlow({
             )}
           </div>
         )}
-        <StepIndicator
-          current={step}
-          onNavigate={(target) => {
-            if (target < step) setStep(target);
-          }}
-        />
+        <span />
       </div>
 
       {/* Error banner */}
@@ -351,13 +346,15 @@ export function StepFlow({
               onFilesChanged={handleFilesChanged}
               onInvalidated={onInvalidated}
             />
-            {/* Continue & Preview Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mt-5">
+            {/* Continue & Preview Buttons — only shown after at least one file is uploaded */}
+            {hasFiles && (
+            <>
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2.5 mt-5">
               {hasFiles && currentFiles.length > 0 && isPreviewableFile(currentFiles[0]) && (
                 <button
                   type="button"
                   onClick={() => setActiveDrawerFile({ file: currentFiles[0], title: currentFiles[0].name })}
-                  className="btn-secondary w-full sm:w-auto px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 hover:border-accent hover:text-accent transition-colors"
+                  className="btn-secondary w-full sm:w-auto px-5 py-2.5 text-[13.5px] font-semibold flex items-center justify-center gap-1.5 shrink-0 hover:border-accent hover:text-accent transition-colors cursor-pointer"
                   title="Preview uploaded file in right drawer"
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -370,7 +367,7 @@ export function StepFlow({
               <button
                 onClick={goToOperation}
                 disabled={!hasFiles || (minFiles ? currentFiles.length < minFiles : false)}
-                className="btn-primary w-full sm:flex-1 py-3 group flex items-center justify-center gap-2 disabled:!opacity-100 disabled:!bg-bg-elevated disabled:!text-text-tertiary disabled:!shadow-none"
+                className="btn-primary w-full sm:w-auto sm:min-w-[190px] px-8 py-2.5 group flex items-center justify-center gap-2 disabled:!opacity-100 disabled:!bg-bg-elevated disabled:!text-text-tertiary disabled:!shadow-none"
               >
                 <span>Continue</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
@@ -379,29 +376,30 @@ export function StepFlow({
                 </svg>
               </button>
             </div>
-            {(!hasFiles || (minFiles && currentFiles.length < minFiles)) && (
+            {minFiles && currentFiles.length < minFiles && (
               <p className="text-center text-[11.5px] text-text-tertiary mt-2.5">
-                {minFiles && minFiles > 1
-                  ? `Add at least ${minFiles} files to continue (${currentFiles.length}/${minFiles} added)`
-                  : "Add at least one file to continue"}
+                Add at least {minFiles} files to continue ({currentFiles.length}/{minFiles} added)
               </p>
+            )}
+            </>
             )}
           </div>
         )}
 
         {step === 2 && (
-          <div key="operation" className="flow-panel-enter">
-            {/* Selected files summary */}
-            <div className="flex items-center justify-between gap-2 sm:gap-3 mb-4 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-bg-elevated/60 border border-border-base">
-              <span className="text-[11.5px] sm:text-[12px] font-semibold text-text-secondary truncate">
-                {fileCount} file{fileCount !== 1 ? "s" : ""} ready
+          <div key="operation" className="flow-panel-enter space-y-4">
+            {/* Single unified Liquid Glass file summary bar */}
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-[16px] bg-white/80 dark:bg-white/[0.06] border border-border-base shadow-[var(--elevation-sm)]">
+              <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-text-primary truncate">
+                <span className="w-2 h-2 rounded-full bg-[var(--success)] shadow-[0_0_0_3px_rgba(36,138,61,0.16)] shrink-0" aria-hidden="true" />
+                <span>{fileCount} file{fileCount !== 1 ? "s" : ""} ready</span>
               </span>
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 {!multiple && currentFiles.length === 1 && isPreviewableFile(currentFiles[0]) && (
                   <button
                     type="button"
                     onClick={() => setActiveDrawerFile({ file: currentFiles[0], title: currentFiles[0].name })}
-                    className="text-[11px] sm:text-[11.5px] font-bold text-accent hover:underline flex items-center gap-1.5"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-subtle text-[12px] font-semibold text-accent-ink hover:opacity-85 transition-opacity cursor-pointer"
                     title="Preview uploaded document/image in right drawer"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -414,42 +412,47 @@ export function StepFlow({
                 <button
                   type="button"
                   onClick={goUpload}
-                  className="text-[11px] sm:text-[11.5px] font-semibold text-text-secondary hover:underline underline-offset-2 shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-bg-elevated hover:bg-bg-hover border border-border-base text-[12px] font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer shrink-0"
                 >
-                  Change files
+                  ← Change files
                 </button>
               </div>
             </div>
 
-            {renderOperation({ files: fileCount, backToUpload: goUpload })}
+            {/* Clean glass container for tool options */}
+            <div className="p-4 sm:p-5 rounded-[18px] bg-bg-surface/65 dark:bg-white/[0.03] border border-border-base shadow-[var(--elevation-sm)]">
+              {renderOperation({ files: fileCount, backToUpload: goUpload })}
+            </div>
 
             {/* Run button */}
-            <button
-              onClick={runAndAdvance}
-              disabled={!canRun || processing}
-              className="btn-primary w-full mt-5 py-3"
-            >
-              {processing ? (
-                <span className="flex items-center justify-center gap-2">
-                  <span
-                    className="w-4 h-4 rounded-full border-2 animate-spin-slow"
-                    style={{
-                      borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
-                      borderTopColor: "currentColor",
-                    }}
-                  />
-                  {processingLabel || `${actionLabel}...`}
-                </span>
-              ) : (
-                <>
-                  <span>{actionLabel}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </>
-              )}
-            </button>
+            <div className="flex justify-center mt-5">
+              <button
+                onClick={runAndAdvance}
+                disabled={!canRun || processing}
+                className="btn-primary w-full sm:w-auto sm:min-w-[210px] px-8 py-2.5"
+              >
+                {processing ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span
+                      className="w-4 h-4 rounded-full border-2 animate-spin-slow"
+                      style={{
+                        borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
+                        borderTopColor: "currentColor",
+                      }}
+                    />
+                    {processingLabel || `${actionLabel}...`}
+                  </span>
+                ) : (
+                  <>
+                    <span>{actionLabel}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         )}
 
@@ -544,27 +547,27 @@ function OutputPanel({
     <div className="space-y-4">
       {renderResult?.()}
 
-      {/* Centered, balanced, rewarding Final Download Card */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-success/[0.06] to-bg-elevated/40 border border-success/25 text-center space-y-5">
-        <div className="flex flex-col items-center gap-3">
-          <span className="flow-check w-13 h-13 rounded-2xl bg-success/15 text-success ring-4 ring-success/10 flex items-center justify-center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {/* Centered, balanced, Liquid Glass Final Download Card */}
+      <div className="p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
+        <div className="flex flex-col items-center gap-3.5">
+          <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_10px_26px_rgba(36,138,61,0.32)] ring-4 ring-[var(--success)]/18 flex items-center justify-center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </span>
 
-          <div className="space-y-1 max-w-md">
-            <h3 className="text-[17px] sm:text-[18px] font-bold text-text-primary tracking-tight">
-              {outputs.length === 1 ? "Your file is ready!" : `${outputs.length} files are ready!`}
+          <div className="space-y-2 max-w-md">
+            <h3 className="text-[20px] sm:text-[22px] font-semibold text-text-primary tracking-[-0.02em]">
+              {outputs.length === 1 ? "Your file is ready" : `${outputs.length} files are ready`}
             </h3>
-            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface border border-border-base text-[12px] text-text-secondary">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.07] border border-border-base text-[12.5px] text-text-secondary shadow-[var(--elevation-sm)]">
               <span className="font-semibold text-text-primary truncate max-w-[220px] sm:max-w-[300px]">
                 {outputs.length === 1 ? outputs[0].name : `${outputs.length} processed files`}
               </span>
               <span className="text-text-tertiary">·</span>
               <span className="tabular-nums">{formatSize(totalBytes)}</span>
               <span className="text-text-tertiary hidden sm:inline">·</span>
-              <span className="text-success font-medium hidden sm:inline">100% private</span>
+              <span className="text-[var(--success)] font-medium hidden sm:inline">100% private</span>
             </div>
           </div>
         </div>

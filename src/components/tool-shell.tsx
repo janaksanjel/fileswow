@@ -75,11 +75,11 @@ export function ToolShell({
 
   return (
     <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
-      {/* Unified Pro Tool Window */}
-      <div className="rounded-[24px] border border-border-base bg-bg-surface shadow-[var(--elevation-md)] overflow-hidden mb-6 sm:mb-8">
-        <div className="px-4 sm:px-6 py-5 sm:py-6 border-b border-border-base tool-card-glow-1 bg-bg-base/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Unified Liquid Glass Tool Window */}
+      <div className="rounded-[26px] border border-border-base bg-bg-surface tool-card-glass shadow-[var(--elevation-lg)] overflow-hidden mb-6 sm:mb-8">
+        <div className="px-4 sm:px-6 py-5 sm:py-6 border-b border-border-base tool-card-glow-1 bg-white/55 dark:bg-white/[0.03] backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <span className="w-14 h-14 flex items-center justify-center shrink-0">
+            <span className="w-14 h-14 flex items-center justify-center shrink-0 drop-shadow-[0_6px_14px_rgba(11,94,215,0.16)]">
               <ToolIcon name={tool.slug} size={56} />
             </span>
             <div className="min-w-0">
@@ -107,8 +107,8 @@ export function ToolShell({
               title={favorited ? "Remove from favorites" : "Add to favorites"}
               className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
                 favorited
-                  ? "bg-accent text-text-on-accent border-transparent shadow-[var(--elevation-sm)]"
-                  : "bg-bg-surface/80 text-text-primary border-border-base hover:bg-bg-elevated"
+                  ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white border-transparent shadow-[0_6px_16px_-4px_rgba(11,94,215,0.45)]"
+                  : "bg-white/80 dark:bg-white/[0.07] text-text-primary border-border-base hover:border-border-strong hover:-translate-y-0.5 shadow-[var(--elevation-sm)]"
               }`}
             >
               <svg
@@ -127,8 +127,8 @@ export function ToolShell({
               <span>{favorited ? "Saved" : "Save"}</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-bg-surface/80 border border-border-base text-text-secondary">
-              <span className="w-2 h-2 rounded-full bg-[var(--success)] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.07] border border-border-base text-text-secondary shadow-[var(--elevation-sm)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--success)] shadow-[0_0_0_3px_rgba(36,138,61,0.16)] shrink-0" aria-hidden="true" />
               <span>{tool.slug === "p2p-text" ? "P2P WebRTC" : "On-Device"}</span>
               {tool.slug !== "p2p-text" && tool.slug !== "pdf-create-from-url" && (
                 <>
@@ -168,7 +168,7 @@ export function ToolShell({
       </div>
 
       {/* Share bar — 7 popular social platforms + copy link */}
-      <div className="mb-7 sm:mb-9 px-3.5 sm:px-5 py-3.5 rounded-2xl border border-border-base bg-bg-surface">
+      <div className="mb-7 sm:mb-9 px-4 sm:px-5 py-3.5 rounded-[20px] border border-border-base bg-bg-surface tool-card-glass shadow-[var(--elevation-sm)]">
         <ShareButtons
           url={toolUrl(tool.slug)}
           title={`${tool.name} — Free Online Tool on FilesWow.com`}
@@ -200,17 +200,20 @@ export function ToolShell({
 
       {/* How It Works */}
       {tool.howItWorks.length > 0 && (
-        <section className="mb-8 sm:mb-9" aria-labelledby="how-to-heading">
-          <h2 id="how-to-heading" className="heading-md text-text-primary mb-4">
-            How to use it
-          </h2>
-          <ol className="space-y-3 max-w-[72ch]">
+        <section className="mb-8 sm:mb-9 p-5 sm:p-7 rounded-[22px] border border-border-base bg-bg-surface tool-card-glass shadow-[var(--elevation-sm)]" aria-labelledby="how-to-heading">
+          <div className="mb-5">
+            <h2 id="how-to-heading" className="heading-md text-text-primary">
+              How to use it
+            </h2>
+            <span className="accent-bar mt-2" aria-hidden="true" />
+          </div>
+          <ol className="space-y-3.5 max-w-[74ch]">
             {tool.howItWorks.map((step, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="font-mono text-[11px] text-text-tertiary w-6 shrink-0 pt-1">
+              <li key={i} className="flex items-start gap-3.5">
+                <span className="w-7 h-7 rounded-[10px] bg-accent-subtle border border-accent/20 text-accent-ink font-mono text-[11.5px] font-semibold flex items-center justify-center shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="text-[14px] sm:text-[14.5px] text-text-secondary leading-relaxed">{step}</p>
+                <p className="text-[14px] sm:text-[14.5px] text-text-secondary leading-relaxed pt-0.5">{step}</p>
               </li>
             ))}
           </ol>
@@ -219,11 +222,14 @@ export function ToolShell({
 
       {/* Editorial guide — substantial hand-written content for this tool. */}
       {guide && guide.paragraphs.length > 0 && (
-        <section className="mb-8 sm:mb-9" aria-labelledby="guide-heading">
-          <h2 id="guide-heading" className="heading-md text-text-primary mb-4">
-            About {tool.name}
-          </h2>
-          <div className="space-y-4 max-w-[72ch]">
+        <section className="mb-8 sm:mb-9 p-5 sm:p-7 rounded-[22px] border border-border-base bg-bg-surface tool-card-glass shadow-[var(--elevation-sm)]" aria-labelledby="guide-heading">
+          <div className="mb-4">
+            <h2 id="guide-heading" className="heading-md text-text-primary">
+              About {tool.name}
+            </h2>
+            <span className="accent-bar mt-2" aria-hidden="true" />
+          </div>
+          <div className="space-y-4 max-w-[76ch]">
             {guide.paragraphs.map((paragraph, i) => (
               <p key={i} className="text-[14px] sm:text-[14.5px] leading-relaxed text-text-secondary">
                 {paragraph}
@@ -235,8 +241,8 @@ export function ToolShell({
 
       {/* Supported Formats, Use Cases, Limitations & Privacy Handling */}
       <section className="mb-8 sm:mb-9 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4" aria-label="Tool specifications and handling">
-        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-1">
-          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Supported Formats</h2>
+        <div className="glass-sheen p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-1 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
+          <h2 className="text-[15px] font-semibold text-text-primary mb-3">Supported Formats</h2>
           <div className="space-y-2.5 text-[13.5px] text-text-secondary">
             <div>
               <span className="font-semibold text-text-primary">Input: </span>
@@ -249,15 +255,15 @@ export function ToolShell({
           </div>
         </div>
 
-        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-2">
-          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Privacy &amp; File Handling</h2>
+        <div className="glass-sheen p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
+          <h2 className="text-[15px] font-semibold text-text-primary mb-3">Privacy &amp; File Handling</h2>
           <p className="text-[13.5px] leading-relaxed text-text-secondary">
             {details.privacySummary}
           </p>
         </div>
 
-        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-4">
-          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Practical Use Cases</h2>
+        <div className="glass-sheen p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-4 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
+          <h2 className="text-[15px] font-semibold text-text-primary mb-3">Practical Use Cases</h2>
           <ul className="space-y-1.5 text-[13.5px] leading-relaxed text-text-secondary list-disc list-inside">
             {details.useCases.map((item, i) => (
               <li key={i}>{item}</li>
@@ -265,8 +271,8 @@ export function ToolShell({
           </ul>
         </div>
 
-        <div className="p-5 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-5">
-          <h2 className="text-[14.5px] font-semibold text-text-primary mb-3">Limitations</h2>
+        <div className="glass-sheen p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-5 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
+          <h2 className="text-[15px] font-semibold text-text-primary mb-3">Limitations</h2>
           <ul className="space-y-1.5 text-[13.5px] leading-relaxed text-text-secondary list-disc list-inside">
             {details.limitations.map((item, i) => (
               <li key={i}>{item}</li>
@@ -296,7 +302,7 @@ export function ToolShell({
           aria-labelledby="deep-guide-heading"
         >
           {relatedPost && (
-            <div className="rounded-2xl border border-border-base bg-bg-surface p-5 sm:p-6">
+            <div className="glass-sheen rounded-[22px] border border-border-base bg-bg-surface tool-card-glass p-5 sm:p-6 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-accent-ink mb-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -322,7 +328,7 @@ export function ToolShell({
           )}
 
           {relatedGuide && (
-            <div className="rounded-2xl border border-border-base bg-bg-surface p-5 sm:p-6">
+            <div className="glass-sheen rounded-[22px] border border-border-base bg-bg-surface tool-card-glass p-5 sm:p-6 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200">
               <div className="text-[11px] font-bold uppercase tracking-wider text-text-tertiary mb-1.5">
                 Related Reference Guide
               </div>
@@ -358,7 +364,7 @@ export function ToolShell({
             </h2>
             <div className="flex-1 h-px bg-border-base" aria-hidden="true" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
             {relatedTools.slice(0, 6).map((related) => (
               <ToolCard key={related.slug} tool={related} />
             ))}

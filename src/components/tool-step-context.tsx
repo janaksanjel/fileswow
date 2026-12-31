@@ -85,129 +85,11 @@ export function useToolStep() {
   return useContext(ToolStepContext);
 }
 
-const STEPS: Array<{ num: ToolStep; label: string }> = [
-  { num: 1, label: "Upload" },
-  { num: 2, label: "Customize" },
-  { num: 3, label: "Download" },
-];
-
 /**
- * Unified step indicator shown automatically for all tools that don't render StepFlow:
- * - File-upload (DropZone) tools: 1 Upload → 2 Customize → 3 Download
- * - Editor / generator tools (Text to Word, Text to PDF, QR, etc.): 1 Create & Edit → 2 Download
+ * Step indicator removed across all tools for a cleaner, direct workflow.
  */
 export function AutoToolStepBar() {
-  const ctx = useToolStep();
-  if (!ctx || ctx.hasStepFlow) return null;
-
-  if (!ctx.hasDropZone) {
-    const isDownloadStep = ctx.step === 3 && ctx.readyOutputs.length > 0;
-    const editorSteps = [
-      { num: 1, label: "Create & Edit" },
-      { num: 2, label: "Download" },
-    ];
-    return (
-      <div
-        className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-bg-elevated/85 border border-border-base mb-5 select-none"
-        role="navigation"
-        aria-label={`Step ${isDownloadStep ? 2 : 1} of 2`}
-      >
-        {editorSteps.map((s) => {
-          const state =
-            s.num === 1
-              ? isDownloadStep
-                ? "done"
-                : "active"
-              : isDownloadStep
-                ? "active"
-                : "todo";
-          const canJumpBack = state === "done" && s.num === 1;
-          return (
-            <button
-              key={s.num}
-              type="button"
-              disabled={!canJumpBack}
-              onClick={() => canJumpBack && ctx.setStep(1)}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-xl text-[12px] sm:text-[12.5px] font-semibold transition-all duration-200 ${
-                state === "active"
-                  ? "bg-bg-surface text-accent shadow-sm border border-border-base"
-                  : state === "done"
-                    ? "text-text-primary hover:bg-bg-surface/60 cursor-pointer"
-                    : "text-text-tertiary opacity-60 cursor-default"
-              }`}
-            >
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10.5px] font-bold shrink-0 transition-colors ${
-                  state === "done"
-                    ? "bg-success text-white"
-                    : state === "active"
-                      ? "bg-accent text-text-on-accent"
-                      : "bg-bg-surface text-text-tertiary border border-border-base"
-                }`}
-              >
-                {state === "done" ? (
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                ) : (
-                  s.num
-                )}
-              </span>
-              <span className="truncate">{s.label}</span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-bg-elevated/85 border border-border-base mb-5 select-none"
-      role="navigation"
-      aria-label={`Step ${ctx.step} of 3`}
-    >
-      {STEPS.map((s) => {
-        const state =
-          s.num < ctx.step ? "done" : s.num === ctx.step ? "active" : "todo";
-        const canJumpBack = state === "done" && s.num === 2 && ctx.step === 3;
-        return (
-          <button
-            key={s.num}
-            type="button"
-            disabled={!canJumpBack}
-            onClick={() => canJumpBack && ctx.setStep(2)}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-2 sm:px-3 rounded-[10px] text-[12.5px] font-semibold transition-all duration-200 ${
-              state === "active"
-                ? "bg-bg-surface text-accent-ink shadow-[var(--elevation-sm)]"
-                : state === "done"
-                  ? `text-text-primary ${canJumpBack ? "hover:bg-bg-surface/60 cursor-pointer" : ""}`
-                  : "text-text-tertiary opacity-70 cursor-default"
-            }`}
-          >
-            <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10.5px] font-bold shrink-0 transition-colors ${
-                state === "done"
-                  ? "bg-[var(--success)] text-white"
-                  : state === "active"
-                    ? "bg-accent text-text-on-accent"
-                    : "bg-bg-surface text-text-tertiary border border-border-base"
-              }`}
-            >
-              {state === "done" ? (
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              ) : (
-                s.num
-              )}
-            </span>
-            <span className="truncate">{s.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  return null;
 }
 
 /**
@@ -282,7 +164,7 @@ export function AutoToolFinalOutput({
 
       {showFinalOnly && ctx && primary && (
         <>
-          <div className="p-7 sm:p-10 rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-sm)]">
+          <div className="p-7 sm:p-10 rounded-[24px] bg-bg-surface border border-border-base tool-card-glass tool-card-glow-2 text-center space-y-6 shadow-[var(--elevation-md)]">
             <div className="flex flex-col items-center gap-3.5">
               <span className="flow-check w-14 h-14 rounded-full bg-[var(--success)] text-white shadow-[0_8px_24px_rgba(48,209,88,0.35)] ring-4 ring-[var(--success)]/20 flex items-center justify-center">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -693,7 +693,7 @@ export default function PdfStudioTool({ onProcessing, onError }: ToolUIProps) {
             if (e.dataTransfer.files) ingestFiles(e.dataTransfer.files);
           }}
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-border-strong rounded-xl bg-bg-surface hover:bg-bg-warm transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[var(--elevation-md)]"
+          className="border-2 border-dashed border-border-strong rounded-[22px] bg-bg-surface tool-card-glass hover:border-accent hover:bg-bg-warm/60 transition-colors p-10 sm:p-16 text-center cursor-pointer shadow-[var(--elevation-md)]"
         >
           <div className="w-12 h-12 mx-auto mb-4 rounded-xl border border-border-base bg-bg-warm flex items-center justify-center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

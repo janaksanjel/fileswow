@@ -258,14 +258,14 @@ export function FileUpload({
           onDragLeave={handleDragLeave}
           onDragOver={handleDragOver}
           onDrop={handleDrop}
-          className={`flow-dropzone group w-full flex flex-col items-center justify-center text-center
-            px-4 sm:px-8 rounded-2xl border-[1.5px] border-dashed cursor-pointer select-none
-            transition-all duration-200
-            ${dragging ? "flow-dropzone-dragging border-accent py-12 sm:py-16" : "border-border-strong py-9 sm:py-12 hover:border-accent/60 hover:bg-accent/[0.02]"}`}
+          className={`group w-full flex flex-col items-center justify-center text-center
+            p-10 sm:p-16 rounded-[22px] bg-bg-surface tool-card-glass border-2 border-dashed cursor-pointer select-none shadow-[var(--elevation-md)]
+            transition-colors duration-200
+            ${dragging ? "border-accent bg-accent/[0.04]" : "border-border-strong hover:border-accent hover:bg-bg-warm/60"}`}
         >
           <span
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-all duration-200
-              ${dragging ? "bg-accent text-text-on-accent scale-105 shadow-[var(--elevation-md)]" : "bg-bg-surface border border-border-base text-accent shadow-[var(--elevation-sm)] group-hover:scale-105"}`}
+            className={`w-12 h-12 mx-auto mb-4 rounded-xl flex items-center justify-center border transition-all duration-200
+              ${dragging ? "bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white border-transparent scale-105 shadow-[0_10px_28px_rgba(11,94,215,0.42)]" : "bg-bg-warm/80 dark:bg-white/[0.07] border-border-base text-text-primary shadow-[var(--elevation-sm)] group-hover:scale-105"}`}
           >
             <svg
               width="22"
@@ -273,21 +273,22 @@ export function FileUpload({
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.75"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <line x1="9" y1="15" x2="15" y2="15" />
             </svg>
           </span>
 
-          <p className="text-[16px] font-semibold text-text-primary tracking-[-0.01em] mb-1">
+          <p className="text-[20px] font-bold text-text-primary tracking-[-0.02em] mb-1.5">
             {dragging ? "Drop your files here" : `Add ${CATEGORY_HINTS[category] ?? "files"}`}
           </p>
-          <p className="text-[13.5px] text-text-secondary max-w-md mb-5">
+          <p className="text-[13.5px] text-text-secondary max-w-md mx-auto mb-6">
             {dragging ? (
               "Release to add them"
             ) : (
@@ -302,29 +303,15 @@ export function FileUpload({
             )}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 w-full sm:w-auto">
-            <span className="btn-primary w-full sm:w-auto px-5 pointer-events-none">
+          <div className="flex items-center justify-center">
+            <span className="btn-primary px-6 pointer-events-none">
               {dragging ? "Release to drop" : "Choose files"}
             </span>
-            {!dragging && (
-              <button
-                type="button"
-                onClick={handlePasteFromClipboard}
-                className="btn-ghost w-full sm:w-auto text-[13px]"
-                title="Paste from clipboard (Ctrl+V / ⌘V)"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                </svg>
-                <span>Paste</span>
-              </button>
-            )}
           </div>
 
-          {!dragging && acceptLabel && (
-            <p className="mt-5 text-[12px] text-text-tertiary">
-              <span className="font-medium text-text-secondary">{acceptLabel}</span> · up to {maxFileSizeMB} MB · Processed locally
+          {!dragging && (
+            <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
+              Runs in this browser · nothing uploaded
             </p>
           )}
         </div>
