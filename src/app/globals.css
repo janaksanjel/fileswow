@@ -12,32 +12,32 @@
   --font-inter: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-geist-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Semantic Backgrounds */
-  --bg-base: #f2f2f7;          /* systemGroupedBackground */
-  --bg-surface: #ffffff;       /* secondarySystemGroupedBackground */
-  --bg-warm: #e5e5ea;          /* systemGray5 */
-  --bg-elevated: rgba(120, 120, 128, 0.12);
-  --bg-hover: rgba(120, 120, 128, 0.18);
-  --bg-input: #ffffff;
+  /* Semantic Backgrounds — Pale Blue-Grey Airy Glass Canvas */
+  --bg-base: #eaf0f7;
+  --bg-surface: #ffffff;
+  --bg-warm: #eef3f9;
+  --bg-elevated: rgba(15, 45, 90, 0.06);
+  --bg-hover: rgba(11, 94, 215, 0.10);
+  --bg-input: rgba(255, 255, 255, 0.9);
 
-  /* Typography — Apple Label Hierarchy (4.5:1+ contrast verified) */
-  --text-primary: #000000;
-  --text-secondary: rgba(60, 60, 67, 0.73);
-  --text-tertiary: rgba(60, 60, 67, 0.76);
+  /* Typography — Slate Hierarchy (4.5:1+ contrast verified) */
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
   --text-on-accent: #ffffff;
   --text-on-success: #ffffff;
 
-  /* Brand Accent — Apple systemBlue tuned for >= 4.5:1 with white & light bg */
-  --accent: #0071ec;
-  --accent-hover: #0062ce;
-  --accent-active: #0051ab;
-  --accent-light: #3f9eff;
-  --accent-subtle: rgba(0, 122, 255, 0.12);
-  --accent-override: #007aff;
-  --accent-ink: #0062ce;
-  --accent-blue: #007aff;
-  --accent-start: #0071ec;
-  --accent-end: #5856d6;
+  /* Brand Accent — Primary Blue #0B5ED7 → #1565D8 + Sky #1E9BE0 → #38BDF8 */
+  --accent: #0b5ed7;
+  --accent-hover: #0a52be;
+  --accent-active: #084298;
+  --accent-light: #38bdf8;
+  --accent-subtle: rgba(11, 94, 215, 0.10);
+  --accent-override: #1565d8;
+  --accent-ink: #0b5ed7;
+  --accent-blue: #1e9be0;
+  --accent-start: #0b5ed7;
+  --accent-end: #1565d8;
 
   /* Semantic Category Tints */
   --cat-pdf: #ff3b30;
@@ -52,40 +52,40 @@
   --danger: #d70015;
   --warning: #b25000;
 
-  /* Hairline Separators */
-  --border: rgba(60, 60, 67, 0.18);
-  --border-strong: rgba(60, 60, 67, 0.29);
-  --border-accent: #007aff;
+  /* Hairline Blue-Grey Separators */
+  --border: rgba(15, 45, 90, 0.11);
+  --border-strong: rgba(11, 94, 215, 0.24);
+  --border-accent: #1e9be0;
   --border-danger: #ff3b30;
 
-  /* Liquid Glass (functional layer only: toolbar, sidebar, tab bar, sheets) */
-  --glass-bg: rgba(255, 255, 255, 0.68);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-highlight: rgba(255, 255, 255, 0.72);
+  /* Frosted Glass Surface Tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
 
-  /* Soft Apple Depth */
-  --neu-shadow-dark: rgba(0, 0, 0, 0.08);
+  /* Soft Diffuse Blue-Grey Depth */
+  --neu-shadow-dark: rgba(15, 45, 90, 0.08);
   --neu-shadow-light: transparent;
-  --neu-shadow-dark-soft: rgba(0, 0, 0, 0.05);
+  --neu-shadow-dark-soft: rgba(15, 45, 90, 0.05);
   --neu-shadow-light-soft: transparent;
 
-  --neu-flat: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --neu-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --neu-card-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --neu-btn: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --neu-btn-hover: 0 3px 10px rgba(0, 113, 236, 0.18);
-  --neu-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.12);
-  --neu-pressed-deep: inset 0 2px 4px rgba(0, 0, 0, 0.16);
-  --neu-icon: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --neu-flat: 0 2px 6px rgba(15, 45, 90, 0.05);
+  --neu-card: 0 10px 28px -10px rgba(15, 45, 90, 0.10), 0 2px 6px rgba(15, 45, 90, 0.04);
+  --neu-card-hover: 0 18px 40px -12px rgba(11, 94, 215, 0.16), 0 4px 12px rgba(15, 45, 90, 0.06);
+  --neu-btn: 0 4px 12px rgba(11, 94, 215, 0.18);
+  --neu-btn-hover: 0 8px 20px rgba(11, 94, 215, 0.26);
+  --neu-pressed: inset 0 1px 2px rgba(15, 45, 90, 0.10);
+  --neu-pressed-deep: inset 0 2px 4px rgba(15, 45, 90, 0.14);
+  --neu-icon: 0 2px 8px rgba(15, 45, 90, 0.08);
   --neu-chip: none;
   --neu-chip-active: none;
 
-  --elevation-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --elevation-md: 0 4px 16px rgba(0, 0, 0, 0.07);
-  --elevation-lg: 0 12px 32px rgba(0, 0, 0, 0.11);
-  --elevation-xl: 0 20px 48px rgba(0, 0, 0, 0.15);
+  --elevation-sm: 0 6px 18px -6px rgba(15, 45, 90, 0.08), 0 1px 3px rgba(15, 45, 90, 0.04);
+  --elevation-md: 0 12px 30px -8px rgba(15, 45, 90, 0.11), 0 3px 8px rgba(15, 45, 90, 0.04);
+  --elevation-lg: 0 20px 44px -12px rgba(11, 94, 215, 0.14), 0 4px 12px rgba(15, 45, 90, 0.05);
+  --elevation-xl: 0 28px 60px -14px rgba(15, 45, 90, 0.18);
 
-  --shadow-color: rgba(0, 0, 0, 0.12);
+  --shadow-color: rgba(15, 45, 90, 0.12);
   --shadow-soft: var(--elevation-sm);
 
   --dur-fast: 150ms;
@@ -365,6 +365,57 @@ select:focus-visible {
   }
 }
 
+/* ─── Glass Hero Backdrop (Light mode: pale blue-grey + subtle tool-icon pattern + sky glow) ─── */
+.glass-hero-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(62% 72% at 82% 28%, rgba(56, 189, 248, 0.18) 0%, rgba(30, 155, 224, 0.07) 42%, transparent 72%),
+    radial-gradient(50% 60% at 14% 12%, rgba(11, 94, 215, 0.09) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%230f2d5a' stroke-opacity='0.055' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14h10l6 6v14a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z'/%3E%3Cpath d='M32 14v6h6'/%3E%3Crect x='94' y='16' width='22' height='18' rx='3'/%3E%3Ccircle cx='101' cy='22' r='2'/%3E%3Cpath d='m116 30-5-5-9 9'/%3E%3Cpolyline points='26 98 20 104 26 110'/%3E%3Cpolyline points='34 98 40 104 34 110'/%3E%3Crect x='96' y='96' width='18' height='14' rx='3'/%3E%3Cpath d='M100 96v-4a5 5 0 0 1 10 0v4'/%3E%3Cpath d='M62 56l10 10m0-10-10 10'/%3E%3Ccircle cx='67' cy='61' r='9'/%3E%3Cpath d='M134 58l8-8 4 4-8 8-5 1z'/%3E%3Cpath d='M136 128h12m-6-6v12'/%3E%3Ccircle cx='66' cy='132' r='7'/%3E%3Cpath d='m71 137 5 5'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 160px 160px;
+}
+
+[data-theme="dark"] .glass-hero-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(55% 65% at 80% 25%, rgba(10, 132, 255, 0.14) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14h10l6 6v14a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z'/%3E%3Cpath d='M32 14v6h6'/%3E%3Crect x='94' y='16' width='22' height='18' rx='3'/%3E%3Ccircle cx='101' cy='22' r='2'/%3E%3Cpath d='m116 30-5-5-9 9'/%3E%3Cpolyline points='26 98 20 104 26 110'/%3E%3Cpolyline points='34 98 40 104 34 110'/%3E%3Crect x='96' y='96' width='18' height='14' rx='3'/%3E%3Cpath d='M100 96v-4a5 5 0 0 1 10 0v4'/%3E%3Cpath d='M62 56l10 10m0-10-10 10'/%3E%3Ccircle cx='67' cy='61' r='9'/%3E%3Cpath d='M134 58l8-8 4 4-8 8-5 1z'/%3E%3Cpath d='M136 128h12m-6-6v12'/%3E%3Ccircle cx='66' cy='132' r='7'/%3E%3Cpath d='m71 137 5 5'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+}
+
+/* ─── Glass Card Surface (Light: white → pale blue gradient; Dark: jewel glow / dark surface) ─── */
+:root:not([data-theme="dark"]) .tool-card-glass {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 255, 0.92) 100%);
+  border-color: rgba(15, 45, 90, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px -10px rgba(15, 45, 90, 0.10), 0 2px 6px rgba(15, 45, 90, 0.03);
+}
+
+:root:not([data-theme="dark"]) .tool-card-glass:hover {
+  border-color: rgba(11, 94, 215, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 18px 36px -12px rgba(11, 94, 215, 0.18), 0 4px 12px rgba(15, 45, 90, 0.05);
+}
+
+[data-theme="dark"] .tool-card-glass {
+  background-color: var(--bg-surface);
+  background-image: none;
+  border-color: var(--border);
+  box-shadow: var(--elevation-sm);
+}
+
+[data-theme="dark"] .tool-card-glass:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--elevation-lg);
+}
+
+/* ─── Short Sky-Blue Accent Underline Bar ─── */
+.accent-bar {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #1e9be0 0%, #38bdf8 100%);
+}
+
 /* ─── Tool Card Surface: clean white in light, deep jewel glow in dark ─── */
 .tool-card-surface {
   background: var(--bg-surface);
@@ -478,12 +529,12 @@ select:focus-visible {
 .icon-3d-templates { background-color: color-mix(in srgb, var(--cat-image) 18%, var(--bg-surface)); }
 .icon-3d-cross { background-color: color-mix(in srgb, var(--cat-cross) 16%, var(--bg-surface)); }
 
-/* Liquid Glass functional layer (toolbar, sidebar, sticky bars, sheets) */
+/* Frosted Glass functional layer (toolbar, sidebar, sticky bars, sheets) */
 .apple-glass {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 22px -12px rgba(15, 45, 90, 0.12);
 }
 
 [data-theme="dark"] aside.apple-glass {

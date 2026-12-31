@@ -349,13 +349,13 @@ function StudioHero() {
   };
 
   return (
-    <section className="relative bg-bg-base py-8 sm:py-12 border-b border-border-base" aria-label="Workspace overview">
+    <section className="relative glass-hero-bg py-8 sm:py-12 border-b border-border-base" aria-label="Workspace overview">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Apple Hero Intro + Spotlight Search */}
+          {/* Left: Frosted Glass Hero Intro + Spotlight Search */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] text-[12px] font-medium text-text-secondary mb-5">
-              <span className="w-2 h-2 rounded-full bg-[var(--success)] inline-block" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-bg-surface backdrop-blur-md border border-[#cfe0f5] dark:border-border-base shadow-[var(--elevation-sm)] text-[12px] font-medium text-text-secondary mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#1e9be0] shadow-[0_0_0_3px_rgba(30,155,224,0.18)] inline-block" aria-hidden="true" />
               <span>{ALL_TOOLS.length} Free Tools · 100% On-Device</span>
             </div>
 
@@ -368,9 +368,9 @@ function StudioHero() {
               Edit PDFs, write documents, create watermark-free invoices, and format code right in your browser. Nothing is ever uploaded.
             </p>
 
-            {/* Apple Spotlight Search Capsule */}
+            {/* Frosted Glass Spotlight Search Capsule */}
             <form onSubmit={handleHeroSubmit} className="relative max-w-xl mb-5">
-              <div className="flex items-center h-13 rounded-full bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle transition-all pl-4.5 pr-1.5">
+              <div className="flex items-center h-13 rounded-full bg-white/85 dark:bg-bg-surface backdrop-blur-md border border-border-base shadow-[var(--elevation-md)] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-subtle transition-all pl-4.5 pr-1.5">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-text-tertiary shrink-0 mr-2.5" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -406,7 +406,7 @@ function StudioHero() {
                 />
                 <button
                   type="submit"
-                  className="h-10 px-5 rounded-full bg-accent hover:bg-accent-hover text-text-on-accent text-[13.5px] font-semibold transition-all active:scale-[0.97] cursor-pointer shrink-0"
+                  className="h-10 px-5 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#1565d8] hover:from-[#0a52be] hover:to-[#0b5ed7] text-text-on-accent text-[13.5px] font-semibold shadow-[0_6px_16px_-4px_rgba(11,94,215,0.45)] transition-all active:scale-[0.97] cursor-pointer shrink-0"
                 >
                   Search
                 </button>
@@ -436,13 +436,13 @@ function StudioHero() {
               )}
             </form>
 
-            {/* Clean Category Launch Pills */}
+            {/* Clean Glass Category Launch Pills */}
             <div className="flex flex-wrap items-center gap-2">
               {HERO_CATEGORIES.map((cat) => (
                 <Link
                   key={cat.href}
                   href={cat.href}
-                  className="inline-flex items-center gap-2 min-h-9 px-3.5 rounded-full bg-bg-surface border border-border-base hover:border-border-strong hover:bg-bg-elevated text-[13px] font-medium text-text-primary shadow-[var(--elevation-sm)] transition-all"
+                  className="inline-flex items-center gap-2 min-h-9 px-3.5 rounded-full bg-white/82 dark:bg-bg-surface backdrop-blur-md border border-border-base hover:border-border-strong hover:-translate-y-0.5 text-[13px] font-medium text-text-primary shadow-[var(--elevation-sm)] transition-all"
                 >
                   <span className={`w-2 h-2 rounded-full ${cat.dotClass}`} aria-hidden="true" />
                   <span>{cat.label}</span>
@@ -596,8 +596,11 @@ function WorkflowSuitesSection() {
   return (
     <section className="border-b border-border-base bg-bg-base py-10 sm:py-12" aria-label="Workflow suites">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <h2 className="heading-md text-text-primary">What do you want to work on today?</h2>
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <h2 className="heading-md text-text-primary">What do you want to work on today?</h2>
+            <span className="accent-bar mt-2" aria-hidden="true" />
+          </div>
           <Link href="/all-tools" className="text-[13px] font-semibold text-accent hover:underline">
             Browse all {ALL_TOOLS.length} tools →
           </Link>
@@ -607,7 +610,7 @@ function WorkflowSuitesSection() {
           {WORKFLOW_SUITES.map((suite) => (
             <div
               key={suite.title}
-              className="rounded-[22px] border border-border-base bg-bg-surface p-5 sm:p-6 shadow-[var(--elevation-sm)] flex flex-col justify-between gap-5"
+              className="rounded-[20px] border border-border-base bg-bg-surface tool-card-glass p-5 sm:p-6 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 flex flex-col justify-between gap-5"
             >
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
