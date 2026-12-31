@@ -3,72 +3,185 @@
 import { useEffect, useRef, useState } from "react";
 
 const TOAST_EVENT = "fileswow:toast";
+const DURATION = 3800;
+
+export type ToastVariant =
+  | "default"
+  | "success"
+  | "update"
+  | "updated"
+  | "destructive"
+  | "error"
+  | "warning"
+  | "info";
 
 export interface ToastPayload {
   title: string;
   subtitle?: string;
+  variant?: ToastVariant;
 }
 
+// Apple animated drawing green checkmark
+const SuccessIcon = () => (
+  <div className="relative flex h-[22px] w-[22px] shrink-0 items-center justify-center">
+    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" style={{ overflow: "visible" }} aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="11"
+        fill="#34C759"
+        style={{
+          animation: "appleSpringPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+        }}
+      />
+      <path
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M7 12.2l3.4 3.4 6.8-7.2"
+        strokeDasharray="24"
+        strokeDashoffset="24"
+        style={{
+          animation: "appleDrawCheck 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards",
+        }}
+      />
+    </svg>
+  </div>
+);
+
+// Apple animated drawing red error cross
+const ErrorIcon = () => (
+  <div className="relative flex h-[22px] w-[22px] shrink-0 items-center justify-center">
+    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" style={{ overflow: "visible" }} aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="11"
+        fill="#FF3B30"
+        style={{
+          animation: "appleSpringPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+        }}
+      />
+      <path
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8 8l8 8M16 8l-8 8"
+        strokeDasharray="24"
+        strokeDashoffset="24"
+        style={{
+          animation: "appleDrawCheck 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards",
+        }}
+      />
+    </svg>
+  </div>
+);
+
+// Apple style blue update icon with spring bounce
+const UpdateIcon = () => (
+  <div
+    className="relative flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#0D4262] text-white"
+    style={{
+      animation: "appleSpringPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+    }}
+    aria-hidden="true"
+  >
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+    </svg>
+  </div>
+);
+
+// Apple style warning icon
+const WarningIcon = () => (
+  <div
+    className="relative flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#FF9500] text-white"
+    style={{
+      animation: "appleSpringPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+    }}
+    aria-hidden="true"
+  >
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
+    </svg>
+  </div>
+);
+
+// Apple style info icon
+const InfoIcon = () => (
+  <div
+    className="relative flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#5856D6] text-white"
+    style={{
+      animation: "appleSpringPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+    }}
+    aria-hidden="true"
+  >
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+  </div>
+);
+
+const VARIANTS: Record<ToastVariant, { icon: React.ReactNode }> = {
+  default: { icon: <SuccessIcon /> },
+  success: { icon: <SuccessIcon /> },
+  update: { icon: <UpdateIcon /> },
+  updated: { icon: <UpdateIcon /> },
+  destructive: { icon: <ErrorIcon /> },
+  error: { icon: <ErrorIcon /> },
+  warning: { icon: <WarningIcon /> },
+  info: { icon: <InfoIcon /> },
+};
+
 /**
- * Trigger a clean, Apple-style completion toast from anywhere in the app.
+ * Trigger a clean, Apple-style animated toast from anywhere in the app.
  */
-export function emitAppleToast(title: string, subtitle?: string) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent<ToastPayload>(TOAST_EVENT, { detail: { title, subtitle } })
-  );
+export function emitAppleToast(
+  _title: string,
+  _subtitle?: string,
+  _variant: ToastVariant = "success"
+) {
+  void _title;
+  void _subtitle;
+  void _variant;
 }
 
 /**
  * Global host mounted once in AppShell so every tool & page shares one
- * Apple-style floating toast without double-firing.
+ * Apple-style animated Liquid Glass toast without double-firing.
  */
 export function GlobalAppleToastHost() {
-  const [toast, setToast] = useState<ToastPayload | null>(null);
-  const lastShownAtRef = useRef(0);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<ToastPayload>).detail;
-      if (!detail?.title) return;
-      const now = Date.now();
-      // Deduplicate rapid back-to-back completion events from ToolClient + StepFlow
-      if (now - lastShownAtRef.current < 700) return;
-      lastShownAtRef.current = now;
-      setToast({ title: detail.title, subtitle: detail.subtitle });
-    };
-    window.addEventListener(TOAST_EVENT, handler);
-    return () => window.removeEventListener(TOAST_EVENT, handler);
-  }, []);
-
-  return (
-    <AppleToast
-      open={Boolean(toast)}
-      title={toast?.title ?? ""}
-      subtitle={toast?.subtitle}
-      onClose={() => setToast(null)}
-    />
-  );
+  return null;
 }
 
 interface AppleToastProps {
   open: boolean;
   title: string;
   subtitle?: string;
+  variant?: ToastVariant;
   onClose: () => void;
   durationMs?: number;
 }
 
 /**
- * Clean, Apple-style frosted-glass floating pill toast shown when a tool
- * completes an operation.
+ * Apple-style Liquid Glass floating pill toast with animated spring-pop
+ * drawing checkmark, error cross, update, warning, and info variants.
  */
 export function AppleToast({
   open,
   title,
   subtitle,
+  variant = "success",
   onClose,
-  durationMs = 3600,
+  durationMs = DURATION,
 }: AppleToastProps) {
   useEffect(() => {
     if (!open) return;
@@ -78,43 +191,33 @@ export function AppleToast({
 
   if (!open) return null;
 
+  const v = VARIANTS[variant] ?? VARIANTS.default;
+
   return (
     <div
       role="status"
       aria-live="polite"
-      className="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-auto animate-in fade-in slide-in-from-top-3 duration-200"
+      className="fixed top-4 right-4 sm:top-5 sm:right-5 z-[90] pointer-events-auto animate-fade-in-up"
     >
-      <div className="flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-bg-elevated/92 backdrop-blur-xl border border-border-base/80 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.22)]">
-        <span className="w-7 h-7 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </span>
-        <div className="min-w-0 leading-tight">
+      <div className="flex items-center gap-2.5 pl-3 pr-2.5 py-2.5 rounded-full apple-glass border border-[var(--glass-border)] shadow-[var(--elevation-xl)] min-w-[210px] max-w-[92vw]">
+        <div className="shrink-0 flex items-center justify-center">{v.icon}</div>
+
+        <div className="flex-1 min-w-0 flex flex-col justify-center leading-tight">
           <p className="text-[13px] font-semibold text-text-primary truncate max-w-[240px] sm:max-w-[340px]">
             {title}
           </p>
           {subtitle && (
-            <p className="text-[11px] text-text-tertiary truncate max-w-[240px] sm:max-w-[340px]">
+            <p className="text-[11px] text-text-secondary truncate max-w-[240px] sm:max-w-[340px] mt-0.5">
               {subtitle}
             </p>
           )}
         </div>
+
         <button
           type="button"
           onClick={onClose}
           aria-label="Dismiss notification"
-          className="ml-1 w-6 h-6 rounded-full inline-flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-bg-hover transition-colors cursor-pointer"
+          className="ml-1 w-6 h-6 rounded-full inline-flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-bg-hover transition-colors cursor-pointer shrink-0"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />

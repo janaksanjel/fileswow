@@ -122,6 +122,8 @@ interface FileUploaderProps {
   simulateUpload?: boolean;
   /** Pre-populated files when returning to Step 1 (avoids re-uploading) */
   initialFiles?: File[];
+  /** When true, show a green checkmark tick on each card instead of numbers */
+  completed?: boolean;
 }
 
 /* ─── Helpers ──────────────────────────────────────────────────── */
@@ -188,6 +190,7 @@ export function FileUploader({
   onInvalidated,
   simulateUpload = true,
   initialFiles,
+  completed = false,
 }: FileUploaderProps) {
   const [items, setItems] = useState<UploadedFile[]>(() =>
     (initialFiles || []).map((file) => ({
@@ -293,6 +296,26 @@ export function FileUploader({
         clearInterval(t);
         timers.current.delete(id);
       }
+    },
+    [onFilesChanged]
+  );
+
+  /* Reorder files (drag & drop or arrow buttons) */
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+
+  const moveItem = useCallback(
+    (from: number, to: number) => {
+      if (from === to || from < 0 || to < 0) return;
+      const list = [...itemsRef.current];
+      if (from >= list.length || to >= list.length) return;
+      const [moved] = list.splice(from, 1);
+      list.splice(to, 0, moved);
+      itemsRef.current = list;
+      setItems(list);
+      queueMicrotask(() => {
+        onFilesChanged?.(list.map((m) => m.file));
+      });
     },
     [onFilesChanged]
   );
@@ -688,19 +711,72 @@ export function FileUploader({
             )}
           </div>
 
+          {/* Friendly order hint when multiple files are loaded */}
+          {items.length > 1 && (
+            <p className="mb-2 text-center text-[12px] font-medium text-text-secondary">
+              Drag any file or tap <span className="font-semibold text-text-primary">←</span> / <span className="font-semibold text-text-primary">→</span> to set order
+            </p>
+          )}
+
           {/* Centered thumbnail card grid */}
-          <div className="flex flex-wrap items-center justify-center gap-3 max-h-[clamp(190px,34dvh,300px)] overflow-y-auto py-2 pr-8">
-            {items.map((item) => {
+          <div className="flex flex-wrap items-center justify-center gap-3.5 max-h-[clamp(220px,38dvh,340px)] overflow-y-auto py-2 pr-8">
+            {items.map((item, idx) => {
               const ext = extLabel(item.file.name);
               const isRemoving = removing.has(item.id);
               const isUploading = item.status === "uploading";
               return (
                 <div
                   key={item.id}
-                  className={`group relative w-[132px] sm:w-[146px] rounded-xl bg-bg-surface border border-border-base shadow-sm p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 ${
-                    isRemoving ? "opacity-40 scale-95" : ""
-                  }`}
+                  draggable={items.length > 1}
+                  onDragStart={(e) => {
+                    if (items.length <= 1) return;
+                    setDragIdx(idx);
+                    e.dataTransfer.effectAllowed = "move";
+                    e.dataTransfer.setData("text/plain", String(idx));
+                  }}
+                  onDragOver={(e) => {
+                    if (dragIdx === null || dragIdx === idx) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.dataTransfer.dropEffect = "move";
+                    if (dragOverIdx !== idx) setDragOverIdx(idx);
+                  }}
+                  onDragLeave={() => {
+                    if (dragOverIdx === idx) setDragOverIdx(null);
+                  }}
+                  onDrop={(e) => {
+                    if (dragIdx === null) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    moveItem(dragIdx, idx);
+                    setDragIdx(null);
+                    setDragOverIdx(null);
+                  }}
+                  onDragEnd={() => {
+                    setDragIdx(null);
+                    setDragOverIdx(null);
+                  }}
+                  className={`group relative w-[132px] sm:w-[146px] rounded-[16px] bg-bg-surface border tool-card-glass shadow-[var(--elevation-sm)] p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 hover:-translate-y-0.5 ${
+                    items.length > 1 ? "cursor-grab active:cursor-grabbing" : ""
+                  } ${dragIdx === idx ? "opacity-50 scale-95" : ""} ${
+                    dragOverIdx === idx ? "border-accent ring-2 ring-accent/30 scale-[1.03]" : "border-border-base"
+                  } ${isRemoving ? "opacity-40 scale-95" : ""}`}
                 >
+                  {/* Order badge (blue 1, 2, 3) or green checkmark tick when merged */}
+                  {completed ? (
+                    <span
+                      className="absolute top-2 left-2 z-10 w-6 h-6 rounded-full bg-[var(--success)] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(36,138,61,0.38)] ring-2 ring-[var(--success)]/25"
+                      aria-label="Done"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                  ) : items.length > 1 ? (
+                    <span className="absolute top-2 left-2 z-10 w-5 h-5 rounded-full bg-gradient-to-b from-[#1673ef] to-[#0b5ed7] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-xs">
+                      {idx + 1}
+                    </span>
+                  ) : null}
                   {/* Card action pills (Preview + Remove) */}
                   <div className="absolute top-1.5 right-1.5 z-10 flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     {isPreviewableFile(item.file) && (
@@ -750,9 +826,47 @@ export function FileUploader({
                       </span>
                     </div>
                   ) : (
-                    <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
-                      {formatSize(item.file.size)}
-                    </p>
+                    <>
+                      <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
+                        {formatSize(item.file.size)}
+                      </p>
+                      {items.length > 1 && (
+                        <div className="mt-2 w-full grid grid-cols-2 gap-1.5 pt-2 border-t border-border-base/60">
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveItem(idx, idx - 1);
+                            }}
+                            title="Move earlier"
+                            aria-label={`Move ${item.file.name} earlier`}
+                            className="h-7 rounded-[9px] bg-bg-elevated hover:bg-accent-subtle text-text-primary hover:text-accent-ink disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <line x1="19" y1="12" x2="5" y2="12" />
+                              <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === items.length - 1}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveItem(idx, idx + 1);
+                            }}
+                            title="Move later"
+                            aria-label={`Move ${item.file.name} later`}
+                            className="h-7 rounded-[9px] bg-bg-elevated hover:bg-accent-subtle text-text-primary hover:text-accent-ink disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                          </button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               );
@@ -760,7 +874,7 @@ export function FileUploader({
           </div>
 
           {/* Subtle status line */}
-          <p className="mt-2 text-center text-[11px] text-text-tertiary">
+          <p className="mt-2.5 text-center text-[11.5px] text-text-tertiary">
             {items.length} file{items.length !== 1 ? "s" : ""} {allDone ? "ready" : "loading…"} · Click × to remove{(!maxFiles || items.length < maxFiles) ? " or + to add more" : ""}
           </p>
         </div>

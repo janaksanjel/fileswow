@@ -182,6 +182,7 @@ export default function MergePdfTool({ onProcessing, onError }: ToolUIProps) {
         accept=".pdf"
         multiple
         minFiles={2}
+        directAction
         hint="PDF documents · Select 2 or more files"
         actionLabel={files.length >= 2 ? `Merge ${files.length} PDFs` : "Add 2+ PDFs to Merge"}
         processingLabel="Merging PDFs..."

@@ -63,6 +63,8 @@ export interface StepFlowProps {
   /** Optional error display */
   error?: string | null;
   onDismissError?: () => void;
+  /** Skip the intermediate Customize step and run directly from Step 1 thumbnails */
+  directAction?: boolean;
 }
 
 export interface StepFlowOperationContext {
@@ -72,6 +74,82 @@ export interface StepFlowOperationContext {
 }
 
 type Step = 1 | 2 | 3;
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+const READY_MESSAGES = [
+  "Your merged file is ready!",
+  "All done — combined smoothly!",
+  "Merged locally & ready to save!",
+  "Ready to download — zero uploads!",
+  "Combined cleanly in seconds!",
+];
+
+function MergedOutputThumb({ name, blob }: { name: string; blob: Blob }) {
+  const [thumbUrl, setThumbUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let objUrl: string | null = null;
+
+    if (blob.type.startsWith("image/")) {
+      objUrl = URL.createObjectURL(blob);
+      queueMicrotask(() => {
+        if (!cancelled) setThumbUrl(objUrl);
+      });
+      return () => {
+        cancelled = true;
+        if (objUrl) URL.revokeObjectURL(objUrl);
+      };
+    }
+
+    if (blob.type === "application/pdf" || name.toLowerCase().endsWith(".pdf")) {
+      void (async () => {
+        try {
+          const pdfjsLib = await import("pdfjs-dist");
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+          const data = new Uint8Array(await blob.arrayBuffer());
+          const pdf = await pdfjsLib.getDocument({ data }).promise;
+          const page = await pdf.getPage(1);
+          const viewport = page.getViewport({ scale: 0.45 });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          await page.render({ canvas, canvasContext: ctx, viewport }).promise;
+          if (!cancelled) setThumbUrl(canvas.toDataURL("image/png"));
+        } catch {
+          /* fallback badge */
+        }
+      })();
+    }
+
+    return () => {
+      cancelled = true;
+      if (objUrl) URL.revokeObjectURL(objUrl);
+    };
+  }, [blob, name]);
+
+  if (thumbUrl) {
+    return (
+      <div className="w-full h-[126px] rounded-xl overflow-hidden bg-white border border-border-base flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={thumbUrl} alt={name} className="w-full h-full object-contain" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-[126px] rounded-xl bg-danger/10 text-danger flex items-center justify-center font-mono text-[13px] font-bold">
+      {name.split(".").pop()?.toUpperCase() || "FILE"}
+    </div>
+  );
+}
 
 function isPreviewableFile(file?: File | Blob | null) {
   if (!file) return false;
@@ -174,6 +252,7 @@ export function StepFlow({
   renderResult,
   error,
   onDismissError,
+  directAction = false,
 }: StepFlowProps) {
   const [step, setStep] = useState<Step>(1);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -255,6 +334,13 @@ export function StepFlow({
   useEffect(() => {
     if (outputs.length === 0) return;
     const raf = requestAnimationFrame(() => {
+      if (directAction) {
+        emitAppleToast(
+          "Ready to download",
+          `${outputs.length} file${outputs.length > 1 ? "s" : ""} ready`
+        );
+        return;
+      }
       setStep((s) => {
         if (s === 2) {
           emitAppleToast(
@@ -267,51 +353,18 @@ export function StepFlow({
       });
     });
     return () => cancelAnimationFrame(raf);
-  }, [outputs]);
+  }, [outputs, directAction]);
 
   const runAndAdvance = useCallback(() => {
     if (!canRun || processing) return;
-    setStep(2); // stay on Operation while the runner works
+    if (!directAction) setStep(2); // stay on Operation while the runner works
     onRun();
-  }, [canRun, processing, onRun]);
+  }, [canRun, processing, onRun, directAction]);
 
   const hasFiles = fileCount > 0;
 
   return (
     <div>
-      {/* Modern Stepper + contextual action */}
-      <div className="mb-4">
-        {(step > 1 || (step === 1 && hasFiles)) && (
-          <div className="flex items-center justify-between gap-3 mb-3">
-            {step === 3 ? (
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Back to Customize
-              </button>
-            ) : (
-              <span />
-            )}
-            {step === 1 && hasFiles && (
-              <button
-                type="button"
-                onClick={handleFullReset}
-                className="text-[12px] font-semibold text-text-tertiary hover:text-danger transition-colors cursor-pointer"
-              >
-                Clear all
-              </button>
-            )}
-          </div>
-        )}
-        <span />
-      </div>
-
       {/* Error banner */}
       {error && (
         <div className="mb-4 px-4 py-3 rounded-xl bg-danger/[0.05] border border-danger/25 flex items-start gap-3">
@@ -336,47 +389,150 @@ export function StepFlow({
       <div ref={panelRef}>
         {step === 1 && (
           <div key="upload" className="flow-panel-enter">
-            <FileUploader
-              key={uploaderResetKey}
-              accept={accept}
-              multiple={multiple}
-              maxFiles={maxFiles}
-              hint={hint}
-              initialFiles={currentFiles}
-              onFilesChanged={handleFilesChanged}
-              onInvalidated={onInvalidated}
-            />
-            {/* Continue & Preview Buttons — only shown after at least one file is uploaded */}
+            {directAction && outputs.length > 0 && !processing ? (
+              <div className="relative w-full min-h-[326px] rounded-2xl border border-border-base bg-bg-elevated/45 p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+                {/* Top-right matched circular Back & New (+) buttons */}
+                <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onResetFilesOnly()}
+                    title="Back to files"
+                    aria-label="Back to files"
+                    className="w-10 h-10 rounded-full bg-bg-surface border border-border-base text-text-primary hover:border-accent/50 hover:text-accent-ink shadow-[var(--elevation-sm)] hover:scale-105 transition-all flex items-center justify-center cursor-pointer"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <line x1="19" y1="12" x2="5" y2="12" />
+                      <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleFullReset}
+                    title="Merge new files"
+                    aria-label="Merge new files"
+                    className="w-10 h-10 rounded-full bg-accent text-white shadow-md hover:scale-105 transition-transform flex items-center justify-center cursor-pointer"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Friendly random ready message — matches Upload box top hint */}
+                <p className="mb-3 text-[13px] font-semibold text-text-primary">
+                  {READY_MESSAGES[outputs[0].blob.size % READY_MESSAGES.length]}
+                </p>
+
+                <div className="group relative w-[132px] sm:w-[146px] rounded-[16px] bg-bg-surface border border-border-base tool-card-glass shadow-[var(--elevation-sm)] p-2.5 flex flex-col items-center text-center transition-all hover:border-accent/50 hover:-translate-y-0.5">
+                  {/* Single green checkmark tick badge — matches upload card position */}
+                  <span
+                    className="absolute top-2 left-2 z-10 w-5 h-5 rounded-full bg-[var(--success)] text-white flex items-center justify-center shadow-[0_3px_10px_rgba(36,138,61,0.38)]"
+                    aria-label="Merged"
+                  >
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  {/* Eye preview icon on card — matches upload card */}
+                  {(isPreviewableFile(outputs[0].blob) || /\.(pdf|png|jpe?g|webp|svg|gif|bmp|avif)$/i.test(outputs[0].name)) && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveDrawerFile({ file: outputs[0].blob, title: outputs[0].name })}
+                      title={`Preview ${outputs[0].name}`}
+                      aria-label={`Preview ${outputs[0].name}`}
+                      className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-bg-surface/95 border border-border-base text-text-secondary hover:text-accent shadow-xs flex items-center justify-center cursor-pointer"
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  )}
+                  <MergedOutputThumb name={outputs[0].name} blob={outputs[0].blob} />
+                  <p className="mt-2 w-full text-[11.5px] font-semibold text-text-primary truncate" title={outputs[0].name}>
+                    {outputs[0].name}
+                  </p>
+                  <p className="text-[10.5px] text-text-tertiary mt-0.5 tabular-nums">
+                    {formatSize(outputs[0].blob.size)}
+                  </p>
+                </div>
+
+                {/* Bottom status hint — matches Upload box footer line */}
+                <p className="mt-3 text-[11.5px] text-text-tertiary">
+                  Merged locally on your device · Tap the eye icon to preview
+                </p>
+              </div>
+            ) : (
+              <FileUploader
+                key={uploaderResetKey}
+                accept={accept}
+                multiple={multiple}
+                maxFiles={maxFiles}
+                hint={hint}
+                initialFiles={currentFiles}
+                onFilesChanged={handleFilesChanged}
+                onInvalidated={onInvalidated}
+              />
+            )}
+            {/* Action / Inline Download+Preview Buttons */}
             {hasFiles && (
             <>
-            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2.5 mt-5">
-              {hasFiles && currentFiles.length > 0 && isPreviewableFile(currentFiles[0]) && (
-                <button
-                  type="button"
-                  onClick={() => setActiveDrawerFile({ file: currentFiles[0], title: currentFiles[0].name })}
-                  className="btn-secondary w-full sm:w-auto px-5 py-2.5 text-[13.5px] font-semibold flex items-center justify-center gap-1.5 shrink-0 hover:border-accent hover:text-accent transition-colors cursor-pointer"
-                  title="Preview uploaded file in right drawer"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span>Preview</span>
-                </button>
-              )}
+            {directAction && outputs.length > 0 && !processing ? (
+              <div className="flex items-center justify-center mt-5">
+                {outputs.length === 1 ? (
+                  <DownloadButton
+                    blob={outputs[0].blob}
+                    filename={outputs[0].name}
+                    label={`Download ${outputs[0].name}`}
+                    className="btn-primary px-7 py-2.5 text-[13.5px] font-semibold shadow-md"
+                    hidePreview
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onDownloadAll}
+                    className="btn-primary px-7 py-2.5 text-[13.5px] font-semibold shadow-md inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    Download All ({outputs.length} files)
+                  </button>
+                )}
+              </div>
+            ) : (
+            <div className="flex items-center justify-center mt-5">
               <button
-                onClick={goToOperation}
-                disabled={!hasFiles || (minFiles ? currentFiles.length < minFiles : false)}
+                onClick={directAction ? runAndAdvance : goToOperation}
+                disabled={
+                  directAction
+                    ? !canRun || processing
+                    : !hasFiles || (minFiles ? currentFiles.length < minFiles : false)
+                }
                 className="btn-primary w-full sm:w-auto sm:min-w-[190px] px-8 py-2.5 group flex items-center justify-center gap-2 disabled:!opacity-100 disabled:!bg-bg-elevated disabled:!text-text-tertiary disabled:!shadow-none"
               >
-                <span>Continue</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                {directAction && processing ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span
+                      className="w-4 h-4 rounded-full border-2 animate-spin-slow"
+                      style={{
+                        borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
+                        borderTopColor: "currentColor",
+                      }}
+                    />
+                    {processingLabel || `${actionLabel}...`}
+                  </span>
+                ) : (
+                  <>
+                    <span>{directAction ? actionLabel : "Continue"}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </>
+                )}
               </button>
             </div>
-            {minFiles && currentFiles.length < minFiles && (
+            )}
+            {!(directAction && outputs.length > 0) && minFiles && currentFiles.length < minFiles && (
               <p className="text-center text-[11.5px] text-text-tertiary mt-2.5">
                 Add at least {minFiles} files to continue ({currentFiles.length}/{minFiles} added)
               </p>
@@ -388,11 +544,15 @@ export function StepFlow({
 
         {step === 2 && (
           <div key="operation" className="flow-panel-enter space-y-4">
-            {/* Single unified Liquid Glass file summary bar */}
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-[16px] bg-white/80 dark:bg-white/[0.06] border border-border-base shadow-[var(--elevation-sm)]">
+            {/* Slim, quiet single-line summary bar (no duplicate file chips) */}
+            <div className="flex items-center justify-between gap-3 px-1 pb-2.5 border-b border-border-base/70">
               <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-text-primary truncate">
-                <span className="w-2 h-2 rounded-full bg-[var(--success)] shadow-[0_0_0_3px_rgba(36,138,61,0.16)] shrink-0" aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full bg-[var(--success)] shrink-0" aria-hidden="true" />
                 <span>{fileCount} file{fileCount !== 1 ? "s" : ""} ready</span>
+                <span className="text-text-tertiary font-normal">·</span>
+                <span className="text-[12px] font-medium text-text-secondary tabular-nums">
+                  {formatSize(currentFiles.reduce((acc, f) => acc + f.size, 0))}
+                </span>
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 {!multiple && currentFiles.length === 1 && isPreviewableFile(currentFiles[0]) && (
@@ -419,10 +579,7 @@ export function StepFlow({
               </div>
             </div>
 
-            {/* Clean glass container for tool options */}
-            <div className="p-4 sm:p-5 rounded-[18px] bg-bg-surface/65 dark:bg-white/[0.03] border border-border-base shadow-[var(--elevation-sm)]">
-              {renderOperation({ files: fileCount, backToUpload: goUpload })}
-            </div>
+            {renderOperation({ files: fileCount, backToUpload: goUpload })}
 
             {/* Run button */}
             <div className="flex justify-center mt-5">
@@ -463,6 +620,7 @@ export function StepFlow({
               onReset={handleStartOverKeepFiles}
               onDownloadAll={onDownloadAll}
               onBack={goUpload}
+              backLabel={directAction ? "← Back to files" : "← Back to options"}
               renderResult={renderResult}
             />
           </div>
@@ -487,12 +645,14 @@ function OutputPanel({
   onReset,
   onDownloadAll,
   onBack,
+  backLabel = "← Back to options",
   renderResult,
 }: {
   outputs: StepOutput[];
   onReset: () => void;
   onDownloadAll?: () => void;
   onBack: () => void;
+  backLabel?: string;
   renderResult?: () => React.ReactNode;
 }) {
   const [previewOutput, setPreviewOutput] = useState<StepOutput | null>(null);
@@ -629,7 +789,7 @@ function OutputPanel({
             onClick={onBack}
             className="font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
           >
-            ← Back to options
+            {backLabel}
           </button>
           <button
             type="button"
