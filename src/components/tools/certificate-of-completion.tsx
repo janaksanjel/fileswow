@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ToolUIProps } from "@/components/tool-registry";
+import { GlassSelect } from "@/components/ui/glass-select";
 
 type CertLayout =
   | "ornate-gold"
@@ -479,6 +480,323 @@ const CERT_TEMPLATES: CertTemplate[] = [
   },
 ];
 
+interface AwardPreset {
+  id: string;
+  group: "Certificates" | "Other Awards";
+  label: string;
+  heading: string;
+  subtitle: string;
+  defaultCourse: string;
+  defaultReason: string;
+  recommendedTemplateId: string;
+}
+
+const AWARD_PRESETS: AwardPreset[] = [
+  // Certificates (1–20)
+  {
+    id: "cert-appreciation",
+    group: "Certificates",
+    label: "1. Certificate of Appreciation",
+    heading: "CERTIFICATE OF APPRECIATION",
+    subtitle: "THIS CERTIFICATE IS GRATEFULLY PRESENTED TO",
+    defaultCourse: "Valued Partnership & Dedicated Support",
+    defaultReason: "in sincere appreciation of your invaluable contributions, generosity, and unwavering commitment to excellence.",
+    recommendedTemplateId: "lux-champagne-ivory",
+  },
+  {
+    id: "cert-achievement",
+    group: "Certificates",
+    label: "2. Certificate of Achievement",
+    heading: "CERTIFICATE OF ACHIEVEMENT",
+    subtitle: "THIS CERTIFICATE IS PROUDLY PRESENTED TO",
+    defaultCourse: "Outstanding Milestone & Goal Attainment",
+    defaultReason: "in recognition of your remarkable dedication, perseverance, and successful attainment of excellence.",
+    recommendedTemplateId: "acad-burgundy",
+  },
+  {
+    id: "cert-excellence",
+    group: "Certificates",
+    label: "3. Certificate of Excellence",
+    heading: "CERTIFICATE OF EXCELLENCE",
+    subtitle: "PROUDLY AWARDED TO",
+    defaultCourse: "Superior Quality & Exemplary Standards",
+    defaultReason: "for consistently demonstrating extraordinary skill, professionalism, and highest standards of excellence.",
+    recommendedTemplateId: "corp-cobalt-gold",
+  },
+  {
+    id: "cert-participation",
+    group: "Certificates",
+    label: "4. Certificate of Participation",
+    heading: "CERTIFICATE OF PARTICIPATION",
+    subtitle: "THIS CERTIFICATE IS PRESENTED TO",
+    defaultCourse: "Annual Innovation & Leadership Summit",
+    defaultReason: "for active participation, engagement, and valuable contributions throughout the event.",
+    recommendedTemplateId: "train-coral-creative",
+  },
+  {
+    id: "cert-recognition",
+    group: "Certificates",
+    label: "5. Certificate of Recognition",
+    heading: "CERTIFICATE OF RECOGNITION",
+    subtitle: "PRESENTED IN PROUD RECOGNITION TO",
+    defaultCourse: "Notable Impact & Community Service",
+    defaultReason: "in formal recognition of your meaningful impact, integrity, and positive influence.",
+    recommendedTemplateId: "corp-royal-blue",
+  },
+  {
+    id: "cert-merit",
+    group: "Certificates",
+    label: "6. Certificate of Merit",
+    heading: "CERTIFICATE OF MERIT",
+    subtitle: "AWARDED WITH DISTINCTION TO",
+    defaultCourse: "Distinguished Merit & Scholarly Attainment",
+    defaultReason: "for demonstrating exceptional merit, discipline, and high achievement across all evaluations.",
+    recommendedTemplateId: "lux-velvet-burgundy",
+  },
+  {
+    id: "cert-completion",
+    group: "Certificates",
+    label: "7. Certificate of Completion",
+    heading: "CERTIFICATE OF COMPLETION",
+    subtitle: "THIS CERTIFICATE IS PROUDLY PRESENTED TO",
+    defaultCourse: "Advanced Full-Stack Web Engineering",
+    defaultReason: "for successfully completing all coursework, practical assessments, and capstone project requirements with distinction.",
+    recommendedTemplateId: "acad-ivory-gold",
+  },
+  {
+    id: "cert-attendance",
+    group: "Certificates",
+    label: "8. Certificate of Attendance",
+    heading: "CERTIFICATE OF ATTENDANCE",
+    subtitle: "THIS CERTIFIES THAT",
+    defaultCourse: "Executive Workshop & Training Seminar",
+    defaultReason: "attended and completed all scheduled sessions, discussions, and practical demonstrations.",
+    recommendedTemplateId: "min-swiss-white",
+  },
+  {
+    id: "cert-contribution",
+    group: "Certificates",
+    label: "9. Certificate of Contribution",
+    heading: "CERTIFICATE OF CONTRIBUTION",
+    subtitle: "PROUDLY PRESENTED TO",
+    defaultCourse: "Strategic Project & Team Collaboration",
+    defaultReason: "in recognition of your vital ideas, effort, and dedicated contributions toward team success.",
+    recommendedTemplateId: "corp-teal-trust",
+  },
+  {
+    id: "cert-dedication",
+    group: "Certificates",
+    label: "10. Certificate of Dedication",
+    heading: "CERTIFICATE OF DEDICATION",
+    subtitle: "PRESENTED WITH GRATITUDE TO",
+    defaultCourse: "Years of Steadfast Commitment",
+    defaultReason: "for unwavering dedication, loyalty, and consistent devotion to our shared mission.",
+    recommendedTemplateId: "acad-parchment",
+  },
+  {
+    id: "cert-honour",
+    group: "Certificates",
+    label: "11. Certificate of Honour",
+    heading: "CERTIFICATE OF HONOUR",
+    subtitle: "CONFERRED WITH HIGHEST HONOUR UPON",
+    defaultCourse: "Distinguished Honour & Integrity",
+    defaultReason: "conferred in recognition of distinguished achievement, character, and exemplary service.",
+    recommendedTemplateId: "lux-black-gold",
+  },
+  {
+    id: "cert-leadership",
+    group: "Certificates",
+    label: "12. Certificate of Leadership",
+    heading: "CERTIFICATE OF LEADERSHIP",
+    subtitle: "PROUDLY PRESENTED TO",
+    defaultCourse: "Exemplary Team Leadership & Vision",
+    defaultReason: "for inspiring others, guiding teams with clarity, and demonstrating outstanding leadership.",
+    recommendedTemplateId: "acad-oxford-navy",
+  },
+  {
+    id: "cert-best-performance",
+    group: "Certificates",
+    label: "13. Certificate of Best Performance",
+    heading: "CERTIFICATE OF BEST PERFORMANCE",
+    subtitle: "PROUDLY AWARDED TO",
+    defaultCourse: "Top Performance & Results Excellence",
+    defaultReason: "for delivering the highest level of performance, accuracy, and measurable results.",
+    recommendedTemplateId: "tech-indigo-saas",
+  },
+  {
+    id: "cert-outstanding-performance",
+    group: "Certificates",
+    label: "14. Certificate of Outstanding Performance",
+    heading: "CERTIFICATE OF OUTSTANDING PERFORMANCE",
+    subtitle: "PRESENTED IN RECOGNITION TO",
+    defaultCourse: "Exceptional Annual Performance",
+    defaultReason: "for consistently exceeding expectations and setting a benchmark of excellence.",
+    recommendedTemplateId: "lux-royal-navy-gold",
+  },
+  {
+    id: "cert-teachers",
+    group: "Certificates",
+    label: "15. Certificate of Appreciation for Teachers",
+    heading: "CERTIFICATE OF APPRECIATION",
+    subtitle: "GRATEFULLY PRESENTED TO OUR ESTEEMED EDUCATOR",
+    defaultCourse: "Excellence in Teaching & Mentorship",
+    defaultReason: "in heartfelt appreciation of your patience, wisdom, and dedication to shaping bright futures.",
+    recommendedTemplateId: "acad-emerald",
+  },
+  {
+    id: "cert-students",
+    group: "Certificates",
+    label: "16. Certificate of Appreciation for Students",
+    heading: "CERTIFICATE OF APPRECIATION",
+    subtitle: "PROUDLY PRESENTED TO OUR OUTSTANDING STUDENT",
+    defaultCourse: "Positive Spirit, Effort & School Pride",
+    defaultReason: "in appreciation of your curiosity, kindness, hard work, and positive example to peers.",
+    recommendedTemplateId: "train-sky-bootcamp",
+  },
+  {
+    id: "cert-volunteer",
+    group: "Certificates",
+    label: "17. Certificate of Volunteer Service",
+    heading: "CERTIFICATE OF VOLUNTEER SERVICE",
+    subtitle: "PRESENTED WITH HEARTFELT THANKS TO",
+    defaultCourse: "Community Outreach & Humanitarian Service",
+    defaultReason: "in recognition of selfless volunteer hours, compassion, and service to the community.",
+    recommendedTemplateId: "min-botanical-sage",
+  },
+  {
+    id: "cert-academic",
+    group: "Certificates",
+    label: "18. Certificate of Academic Excellence",
+    heading: "CERTIFICATE OF ACADEMIC EXCELLENCE",
+    subtitle: "PROUDLY CONFERRED UPON",
+    defaultCourse: "First-Class Academic Honours",
+    defaultReason: "for achieving top academic standing, scholarly rigor, and outstanding examination results.",
+    recommendedTemplateId: "acad-ivory-gold",
+  },
+  {
+    id: "cert-sports",
+    group: "Certificates",
+    label: "19. Certificate of Sports Achievement",
+    heading: "CERTIFICATE OF SPORTS ACHIEVEMENT",
+    subtitle: "PROUDLY AWARDED TO",
+    defaultCourse: "Championship Athletics & Fair Play",
+    defaultReason: "for exemplary sportsmanship, athletic skill, teamwork, and victory in competition.",
+    recommendedTemplateId: "train-orange-energy",
+  },
+  {
+    id: "cert-special-recognition",
+    group: "Certificates",
+    label: "20. Certificate of Special Recognition",
+    heading: "CERTIFICATE OF SPECIAL RECOGNITION",
+    subtitle: "PRESENTED WITH SPECIAL RECOGNITION TO",
+    defaultCourse: "Extraordinary Initiative & Impact",
+    defaultReason: "in special recognition of your unique initiative, creativity, and lasting contribution.",
+    recommendedTemplateId: "tech-violet-lab",
+  },
+
+  // Other Awards (21–30)
+  {
+    id: "award-best-student",
+    group: "Other Awards",
+    label: "21. Best Student Award",
+    heading: "BEST STUDENT AWARD",
+    subtitle: "PROUDLY PRESENTED TO",
+    defaultCourse: "Academic Excellence & All-Round Leadership",
+    defaultReason: "awarded for achieving top academic honours, exemplary conduct, and active campus leadership.",
+    recommendedTemplateId: "acad-oxford-navy",
+  },
+  {
+    id: "award-best-teacher",
+    group: "Other Awards",
+    label: "22. Best Teacher Award",
+    heading: "BEST TEACHER AWARD",
+    subtitle: "PROUDLY HONOURING",
+    defaultCourse: "Inspirational Teaching & Student Mentorship",
+    defaultReason: "in recognition of extraordinary dedication to education, innovation in teaching, and student success.",
+    recommendedTemplateId: "acad-emerald",
+  },
+  {
+    id: "award-best-performer",
+    group: "Other Awards",
+    label: "23. Best Performer Award",
+    heading: "BEST PERFORMER AWARD",
+    subtitle: "PROUDLY AWARDED TO",
+    defaultCourse: "Peak Performance & Results Achievement",
+    defaultReason: "for delivering unmatched performance, professionalism, and consistent excellence throughout the year.",
+    recommendedTemplateId: "tech-obsidian",
+  },
+  {
+    id: "award-best-volunteer",
+    group: "Other Awards",
+    label: "24. Best Volunteer Award",
+    heading: "BEST VOLUNTEER AWARD",
+    subtitle: "GRATEFULLY AWARDED TO",
+    defaultCourse: "Selfless Community Impact & Service",
+    defaultReason: "in recognition of extraordinary generosity, time, and compassion in serving the community.",
+    recommendedTemplateId: "train-forest-skill",
+  },
+  {
+    id: "award-employee-year",
+    group: "Other Awards",
+    label: "25. Employee of the Year Award",
+    heading: "EMPLOYEE OF THE YEAR AWARD",
+    subtitle: "PROUDLY PRESENTED TO",
+    defaultCourse: "Annual Excellence, Ownership & Teamwork",
+    defaultReason: "awarded for exceptional dedication, leadership, and outstanding impact across the entire organization.",
+    recommendedTemplateId: "lux-royal-navy-gold",
+  },
+  {
+    id: "award-outstanding-contribution",
+    group: "Other Awards",
+    label: "26. Outstanding Contribution Award",
+    heading: "OUTSTANDING CONTRIBUTION AWARD",
+    subtitle: "PRESENTED IN GRATITUDE TO",
+    defaultCourse: "Transformational Impact & Initiative",
+    defaultReason: "in recognition of landmark contributions that elevated our team, product, and community.",
+    recommendedTemplateId: "corp-slate-exec",
+  },
+  {
+    id: "award-leadership",
+    group: "Other Awards",
+    label: "27. Leadership Award",
+    heading: "LEADERSHIP AWARD",
+    subtitle: "PROUDLY CONFERRED UPON",
+    defaultCourse: "Visionary Leadership & Mentorship",
+    defaultReason: "for demonstrating courage, strategic vision, and the ability to inspire greatness in others.",
+    recommendedTemplateId: "corp-cobalt-gold",
+  },
+  {
+    id: "award-excellence",
+    group: "Other Awards",
+    label: "28. Excellence Award",
+    heading: "EXCELLENCE AWARD",
+    subtitle: "AWARDED WITH DISTINCTION TO",
+    defaultCourse: "Distinguished Craft & Quality Excellence",
+    defaultReason: "for achieving extraordinary quality and setting the highest standard of professional mastery.",
+    recommendedTemplateId: "lux-emerald-gold",
+  },
+  {
+    id: "award-special-achievement",
+    group: "Other Awards",
+    label: "29. Special Achievement Award",
+    heading: "SPECIAL ACHIEVEMENT AWARD",
+    subtitle: "PROUDLY PRESENTED TO",
+    defaultCourse: "Landmark Breakthrough & Accomplishment",
+    defaultReason: "in celebration of a remarkable milestone achieved through creativity, grit, and determination.",
+    recommendedTemplateId: "train-magenta-summit",
+  },
+  {
+    id: "award-lifetime-achievement",
+    group: "Other Awards",
+    label: "30. Lifetime Achievement Award",
+    heading: "LIFETIME ACHIEVEMENT AWARD",
+    subtitle: "HONOURING A LEGACY OF EXCELLENCE",
+    defaultCourse: "Decades of Service, Impact & Inspiration",
+    defaultReason: "conferred in profound gratitude for a lifetime of visionary leadership, integrity, and lasting legacy.",
+    recommendedTemplateId: "lux-black-gold",
+  },
+];
+
 const DRAFT_KEY = "fileswow-certificate-completion-draft-v1";
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -594,6 +912,7 @@ function CertMiniPreview({ tpl }: { tpl: CertTemplate }) {
 }
 
 export default function CertificateOfCompletionTool({ onProcessing, onError }: ToolUIProps) {
+  const [awardPresetId, setAwardPresetId] = useState<string>("cert-completion");
   const [templateId, setTemplateId] = useState<string>(CERT_TEMPLATES[0].id);
   const [orientation, setOrientation] = useState<CertOrientation>("landscape");
   const [sealStyle, setSealStyle] = useState<SealStyle>("gold-ribbon");
@@ -643,6 +962,7 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       const raw = window.localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        if (parsed.awardPresetId) setAwardPresetId(parsed.awardPresetId);
         if (parsed.templateId) setTemplateId(parsed.templateId);
         if (parsed.orientation) setOrientation(parsed.orientation);
         if (parsed.sealStyle) setSealStyle(parsed.sealStyle);
@@ -682,6 +1002,7 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         window.localStorage.setItem(
           DRAFT_KEY,
           JSON.stringify({
+            awardPresetId,
             templateId,
             orientation,
             sealStyle,
@@ -713,6 +1034,7 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     }, 300);
     return () => clearTimeout(timer);
   }, [
+    awardPresetId,
     templateId,
     orientation,
     sealStyle,
@@ -737,16 +1059,32 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     sig1Src,
   ]);
 
+  const activeAward = useMemo(
+    () => AWARD_PRESETS.find((a) => a.id === awardPresetId) || AWARD_PRESETS[6],
+    [awardPresetId]
+  );
+
+  const handleSelectAwardPreset = (id: string) => {
+    setAwardPresetId(id);
+    const preset = AWARD_PRESETS.find((a) => a.id === id);
+    if (!preset) return;
+    setHeading(preset.heading);
+    setSubtitle(preset.subtitle);
+    setCourseName(preset.defaultCourse);
+    setReasonText(preset.defaultReason);
+    if (CERT_TEMPLATES.some((t) => t.id === preset.recommendedTemplateId)) {
+      setTemplateId(preset.recommendedTemplateId);
+    }
+  };
+
   const applyTemplate = (tpl: CertTemplate) => {
     setTemplateId(tpl.id);
-    setHeading(tpl.defaultHeading);
-    setCourseName(tpl.defaultCourse);
-    setReasonText(tpl.defaultReason);
     setShowTemplateModal(false);
   };
 
   const handleReset = () => {
     const def = CERT_TEMPLATES[0];
+    setAwardPresetId("cert-completion");
     setTemplateId(def.id);
     setOrientation("landscape");
     setSealStyle("gold-ribbon");
@@ -1359,6 +1697,33 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Scrollable Left Editor */}
         <div className="lg:col-span-5 lg:max-h-[760px] lg:overflow-y-auto lg:pr-1.5 space-y-4">
+          {/* Certificates & Awards 30-Type Selector */}
+          <div className="p-4 rounded-xl bg-bg-surface border border-accent/30 tool-card-glow-1 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="award-preset-select" className="text-sm font-bold text-text-primary">
+                🏆 Certificates &amp; Awards (30 Types)
+              </label>
+              <span className="px-2 py-0.5 rounded-full bg-accent-subtle text-[10.5px] font-semibold text-accent-ink">
+                {activeAward.group}
+              </span>
+            </div>
+            <GlassSelect
+              id="award-preset-select"
+              value={awardPresetId}
+              onChange={handleSelectAwardPreset}
+              searchPlaceholder="Search 30 certificates & awards…"
+              options={AWARD_PRESETS.map((a) => ({
+                id: a.id,
+                label: a.label,
+                group: a.group,
+                description: a.defaultCourse,
+              }))}
+            />
+            <p className="text-[11.5px] text-text-secondary leading-snug">
+              Selecting any certificate or award automatically sets its heading, citation, and a matching design template — or pick any of the {CERT_TEMPLATES.length} templates above.
+            </p>
+          </div>
+
           {/* Quick Style & Orientation */}
           <div className="p-4 rounded-xl bg-bg-surface border border-border-base space-y-3">
             <h3 className="text-sm font-bold text-text-primary">Layout & Seal Style</h3>

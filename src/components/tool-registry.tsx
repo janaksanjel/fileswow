@@ -547,6 +547,7 @@ const toolComponents: Record<string, ComponentType<ToolUIProps>> = {
   "payment-voucher": dynamic(() => import("./tools/payment-voucher"), { ssr: false }) as any,
   "payment-reminder": dynamic(() => import("./tools/business-doc-builder").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessDocBuilder {...p} kind="payment-reminder" /> })), { ssr: false }) as any,
   "certificate-of-completion": dynamic(() => import("./tools/certificate-of-completion"), { ssr: false }) as any,
+  "certificates-awards": dynamic(() => import("./tools/certificate-of-completion"), { ssr: false }) as any,
   "visitor-pass-badge": dynamic(() => import("./tools/visitor-pass-badge"), { ssr: false }) as any,
   "daily-sales-reconciliation": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="daily-sales-reconciliation" /> })), { ssr: false }) as any,
   "break-even-roas": dynamic(() => import("./tools/business-calculators").then((m) => ({ default: (p: ToolUIProps) => <m.BusinessCalculator {...p} kind="break-even-roas" /> })), { ssr: false }) as any,

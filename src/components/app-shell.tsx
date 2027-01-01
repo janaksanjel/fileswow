@@ -576,6 +576,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               "promotional-poster-maker",
               "business-card-maker",
               "certificate-of-completion",
+              "certificates-awards",
               "visitor-pass-badge",
               "shipping-label-maker",
               "invoice-generator",
@@ -586,6 +587,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 (t) =>
                   t.slug === "id-card-generator" ||
                   t.slug === "marriage-card-generator" ||
+                  t.slug === "certificates-awards" ||
                   t.slug === "email-templates"
               ),
               ...ALL_TOOLS.filter(
@@ -593,6 +595,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   TEMPLATE_SLUGS.has(t.slug) &&
                   t.slug !== "id-card-generator" &&
                   t.slug !== "marriage-card-generator" &&
+                  t.slug !== "certificates-awards" &&
                   t.slug !== "email-templates"
               ),
             ];

@@ -282,6 +282,11 @@ const BUSINESS_GUIDES: ToolGuideMap = {
     "Online Course & Bootcamp Certificate, Corporate Training & Onboarding Award, Workshop Participation Certificate, and Student Achievement Award.",
     "Customize recipient, course/project title, date, and signatory for instant landscape PDF export."
   ),
+  "certificates-awards": bizTemplate(
+    "Design and export 30 types of Certificates & Awards (Appreciation, Achievement, Excellence, Best Student/Teacher/Employee, and Lifetime Achievement) with 30+ templates.",
+    "Certificate of Appreciation, Certificate of Achievement, Best Student Award, Best Teacher Award, Employee of the Year Award, and Leadership Award.",
+    "Pick from 30 presets, customize logo, seal, QR verification, and signatures, and export print-ready A4 PDF or HD PNG/JPG/WebP with zero watermarks."
+  ),
   "visitor-pass-badge": bizTemplate(
     "Create printable PDF visitor check-in records and temporary pass sheets for offices and events.",
     "Front-Desk Office Visitor Badge, Contractor & Maintenance Pass, VIP & Speaker Event Badge, and Press / Media Access Pass.",

@@ -17,6 +17,7 @@ const TEMPLATE_TOOL_SLUGS = new Set([
   "promotional-poster-maker",
   "business-card-maker",
   "certificate-of-completion",
+  "certificates-awards",
   "visitor-pass-badge",
   "shipping-label-maker",
   "invoice-generator",
@@ -40,6 +41,7 @@ const TEMPLATE_TOOLS = [
     (t) =>
       t.slug === "id-card-generator" ||
       t.slug === "marriage-card-generator" ||
+      t.slug === "certificates-awards" ||
       t.slug === "email-templates"
   ),
   ...ALL_TOOLS.filter(
@@ -47,6 +49,7 @@ const TEMPLATE_TOOLS = [
       TEMPLATE_TOOL_SLUGS.has(t.slug) &&
       t.slug !== "id-card-generator" &&
       t.slug !== "marriage-card-generator" &&
+      t.slug !== "certificates-awards" &&
       t.slug !== "email-templates"
   ),
 ];

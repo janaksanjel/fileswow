@@ -307,7 +307,7 @@ const HERO_CATEGORIES = [
   {
     href: "/templates",
     label: "Templates",
-    count: 17,
+    count: 18,
     desc: "ID cards, certificates, invoices & letters",
     dotClass: "bg-[var(--cat-image)]",
   },

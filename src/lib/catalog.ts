@@ -4105,6 +4105,28 @@ const developerTools: ToolDef[] = [
 
 const templateTools: ToolDef[] = [
   {
+    slug: 'certificates-awards',
+    name: 'Certificates & Awards',
+    description: '30 certificate & award types (Appreciation, Achievement, Excellence, Best Student/Teacher/Employee) with 30+ templates.',
+    category: 'templates',
+    subCategory: 'documents',
+    tier: 1,
+    engine: 'Canvas + jsPDF',
+    icon: 'certificate-of-completion',
+    relatedSlugs: ['certificate-of-completion', 'id-card-generator', 'resume-builder'],
+    howItWorks: [
+      'Choose from 30 Certificates & Awards types in the dropdown (20 Certificates + 10 Other Awards).',
+      'Pick any of the 30+ design templates, customize recipient details, logo, seal, and signatures.',
+      'Export print-ready A4 PDF or high-resolution PNG/JPG/WebP with zero watermarks.',
+    ],
+    faq: [
+      {
+        q: 'Are all 30 certificate and award types free?',
+        a: 'Yes. All 30 certificate/award types and 30+ templates run in your browser with zero watermarks.',
+      },
+    ],
+  },
+  {
     slug: 'id-card-generator',
     name: 'Business ID Card Generator',
     description: 'Create single or bulk employee & business ID cards with 24+ templates, QR/barcode, and high-res PNG/JPG/WebP or PDF export.',
