@@ -112,29 +112,33 @@ export function HomeClient() {
       <AdSlot slot="home" label="leaderboard (home)" className="max-w-6xl mx-auto px-4 sm:px-6 py-6" />
 
       {/* ─── 3. How It Works & Local Architecture ────────────────── */}
-      <section className="border-t border-border-base bg-bg-surface" aria-labelledby="architecture-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section className="border-t border-border-base bg-bg-base" aria-labelledby="architecture-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <h2 id="architecture-heading" className="heading-lg text-text-primary mb-3">
+            <h2 id="architecture-heading" className="heading-lg text-text-primary">
               {t("home.privacyTitle")}
             </h2>
-            <p className="body-md text-text-secondary mb-8 max-w-[52ch]">
+            <span className="accent-bar mt-2.5 mb-3.5" aria-hidden="true" />
+            <p className="body-md text-text-secondary mb-6 max-w-[52ch]">
               {t("home.privacyIntro")}
             </p>
 
-            <ol className="space-y-5 border-t border-border-base pt-6">
+            <ol className="space-y-3">
               {[
                 { num: "01", title: t("home.step1Title"), desc: t("home.step1Desc") },
                 { num: "02", title: t("home.step2Title"), desc: t("home.step2Desc") },
                 { num: "03", title: t("home.step3Title"), desc: t("home.step3Desc") },
               ].map((step) => (
-                <li key={step.num} className="flex items-start gap-4">
-                  <span className="font-mono text-[12px] font-medium text-accent-ink pt-0.5 shrink-0">
+                <li
+                  key={step.num}
+                  className="glass-sheen flex items-start gap-3.5 p-4 rounded-[18px] border border-border-base bg-white/75 dark:bg-bg-surface/90 backdrop-blur-md shadow-[var(--elevation-sm)] hover:-translate-y-0.5 transition-all"
+                >
+                  <span className="w-8 h-8 rounded-[10px] bg-accent-subtle border border-accent/20 text-accent-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0">
                     {step.num}
                   </span>
                   <div>
-                    <h3 className="text-[15px] font-semibold text-text-primary">{step.title}</h3>
-                    <p className="text-[13.5px] text-text-secondary leading-relaxed mt-0.5">{step.desc}</p>
+                    <h3 className="text-[14.5px] font-semibold text-text-primary">{step.title}</h3>
+                    <p className="text-[13px] text-text-secondary leading-relaxed mt-0.5">{step.desc}</p>
                   </div>
                 </li>
               ))}
@@ -142,9 +146,10 @@ export function HomeClient() {
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <figure className="rounded-[22px] border border-border-base bg-bg-base p-5">
-              <figcaption className="text-[12px] font-semibold text-text-secondary mb-3.5">
-                {t("home.otherSites")}
+            <figure className="rounded-[22px] border border-border-base bg-white/55 dark:bg-white/[0.03] backdrop-blur-md p-5 shadow-[var(--elevation-sm)]">
+              <figcaption className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wide text-text-tertiary mb-3.5">
+                <span className="w-2 h-2 rounded-full bg-text-tertiary/60" aria-hidden="true" />
+                <span>{t("home.otherSites")}</span>
               </figcaption>
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <DiagramNode label={t("home.yourFile")} glyph={GLYPH_FILE} />
@@ -158,9 +163,10 @@ export function HomeClient() {
               </p>
             </figure>
 
-            <figure className="rounded-[22px] border border-accent/35 bg-bg-surface p-5 shadow-[var(--elevation-sm)]">
-              <figcaption className="text-[12px] font-semibold text-accent-ink mb-3.5">
-                {t("home.filesWow")}
+            <figure className="glass-sheen rounded-[22px] border border-accent/30 bg-white/80 dark:bg-bg-surface/95 backdrop-blur-xl tool-card-glass tool-card-glow-1 p-5 shadow-[var(--elevation-md)]">
+              <figcaption className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wide text-accent-ink mb-3.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]" aria-hidden="true" />
+                <span>{t("home.filesWow")}</span>
               </figcaption>
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <DiagramNode label={t("home.yourFile")} glyph={GLYPH_FILE} />
@@ -186,7 +192,8 @@ export function HomeClient() {
               <h2 id="guides-heading" className="heading-lg text-text-primary">
                 Practical Guides &amp; Tutorials
               </h2>
-              <p className="text-[14px] text-text-secondary mt-1">
+              <span className="accent-bar mt-2 mb-2" aria-hidden="true" />
+              <p className="text-[14px] text-text-secondary">
                 Step-by-step workflows, format comparisons, and document privacy best practices.
               </p>
             </div>
@@ -207,7 +214,7 @@ export function HomeClient() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className={`group rounded-[22px] border border-border-base bg-bg-surface ${guideGlow} p-5 sm:p-6 hover:border-border-strong hover:shadow-[var(--elevation-md)] transition-all flex flex-col justify-between`}
+                className={`glass-sheen group rounded-[22px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass ${guideGlow} p-5 sm:p-6 hover:border-accent/40 hover:-translate-y-1 shadow-[var(--elevation-sm)] hover:shadow-[var(--elevation-md)] transition-all flex flex-col justify-between`}
               >
                 <div>
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-ink mb-2">
@@ -232,12 +239,13 @@ export function HomeClient() {
       </section>
 
       {/* ─── 5. FAQ (2-column split) ─────────────────────────────── */}
-      <section id="faq" className="border-t border-border-base bg-bg-surface" aria-labelledby="faq-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <section id="faq" className="border-t border-border-base bg-bg-base" aria-labelledby="faq-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4">
-            <h2 id="faq-heading" className="heading-lg text-text-primary mb-2">
+            <h2 id="faq-heading" className="heading-lg text-text-primary">
               {t("home.faqTitle")}
             </h2>
+            <span className="accent-bar mt-2.5 mb-3" aria-hidden="true" />
             <p className="text-[14px] text-text-secondary leading-relaxed">
               Common questions about browser processing, privacy, and supported formats.
             </p>
@@ -1015,11 +1023,14 @@ function RecentFilesSection() {
     <section className="border-b border-border-base bg-bg-base py-8 sm:py-10" aria-label="Recent files">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div className="flex items-baseline gap-2.5">
-            <h2 className="heading-md text-text-primary">Recent Files</h2>
-            <span className="text-[12.5px] text-text-secondary">
-              Stored locally in this browser
-            </span>
+          <div>
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="heading-md text-text-primary">Recent Files</h2>
+              <span className="text-[12.5px] text-text-tertiary">
+                Stored locally in this browser
+              </span>
+            </div>
+            <span className="accent-bar mt-1.5" aria-hidden="true" />
           </div>
           <div className="flex items-center gap-3 text-[12.5px]">
             <button
@@ -1035,8 +1046,8 @@ function RecentFilesSection() {
           </div>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-2 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="rounded-[24px] bg-white/70 dark:bg-bg-surface/90 backdrop-blur-xl border border-white/80 dark:border-white/12 tool-card-glass p-3 sm:p-4 shadow-[var(--elevation-md)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
             {recentFiles.slice(0, 8).map((file) => (
               <Link
                 key={file.id}
@@ -1045,22 +1056,22 @@ function RecentFilesSection() {
                     ? `/transfer?recentFileId=${encodeURIComponent(file.id)}`
                     : `/tools/${file.toolSlug}?recentFileId=${encodeURIComponent(file.id)}`
                 }
-                className="group flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] hover:bg-bg-elevated/80 transition-colors min-w-0"
+                className="glass-sheen group flex items-center gap-2.5 px-2.5 py-2.5 rounded-[16px] border border-border-base/80 bg-white/75 dark:bg-white/[0.04] hover:border-accent/45 hover:bg-white dark:hover:bg-white/[0.08] hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all min-w-0"
               >
                 {file.thumbDataUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={file.thumbDataUrl}
                     alt=""
-                    className="w-9 h-9 rounded-[10px] object-cover border border-border-base shrink-0 bg-white"
+                    className="w-9 h-9 rounded-[11px] object-cover border border-border-base shrink-0 bg-white"
                   />
                 ) : (
-                  <span className="w-9 h-9 rounded-[10px] bg-bg-elevated flex items-center justify-center font-mono text-[10.5px] font-semibold uppercase text-accent-ink shrink-0">
+                  <span className="w-9 h-9 rounded-[11px] bg-accent-subtle border border-accent/20 flex items-center justify-center font-mono text-[10.5px] font-semibold uppercase text-accent-ink shrink-0">
                     {file.ext.slice(0, 4)}
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] font-medium text-text-primary group-hover:text-accent-ink transition-colors truncate">
+                  <span className="block text-[13px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
                     {file.name}
                   </span>
                   <span className="block text-[11.5px] text-text-tertiary truncate">
@@ -1091,25 +1102,28 @@ function RecentlyUsedSection() {
     <section className="border-b border-border-base bg-bg-base py-8 sm:py-10" aria-label="Recently used tools">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <h2 className="heading-md text-text-primary">Recently Used</h2>
-          <Link href="/recent" className="text-[12.5px] font-medium text-accent-ink hover:underline">
+          <div>
+            <h2 className="heading-md text-text-primary">Recently Used</h2>
+            <span className="accent-bar mt-1.5" aria-hidden="true" />
+          </div>
+          <Link href="/recent" className="text-[12.5px] font-semibold text-accent-ink hover:underline">
             View All ›
           </Link>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-4 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="rounded-[24px] bg-white/70 dark:bg-bg-surface/90 backdrop-blur-xl border border-white/80 dark:border-white/12 tool-card-glass p-3 sm:p-4 shadow-[var(--elevation-md)]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
             {recentTools.slice(0, 8).map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/tools/${tool.slug}`}
-                className="group flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] hover:bg-bg-elevated/80 transition-colors"
+                className="glass-sheen group flex items-center gap-2.5 px-2.5 py-2.5 rounded-[16px] border border-border-base/80 bg-white/75 dark:bg-white/[0.04] hover:border-accent/45 hover:bg-white dark:hover:bg-white/[0.08] hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
               >
-                <span className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110">
-                  <ToolIcon name={tool.slug} size={38} />
+                <span className="w-9 h-9 rounded-[11px] bg-bg-elevated/75 dark:bg-white/[0.06] border border-border-base/60 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+                  <ToolIcon name={tool.slug} size={24} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] font-medium text-text-primary group-hover:text-accent-ink transition-colors truncate">
+                  <span className="block text-[13px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
                     {tool.name}
                   </span>
                   <span className="block text-[11.5px] text-text-tertiary capitalize truncate">
@@ -1145,12 +1159,13 @@ function PopularTools() {
             <h2 id="popular-heading" className="heading-lg text-text-primary">
               {t("home.popularTitle")}
             </h2>
-            <p className="text-[13.5px] text-text-secondary mt-1">
+            <span className="accent-bar mt-2 mb-2" aria-hidden="true" />
+            <p className="text-[13.5px] text-text-secondary">
               {t("home.popularSub").replace("{count}", String(matched.length))}
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-0.5 p-0.5 rounded-[10px] bg-bg-elevated self-start" role="group" aria-label="Filter popular tools">
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-white/75 dark:bg-bg-surface/90 backdrop-blur-md border border-border-base shadow-[var(--elevation-sm)] self-start" role="group" aria-label="Filter popular tools">
             {CHIPS.map((c) => {
               const active = chip === c.id;
               return (
@@ -1162,10 +1177,10 @@ function PopularTools() {
                     setChip(c.id);
                     setShowAll(false);
                   }}
-                  className={`px-3 py-1.5 min-h-8 rounded-[8px] text-[12.5px] font-medium transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 min-h-8 rounded-full text-[12.5px] font-medium transition-all cursor-pointer ${
                     active
-                      ? "bg-bg-surface text-text-primary font-semibold shadow-[var(--elevation-sm)]"
-                      : "text-text-secondary hover:text-text-primary"
+                      ? "bg-[#0b5ed7] text-white font-semibold shadow-[0_4px_12px_-2px_rgba(11,94,215,0.45)]"
+                      : "text-text-secondary hover:text-text-primary hover:bg-bg-elevated/60"
                   }`}
                 >
                   {t(CHIP_LABEL_KEYS[c.id])}

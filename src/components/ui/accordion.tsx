@@ -35,7 +35,7 @@ export function Accordion({
   const uid = useId();
 
   return (
-    <div className={`divide-y divide-border-base border border-border-base rounded-2xl bg-bg-surface overflow-hidden ${className}`}>
+    <div className={`divide-y divide-border-base/80 border border-white/80 dark:border-white/12 rounded-[22px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] overflow-hidden ${className}`}>
       {items.map((item, i) => {
         const isOpen = open === i;
         const buttonId = `${uid}-button-${i}`;
@@ -49,23 +49,30 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen && collapsible ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-4 sm:px-5 py-3.5 text-left cursor-pointer hover:bg-bg-hover transition-colors"
+                className="flex w-full items-center justify-between gap-4 px-4 sm:px-5 py-3.5 text-left cursor-pointer hover:bg-white/60 dark:hover:bg-white/[0.04] transition-colors"
               >
-                <span className="text-[15px] font-semibold text-text-primary">{item.q}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                <span className="text-[14.5px] sm:text-[15px] font-semibold text-text-primary">{item.q}</span>
+                <span
+                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                    isOpen
+                      ? "bg-accent-subtle text-accent-ink rotate-180"
+                      : "bg-bg-elevated/75 dark:bg-white/[0.06] text-text-tertiary"
+                  }`}
                   aria-hidden="true"
-                  className={`shrink-0 text-text-tertiary transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                 >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
               </button>
             </h3>
             <div
