@@ -72,17 +72,15 @@ export function FilesWowFlowAnimation() {
       aria-label="Upload your file, FilesWow processes it, then get your completed file"
     >
       <style>{`
-.fw{--blue:#2f6bff;--violet:#8b5cf6;--ink:#17204a;--t:6s;position:relative;box-sizing:border-box;padding:16px 12px;overflow:hidden;
+.fw{--blue:#2f6bff;--violet:#8b5cf6;--ink:#17204a;--t:6s;position:relative;box-sizing:border-box;padding:18px 12px;overflow:hidden;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);text-align:center;
-  background:radial-gradient(circle at 50% 55%,#e6e4ff,#f4f7ff 60%)}
+  background:radial-gradient(circle at 50% 50%,rgba(47,107,255,.08) 0%,rgba(139,92,246,.05) 36%,transparent 70%),var(--bg-base)}
 [data-theme="dark"] .fw{--ink:#f1f5ff;
-  background:radial-gradient(circle at 50% 50%,rgba(59,130,246,.16) 0%,rgba(113,59,250,.11) 34%,rgba(11,15,25,.98) 68%)}
+  background:radial-gradient(circle at 50% 50%,rgba(59,130,246,.14) 0%,rgba(113,59,250,.09) 34%,transparent 68%),var(--bg-base)}
 [data-theme="dark"] .fw-plate{border-color:rgba(255,255,255,.16);
   background:conic-gradient(from 20deg,rgba(255,255,255,.14),rgba(59,130,246,.18),rgba(139,92,246,.26),rgba(255,255,255,.1),rgba(59,130,246,.16),rgba(255,255,255,.14));
   box-shadow:inset 0 0 20px rgba(255,255,255,.12),0 18px 36px rgba(0,0,0,.55)}
 [data-theme="dark"] .fw-glow{background:radial-gradient(circle,rgba(124,58,237,.58),rgba(37,99,235,.32) 48%,transparent 72%)}
-[data-theme="dark"] .fw-core{border-color:rgba(255,255,255,.28);
-  box-shadow:inset 0 0 26px rgba(147,197,253,.35),inset 0 -14px 26px rgba(4,6,22,.85),0 24px 44px -10px rgba(0,0,0,.78),0 0 56px rgba(79,70,229,.55)}
 [data-theme="dark"] .fw-doc{
   background:repeating-linear-gradient(#0000 0 7px,rgba(148,163,184,.38) 7px 9px) center 40%/70% 45% no-repeat,linear-gradient(160deg,rgba(32,42,68,.96) 55%,rgba(20,27,46,.98));
   border:1px solid rgba(255,255,255,.14);
@@ -147,13 +145,16 @@ export function FilesWowFlowAnimation() {
 .fw-orbit svg{width:100%;height:100%;overflow:visible;animation:fw-spin 9s linear infinite}
 .fw-orbit.o2 svg{animation-duration:6s;animation-direction:reverse}
 .fw-orbit circle:first-child{stroke-width:3;filter:drop-shadow(0 0 5px #6f7bff)}
-.fw-core{position:relative;z-index:3;width:58%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  color:#fff;border:1.5px solid rgba(255,255,255,.45);transform:translateZ(90px);animation:fw-core var(--t) ease-in-out infinite;
-  background:radial-gradient(circle at 50% 108%,#8fd0ffbb,#0000 40%),radial-gradient(circle at 34% 24%,#9ec0ff,#4864f6 34%,#32209a 72%,#130f4c);
-  box-shadow:inset 0 0 24px #9db4ff75,inset 0 -14px 24px #0b0a3a99,0 24px 38px -12px #17145c88,0 0 46px #6f6bff88}
-.fw-core::before{content:"";position:absolute;top:6%;left:22%;width:56%;height:20%;border-radius:50%;background:linear-gradient(#ffffff88,#fff0);pointer-events:none}
-.fw-core>svg,.fw-core .fw-brand-mark{position:relative;z-index:1;width:40%;height:auto;filter:drop-shadow(0 4px 10px #0b0a3a88)}
-.fw-core b{position:relative;z-index:1;font-size:clamp(10px,1.5cqw,16px);line-height:1.1;font-family:inherit;font-weight:700;letter-spacing:.01em;text-shadow:0 2px 4px #0b0a3a99}
+.fw-core{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transform:translateZ(120px);animation:fw-core var(--t) ease-in-out infinite;pointer-events:none}
+.fw-core .fw-brand-mark{position:relative;z-index:1;width:clamp(82px,13cqw,124px);height:auto;
+  filter:drop-shadow(0 16px 28px rgba(16,26,48,.28)) drop-shadow(0 0 28px rgba(47,107,255,.35))}
+[data-theme="dark"] .fw-core .fw-brand-mark{
+  filter:drop-shadow(0 18px 32px rgba(0,0,0,.75)) drop-shadow(0 0 34px rgba(56,189,248,.4))}
+.fw-core b{position:relative;z-index:1;font-size:clamp(15px,2.1cqw,22px);line-height:1.1;font-family:inherit;font-weight:800;letter-spacing:-.02em;color:#101A30}
+.fw-core b span{color:#087CF5}
+[data-theme="dark"] .fw-core b{color:#f8fafc}
+[data-theme="dark"] .fw-core b span{color:#38bdf8}
 .fw-p{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--violet);animation:fw-drift 3s ease-in-out infinite}
 
 @keyframes fw-in{0%{opacity:0;transform:translateX(-36px)}7%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-12px)}}
@@ -167,7 +168,7 @@ export function FilesWowFlowAnimation() {
 @keyframes fw-drift{50%{transform:translate(8px,-16px);opacity:.25}}
 @keyframes fw-doc-in{0%{transform:translateY(8px) rotateX(16deg) rotateY(-30deg) rotateZ(-6deg)}10%,28%{transform:translateY(-6px) rotateX(8deg) rotateY(22deg)}45%,92%{transform:translateY(-2px) rotateX(8deg) rotateY(24deg)}100%{transform:translateY(8px) rotateX(16deg) rotateY(-30deg) rotateZ(-6deg)}}
 @keyframes fw-doc-out{0%,66%{transform:rotateY(-70deg) rotateX(14deg)}76%{transform:translateY(-8px) rotateY(-12deg) rotateX(6deg)}88%,100%{transform:translateY(-2px) rotateY(-24deg) rotateX(9deg)}}
-@keyframes fw-core{0%,28%,64%,100%{transform:translateZ(90px)}40%,52%{transform:translate3d(0,-5px,106px) scale(1.07)}58%{transform:translateZ(94px)}}
+@keyframes fw-core{0%,28%,64%,100%{transform:translateZ(120px) scale(1)}40%,52%{transform:translate3d(0,-6px,136px) scale(1.09)}58%{transform:translateZ(124px) scale(1.02)}}
 @keyframes fw-wave{0%,30%{opacity:0;transform:scale(.8)}36%{opacity:.95}58%,100%{opacity:0;transform:scale(2)}}
 @keyframes fw-trail{0%,10%{opacity:0;transform:scaleX(0)}20%{opacity:.95}30%{opacity:.7;transform:scaleX(1)}36%,100%{opacity:0;transform:scaleX(1)}}
 @keyframes fw-trail2{0%,54%{opacity:0;transform:scaleX(0)}63%{opacity:.95}72%{opacity:.7;transform:scaleX(1)}78%,100%{opacity:0;transform:scaleX(1)}}
@@ -177,17 +178,21 @@ export function FilesWowFlowAnimation() {
 @keyframes fw-down2{0%,54%{opacity:0;transform:translateY(0)}58%,68%{opacity:1}74%,100%{opacity:0;transform:translateY(100%)}}
 
 @media (max-width:600px){
-  .fw-flow{grid-template-columns:minmax(0,300px);justify-content:center}
-  .fw-card{width:75%;margin:auto;padding:22px 10px}
-  .fw-doc{width:86px}.fw-doc span{font-size:12px}
-  .fw-engine{width:82%;margin:12px auto}
-  .fw-core>svg,.fw-core .fw-brand-mark{width:40%}.fw-core b{font-size:15px}
-  .fw-link{width:40px;height:78px;margin:4px auto}
-  .fw-link>svg{rotate:90deg;width:64px}
-  .fw-trail{left:17px;right:auto;top:0;width:6px;height:100%;transform-origin:top;rotate:0deg;background:linear-gradient(#2f6bff00,#5d8bff,#c4a8ff);animation-name:fw-trail-y}
-  .fw-trail.b{animation-name:fw-trail-y2}
-  .fw-run{animation-name:fw-down}.fw-run.b{animation-name:fw-down2}
-  .fw-run::after{left:3px;top:-20px}
+  .fw{padding:14px 6px}
+  .fw-flow{grid-template-columns:minmax(0,.9fr) minmax(0,.34fr) minmax(0,1.45fr) minmax(0,.34fr) minmax(0,.9fr);gap:2px}
+  .fw-card{padding:6px 2px}
+  .fw-doc{width:clamp(38px,11.5cqw,56px)}
+  .fw-doc span{font-size:clamp(7px,2cqw,10px);padding:1.5px 4px}
+  .fw-engine{width:min(100%,142px)}
+  .fw-core{gap:3px}
+  .fw-core .fw-brand-mark{width:clamp(46px,14cqw,68px)}
+  .fw-core b{font-size:clamp(10px,3cqw,14px)}
+  .fw-link{height:28px}
+  .fw-link>svg{height:18px}
+  .fw-trail{top:11.5px;height:4px}
+  .fw-run::after{width:24px;height:28px;left:-12px;top:0;font-size:7px;line-height:11px;padding-bottom:3px;
+    background-size:20px 10px,100% 100%;background-position:center bottom 3px,0 0}
+  .fw-p{width:5px;height:5px}
 }
 .fw.paused *,.fw.paused *::before,.fw.paused *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.fw *,.fw *::before,.fw *::after{animation:none!important;transition:none!important}.fw-stage{transform:none}}
@@ -256,8 +261,10 @@ export function FilesWowFlowAnimation() {
               <i className="fw-p" style={{ left: "22%", bottom: "12%", animationDelay: "-2s" }} />
               <i className="fw-p" style={{ right: "24%", bottom: "8%", animationDelay: "-.5s" }} />
               <div className="fw-core">
-                <BrandMark size={56} className="fw-brand-mark" />
-                <b>FilesWow</b>
+                <BrandMark size={112} className="fw-brand-mark" />
+                <b>
+                  Files<span>Wow</span>
+                </b>
               </div>
             </div>
           </div>

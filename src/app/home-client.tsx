@@ -350,7 +350,7 @@ function StudioHero() {
   };
 
   return (
-    <section className="relative glass-hero-bg py-8 sm:py-11 border-b border-border-base" aria-label="Workspace overview">
+    <section className="relative glass-hero-bg py-8 sm:py-11" aria-label="Workspace overview">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Left: Frosted Glass Hero Intro + Spotlight Search */}
