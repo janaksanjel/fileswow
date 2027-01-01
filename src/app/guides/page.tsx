@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDES, guideUrl, readingMinutes } from "@/lib/guides";
 import { absoluteUrl, jsonLdProps, TOOL_COUNT } from "@/lib/site";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
   title: "Guides — In-Depth Tutorials for PDF, Word & Image Work",
@@ -84,11 +85,14 @@ export default function GuidesIndexPage() {
           <span className="text-text-secondary">Guides</span>
         </nav>
 
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-2 [text-wrap:balance]">
-            Practical guides for real document work
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9 mb-8">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2.5 [text-wrap:balance]">
+            Practical Guides for Real Document Work
           </h1>
-          <p className="body-md text-text-secondary max-w-2xl">
+          <p className="text-[15px] text-text-secondary max-w-2xl leading-relaxed">
             In-depth, no-fluff articles on the operations people actually do —
             merging, compressing, converting, signing, and OCR — with the reasoning
             and pitfalls, not just the steps.
@@ -101,7 +105,7 @@ export default function GuidesIndexPage() {
             <Link
               key={guide.slug}
               href={`/guides/${guide.slug}`}
-              className="group flex flex-col p-5 rounded-2xl bg-bg-surface border border-border-base hover:border-accent/40 hover:shadow-[var(--elevation-md)] transition-all"
+              className="glass-sheen group flex flex-col p-5 sm:p-6 rounded-[22px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] hover:shadow-[var(--elevation-md)] transition-all"
             >
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <span

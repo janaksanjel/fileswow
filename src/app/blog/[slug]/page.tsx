@@ -6,6 +6,7 @@ import { BLOG_POSTS, getBlogPostBySlug, blogUrl, blogIndexUrl, blogReadingMinute
 import { absoluteUrl, jsonLdProps } from "@/lib/site";
 import { AdSlot } from "@/components/ad-unit";
 import { ShareButtons } from "@/components/share-buttons";
+import { ToolIcon } from "@/components/icon";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -147,7 +148,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <script {...jsonLdProps(faqJsonLd)} />
       <script {...jsonLdProps(breadcrumbJsonLd)} />
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <article className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {/* Breadcrumb */}
         <nav
           className="flex items-center gap-2 text-xs font-medium text-text-tertiary mb-6"
@@ -169,18 +170,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </nav>
 
         {/* Header */}
-        <header className="mb-8">
+        <header className="glass-hero-bg rounded-[26px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-md)] p-6 sm:p-8 mb-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide bg-accent/10 text-accent">
+            <span className="text-[10.5px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wide bg-accent-subtle text-accent-ink">
               Tutorial
             </span>
             <span className="text-[11.5px] font-medium text-text-tertiary">
               Published {publishedLabel} · Updated {updatedLabel} · {minutes} min read
             </span>
           </div>
-          <h1 className="heading-xl text-text-primary mb-4 [text-wrap:balance]">{post.title}</h1>
+          <h1 className="heading-xl text-text-primary mb-3 [text-wrap:balance]">{post.title}</h1>
           <p className="body-lg text-text-secondary mb-4">{post.description}</p>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-base">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border-base/80">
             <span className="text-[12.5px] text-text-tertiary">
               By <strong className="font-semibold text-text-secondary">{post.author}</strong>
             </span>
@@ -192,7 +193,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {toc.length > 1 && (
           <nav
             aria-label="Table of contents"
-            className="mb-8 p-4 sm:p-5 rounded-2xl bg-bg-surface border border-border-base"
+            className="mb-8 p-5 rounded-[22px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 shadow-[var(--elevation-sm)]"
           >
             <p className="text-[11px] font-bold uppercase tracking-wider text-text-tertiary mb-2.5">
               In this guide
@@ -216,60 +217,69 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         )}
 
         {/* Intro */}
-        {post.intro.map((p, i) => (
-          <p key={i} className="body-md text-text-secondary leading-relaxed mb-4">
-            {p}
-          </p>
-        ))}
+        <div className="rounded-[24px] border border-white/80 dark:border-white/12 bg-white/80 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] p-6 sm:p-7 space-y-4">
+          {post.intro.map((p, i) => (
+            <p key={i} className="body-md text-text-secondary leading-relaxed">
+              {p}
+            </p>
+          ))}
+        </div>
 
         {/* Sections */}
-        {post.sections.map((section) => (
-          <section key={section.h2} className="mt-10" aria-labelledby={sectionSlug(section.h2)}>
-            <h2 id={sectionSlug(section.h2)} className="heading-lg text-text-primary mb-4">
-              {section.h2}
-            </h2>
-            {section.paragraphs.map((p, i) => (
-              <p key={i} className="body-md text-text-secondary leading-relaxed mb-4">
-                {p}
-              </p>
-            ))}
-            {section.steps && (
-              <ol className="space-y-3 my-5">
-                {section.steps.map((step, i) => (
-                  <li key={i} className="flex items-start gap-3.5">
-                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-accent/10 text-accent text-[12px] font-bold shrink-0 mt-0.5">
-                      {i + 1}
-                    </span>
-                    <p className="body-md text-text-secondary leading-relaxed pt-0.5">{step}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {section.bullets && (
-              <ul className="space-y-2 my-4">
-                {section.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-accent shrink-0 mt-1"
-                      aria-hidden="true"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span className="body-md text-text-secondary leading-relaxed">{b}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
+        <div className="space-y-5 mt-6">
+          {post.sections.map((section) => (
+            <section
+              key={section.h2}
+              className="rounded-[24px] border border-white/80 dark:border-white/12 bg-white/80 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] p-6 sm:p-7"
+              aria-labelledby={sectionSlug(section.h2)}
+            >
+              <h2 id={sectionSlug(section.h2)} className="heading-lg text-text-primary">
+                {section.h2}
+              </h2>
+              <span className="accent-bar mt-2 mb-4" aria-hidden="true" />
+              {section.paragraphs.map((p, i) => (
+                <p key={i} className="body-md text-text-secondary leading-relaxed mb-4 last:mb-0">
+                  {p}
+                </p>
+              ))}
+              {section.steps && (
+                <ol className="space-y-3 mt-4">
+                  {section.steps.map((step, i) => (
+                    <li key={i} className="flex items-start gap-3.5">
+                      <span className="flex items-center justify-center w-7 h-7 rounded-[10px] bg-accent-subtle border border-accent/20 text-accent-ink text-[12px] font-bold shrink-0 mt-0.5">
+                        {i + 1}
+                      </span>
+                      <p className="body-md text-text-secondary leading-relaxed pt-0.5">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {section.bullets && (
+                <ul className="space-y-2.5 mt-4">
+                  {section.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-accent-ink shrink-0 mt-1"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span className="body-md text-text-secondary leading-relaxed">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
 
         {/* Ad — mid-article */}
         <AdSlot slot="tool" label="in-article (blog)" className="my-10" />
@@ -283,7 +293,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {post.faq.map((f, i) => (
               <details
                 key={i}
-                className="group bg-bg-surface border border-border-base rounded-xl px-4 sm:px-5 [&_summary::-webkit-details-marker]:hidden"
+                className="group bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 rounded-[18px] px-4 sm:px-5 shadow-[var(--elevation-sm)] [&_summary::-webkit-details-marker]:hidden"
                 open={i === 0}
               >
                 <summary className="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none select-none">
@@ -312,9 +322,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Tools used in this guide */}
         {relatedTools.length > 0 && (
           <section className="mt-12" aria-labelledby="blog-tools-heading">
-            <h2 id="blog-tools-heading" className="heading-lg text-text-primary mb-2">
+            <h2 id="blog-tools-heading" className="heading-lg text-text-primary">
               Tools used in this guide
             </h2>
+            <span className="accent-bar mt-2 mb-2" aria-hidden="true" />
             <p className="body-sm text-text-secondary mb-4">
               Everything runs locally in your browser — no upload, no sign-up, free.
             </p>
@@ -323,14 +334,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link
                   key={tool.slug}
                   href={`/tools/${tool.slug}`}
-                  className="card p-4 hover:border-border-strong transition-colors group"
+                  className="glass-sheen group flex items-start gap-3 p-4 rounded-[20px] border border-white/80 dark:border-white/12 bg-white/80 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
                 >
-                  <p className="text-[14px] font-semibold text-text-primary group-hover:text-accent transition-colors">
-                    {tool.name}
-                  </p>
-                  <p className="text-[12.5px] text-text-secondary mt-0.5 leading-relaxed">
-                    {tool.description}
-                  </p>
+                  <span className="w-9 h-9 rounded-[11px] bg-bg-elevated/80 dark:bg-white/[0.06] border border-border-base/60 flex items-center justify-center shrink-0 mt-0.5">
+                    <ToolIcon name={tool.slug} size={22} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors">
+                      {tool.name}
+                    </p>
+                    <p className="text-[12.5px] text-text-secondary mt-0.5 leading-relaxed">
+                      {tool.description}
+                    </p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -339,18 +355,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Prev / next navigation */}
         <nav
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3"
+          className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3"
           aria-label="More blog posts"
         >
           {prev && (
             <Link
               href={`/blog/${prev.slug}`}
-              className="group card p-4 hover:border-border-strong transition-colors"
+              className="glass-sheen group p-4 rounded-[20px] border border-white/80 dark:border-white/12 bg-white/80 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
             >
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary block mb-1">
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-accent-ink block mb-1">
                 ← Newer post
               </span>
-              <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent transition-colors">
+              <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors">
                 {prev.title}
               </span>
             </Link>
@@ -358,12 +374,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {next && (
             <Link
               href={`/blog/${next.slug}`}
-              className="group card p-4 hover:border-border-strong transition-colors sm:text-right"
+              className="glass-sheen group p-4 rounded-[20px] border border-white/80 dark:border-white/12 bg-white/80 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all sm:text-right"
             >
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-text-tertiary block mb-1">
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-accent-ink block mb-1">
                 Older post →
               </span>
-              <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent transition-colors">
+              <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors">
                 {next.title}
               </span>
             </Link>
@@ -372,10 +388,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Related articles */}
         <section className="mt-12" aria-labelledby="more-blog-heading">
-          <h2 id="more-blog-heading" className="heading-md text-text-primary mb-4">
+          <h2 id="more-blog-heading" className="heading-md text-text-primary">
             Related articles
           </h2>
-          <div className="space-y-2">
+          <span className="accent-bar mt-2 mb-4" aria-hidden="true" />
+          <div className="rounded-[22px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] divide-y divide-border-base/80 overflow-hidden">
             {[
               ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category),
               ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category),
@@ -385,9 +402,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link
                   key={p.slug}
                   href={`/blog/${p.slug}`}
-                  className="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-bg-surface border border-border-base hover:border-border-strong transition-colors group"
+                  className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white/60 dark:hover:bg-white/[0.04] transition-colors group"
                 >
-                  <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent transition-colors">
+                  <span className="text-[13.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors">
                     {p.title}
                   </span>
                   <svg
@@ -399,7 +416,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="text-text-tertiary shrink-0"
+                    className="text-text-tertiary shrink-0 group-hover:translate-x-0.5 transition-transform"
                     aria-hidden="true"
                   >
                     <polyline points="9 18 15 12 9 6" />

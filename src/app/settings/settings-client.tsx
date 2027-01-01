@@ -26,6 +26,7 @@ import {
   clearFavorites,
 } from "@/lib/favorites";
 import { USER_NAME_EVENT, USER_NAME_STORAGE_KEY } from "@/components/onboarding-modal";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function SettingsClient() {
   const { mode, setMode } = useTheme();
@@ -124,20 +125,20 @@ export function SettingsClient() {
       </nav>
 
       {/* Header */}
-      <header className="pb-6 mb-7 border-b border-border-base">
-        <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-bg-elevated text-[11.5px] font-semibold text-text-secondary">
-          <span>Preferences · Local Browser</span>
+      <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-8 mb-8">
+        <div className="mb-3">
+          <BrandLogo size={32} textClassName="text-base" />
         </div>
-        <h1 className="text-[clamp(1.75rem,3.5vw,2.4rem)] font-bold tracking-[-0.03em] text-text-primary">
+        <h1 className="text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold tracking-[-0.03em] text-text-primary leading-tight">
           Profile &amp; Settings
         </h1>
-        <p className="text-[14.5px] text-text-secondary mt-1 max-w-xl">
-          Manage your appearance, sidebar layout, recent history, and local browser storage.
+        <p className="text-[14.5px] text-text-secondary mt-1.5 max-w-xl leading-relaxed">
+          Manage your appearance, sidebar layout, recent history, and local browser storage — all stored privately on this device.
         </p>
       </header>
 
       {clearedBanner && (
-        <div className="mb-6 px-4 py-3 rounded-2xl bg-bg-surface border border-border-base shadow-[var(--elevation-sm)] text-[13px] font-semibold text-success">
+        <div className="mb-6 px-4 py-3 rounded-[18px] bg-white/80 dark:bg-bg-surface/90 backdrop-blur-md tool-card-glass border border-emerald-500/30 shadow-[var(--elevation-sm)] text-[13px] font-semibold text-success">
           All local data and preferences reset.
         </div>
       )}
@@ -145,16 +146,16 @@ export function SettingsClient() {
       <div className="space-y-7">
         {/* ─── Profile Section ─────────────────────────────────── */}
         <div>
-          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+          <p className="px-4 pb-2 text-[11.5px] font-semibold uppercase tracking-wider text-text-secondary">
             Profile
           </p>
-          <section className="rounded-[22px] bg-bg-surface border border-border-base overflow-hidden">
-            <div className="px-4 sm:px-5 py-4 flex items-center gap-3.5 border-b border-border-base">
-              <span className="w-11 h-11 rounded-full bg-accent text-text-on-accent flex items-center justify-center text-[18px] font-semibold shrink-0">
+          <section className="rounded-[24px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 shadow-[var(--elevation-sm)] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-11 h-11 rounded-full bg-[#0b5ed7] text-white flex items-center justify-center text-[18px] font-semibold shrink-0 shadow-[0_6px_16px_-4px_rgba(11,94,215,0.45)]">
                 {initial}
               </span>
               <div className="min-w-0">
-                <h2 className="text-[16px] font-semibold text-text-primary leading-tight">
+                <h2 className="text-[16px] font-semibold text-text-primary leading-tight truncate">
                   {userName.trim() || "Guest"}
                 </h2>
                 <p className="text-[13px] text-text-secondary mt-0.5">
@@ -162,7 +163,7 @@ export function SettingsClient() {
                 </p>
               </div>
             </div>
-            <form onSubmit={handleSaveName} className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row gap-2.5">
+            <form onSubmit={handleSaveName} className="flex items-center gap-2 shrink-0 w-full md:w-auto">
               <input
                 type="text"
                 maxLength={32}
@@ -170,7 +171,7 @@ export function SettingsClient() {
                 onChange={(e) => setUserName(e.target.value)}
                 placeholder="Enter your name"
                 aria-label="Display name"
-                className="input flex-1 max-w-md"
+                className="input flex-1 md:w-52"
               />
               <button type="submit" className="btn-primary shrink-0">
                 {nameSaved ? "Saved ✓" : "Save Name"}
@@ -181,11 +182,11 @@ export function SettingsClient() {
 
         {/* ─── Appearance & Layout Section ─────────────────────── */}
         <div>
-          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+          <p className="px-4 pb-2 text-[11.5px] font-semibold uppercase tracking-wider text-text-secondary">
             Appearance &amp; Layout
           </p>
-          <section className="rounded-[22px] bg-bg-surface border border-border-base divide-y divide-border-base overflow-hidden">
-            <div className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <section className="rounded-[24px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 shadow-[var(--elevation-sm)] divide-y divide-border-base/80 overflow-hidden">
+            <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-[15.5px] font-medium text-text-primary">Theme</h2>
                 <p className="text-[13px] text-text-secondary mt-0.5">
@@ -193,7 +194,7 @@ export function SettingsClient() {
                 </p>
               </div>
               <div
-                className="inline-flex p-0.5 rounded-[9px] bg-bg-elevated shrink-0 self-start sm:self-center gap-0.5"
+                className="inline-flex p-1 rounded-full bg-bg-elevated/80 dark:bg-white/[0.06] border border-border-base shrink-0 self-start sm:self-center gap-0.5"
                 role="group"
                 aria-label="Theme mode"
               >
@@ -205,9 +206,9 @@ export function SettingsClient() {
                       type="button"
                       aria-pressed={active}
                       onClick={(e) => setMode(opt, { x: e.clientX, y: e.clientY })}
-                      className={`min-h-9 px-3.5 py-1.5 rounded-[7px] text-[13px] font-medium capitalize transition-all cursor-pointer ${
+                      className={`min-h-8 px-3.5 py-1 rounded-full text-[13px] font-medium capitalize transition-all cursor-pointer ${
                         active
-                          ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
+                          ? "bg-[#0b5ed7] text-white font-semibold shadow-[0_4px_12px_-2px_rgba(11,94,215,0.45)]"
                           : "text-text-secondary hover:text-text-primary"
                       }`}
                     >
@@ -218,7 +219,7 @@ export function SettingsClient() {
               </div>
             </div>
 
-            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
+            <div className="px-5 py-4 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-[15.5px] font-medium text-text-primary">Compact Sidebar</h2>
                 <p className="text-[13px] text-text-secondary mt-0.5">
@@ -236,10 +237,10 @@ export function SettingsClient() {
 
         {/* ─── Privacy & Local Data Section ────────────────────── */}
         <div>
-          <p className="px-4 pb-2 text-[12px] font-medium uppercase tracking-wide text-text-secondary">
+          <p className="px-4 pb-2 text-[11.5px] font-semibold uppercase tracking-wider text-text-secondary">
             Privacy &amp; Local Storage
           </p>
-          <section className="rounded-[22px] bg-bg-surface border border-border-base divide-y divide-border-base overflow-hidden">
+          <section className="rounded-[24px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 shadow-[var(--elevation-sm)] divide-y divide-border-base/80 overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-[15.5px] font-medium text-text-primary">Remember Recent Files</h2>

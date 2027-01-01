@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BLOG_POSTS, blogReadingMinutes, blogIndexUrl, blogUrl } from "@/lib/blog";
 import { absoluteUrl, jsonLdProps, TOOL_COUNT } from "@/lib/site";
 import { BlogIndexClient, type BlogCardItem } from "./blog-index-client";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
   title: "Blog — File Tips, Tutorials & Tools (PDF, Word, Image)",
@@ -106,11 +107,14 @@ export default function BlogIndexPage() {
         </nav>
 
         {/* Heading */}
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-2 [text-wrap:balance]">
-            The FilesWow blog
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9 mb-8">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2.5 [text-wrap:balance]">
+            The FilesWow Blog
           </h1>
-          <p className="body-md text-text-secondary max-w-2xl">
+          <p className="text-[15px] text-text-secondary max-w-2xl leading-relaxed">
             Step-by-step tutorials for real file work — merging, compressing,
             converting, signing, and resizing — with privacy-first tools that run
             entirely in your browser.

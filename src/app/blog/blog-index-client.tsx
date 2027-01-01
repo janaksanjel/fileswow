@@ -84,11 +84,11 @@ export function BlogIndexClient({ posts }: { posts: BlogCardItem[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tutorials (e.g. merge pdf, dpi, docx)…"
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-bg-surface border border-border-base text-[13.5px] text-text-primary placeholder:text-text-tertiary focus:border-accent focus:outline-none"
+            className="w-full h-10 pl-10 pr-4 rounded-full bg-white/80 dark:bg-bg-surface/90 backdrop-blur-md border border-border-base text-[13.5px] text-text-primary placeholder:text-text-tertiary shadow-[var(--elevation-sm)] focus:border-accent focus:outline-none"
           />
         </div>
 
-        <div className="inline-flex flex-wrap gap-0.5 p-1 rounded-[10px] bg-bg-elevated self-start" role="group" aria-label="Filter articles by category">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-white/75 dark:bg-bg-surface/90 backdrop-blur-md border border-border-base shadow-[var(--elevation-sm)] self-start" role="group" aria-label="Filter articles by category">
           {CATEGORY_TABS.map((tab) => {
             const active = category === tab.id;
             return (
@@ -97,9 +97,9 @@ export function BlogIndexClient({ posts }: { posts: BlogCardItem[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(tab.id)}
-                className={`min-h-9 px-3.5 py-1.5 rounded-[7px] text-[12.5px] font-medium transition-all cursor-pointer ${
+                className={`min-h-8 px-3.5 py-1 rounded-full text-[12.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? "bg-bg-surface text-text-primary shadow-[var(--elevation-sm)]"
+                    ? "bg-[#0b5ed7] text-white font-semibold shadow-[0_4px_12px_-2px_rgba(11,94,215,0.45)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -131,7 +131,7 @@ export function BlogIndexClient({ posts }: { posts: BlogCardItem[] }) {
           {featured && (
             <Link
               href={`/blog/${featured.slug}`}
-              className="block group p-6 rounded-2xl bg-bg-surface border border-border-base hover:border-accent/40 hover:shadow-[var(--elevation-md)] transition-all mb-6"
+              className="glass-sheen block group p-6 rounded-[24px] bg-white/80 dark:bg-bg-surface/95 backdrop-blur-xl tool-card-glass tool-card-glow-1 border border-white/80 dark:border-white/12 hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-md)] transition-all mb-6"
             >
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <span className="text-[10.5px] px-2 py-0.5 rounded-md font-semibold uppercase tracking-wide bg-accent text-text-on-accent">
