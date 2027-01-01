@@ -40,6 +40,7 @@ export interface IdCardRecord {
   phone: string;
   validThru: string;
   bloodGroup?: string;
+  photo?: string;
 }
 
 const TEMPLATES: IdTemplate[] = [
@@ -69,12 +70,29 @@ const TEMPLATES: IdTemplate[] = [
   { id: "classic-slate", name: "Classic Slate", category: "Minimal", primary: "#334155", secondary: "#0ea5e9", accent: "#38bdf8", bg: "#ffffff", text: "#0f172a", muted: "#64748b", layout: "split-duo", badgeText: "EMPLOYEE" },
 ];
 
-const SAMPLE_CSV = `Name,Role,Department,ID,Email,Phone,ValidThru
-Alex Morgan,Senior Product Designer,Design,EMP-1042,alex@acme.io,+1 (555) 234-8910,12/2027
-Priya Sharma,Lead Software Engineer,Engineering,EMP-1088,priya@acme.io,+1 (555) 391-4421,12/2027
-Marcus Vance,Operations Director,Operations,EMP-1009,marcus@acme.io,+1 (555) 782-1190,12/2027
-Elena Rostova,Security Analyst,Security,EMP-1120,elena@acme.io,+1 (555) 643-7720,12/2027
-David Chen,Account Executive,Sales,EMP-1155,david@acme.io,+1 (555) 912-3304,12/2027`;
+const SAMPLE_CSV = `Name,Role,Department,ID,Email,Phone,ValidThru,Photo
+Alex Morgan,Senior Product Designer,Design,EMP-1042,alex@acme.io,+1 (555) 234-8910,12/2027,alex.jpg
+Priya Sharma,Lead Software Engineer,Engineering,EMP-1088,priya@acme.io,+1 (555) 391-4421,12/2027,priya.jpg
+Marcus Vance,Operations Director,Operations,EMP-1009,marcus@acme.io,+1 (555) 782-1190,12/2027,C:\\photos\\marcus.jpg
+Elena Rostova,Security Analyst,Security,EMP-1120,elena@acme.io,+1 (555) 643-7720,12/2027,elena.png
+David Chen,Account Executive,Sales,EMP-1155,david@acme.io,+1 (555) 912-3304,12/2027,EMP-1155.jpg`;
+
+function extractPathBasename(p: string): string {
+  const cleaned = p.trim().replace(/^["']|["']$/g, "");
+  if (!cleaned) return "";
+  const parts = cleaned.split(/[\\/]/);
+  return (parts[parts.length - 1] || "").trim().toLowerCase();
+}
+
+function stripExt(name: string): string {
+  return name.replace(/\.[^/.]+$/, "").trim().toLowerCase();
+}
+
+function csvEscapeCell(val: string): string {
+  const s = String(val ?? "");
+  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
 
 function parseBulkCsv(raw: string): IdCardRecord[] {
   const lines = raw
@@ -91,7 +109,12 @@ function parseBulkCsv(raw: string): IdCardRecord[] {
     for (let i = 0; i < line.length; i++) {
       const ch = line[i];
       if (ch === '"') {
-        inQuotes = !inQuotes;
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
       } else if (ch === sep && !inQuotes) {
         cols.push(cur.trim());
         cur = "";
@@ -108,17 +131,33 @@ function parseBulkCsv(raw: string): IdCardRecord[] {
     first.some((c) => c === "name" || c === "full name" || c === "employee") &&
     first.length >= 2;
 
+  const colIdx = (aliases: string[], fallback: number): number => {
+    if (!looksLikeHeader) return fallback;
+    const found = first.findIndex((h) => aliases.includes(h));
+    return found >= 0 ? found : fallback;
+  };
+
+  const nameI = colIdx(["name", "full name", "fullname", "employee", "employee name"], 0);
+  const roleI = colIdx(["role", "title", "position", "designation", "job title"], 1);
+  const deptI = colIdx(["department", "dept", "team"], 2);
+  const idI = colIdx(["id", "employee id", "emp id", "employeeid", "card id"], 3);
+  const emailI = colIdx(["email", "e-mail", "mail"], 4);
+  const phoneI = colIdx(["phone", "mobile", "tel", "contact"], 5);
+  const validI = colIdx(["validthru", "valid thru", "valid", "expiry", "expires"], 6);
+  const photoI = colIdx(["photo", "image", "photo path", "image path", "avatar", "pic", "picture", "file"], 7);
+
   const dataLines = looksLikeHeader ? lines.slice(1) : lines;
   return dataLines.map((line, idx) => {
     const c = splitLine(line);
     return {
-      fullName: c[0] || `Employee ${idx + 1}`,
-      role: c[1] || "Team Member",
-      department: c[2] || "General",
-      employeeId: c[3] || `ID-${String(1001 + idx).padStart(4, "0")}`,
-      email: c[4] || "",
-      phone: c[5] || "",
-      validThru: c[6] || "12/2027",
+      fullName: c[nameI] || `Employee ${idx + 1}`,
+      role: c[roleI] || "Team Member",
+      department: c[deptI] || "General",
+      employeeId: c[idI] || `ID-${String(1001 + idx).padStart(4, "0")}`,
+      email: c[emailI] || "",
+      phone: c[phoneI] || "",
+      validThru: c[validI] || "12/2027",
+      photo: c[photoI] || "",
     };
   });
 }
@@ -239,20 +278,14 @@ async function renderIdCardToCanvas(
   if (orientation === "portrait") {
     // ── PORTRAIT LAYOUTS ────────────────────────────────────────
     if (template.layout === "header-band" || template.layout === "dark-exec") {
-      const grad = ctx.createLinearGradient(0, 0, baseW, 270);
-      grad.addColorStop(0, primary);
-      grad.addColorStop(1, secondary);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = primary;
       ctx.fillRect(0, 0, baseW, 250);
 
       // Accent stripe
       ctx.fillStyle = accent;
       ctx.fillRect(0, 244, baseW, 8);
     } else if (template.layout === "diagonal-wave") {
-      const grad = ctx.createLinearGradient(0, 0, baseW, 300);
-      grad.addColorStop(0, primary);
-      grad.addColorStop(1, secondary);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = primary;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(baseW, 0);
@@ -529,10 +562,7 @@ async function renderIdCardToCanvas(
       ctx.fillStyle = accent;
       ctx.fillRect(316, 0, 8, baseH);
     } else if (template.layout === "diagonal-wave") {
-      const grad = ctx.createLinearGradient(0, 0, baseW, 180);
-      grad.addColorStop(0, primary);
-      grad.addColorStop(1, secondary);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = primary;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(baseW, 0);
@@ -541,10 +571,7 @@ async function renderIdCardToCanvas(
       ctx.closePath();
       ctx.fill();
     } else {
-      const grad = ctx.createLinearGradient(0, 0, baseW, 0);
-      grad.addColorStop(0, primary);
-      grad.addColorStop(1, secondary);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = primary;
       ctx.fillRect(0, 0, baseW, 138);
       ctx.fillStyle = accent;
       ctx.fillRect(0, 134, baseW, 6);
@@ -754,7 +781,7 @@ function TemplateMiniPreview({
             <div
               className="h-[46px] w-full"
               style={{
-                background: `linear-gradient(135deg, ${tpl.primary}, ${tpl.secondary})`,
+                backgroundColor: tpl.primary,
                 borderBottom: `3px solid ${tpl.accent}`,
               }}
             />
@@ -763,7 +790,7 @@ function TemplateMiniPreview({
             <div
               className="h-[50px] w-full"
               style={{
-                background: `linear-gradient(135deg, ${tpl.primary}, ${tpl.secondary})`,
+                backgroundColor: tpl.primary,
                 clipPath: "polygon(0 0, 100% 0, 100% 76%, 0 100%)",
                 borderBottom: `2px solid ${tpl.accent}`,
               }}
@@ -836,7 +863,7 @@ function TemplateMiniPreview({
             <div
               className="h-[28px] w-full"
               style={{
-                background: `linear-gradient(90deg, ${tpl.primary}, ${tpl.secondary})`,
+                backgroundColor: tpl.primary,
                 borderBottom: `2px solid ${tpl.accent}`,
               }}
             />
@@ -905,15 +932,26 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
     validThru: "12/2027",
   });
 
-  // Bulk CSV
+  // Bulk CSV / Excel
   const [bulkCsv, setBulkCsv] = useState(SAMPLE_CSV);
   const [bulkIndex, setBulkIndex] = useState(0);
+  const [bulkPhotos, setBulkPhotos] = useState<
+    Record<string, { url: string; img: HTMLImageElement; name: string }>
+  >({});
+  const [bulkPhotoFileCount, setBulkPhotoFileCount] = useState(0);
+  const bulkPhotoUrlsRef = useRef<string[]>([]);
 
   // Uploaded images
   const [photoSrc, setPhotoSrc] = useState<string | null>(null);
   const [logoSrc, setLogoSrc] = useState<string | null>(null);
   const [photoImg, setPhotoImg] = useState<HTMLImageElement | null>(null);
   const [logoImg, setLogoImg] = useState<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      bulkPhotoUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
 
   const [exporting, setExporting] = useState(false);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -960,6 +998,78 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
     loadImage(logoSrc).then(setLogoImg).catch(() => setLogoImg(null));
   }, [logoSrc]);
 
+  const resolveLocalPhotoSync = useCallback(
+    (rec: IdCardRecord): HTMLImageElement | null => {
+      const raw = (rec.photo || "").trim().replace(/^["']|["']$/g, "");
+      if (raw) {
+        const normRel = raw.replace(/\\/g, "/").toLowerCase();
+        if (bulkPhotos[normRel]) return bulkPhotos[normRel].img;
+        const base = extractPathBasename(raw);
+        if (base && bulkPhotos[base]) return bulkPhotos[base].img;
+        const stem = base ? stripExt(base) : "";
+        if (stem && bulkPhotos[stem]) return bulkPhotos[stem].img;
+      }
+      const idKey = rec.employeeId.trim().toLowerCase();
+      if (idKey && bulkPhotos[idKey]) return bulkPhotos[idKey].img;
+      const nameKey = rec.fullName.trim().toLowerCase();
+      if (nameKey && bulkPhotos[nameKey]) return bulkPhotos[nameKey].img;
+      return null;
+    },
+    [bulkPhotos]
+  );
+
+  const resolvePhotoForRecord = useCallback(
+    async (rec: IdCardRecord): Promise<HTMLImageElement | null> => {
+      const raw = (rec.photo || "").trim().replace(/^["']|["']$/g, "");
+      if (/^(https?:|data:|blob:)/i.test(raw)) {
+        try {
+          return await loadImage(raw);
+        } catch {
+          // fall through to local match / default photo
+        }
+      }
+      return resolveLocalPhotoSync(rec) || photoImg;
+    },
+    [resolveLocalPhotoSync, photoImg]
+  );
+
+  const [activeRemoteBulkPhoto, setActiveRemoteBulkPhoto] = useState<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const raw = (activeBulkRecord.photo || "").trim().replace(/^["']|["']$/g, "");
+    if (mode !== "bulk" || !/^(https?:|data:|blob:)/i.test(raw)) {
+      setActiveRemoteBulkPhoto(null);
+      return;
+    }
+    let cancelled = false;
+    loadImage(raw)
+      .then((img) => {
+        if (!cancelled) setActiveRemoteBulkPhoto(img);
+      })
+      .catch(() => {
+        if (!cancelled) setActiveRemoteBulkPhoto(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, activeBulkRecord.photo]);
+
+  const effectivePreviewPhoto = useMemo(() => {
+    if (mode === "bulk") {
+      return activeRemoteBulkPhoto || resolveLocalPhotoSync(activeBulkRecord) || photoImg;
+    }
+    return photoImg;
+  }, [mode, activeRemoteBulkPhoto, resolveLocalPhotoSync, activeBulkRecord, photoImg]);
+
+  const matchedBulkPhotoCount = useMemo(() => {
+    if (bulkRecords.length === 0) return 0;
+    return bulkRecords.filter((rec) => {
+      const raw = (rec.photo || "").trim().replace(/^["']|["']$/g, "");
+      if (/^(https?:|data:|blob:)/i.test(raw)) return true;
+      return Boolean(resolveLocalPhotoSync(rec));
+    }).length;
+  }, [bulkRecords, resolveLocalPhotoSync]);
+
   useEffect(() => {
     const canvas = previewCanvasRef.current;
     if (!canvas) return;
@@ -972,7 +1082,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
       companyTagline,
       website,
       record: previewRecord,
-      photoImg,
+      photoImg: effectivePreviewPhoto,
       logoImg,
       showQr,
       showPunchSlot,
@@ -986,7 +1096,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
     companyTagline,
     website,
     previewRecord,
-    photoImg,
+    effectivePreviewPhoto,
     logoImg,
     showQr,
     showPunchSlot,
@@ -1006,17 +1116,147 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
     reader.readAsDataURL(file);
   };
 
+  const handleDownloadSampleExcel = async () => {
+    try {
+      const XLSX = await import("xlsx");
+      const rows = parseBulkCsv(SAMPLE_CSV).map((r) => ({
+        Name: r.fullName,
+        Role: r.role,
+        Department: r.department,
+        ID: r.employeeId,
+        Email: r.email,
+        Phone: r.phone,
+        ValidThru: r.validThru,
+        Photo: r.photo || "",
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 22 },
+        { wch: 26 },
+        { wch: 18 },
+        { wch: 12 },
+        { wch: 24 },
+        { wch: 20 },
+        { wch: 12 },
+        { wch: 30 },
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "ID Cards");
+      XLSX.writeFile(wb, "id-cards-sample.xlsx");
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Failed to generate sample Excel file");
+    }
+  };
+
+  const handleBulkPhotosUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).filter((f) =>
+      f.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)
+    );
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    const nextMap: Record<string, { url: string; img: HTMLImageElement; name: string }> = {
+      ...bulkPhotos,
+    };
+    let loadedCount = 0;
+
+    await Promise.all(
+      files.map(async (file) => {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(url);
+          bulkPhotoUrlsRef.current.push(url);
+          const entry = { url, img, name: file.name };
+          const base = file.name.trim().toLowerCase();
+          nextMap[base] = entry;
+          const stem = stripExt(base);
+          if (stem) nextMap[stem] = entry;
+          const rel = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+          if (rel) nextMap[rel.replace(/\\/g, "/").toLowerCase()] = entry;
+          loadedCount++;
+        } catch {
+          URL.revokeObjectURL(url);
+        }
+      })
+    );
+
+    setBulkPhotos(nextMap);
+    setBulkPhotoFileCount((prev) => prev + loadedCount);
+  };
+
+  const handleClearBulkPhotos = () => {
+    bulkPhotoUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    bulkPhotoUrlsRef.current = [];
+    setBulkPhotos({});
+    setBulkPhotoFileCount(0);
+  };
+
   const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
-    const text = await file.text();
-    setBulkCsv(text);
-    setBulkIndex(0);
-    emitAppleToast("CSV loaded", `${parseBulkCsv(text).length} records ready`);
+
+    const lowerName = file.name.toLowerCase();
+    try {
+      let text = "";
+      if (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) {
+        const XLSX = await import("xlsx");
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const firstSheet = wb.SheetNames[0];
+        if (!firstSheet) {
+          onError?.("Excel file has no sheets.");
+          return;
+        }
+        const sheet = wb.Sheets[firstSheet];
+        const jsonRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
+        if (jsonRows.length === 0) {
+          onError?.("Excel sheet is empty.");
+          return;
+        }
+        const header = ["Name", "Role", "Department", "ID", "Email", "Phone", "ValidThru", "Photo"];
+        const pick = (row: Record<string, unknown>, aliases: string[]): string => {
+          for (const key of Object.keys(row)) {
+            if (aliases.includes(key.trim().toLowerCase())) return String(row[key] ?? "").trim();
+          }
+          return "";
+        };
+        const lines = [
+          header.join(","),
+          ...jsonRows.map((row) =>
+            [
+              pick(row, ["name", "full name", "fullname", "employee", "employee name"]),
+              pick(row, ["role", "title", "position", "designation", "job title"]),
+              pick(row, ["department", "dept", "team"]),
+              pick(row, ["id", "employee id", "emp id", "employeeid", "card id"]),
+              pick(row, ["email", "e-mail", "mail"]),
+              pick(row, ["phone", "mobile", "tel", "contact"]),
+              pick(row, ["validthru", "valid thru", "valid", "expiry", "expires"]),
+              pick(row, ["photo", "image", "photo path", "image path", "avatar", "pic", "picture", "file"]),
+            ]
+              .map(csvEscapeCell)
+              .join(",")
+          ),
+        ];
+        text = lines.join("\n");
+      } else {
+        text = await file.text();
+      }
+      setBulkCsv(text);
+      setBulkIndex(0);
+      emitAppleToast("File loaded", `${parseBulkCsv(text).length} records ready`);
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Failed to read Excel/CSV file");
+    }
   };
 
   const renderBlob = useCallback(
-    async (record: IdCardRecord, fmt: ExportImageFormat, scale: QualityScale): Promise<Blob> => {
+    async (
+      record: IdCardRecord,
+      fmt: ExportImageFormat,
+      scale: QualityScale,
+      photoOverride?: HTMLImageElement | null
+    ): Promise<Blob> => {
       const offscreen = document.createElement("canvas");
       await renderIdCardToCanvas(offscreen, {
         template: activeTemplate,
@@ -1027,7 +1267,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
         companyTagline,
         website,
         record,
-        photoImg,
+        photoImg: photoOverride !== undefined ? photoOverride : photoImg,
         logoImg,
         showQr,
         showPunchSlot,
@@ -1074,7 +1314,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
     setExporting(true);
     onProcessing?.(true);
     try {
-      const blob = await renderBlob(previewRecord, imageFormat, quality);
+      const blob = await renderBlob(previewRecord, imageFormat, quality, effectivePreviewPhoto);
       const safeName = (previewRecord.employeeId || previewRecord.fullName || "id-card")
         .toLowerCase()
         .replace(/[^a-z0-9_-]+/g, "-");
@@ -1103,7 +1343,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
         companyTagline,
         website,
         record: previewRecord,
-        photoImg,
+        photoImg: effectivePreviewPhoto,
         logoImg,
         showQr,
         showPunchSlot,
@@ -1143,7 +1383,8 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
       const ext = imageFormat === "jpeg" ? "jpg" : imageFormat;
       for (let i = 0; i < bulkRecords.length; i++) {
         const rec = bulkRecords[i];
-        const blob = await renderBlob(rec, imageFormat, quality);
+        const rowPhoto = await resolvePhotoForRecord(rec);
+        const blob = await renderBlob(rec, imageFormat, quality, rowPhoto);
         const safe = `${rec.employeeId || i + 1}-${rec.fullName}`
           .toLowerCase()
           .replace(/[^a-z0-9_-]+/g, "-");
@@ -1192,6 +1433,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
 
       for (let i = 0; i < bulkRecords.length; i++) {
         const rec = bulkRecords[i];
+        const rowPhoto = await resolvePhotoForRecord(rec);
         const offscreen = document.createElement("canvas");
         await renderIdCardToCanvas(offscreen, {
           template: activeTemplate,
@@ -1202,7 +1444,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
           companyTagline,
           website,
           record: rec,
-          photoImg,
+          photoImg: rowPhoto,
           logoImg,
           showQr,
           showPunchSlot,
@@ -1642,12 +1884,24 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
             <div className="p-4 rounded-xl bg-bg-surface border border-border-base space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-                  Bulk CSV / Batch List ({bulkRecords.length} Cards)
+                  Bulk Excel / CSV Batch ({bulkRecords.length} Cards)
                 </h4>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadSampleExcel}
+                    className="px-2.5 py-1 rounded-md border border-accent/40 bg-accent/10 text-accent text-xs font-semibold hover:bg-accent/15 cursor-pointer"
+                  >
+                    Download Sample Excel
+                  </button>
                   <label className="px-2.5 py-1 rounded-md border border-border-strong bg-bg-elevated text-xs font-semibold cursor-pointer hover:bg-bg-hover">
-                    Upload .CSV
-                    <input type="file" accept=".csv,.txt" onChange={handleCsvUpload} className="sr-only" />
+                    Upload Excel / CSV
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls,.csv,.txt"
+                      onChange={handleCsvUpload}
+                      className="sr-only"
+                    />
                   </label>
                   <button
                     type="button"
@@ -1655,14 +1909,77 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
                       setBulkCsv(SAMPLE_CSV);
                       setBulkIndex(0);
                     }}
-                    className="text-xs font-semibold text-accent hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-text-secondary hover:text-accent cursor-pointer"
                   >
-                    Load Sample
+                    Reset
                   </button>
                 </div>
               </div>
+
+              {/* Local Photo Folder / Images Matcher */}
+              <div className="rounded-lg border border-border-base bg-bg-elevated/60 p-3 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-text-primary">
+                      Match Local Photos
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                        matchedBulkPhotoCount === bulkRecords.length && bulkRecords.length > 0
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : matchedBulkPhotoCount > 0
+                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                          : "bg-bg-surface text-text-tertiary border border-border-base"
+                      }`}
+                    >
+                      {matchedBulkPhotoCount}/{bulkRecords.length} matched
+                    </span>
+                    {bulkPhotoFileCount > 0 && (
+                      <span className="text-[11px] text-text-tertiary">
+                        ({bulkPhotoFileCount} loaded)
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="px-2.5 py-1 rounded-md border border-border-strong bg-bg-surface text-xs font-semibold cursor-pointer hover:bg-bg-hover">
+                      Select Photo Folder
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        {...({ webkitdirectory: "", directory: "" } as Record<string, string>)}
+                        onChange={handleBulkPhotosUpload}
+                        className="sr-only"
+                      />
+                    </label>
+                    <label className="px-2.5 py-1 rounded-md border border-border-strong bg-bg-surface text-xs font-semibold cursor-pointer hover:bg-bg-hover">
+                      Add Images
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleBulkPhotosUpload}
+                        className="sr-only"
+                      />
+                    </label>
+                    {bulkPhotoFileCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleClearBulkPhotos}
+                        className="text-[11px] font-semibold text-red-500 hover:underline cursor-pointer"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <p className="text-[11px] text-text-tertiary leading-snug">
+                  Excel <code>Photo</code> accepts filenames (<code>alex.jpg</code>), local paths (<code>C:\photos\marcus.jpg</code>), or URLs. Browsers can&apos;t read local folders silently — click <strong>Select Photo Folder</strong> once to match paths by filename.
+                </p>
+              </div>
+
               <p className="text-xs text-text-tertiary">
-                Columns: <code>Name, Role, Department, ID, Email, Phone, ValidThru</code> (one card per line).
+                Columns: <code>Name, Role, Department, ID, Email, Phone, ValidThru, Photo</code> (one card per line).
               </p>
               <textarea
                 rows={7}
@@ -1674,7 +1991,7 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
                 className="w-full rounded-lg border border-border-strong bg-bg-input p-3 font-mono text-xs text-text-primary outline-none focus:border-accent"
               />
               {bulkRecords.length > 0 && (
-                <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button
                     type="button"
                     disabled={bulkIndex <= 0}
@@ -1683,9 +2000,27 @@ export default function BusinessIdCardGeneratorTool({ onProcessing, onError }: T
                   >
                     ← Prev
                   </button>
-                  <span className="text-xs font-mono font-bold text-text-secondary">
-                    Previewing {Math.min(bulkIndex + 1, bulkRecords.length)} of {bulkRecords.length}: {activeBulkRecord.fullName}
-                  </span>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-text-secondary">
+                    <span>
+                      Previewing {Math.min(bulkIndex + 1, bulkRecords.length)} of {bulkRecords.length}: {activeBulkRecord.fullName}
+                    </span>
+                    {activeBulkRecord.photo && (
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] ${
+                          resolveLocalPhotoSync(activeBulkRecord) ||
+                          /^(https?:|data:|blob:)/i.test(activeBulkRecord.photo.trim())
+                            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                            : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                        }`}
+                        title={activeBulkRecord.photo}
+                      >
+                        {resolveLocalPhotoSync(activeBulkRecord) ||
+                        /^(https?:|data:|blob:)/i.test(activeBulkRecord.photo.trim())
+                          ? "Photo matched"
+                          : "Photo missing"}
+                      </span>
+                    )}
+                  </div>
                   <button
                     type="button"
                     disabled={bulkIndex >= bulkRecords.length - 1}

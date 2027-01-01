@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ToolCard } from "@/components/tool-card";
+import { FilesWowFlowAnimation } from "@/components/fileswow-flow-animation";
 import { Accordion } from "@/components/ui/accordion";
 import { searchTools } from "@/lib/search";
 import { ToolIcon } from "@/components/icon";
@@ -93,7 +94,7 @@ export function HomeClient() {
       <StudioHero />
 
       {/* ─── 0b. Three-Suite Workflow Bento ────────────────────── */}
-      <WorkflowSuitesSection />
+      <FilesWowFlowAnimation />
 
       {/* ─── 1. Quick Tools (User Pinned Only) ─────────────────── */}
       <QuickShortcutsSection />
