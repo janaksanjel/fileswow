@@ -76,17 +76,17 @@ export function FilesWowFlowAnimation() {
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);text-align:center;
   background:radial-gradient(circle at 50% 50%,rgba(47,107,255,.08) 0%,rgba(139,92,246,.05) 36%,transparent 70%),var(--bg-base)}
 [data-theme="dark"] .fw{--ink:#f1f5ff;
-  background:radial-gradient(circle at 50% 50%,rgba(59,130,246,.14) 0%,rgba(113,59,250,.09) 34%,transparent 68%),var(--bg-base)}
-[data-theme="dark"] .fw-plate{border-color:rgba(255,255,255,.16);
-  background:conic-gradient(from 20deg,rgba(255,255,255,.14),rgba(59,130,246,.18),rgba(139,92,246,.26),rgba(255,255,255,.1),rgba(59,130,246,.16),rgba(255,255,255,.14));
-  box-shadow:inset 0 0 20px rgba(255,255,255,.12),0 18px 36px rgba(0,0,0,.55)}
-[data-theme="dark"] .fw-glow{background:radial-gradient(circle,rgba(124,58,237,.58),rgba(37,99,235,.32) 48%,transparent 72%)}
+  background:radial-gradient(ellipse 46% 72% at 50% 50%,rgba(56,189,248,.13) 0%,rgba(124,58,237,.08) 42%,transparent 74%)}
+[data-theme="dark"] .fw-plate{border-color:rgba(147,197,253,.24);
+  background:radial-gradient(circle at 50% 28%,rgba(56,189,248,.22),rgba(59,130,246,.14) 50%,rgba(15,23,42,.38) 100%);
+  box-shadow:inset 0 1px 18px rgba(186,230,253,.22),0 18px 40px rgba(0,0,0,.5)}
+[data-theme="dark"] .fw-glow{background:radial-gradient(circle,rgba(56,189,248,.38),rgba(124,58,237,.24) 48%,transparent 72%)}
 [data-theme="dark"] .fw-doc{
-  background:repeating-linear-gradient(#0000 0 7px,rgba(148,163,184,.38) 7px 9px) center 40%/70% 45% no-repeat,linear-gradient(160deg,rgba(32,42,68,.96) 55%,rgba(20,27,46,.98));
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:1px 1px 0 #232f4d,2px 2px 0 #1b243c,3px 3px 0 #293656,4px 4px 0 #141c30,12px 22px 28px -6px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.14)}
-[data-theme="dark"] .fw-doc::before{background:linear-gradient(45deg,#2a3859 50%,#101728 50%);box-shadow:-2px 2px 4px rgba(0,0,0,.35)}
-[data-theme="dark"] .fw-doc::after{background:#182138}
+  background:repeating-linear-gradient(#0000 0 7px,rgba(203,213,225,.48) 7px 9px) center 40%/70% 45% no-repeat,linear-gradient(155deg,rgba(51,65,98,.94) 0%,rgba(28,37,62,.96) 65%,rgba(19,26,46,.98) 100%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:1px 1px 0 #2d3c60,2px 2px 0 #222e4b,3px 3px 0 #33436b,4px 4px 0 #19223a,12px 22px 28px -6px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.24)}
+[data-theme="dark"] .fw-doc::before{background:linear-gradient(45deg,#3b4d78 50%,#18223a 50%);box-shadow:-2px 2px 4px rgba(0,0,0,.35)}
+[data-theme="dark"] .fw-doc::after{background:#1c2744}
 [data-theme="dark"] .fw-run::after{
   background:linear-gradient(#e5484d,#e5484d) center bottom 5px/30px 14px no-repeat,repeating-linear-gradient(#1f2942 0 5px,#33415e 5px 6px);
   box-shadow:0 6px 14px rgba(0,0,0,.6)}
@@ -150,7 +150,7 @@ export function FilesWowFlowAnimation() {
 .fw-core .fw-brand-mark{position:relative;z-index:1;width:clamp(82px,13cqw,124px);height:auto;
   filter:drop-shadow(0 16px 28px rgba(16,26,48,.28)) drop-shadow(0 0 28px rgba(47,107,255,.35))}
 [data-theme="dark"] .fw-core .fw-brand-mark{
-  filter:drop-shadow(0 18px 32px rgba(0,0,0,.75)) drop-shadow(0 0 34px rgba(56,189,248,.4))}
+  filter:drop-shadow(0 0 1.5px rgba(255,255,255,.55)) drop-shadow(0 0 22px rgba(56,189,248,.5)) drop-shadow(0 16px 28px rgba(0,0,0,.8))}
 .fw-core b{position:relative;z-index:1;font-size:clamp(15px,2.1cqw,22px);line-height:1.1;font-family:inherit;font-weight:800;letter-spacing:-.02em;color:#101A30}
 .fw-core b span{color:#087CF5}
 [data-theme="dark"] .fw-core b{color:#f8fafc}
