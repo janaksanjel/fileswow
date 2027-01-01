@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl, jsonLdProps } from "@/lib/site";
+import { absoluteUrl, jsonLdProps, SITE_NAME } from "@/lib/site";
 import { ContactForm } from "./contact-form";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Support, Bug Reports & Inquiries",
   description:
-    "Contact FilesWow.com — questions, bug reports, feedback, privacy requests, or business inquiries. We reply to most messages within 1–2 business days.",
+    "Contact FilesWow.com — questions, bug reports, feedback, privacy requests, or sponsor/business inquiries. We reply to most messages within 1–2 business days.",
   alternates: {
     canonical: absoluteUrl("/contact"),
     languages: {
@@ -14,11 +15,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Contact FilesWow.com",
+    title: `Contact ${SITE_NAME}`,
     description:
       "Questions, bug reports, feedback, or business inquiries — get in touch with the FilesWow.com team.",
     url: absoluteUrl("/contact"),
     type: "website",
+    siteName: SITE_NAME,
   },
 };
 
@@ -115,64 +117,78 @@ export default function ContactPage() {
     ],
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Contact", item: absoluteUrl("/contact") },
+    ],
+  };
+
   return (
     <>
       <script {...jsonLdProps(jsonLd)} />
       <script {...jsonLdProps(orgJsonLd)} />
+      <script {...jsonLdProps(breadcrumbJsonLd)} />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary mb-5">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-text-primary transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="text-text-secondary">Contact</span>
+          <span className="text-text-secondary font-medium">Contact</span>
         </nav>
 
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-2">Contact us</h1>
-          <p className="body-md text-text-secondary max-w-2xl">
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2.5">
+            Contact Us
+          </h1>
+          <p className="text-[15px] text-text-secondary max-w-2xl leading-relaxed">
             FilesWow is built and maintained by a small team. Whether it&apos;s a
-            question, a bug, a privacy request, or a business inquiry — we read
+            question, a bug, a privacy request, or a sponsor inquiry — we read
             every message and reply to most within 1–2 business days.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7">
             <ContactForm />
           </div>
 
-          <div className="lg:col-span-5 space-y-4">
-            <div className="grid gap-3">
-              {CONTACT_CARDS.map((card) => (
-                <a
-                  key={card.title}
-                  href={`mailto:${card.email}?subject=${encodeURIComponent(`[FilesWow] ${card.subject}`)}`}
-                  className="group p-4 rounded-2xl bg-bg-surface border border-border-base hover:border-accent/40 hover:shadow-[var(--elevation-sm)] transition-all"
-                >
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-9 h-9 rounded-xl bg-accent-subtle text-accent flex items-center justify-center shrink-0">
-                      {card.icon}
+          <div className="lg:col-span-5 space-y-3">
+            {CONTACT_CARDS.map((card) => (
+              <a
+                key={card.title}
+                href={`mailto:${card.email}?subject=${encodeURIComponent(`[FilesWow] ${card.subject}`)}`}
+                className="glass-sheen group block p-4 rounded-[20px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-9 h-9 rounded-[11px] bg-accent-subtle border border-accent/20 text-accent-ink flex items-center justify-center shrink-0">
+                    {card.icon}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-[14.5px] font-semibold text-text-primary">{card.title}</h2>
+                    <span className="text-[12.5px] font-medium text-accent-ink group-hover:underline underline-offset-2">
+                      {card.email}
                     </span>
-                    <div className="min-w-0">
-                      <h2 className="text-[14.5px] font-semibold text-text-primary">{card.title}</h2>
-                      <span className="text-[12.5px] font-medium text-accent-ink group-hover:underline underline-offset-2">
-                        {card.email}
-                      </span>
-                    </div>
                   </div>
-                  <p className="text-[12.5px] leading-relaxed text-text-secondary">
-                    {card.description}
-                  </p>
-                </a>
-              ))}
-            </div>
+                </div>
+                <p className="text-[12.5px] leading-relaxed text-text-secondary">
+                  {card.description}
+                </p>
+              </a>
+            ))}
           </div>
         </div>
 
-        <section className="mb-10 p-5 sm:p-6 rounded-[22px] bg-bg-surface border border-border-base">
-          <h2 className="heading-md text-text-primary mb-3">Before you write</h2>
+        <section className="p-6 sm:p-7 rounded-[24px] bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass border border-white/80 dark:border-white/12 shadow-[var(--elevation-sm)]">
+          <h2 className="heading-md text-text-primary">Before you write</h2>
+          <span className="accent-bar mt-2 mb-4" aria-hidden="true" />
           <ul className="space-y-2.5 body-md text-text-secondary">
             <li className="flex items-start gap-2.5">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent shrink-0 mt-1" aria-hidden="true">

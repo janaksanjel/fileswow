@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl, jsonLdProps } from "@/lib/site";
+import { absoluteUrl, jsonLdProps, SITE_NAME } from "@/lib/site";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
+  title: "Disclaimer — Browser Tool Limitations & Verification",
   description:
     "Disclaimer for FilesWow.com. Understand the limitations of automated browser-based document tools and your responsibility to verify important output.",
   alternates: {
@@ -13,11 +14,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Disclaimer — FilesWow.com",
+    title: `Disclaimer — ${SITE_NAME}`,
     description:
       "Limitations of automated browser-based document tools and user verification responsibilities.",
     url: absoluteUrl("/disclaimer"),
     type: "website",
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Disclaimer — ${SITE_NAME}`,
+    description:
+      "Limitations of automated browser-based document tools and user verification responsibilities.",
   },
 };
 
@@ -32,34 +40,52 @@ export default function DisclaimerPage() {
     dateModified: "2026-11-12",
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Disclaimer", item: absoluteUrl("/disclaimer") },
+    ],
+  };
+
   return (
     <>
       <script {...jsonLdProps(jsonLd)} />
+      <script {...jsonLdProps(breadcrumbJsonLd)} />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         <nav
-          className="flex items-center gap-1.5 text-xs text-text-tertiary mb-5"
+          className="flex items-center gap-1.5 text-xs text-text-tertiary"
           aria-label="Breadcrumb"
         >
           <Link href="/" className="hover:text-text-primary transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="text-text-secondary">Disclaimer</span>
+          <span className="text-text-secondary font-medium">Disclaimer</span>
         </nav>
 
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-1.5">Disclaimer</h1>
-          <p className="text-[13px] text-text-tertiary">
-            Last updated: November 12, 2026
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2">
+            Disclaimer
+          </h1>
+          <p className="text-[13.5px] text-text-secondary">
+            Last updated: November 12, 2026 · Automated browser-based processing notice
           </p>
         </header>
 
-        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[24px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
-          <h2 className="heading-md text-text-primary pt-4">
-            Automated Document-Processing Limitations
-          </h2>
+          <div>
+            <h2 className="heading-md text-text-primary">
+              Automated Document-Processing Limitations
+            </h2>
+            <span className="accent-bar mt-2 mb-3" aria-hidden="true" />
+          </div>
           <p>
             FilesWow.com provides free, automated, browser-based utilities for
             working with PDF, Word (DOCX), image, and text files. While we test
@@ -102,6 +128,18 @@ export default function DisclaimerPage() {
           </p>
 
           <h2 className="heading-md text-text-primary pt-4">
+            Templates, Bulk Imports &amp; AI/OCR Accuracy
+          </h2>
+          <p>
+            When using template makers (such as the ID Card Generator with Excel
+            or CSV bulk imports and local photo matching), Resume Builder, or
+            OCR / AI background removal, please inspect generated previews before
+            final download or printing. Local drafts and recent-file history
+            stored in your browser&apos;s <code>localStorage</code> can be cleared
+            if you clear site data or switch browsers.
+          </p>
+
+          <h2 className="heading-md text-text-primary pt-4">
             Browser &amp; Device Constraints
           </h2>
           <p>
@@ -122,23 +160,17 @@ export default function DisclaimerPage() {
             external sites.
           </p>
 
-          <div className="pt-4 flex flex-wrap gap-4 text-[13.5px]">
-            <Link
-              href="/terms"
-              className="font-medium text-accent-ink hover:underline underline-offset-2"
-            >
+          <div className="pt-4 border-t border-border-base/80 flex flex-wrap gap-2.5 text-[13px]">
+            <Link href="/terms" className="btn-secondary !min-h-9 px-3.5">
               Terms of Service
             </Link>
-            <Link
-              href="/privacy"
-              className="font-medium text-accent-ink hover:underline underline-offset-2"
-            >
+            <Link href="/privacy" className="btn-secondary !min-h-9 px-3.5">
               Privacy Policy
             </Link>
-            <Link
-              href="/contact"
-              className="font-medium text-accent-ink hover:underline underline-offset-2"
-            >
+            <Link href="/about" className="btn-secondary !min-h-9 px-3.5">
+              About
+            </Link>
+            <Link href="/contact" className="btn-primary !min-h-9 px-4">
               Contact Us
             </Link>
           </div>

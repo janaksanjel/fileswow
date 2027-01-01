@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl, jsonLdProps } from "@/lib/site";
+import { absoluteUrl, jsonLdProps, SITE_NAME } from "@/lib/site";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy Policy — Zero-Upload Browser Processing",
   description:
     "Privacy policy for FilesWow.com. All file processing happens in your browser — files never leave your device. Learn about analytics and advertising cookies.",
   alternates: {
@@ -11,6 +12,14 @@ export const metadata: Metadata = {
     languages: {
       "x-default": absoluteUrl("/privacy"),
     },
+  },
+  openGraph: {
+    title: `Privacy Policy — ${SITE_NAME}`,
+    description:
+      "All file, business, and developer tool processing on FilesWow.com happens locally in your browser.",
+    url: absoluteUrl("/privacy"),
+    type: "website",
+    siteName: SITE_NAME,
   },
 };
 
@@ -24,27 +33,42 @@ export default function PrivacyPage() {
     dateModified: "2026-12-03",
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Privacy Policy", item: absoluteUrl("/privacy") },
+    ],
+  };
+
   return (
     <>
       <script {...jsonLdProps(jsonLd)} />
+      <script {...jsonLdProps(breadcrumbJsonLd)} />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary mb-5">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-text-primary transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="text-text-secondary">Privacy Policy</span>
+          <span className="text-text-secondary font-medium">Privacy Policy</span>
         </nav>
 
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-1.5">Privacy Policy</h1>
-          <p className="text-[13px] text-text-tertiary">
-            Last updated: December 3, 2026
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2">
+            Privacy Policy
+          </h1>
+          <p className="text-[13.5px] text-text-secondary">
+            Last updated: December 3, 2026 · Built for zero-upload local processing
           </p>
         </header>
 
-        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[24px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
           <h2 className="heading-md text-text-primary pt-4">Overview</h2>
           <p>

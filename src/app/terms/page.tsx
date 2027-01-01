@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl, jsonLdProps } from "@/lib/site";
+import { absoluteUrl, jsonLdProps, SITE_NAME, TOOL_COUNT } from "@/lib/site";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description:
-    "Terms of service for FilesWow.com. Learn about the usage terms for our free online document tools.",
+  title: "Terms of Service — Usage Rules & Commercial Rights",
+  description: `Terms of service for FilesWow.com. Understand usage rules, acceptable use, and commercial ownership for all ${TOOL_COUNT} free browser-based tools.`,
   alternates: {
     canonical: absoluteUrl("/terms"),
     languages: {
       "x-default": absoluteUrl("/terms"),
     },
+  },
+  openGraph: {
+    title: `Terms of Service — ${SITE_NAME}`,
+    description: `Usage terms and ownership rights for ${TOOL_COUNT} free browser-based tools on FilesWow.com.`,
+    url: absoluteUrl("/terms"),
+    type: "website",
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Terms of Service — ${SITE_NAME}`,
+    description: `Usage terms and ownership rights for ${TOOL_COUNT} free browser-based tools on FilesWow.com.`,
   },
 };
 
@@ -24,33 +36,49 @@ export default function TermsPage() {
     dateModified: "2026-11-12",
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Terms of Service", item: absoluteUrl("/terms") },
+    ],
+  };
+
   return (
     <>
       <script {...jsonLdProps(jsonLd)} />
+      <script {...jsonLdProps(breadcrumbJsonLd)} />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary mb-5">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        <nav className="flex items-center gap-1.5 text-xs text-text-tertiary" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-text-primary transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="text-text-secondary">Terms of Service</span>
+          <span className="text-text-secondary font-medium">Terms of Service</span>
         </nav>
 
-        <header className="mb-8 pb-6 border-b border-border-base">
-          <h1 className="heading-lg text-text-primary mb-1.5">
+        <header className="glass-hero-bg rounded-[28px] border border-white/80 dark:border-white/12 tool-card-glass shadow-[var(--elevation-lg)] p-6 sm:p-9">
+          <div className="mb-3">
+            <BrandLogo size={34} textClassName="text-lg" />
+          </div>
+          <h1 className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-2">
             Terms of Service
           </h1>
-          <p className="text-[13px] text-text-tertiary">
-            Last updated: November 12, 2026
+          <p className="text-[13.5px] text-text-secondary">
+            Last updated: November 12, 2026 · Applies to all {TOOL_COUNT} browser-based tools
           </p>
         </header>
 
-        <div className="rounded-[22px] border border-border-base bg-bg-surface p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
+        <div className="rounded-[24px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-xl tool-card-glass shadow-[var(--elevation-sm)] p-6 sm:p-8 space-y-6 body-md text-text-secondary leading-relaxed">
 
-          <h2 className="heading-md text-text-primary pt-4">
-            Acceptance of Terms
-          </h2>
+          <div>
+            <h2 className="heading-md text-text-primary">
+              Acceptance of Terms
+            </h2>
+            <span className="accent-bar mt-2 mb-3" aria-hidden="true" />
+          </div>
           <p>
             By accessing or using FilesWow.com, you agree to be bound by these
             Terms of Service. If you do not agree, do not use the service.
@@ -60,9 +88,20 @@ export default function TermsPage() {
             Description of Service
           </h2>
           <p>
-            FilesWow.com provides free, client-side document and image
-            processing tools that run entirely in your web browser. All
-            processing happens locally on your device.
+            FilesWow.com provides {TOOL_COUNT} free, client-side PDF, Word,
+            image, text, template, business, and developer tools — plus direct
+            peer-to-peer WebRTC file transfer — that run inside your web browser
+            without storing your files on a FilesWow server.
+          </p>
+
+          <h2 className="heading-md text-text-primary pt-4">
+            Your Output &amp; Commercial Rights
+          </h2>
+          <p>
+            You retain full ownership of all files you process and all
+            documents, ID cards, resumes, invoices, receipts, QR codes, and
+            images you generate using FilesWow.com. You may use them freely for
+            personal or commercial projects with zero watermarks.
           </p>
 
           <h2 className="heading-md text-text-primary pt-4">
@@ -157,6 +196,21 @@ export default function TermsPage() {
             </a>
             .
           </p>
+
+          <div className="pt-4 border-t border-border-base/80 flex flex-wrap gap-2.5 text-[13px]">
+            <Link href="/disclaimer" className="btn-secondary !min-h-9 px-3.5">
+              Disclaimer
+            </Link>
+            <Link href="/privacy" className="btn-secondary !min-h-9 px-3.5">
+              Privacy Policy
+            </Link>
+            <Link href="/about" className="btn-secondary !min-h-9 px-3.5">
+              About
+            </Link>
+            <Link href="/contact" className="btn-primary !min-h-9 px-4">
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
     </>
