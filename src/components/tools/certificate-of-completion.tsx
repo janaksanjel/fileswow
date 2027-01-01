@@ -11,7 +11,15 @@ type CertLayout =
   | "modern-left"
   | "tech-gradient"
   | "minimal-swiss"
-  | "academic-crest";
+  | "academic-crest"
+  | "crimson-gold-corners"
+  | "floral-blue-border"
+  | "navy-gold-curves"
+  | "emerald-gold-crest"
+  | "imperial-crimson-curtain"
+  | "royal-banner-photo"
+  | "amber-gold-waves"
+  | "forest-floral-border";
 
 type CertOrientation = "landscape" | "portrait";
 type SealStyle = "gold-ribbon" | "verified-stamp" | "minimal-crest" | "none";
@@ -22,6 +30,7 @@ interface CertTemplate {
   id: string;
   name: string;
   category:
+    | "Premium Templates"
     | "Classic & Academic"
     | "Corporate & Executive"
     | "Modern & Tech"
@@ -41,6 +50,120 @@ interface CertTemplate {
 }
 
 const CERT_TEMPLATES: CertTemplate[] = [
+  // Premium Templates (8 — high-detail ceremonial frames, 3D ribbons, rosettes, filigree & photo support)
+  {
+    id: "cerem-crimson-gold",
+    name: "Crimson & Gold Filigree",
+    category: "Premium Templates",
+    bg: "#fffdf8",
+    primary: "#1e3a8a",
+    accent: "#c59b27",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "crimson-gold-corners",
+    defaultHeading: "CERTIFICATE OF APPRECIATION",
+    defaultCourse: "Dedicated Academic & Community Service",
+    defaultReason: "for unwavering dedication, integrity, and outstanding contributions toward institutional excellence.",
+  },
+  {
+    id: "cerem-floral-blue",
+    name: "Floral Royal Lattice",
+    category: "Premium Templates",
+    bg: "#ffffff",
+    primary: "#1d4ed8",
+    accent: "#dc2626",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "floral-blue-border",
+    defaultHeading: "CERTIFICATE OF ACHIEVEMENT",
+    defaultCourse: "Annual Academic & Quiz Championship",
+    defaultReason: "for securing First Place with remarkable knowledge, teamwork, and sportsmanship.",
+  },
+  {
+    id: "cerem-navy-curves",
+    name: "Royal Navy & Gold Waves",
+    category: "Premium Templates",
+    bg: "#fffef9",
+    primary: "#1e3a8a",
+    accent: "#d4af37",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "navy-gold-curves",
+    defaultHeading: "CERTIFICATE OF MERIT",
+    defaultCourse: "Annual Athletics & Track Championship",
+    defaultReason: "for demonstrating exceptional skill, discipline, and winning honours in the annual tournament.",
+  },
+  {
+    id: "cerem-emerald-crest",
+    name: "Emerald Ribbon & Rosette",
+    category: "Premium Templates",
+    bg: "#fffdf9",
+    primary: "#064e3b",
+    accent: "#d4af37",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "emerald-gold-crest",
+    defaultHeading: "CERTIFICATE OF EXCELLENCE",
+    defaultCourse: "100% Distinction & Academic Honour",
+    defaultReason: "in recognition of achieving top-tier examination results and exemplary leadership.",
+  },
+  {
+    id: "cerem-imperial-curtain",
+    name: "Imperial Crimson Curtain",
+    category: "Premium Templates",
+    bg: "#fffdf9",
+    primary: "#991b1b",
+    accent: "#d4af37",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "imperial-crimson-curtain",
+    defaultHeading: "CERTIFICATE OF HONOUR",
+    defaultCourse: "Annual Teaching & Mentorship Excellence",
+    defaultReason: "awarded in deep appreciation of tireless mentorship, leadership, and outstanding results.",
+  },
+  {
+    id: "cerem-royal-banner-photo",
+    name: "Crimson Header & Photo Frame",
+    category: "Premium Templates",
+    bg: "#ffffff",
+    primary: "#991b1b",
+    accent: "#1e3a8a",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "royal-banner-photo",
+    defaultHeading: "TEACHER OF THE YEAR",
+    defaultCourse: "Distinguished Faculty & Leadership Award",
+    defaultReason: "honouring extraordinary devotion, classroom innovation, and lasting impact on students.",
+  },
+  {
+    id: "cerem-amber-waves",
+    name: "Amber & Navy Ribbon Frame",
+    category: "Premium Templates",
+    bg: "#fffdf7",
+    primary: "#b45309",
+    accent: "#1e3a8a",
+    text: "#1c1917",
+    muted: "#57534e",
+    layout: "amber-gold-waves",
+    defaultHeading: "CERTIFICATE OF PARTICIPATION",
+    defaultCourse: "7-Day AI & Teaching Innovation Workshop",
+    defaultReason: "for active participation and mastery of modern instructional tools and practical methods.",
+  },
+  {
+    id: "cerem-forest-floral",
+    name: "Forest & Gold Bracket Frame",
+    category: "Premium Templates",
+    bg: "#fffdf8",
+    primary: "#14532d",
+    accent: "#d97706",
+    text: "#0f172a",
+    muted: "#475569",
+    layout: "forest-floral-border",
+    defaultHeading: "CERTIFICATE OF RECOGNITION",
+    defaultCourse: "Faculty Professional Development Program",
+    defaultReason: "in recognition of completing all practical sessions and contributing to curriculum excellence.",
+  },
+
   // Classic & Academic (5)
   {
     id: "acad-ivory-gold",
@@ -799,6 +922,112 @@ const AWARD_PRESETS: AwardPreset[] = [
 
 const DRAFT_KEY = "fileswow-certificate-completion-draft-v1";
 
+interface BulkCertRecord {
+  recipientName: string;
+  heading?: string;
+  courseName?: string;
+  reasonText?: string;
+  completionDate?: string;
+  duration?: string;
+  gradeScore?: string;
+  certId?: string;
+  photo?: string;
+}
+
+const SAMPLE_CERT_CSV = `RecipientName,AwardTitle,CourseOrReason,Citation,Date,Duration,Grade,CertificateID,Photo
+Alex Morgan,CERTIFICATE OF APPRECIATION,Dedicated Academic & Community Service,for unwavering dedication and outstanding contributions toward institutional excellence.,2026-12-15,120 Hours,98% • Distinction,CERT-2026-1001,alex.jpg
+Priya Sharma,CERTIFICATE OF ACHIEVEMENT,Annual Academic & Quiz Championship,for securing First Place with remarkable knowledge and teamwork.,2026-12-15,Annual Event,First Place,CERT-2026-1002,priya.jpg
+Marcus Vance,BEST TEACHER AWARD,Inspirational Teaching & Student Mentorship,in recognition of extraordinary dedication to education and student success.,2026-12-15,Academic Year 2026,Honours,CERT-2026-1003,marcus.jpg
+Elena Rostova,CERTIFICATE OF EXCELLENCE,AI & Teaching Innovation Workshop,for active participation and mastery of modern instructional tools.,2026-12-15,7 Days,A+ Grade,CERT-2026-1004,elena.png
+David Chen,EMPLOYEE OF THE YEAR AWARD,Annual Excellence & Team Leadership,awarded for exceptional dedication and outstanding impact across the organization.,2026-12-15,Full Year,Top Performer,CERT-2026-1005,CERT-2026-1005.jpg`;
+
+function extractPathBasename(p: string): string {
+  const cleaned = p.trim().replace(/^["']|["']$/g, "");
+  if (!cleaned) return "";
+  const parts = cleaned.split(/[\\/]/);
+  return (parts[parts.length - 1] || "").trim().toLowerCase();
+}
+
+function stripExt(name: string): string {
+  return name.replace(/\.[^/.]+$/, "").trim().toLowerCase();
+}
+
+function csvEscapeCell(val: string): string {
+  const s = String(val ?? "");
+  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+function parseBulkCertCsv(raw: string): BulkCertRecord[] {
+  const lines = raw
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return [];
+
+  const splitLine = (line: string): string[] => {
+    const sep = line.includes("\t") ? "\t" : ",";
+    const cols: string[] = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === sep && !inQuotes) {
+        cols.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    cols.push(cur.trim());
+    return cols;
+  };
+
+  const first = splitLine(lines[0]).map((c) => c.toLowerCase());
+  const looksLikeHeader =
+    first.some((c) => c === "recipientname" || c === "recipient" || c === "name" || c === "full name") &&
+    first.length >= 2;
+
+  const colIdx = (aliases: string[], fallback: number): number => {
+    if (!looksLikeHeader) return fallback;
+    const found = first.findIndex((h) => aliases.includes(h));
+    return found >= 0 ? found : fallback;
+  };
+
+  const nameI = colIdx(["recipientname", "recipient", "name", "full name", "fullname"], 0);
+  const headI = colIdx(["awardtitle", "heading", "title", "award", "certificate"], 1);
+  const courseI = colIdx(["courseorreason", "course", "program", "event", "subject"], 2);
+  const reasonI = colIdx(["citation", "reason", "description"], 3);
+  const dateI = colIdx(["date", "completiondate", "issuedate"], 4);
+  const durI = colIdx(["duration", "hours"], 5);
+  const gradeI = colIdx(["grade", "score", "gradescore", "rank"], 6);
+  const idI = colIdx(["certificateid", "certid", "id"], 7);
+  const photoI = colIdx(["photo", "image", "photo path", "image path", "avatar"], 8);
+
+  const dataLines = looksLikeHeader ? lines.slice(1) : lines;
+  return dataLines.map((line, idx) => {
+    const c = splitLine(line);
+    return {
+      recipientName: c[nameI] || `Recipient ${idx + 1}`,
+      heading: c[headI] || undefined,
+      courseName: c[courseI] || undefined,
+      reasonText: c[reasonI] || undefined,
+      completionDate: c[dateI] || undefined,
+      duration: c[durI] || undefined,
+      gradeScore: c[gradeI] || undefined,
+      certId: c[idI] || `CERT-${new Date().getFullYear()}-${String(1001 + idx)}`,
+      photo: c[photoI] || undefined,
+    };
+  });
+}
+
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -884,43 +1113,159 @@ function CertMiniPreview({ tpl }: { tpl: CertTemplate }) {
           <div className="absolute inset-1.5 border pointer-events-none" style={{ borderColor: tpl.accent }} />
         </>
       )}
+      {tpl.layout === "crimson-gold-corners" && (
+        <>
+          <div className="absolute inset-0 border-[4px] pointer-events-none" style={{ borderColor: "#0f294a" }} />
+          <div className="absolute inset-[2px] border-[3px] pointer-events-none" style={{ borderColor: "#b91c1c" }} />
+          <div className="absolute inset-1.5 border pointer-events-none" style={{ borderColor: "#d4af37" }} />
+          <span className="absolute top-1.5 left-1.5 w-3 h-3 rounded-br-full bg-[#d4af37]" />
+          <span className="absolute top-1.5 right-1.5 w-3 h-3 rounded-bl-full bg-[#d4af37]" />
+          <span className="absolute bottom-1.5 left-1.5 w-3 h-3 rounded-tr-full bg-[#d4af37]" />
+          <span className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-tl-full bg-[#d4af37]" />
+        </>
+      )}
+      {tpl.layout === "floral-blue-border" && (
+        <>
+          <div className="absolute inset-0 border-[3px] pointer-events-none" style={{ borderColor: "#dc2626" }} />
+          <div className="absolute inset-1 border-2 border-dotted pointer-events-none" style={{ borderColor: "#1d4ed8" }} />
+          <span className="absolute top-1.5 left-1.5 w-3 h-3 rounded-full bg-pink-500/80 border border-emerald-600" />
+          <span className="absolute top-1.5 right-1.5 w-3 h-3 rounded-full bg-pink-500/80 border border-emerald-600" />
+          <span className="absolute bottom-1.5 left-1.5 w-3 h-3 rounded-full bg-pink-500/80 border border-emerald-600" />
+          <span className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-full bg-pink-500/80 border border-emerald-600" />
+        </>
+      )}
+      {tpl.layout === "navy-gold-curves" && (
+        <>
+          <div className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundColor: "#1e3a8a" }} />
+          <div className="absolute inset-y-0 right-0 w-1.5" style={{ backgroundColor: "#1e3a8a" }} />
+          <div className="absolute inset-1 border pointer-events-none" style={{ borderColor: "#d4af37" }} />
+          <span className="absolute top-0 left-0 w-8 h-6 rounded-br-[18px] border-r-2 border-b-2 border-[#d4af37]" style={{ backgroundColor: "#172554" }} />
+          <span className="absolute bottom-0 right-0 w-8 h-6 rounded-tl-[18px] border-l-2 border-t-2 border-[#d4af37]" style={{ backgroundColor: "#172554" }} />
+        </>
+      )}
+      {tpl.layout === "emerald-gold-crest" && (
+        <>
+          <div className="absolute top-0 inset-x-0 h-4 border-b-2 border-[#d4af37]" style={{ backgroundColor: "#064e3b" }} />
+          <div className="absolute bottom-0 inset-x-0 h-3 border-t border-[#d4af37]" style={{ backgroundColor: "#064e3b" }} />
+          <span className="absolute top-3.5 right-2.5 w-5 h-5 rounded-full bg-[#b91c1c] border-2 border-[#f3d58d] flex items-center justify-center text-[5px] text-white font-bold">★</span>
+        </>
+      )}
+      {tpl.layout === "imperial-crimson-curtain" && (
+        <>
+          <div className="absolute inset-0 border-[3px] pointer-events-none" style={{ borderColor: "#991b1b" }} />
+          <div className="absolute top-0 left-0 w-9 h-6 rounded-br-full border-r-2 border-b-2 border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+          <div className="absolute top-0 right-0 w-9 h-6 rounded-bl-full border-l-2 border-b-2 border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+          <div className="absolute bottom-0 left-0 w-7 h-5 rounded-tr-full border-r border-t border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+          <div className="absolute bottom-0 right-0 w-7 h-5 rounded-tl-full border-l border-t border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+        </>
+      )}
+      {tpl.layout === "royal-banner-photo" && (
+        <>
+          <div className="absolute top-0 inset-x-0 h-7 border-b-2 border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+          <div className="absolute bottom-0 inset-x-0 h-2.5 border-t border-[#f3d58d]" style={{ backgroundColor: "#991b1b" }} />
+          <span className="absolute top-8 right-2 w-4 h-5 rounded-[2px] border border-slate-400 bg-slate-100" />
+        </>
+      )}
+      {tpl.layout === "amber-gold-waves" && (
+        <>
+          <div className="absolute inset-0 border-[3px] pointer-events-none" style={{ borderColor: "#f59e0b" }} />
+          <div className="absolute top-0 right-0 w-11 h-3.5 rounded-bl-full border-b border-l border-[#f59e0b]" style={{ backgroundColor: "#1e3a8a" }} />
+          <div className="absolute bottom-0 left-0 w-11 h-3.5 rounded-tr-full border-t border-r border-[#f59e0b]" style={{ backgroundColor: "#1e3a8a" }} />
+        </>
+      )}
+      {tpl.layout === "forest-floral-border" && (
+        <>
+          <div className="absolute inset-0 border-[3px] pointer-events-none" style={{ borderColor: "#f59e0b" }} />
+          <div className="absolute inset-1 border pointer-events-none" style={{ borderColor: "#14532d" }} />
+          <span className="absolute top-1 left-1 w-4 h-4 border-t-[4px] border-l-[4px] border-[#14532d]" />
+          <span className="absolute top-1 right-1 w-4 h-4 border-t-[4px] border-r-[4px] border-[#14532d]" />
+          <span className="absolute bottom-1 left-1 w-4 h-4 border-b-[4px] border-l-[4px] border-[#14532d]" />
+          <span className="absolute bottom-1 right-1 w-4 h-4 border-b-[4px] border-r-[4px] border-[#14532d]" />
+        </>
+      )}
 
       <div className={`relative z-10 text-center mt-2 ${tpl.layout === "modern-left" ? "pl-3 text-left" : ""}`}>
-        <div className="text-[7px] font-extrabold tracking-widest uppercase" style={{ color: tpl.primary }}>
-          CERTIFICATE
-        </div>
-        <div className="text-[5px] uppercase tracking-wider opacity-70 mt-0.5">OF COMPLETION</div>
-        <div className="text-[9px] font-bold mt-2 truncate" style={{ color: tpl.text }}>
+        {tpl.category === "Premium Templates" ? (
+          <>
+            <div
+              className="text-[6px] font-bold uppercase tracking-wide truncate"
+              style={{ color: tpl.layout === "royal-banner-photo" || tpl.layout === "emerald-gold-crest" ? "#ffffff" : tpl.primary }}
+            >
+              OAKRIDGE ACADEMY
+            </div>
+            <div
+              className="mx-auto mt-1.5 inline-block px-2 py-0.5 rounded-[3px] border text-[5.5px] font-bold tracking-wider uppercase"
+              style={{
+                backgroundColor: tpl.layout === "imperial-crimson-curtain" ? "#0f4c5c" : tpl.layout === "navy-gold-curves" ? "#fff8eb" : "#991b1b",
+                borderColor: "#d4af37",
+                color: tpl.layout === "navy-gold-curves" ? "#b91c1c" : "#fef08a",
+              }}
+            >
+              CERTIFICATE
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="text-[7px] font-extrabold tracking-widest uppercase" style={{ color: tpl.primary }}>
+              CERTIFICATE
+            </div>
+            <div className="text-[5px] uppercase tracking-wider opacity-70 mt-0.5">OF COMPLETION</div>
+          </>
+        )}
+        <div className="text-[9px] font-bold mt-1.5 truncate" style={{ color: tpl.text }}>
           Recipient Name
         </div>
         <div className="h-[1px] w-16 mx-auto my-1 opacity-40" style={{ backgroundColor: tpl.accent }} />
         <div className="text-[5.5px] opacity-75 truncate">{tpl.defaultCourse}</div>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between px-2 pb-1">
-        <div className="w-7 h-[1px] opacity-50" style={{ backgroundColor: tpl.muted }} />
-        <div
-          className="w-4 h-4 rounded-full border flex items-center justify-center text-[6px] font-bold"
-          style={{ borderColor: tpl.accent, backgroundColor: tpl.primary, color: "#fff" }}
-        >
-          ★
+      {tpl.category === "Premium Templates" ? (
+        <div className="relative z-10 flex items-center justify-between px-3 pb-1">
+          <div className="w-6 h-[1px] opacity-55" style={{ backgroundColor: tpl.muted }} />
+          <div className="w-6 h-[1px] opacity-55" style={{ backgroundColor: tpl.muted }} />
+          <div className="w-6 h-[1px] opacity-55" style={{ backgroundColor: tpl.muted }} />
         </div>
-        <div className="w-7 h-[1px] opacity-50" style={{ backgroundColor: tpl.muted }} />
-      </div>
+      ) : (
+        <div className="relative z-10 flex items-center justify-between px-2 pb-1">
+          <div className="w-7 h-[1px] opacity-50" style={{ backgroundColor: tpl.muted }} />
+          <div
+            className="w-4 h-4 rounded-full border flex items-center justify-center text-[6px] font-bold"
+            style={{ borderColor: tpl.accent, backgroundColor: tpl.primary, color: "#fff" }}
+          >
+            ★
+          </div>
+          <div className="w-7 h-[1px] opacity-50" style={{ backgroundColor: tpl.muted }} />
+        </div>
+      )}
     </div>
   );
 }
 
 export default function CertificateOfCompletionTool({ onProcessing, onError }: ToolUIProps) {
+  const [mode, setMode] = useState<"single" | "bulk">("single");
+  const [bulkCsv, setBulkCsv] = useState(SAMPLE_CERT_CSV);
+  const [bulkIndex, setBulkIndex] = useState(0);
+  const [bulkPhotos, setBulkPhotos] = useState<Record<string, string>>({});
+  const [bulkPhotoCount, setBulkPhotoCount] = useState(0);
+  const bulkPhotoUrlsRef = useRef<string[]>([]);
+
+  useEffect(() => {
+    return () => {
+      bulkPhotoUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
+
   const [awardPresetId, setAwardPresetId] = useState<string>("cert-completion");
   const [templateId, setTemplateId] = useState<string>(CERT_TEMPLATES[0].id);
   const [orientation, setOrientation] = useState<CertOrientation>("landscape");
   const [sealStyle, setSealStyle] = useState<SealStyle>("gold-ribbon");
 
-  const [issuerName, setIssuerName] = useState("Acme Academy & Training Institute");
+  const [issuerName, setIssuerName] = useState("Oakridge International Academy");
+  const [issuerAddress, setIssuerAddress] = useState("1200 Oakridge Blvd, Springfield");
+  const [establishedYear, setEstablishedYear] = useState("Est. 1998");
   const [heading, setHeading] = useState(CERT_TEMPLATES[0].defaultHeading);
   const [subtitle, setSubtitle] = useState("THIS CERTIFICATE IS PROUDLY PRESENTED TO");
-  const [recipientName, setRecipientName] = useState("Aarav Sharma");
+  const [recipientName, setRecipientName] = useState("Alex Morgan");
   const [courseName, setCourseName] = useState(CERT_TEMPLATES[0].defaultCourse);
   const [reasonText, setReasonText] = useState(CERT_TEMPLATES[0].defaultReason);
 
@@ -930,14 +1275,18 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
   const [certId, setCertId] = useState("CERT-2026-8492");
 
   const [sig1Name, setSig1Name] = useState("Dr. Elena Vance");
-  const [sig1Title, setSig1Title] = useState("Program Director");
+  const [sig1Title, setSig1Title] = useState("Principal / Director");
   const [sig2Name, setSig2Name] = useState("Marcus Sterling");
-  const [sig2Title, setSig2Title] = useState("Chief Executive Officer");
+  const [sig2Title, setSig2Title] = useState("Board Chairperson");
   const [showSecondSig, setShowSecondSig] = useState(true);
+  const [sig3Name, setSig3Name] = useState("Prof. Sarah Jenkins");
+  const [sig3Title, setSig3Title] = useState("Program Coordinator");
+  const [showThirdSig, setShowThirdSig] = useState(false);
 
   const [showQr, setShowQr] = useState(true);
-  const [verifyUrl, setVerifyUrl] = useState("https://acmeacademy.org/verify/CERT-2026-8492");
+  const [verifyUrl, setVerifyUrl] = useState("https://oakridgeacademy.org/verify/CERT-2026-8492");
   const [logoSrc, setLogoSrc] = useState<string | null>(null);
+  const [rightPhotoSrc, setRightPhotoSrc] = useState<string | null>(null);
   const [sig1Src, setSig1Src] = useState<string | null>(null);
 
   const [imageFormat, setImageFormat] = useState<ExportImageFormat>("png");
@@ -967,6 +1316,8 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         if (parsed.orientation) setOrientation(parsed.orientation);
         if (parsed.sealStyle) setSealStyle(parsed.sealStyle);
         if (typeof parsed.issuerName === "string") setIssuerName(parsed.issuerName);
+        if (typeof parsed.issuerAddress === "string") setIssuerAddress(parsed.issuerAddress);
+        if (typeof parsed.establishedYear === "string") setEstablishedYear(parsed.establishedYear);
         if (typeof parsed.heading === "string") setHeading(parsed.heading);
         if (typeof parsed.subtitle === "string") setSubtitle(parsed.subtitle);
         if (typeof parsed.recipientName === "string") setRecipientName(parsed.recipientName);
@@ -981,9 +1332,13 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         if (typeof parsed.sig2Name === "string") setSig2Name(parsed.sig2Name);
         if (typeof parsed.sig2Title === "string") setSig2Title(parsed.sig2Title);
         if (typeof parsed.showSecondSig === "boolean") setShowSecondSig(parsed.showSecondSig);
+        if (typeof parsed.sig3Name === "string") setSig3Name(parsed.sig3Name);
+        if (typeof parsed.sig3Title === "string") setSig3Title(parsed.sig3Title);
+        if (typeof parsed.showThirdSig === "boolean") setShowThirdSig(parsed.showThirdSig);
         if (typeof parsed.showQr === "boolean") setShowQr(parsed.showQr);
         if (typeof parsed.verifyUrl === "string") setVerifyUrl(parsed.verifyUrl);
         if (typeof parsed.logoSrc === "string") setLogoSrc(parsed.logoSrc);
+        if (typeof parsed.rightPhotoSrc === "string") setRightPhotoSrc(parsed.rightPhotoSrc);
         if (typeof parsed.sig1Src === "string") setSig1Src(parsed.sig1Src);
         setSavedAt("Restored");
       }
@@ -1007,6 +1362,8 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
             orientation,
             sealStyle,
             issuerName,
+            issuerAddress,
+            establishedYear,
             heading,
             subtitle,
             recipientName,
@@ -1021,9 +1378,13 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
             sig2Name,
             sig2Title,
             showSecondSig,
+            sig3Name,
+            sig3Title,
+            showThirdSig,
             showQr,
             verifyUrl,
             logoSrc,
+            rightPhotoSrc,
             sig1Src,
           })
         );
@@ -1039,6 +1400,8 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     orientation,
     sealStyle,
     issuerName,
+    issuerAddress,
+    establishedYear,
     heading,
     subtitle,
     recipientName,
@@ -1053,9 +1416,13 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     sig2Name,
     sig2Title,
     showSecondSig,
+    sig3Name,
+    sig3Title,
+    showThirdSig,
     showQr,
     verifyUrl,
     logoSrc,
+    rightPhotoSrc,
     sig1Src,
   ]);
 
@@ -1072,13 +1439,14 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     setSubtitle(preset.subtitle);
     setCourseName(preset.defaultCourse);
     setReasonText(preset.defaultReason);
-    if (CERT_TEMPLATES.some((t) => t.id === preset.recommendedTemplateId)) {
-      setTemplateId(preset.recommendedTemplateId);
-    }
   };
 
   const applyTemplate = (tpl: CertTemplate) => {
     setTemplateId(tpl.id);
+    if (tpl.category === "Premium Templates") {
+      setShowSecondSig(true);
+      setShowThirdSig(true);
+    }
     setShowTemplateModal(false);
   };
 
@@ -1088,10 +1456,12 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     setTemplateId(def.id);
     setOrientation("landscape");
     setSealStyle("gold-ribbon");
-    setIssuerName("Acme Academy & Training Institute");
+    setIssuerName("Oakridge International Academy");
+    setIssuerAddress("1200 Oakridge Blvd, Springfield");
+    setEstablishedYear("Est. 1998");
     setHeading(def.defaultHeading);
     setSubtitle("THIS CERTIFICATE IS PROUDLY PRESENTED TO");
-    setRecipientName("Aarav Sharma");
+    setRecipientName("Alex Morgan");
     setCourseName(def.defaultCourse);
     setReasonText(def.defaultReason);
     setCompletionDate(new Date().toISOString().slice(0, 10));
@@ -1099,13 +1469,17 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     setGradeScore("98% • Distinction");
     setCertId("CERT-2026-8492");
     setSig1Name("Dr. Elena Vance");
-    setSig1Title("Program Director");
+    setSig1Title("Principal / Director");
     setSig2Name("Marcus Sterling");
-    setSig2Title("Chief Executive Officer");
+    setSig2Title("Board Chairperson");
     setShowSecondSig(true);
+    setSig3Name("Prof. Sarah Jenkins");
+    setSig3Title("Program Coordinator");
+    setShowThirdSig(false);
     setShowQr(true);
-    setVerifyUrl("https://acmeacademy.org/verify/CERT-2026-8492");
+    setVerifyUrl("https://oakridgeacademy.org/verify/CERT-2026-8492");
     setLogoSrc(null);
+    setRightPhotoSrc(null);
     setSig1Src(null);
     setSavedAt(null);
     try {
@@ -1135,8 +1509,175 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     reader.readAsDataURL(file);
   };
 
+  const bulkRecords = useMemo(() => parseBulkCertCsv(bulkCsv), [bulkCsv]);
+  const activeBulkRecord =
+    bulkRecords[Math.min(bulkIndex, Math.max(0, bulkRecords.length - 1))] || null;
+
+  const resolveBulkPhotoSrc = useCallback(
+    (rec: BulkCertRecord | null): string | null => {
+      if (!rec) return rightPhotoSrc;
+      const raw = (rec.photo || "").trim().replace(/^["']|["']$/g, "");
+      if (raw) {
+        if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+        const normRel = raw.replace(/\\/g, "/").toLowerCase();
+        if (bulkPhotos[normRel]) return bulkPhotos[normRel];
+        const base = extractPathBasename(raw);
+        if (base && bulkPhotos[base]) return bulkPhotos[base];
+        const stem = base ? stripExt(base) : "";
+        if (stem && bulkPhotos[stem]) return bulkPhotos[stem];
+      }
+      const idKey = (rec.certId || "").trim().toLowerCase();
+      if (idKey && bulkPhotos[idKey]) return bulkPhotos[idKey];
+      const nameKey = rec.recipientName.trim().toLowerCase();
+      if (nameKey && bulkPhotos[nameKey]) return bulkPhotos[nameKey];
+      return rightPhotoSrc;
+    },
+    [bulkPhotos, rightPhotoSrc]
+  );
+
+  const matchedBulkPhotoCount = useMemo(() => {
+    if (bulkRecords.length === 0) return 0;
+    return bulkRecords.filter((rec) => {
+      const raw = (rec.photo || "").trim();
+      if (/^(https?:|data:|blob:)/i.test(raw)) return true;
+      const resolved = resolveBulkPhotoSrc(rec);
+      return Boolean(resolved && resolved !== rightPhotoSrc);
+    }).length;
+  }, [bulkRecords, resolveBulkPhotoSrc, rightPhotoSrc]);
+
+  const handleDownloadSampleExcel = async () => {
+    try {
+      const XLSX = await import("xlsx");
+      const rows = parseBulkCertCsv(SAMPLE_CERT_CSV).map((r) => ({
+        RecipientName: r.recipientName,
+        AwardTitle: r.heading || "",
+        CourseOrReason: r.courseName || "",
+        Citation: r.reasonText || "",
+        Date: r.completionDate || "",
+        Duration: r.duration || "",
+        Grade: r.gradeScore || "",
+        CertificateID: r.certId || "",
+        Photo: r.photo || "",
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 20 },
+        { wch: 30 },
+        { wch: 34 },
+        { wch: 48 },
+        { wch: 14 },
+        { wch: 16 },
+        { wch: 18 },
+        { wch: 18 },
+        { wch: 22 },
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Certificates");
+      XLSX.writeFile(wb, "certificates-sample.xlsx");
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Failed to generate sample Excel file");
+    }
+  };
+
+  const handleBulkSheetUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const lowerName = file.name.toLowerCase();
+    try {
+      let text = "";
+      if (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) {
+        const XLSX = await import("xlsx");
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const firstSheet = wb.SheetNames[0];
+        if (!firstSheet) {
+          onError?.("Excel file has no sheets.");
+          return;
+        }
+        const jsonRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets[firstSheet], { defval: "" });
+        if (jsonRows.length === 0) {
+          onError?.("Excel sheet is empty.");
+          return;
+        }
+        const header = [
+          "RecipientName",
+          "AwardTitle",
+          "CourseOrReason",
+          "Citation",
+          "Date",
+          "Duration",
+          "Grade",
+          "CertificateID",
+          "Photo",
+        ];
+        const pick = (row: Record<string, unknown>, aliases: string[]): string => {
+          for (const key of Object.keys(row)) {
+            if (aliases.includes(key.trim().toLowerCase())) return String(row[key] ?? "").trim();
+          }
+          return "";
+        };
+        const lines = [
+          header.join(","),
+          ...jsonRows.map((row) =>
+            [
+              pick(row, ["recipientname", "recipient", "name", "full name", "fullname"]),
+              pick(row, ["awardtitle", "heading", "title", "award", "certificate"]),
+              pick(row, ["courseorreason", "course", "program", "event", "subject"]),
+              pick(row, ["citation", "reason", "description"]),
+              pick(row, ["date", "completiondate", "issuedate"]),
+              pick(row, ["duration", "hours"]),
+              pick(row, ["grade", "score", "gradescore", "rank"]),
+              pick(row, ["certificateid", "certid", "id"]),
+              pick(row, ["photo", "image", "photo path", "image path", "avatar"]),
+            ]
+              .map(csvEscapeCell)
+              .join(",")
+          ),
+        ];
+        text = lines.join("\n");
+      } else {
+        text = await file.text();
+      }
+      setBulkCsv(text);
+      setBulkIndex(0);
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Failed to read Excel/CSV file");
+    }
+  };
+
+  const handleBulkPhotosUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).filter(
+      (f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)
+    );
+    e.target.value = "";
+    if (files.length === 0) return;
+    const next = { ...bulkPhotos };
+    for (const file of files) {
+      const url = URL.createObjectURL(file);
+      bulkPhotoUrlsRef.current.push(url);
+      const base = file.name.trim().toLowerCase();
+      next[base] = url;
+      const stem = stripExt(base);
+      if (stem) next[stem] = url;
+      const rel = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+      if (rel) next[rel.replace(/\\/g, "/").toLowerCase()] = url;
+    }
+    setBulkPhotos(next);
+    setBulkPhotoCount((c) => c + files.length);
+  };
+
   const drawCertificate = useCallback(
-    async (canvas: HTMLCanvasElement, scale: number) => {
+    async (canvas: HTMLCanvasElement, scale: number, override?: BulkCertRecord | null) => {
+      const activeRecipient = override?.recipientName || recipientName;
+      const activeHeading = override?.heading || heading;
+      const activeCourse = override?.courseName || courseName;
+      const activeReason = override?.reasonText || reasonText;
+      const activeDate = override?.completionDate || completionDate;
+      const activeDuration = override?.duration || duration;
+      const activeGrade = override?.gradeScore || gradeScore;
+      const activeCertId = override?.certId || certId;
+      const activeRightPhoto = override ? resolveBulkPhotoSrc(override) : rightPhotoSrc;
       const tpl = activeTemplate;
       const isLand = orientation === "landscape";
       const W = isLand ? 1400 : 990;
@@ -1256,6 +1797,389 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         ctx.strokeRect(36, 36, W - 72, H - 72);
         ctx.lineWidth = 1;
         ctx.strokeRect(46, 46, W - 92, H - 92);
+      } else if (tpl.layout === "crimson-gold-corners") {
+        // Multi-band navy, gold, and crimson outer frame + multi-scroll gold filigree corners
+        ctx.fillStyle = "#0b2239";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#f3d58d";
+        ctx.fillRect(10, 10, W - 20, H - 20);
+        ctx.fillStyle = "#0f294a";
+        ctx.fillRect(16, 16, W - 32, H - 32);
+        ctx.fillStyle = "#c59b27";
+        ctx.fillRect(24, 24, W - 48, H - 48);
+        ctx.fillStyle = "#b91c1c";
+        ctx.fillRect(30, 30, W - 60, H - 60);
+        ctx.fillStyle = tpl.bg;
+        ctx.fillRect(54, 54, W - 108, H - 108);
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(60, 60, W - 120, H - 120);
+
+        const cPts = [
+          [72, 72, 1, 1],
+          [W - 72, 72, -1, 1],
+          [72, H - 72, 1, -1],
+          [W - 72, H - 72, -1, -1],
+        ];
+        for (const [ox, oy, sx, sy] of cPts) {
+          ctx.save();
+          ctx.translate(ox, oy);
+          ctx.scale(sx, sy);
+          const fg = ctx.createLinearGradient(0, 0, 110, 110);
+          fg.addColorStop(0, "#f3d58d");
+          fg.addColorStop(0.5, "#d4af37");
+          fg.addColorStop(1, "#92400e");
+          ctx.fillStyle = fg;
+          for (const [rx, ry, rw, rh, rot] of [
+            [28, 12, 26, 9, 0.15],
+            [56, 20, 22, 8, 0.35],
+            [12, 28, 9, 26, -0.15],
+            [20, 56, 8, 22, -0.35],
+            [26, 26, 18, 10, 0.78],
+          ]) {
+            ctx.save();
+            ctx.translate(rx, ry);
+            ctx.rotate(rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rw, rh, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(8, 8, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#78350f";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (tpl.layout === "floral-blue-border") {
+        // Ornate crimson border + royal blue diamond-lattice mosaic + layered floral corner bouquets
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(14, 14, W - 28, H - 28);
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 16;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        const floralPts = [
+          [82, 82, 1, 1],
+          [W - 82, 82, -1, 1],
+          [82, H - 82, 1, -1],
+          [W - 82, H - 82, -1, -1],
+        ];
+        for (const [fx, fy, sx, sy] of floralPts) {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.scale(sx, sy);
+          for (const [lx, ly, lr] of [
+            [36, -6, 0.2],
+            [62, 6, 0.45],
+            [-6, 36, 1.3],
+            [6, 62, 1.1],
+            [26, 26, 0.78],
+          ]) {
+            ctx.save();
+            ctx.translate(lx, ly);
+            ctx.rotate(lr);
+            ctx.fillStyle = "#16a34a";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 18, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          for (const [bx, by, br] of [
+            [0, 0, 16],
+            [30, 8, 12],
+            [8, 30, 12],
+          ]) {
+            for (let a = 0; a < 5; a++) {
+              const ang = (a * Math.PI * 2) / 5;
+              ctx.fillStyle = a % 2 === 0 ? "#ec4899" : "#f472b6";
+              ctx.beginPath();
+              ctx.arc(bx + Math.cos(ang) * (br * 0.55), by + Math.sin(ang) * (br * 0.55), br * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath();
+            ctx.arc(bx, by, br * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      } else if (tpl.layout === "navy-gold-curves") {
+        // Cream guilloche wave lines + royal navy side bands + double-layered gold/navy sweeping corner waves
+        ctx.strokeStyle = "rgba(212,175,55,0.18)";
+        ctx.lineWidth = 1.5;
+        for (let wy = 80; wy < H - 60; wy += 24) {
+          ctx.beginPath();
+          for (let wx = 40; wx <= W - 40; wx += 32) {
+            const yOff = Math.sin(wx * 0.016 + wy * 0.02) * 8;
+            if (wx === 40) ctx.moveTo(wx, wy + yOff);
+            else ctx.lineTo(wx, wy + yOff);
+          }
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#1e3a8a";
+        ctx.fillRect(0, 0, 26, H);
+        ctx.fillRect(W - 26, 0, 26, H);
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(38, 38, W - 76, H - 76);
+
+        const cornerWaves = [
+          [0, 0, 1, 1],
+          [W, 0, -1, 1],
+          [0, H, 1, -1],
+          [W, H, -1, -1],
+        ];
+        for (const [cxw, cyw, sx, sy] of cornerWaves) {
+          ctx.save();
+          ctx.translate(cxw, cyw);
+          ctx.scale(sx, sy);
+          ctx.fillStyle = "#172554";
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(290, 0);
+          ctx.bezierCurveTo(180, 42, 85, 95, 0, 250);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#f3d58d";
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(290, 0);
+          ctx.bezierCurveTo(180, 42, 85, 95, 0, 250);
+          ctx.stroke();
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(240, 0);
+          ctx.bezierCurveTo(140, 38, 65, 80, 0, 200);
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (tpl.layout === "emerald-gold-crest") {
+        // Deep emerald sweeping top & bottom waves + gold trim + top-right 24-point serrated rosette medal
+        ctx.fillStyle = "#064e3b";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = tpl.bg;
+        ctx.fillRect(26, 26, W - 52, H - 52);
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+
+        ctx.fillStyle = "#064e3b";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(W, 0);
+        ctx.lineTo(W, 145);
+        ctx.bezierCurveTo(W * 0.65, 35, W * 0.35, 35, 0, 125);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(W, H);
+        ctx.lineTo(W, H - 105);
+        ctx.bezierCurveTo(W * 0.6, H - 15, W * 0.35, H - 25, 0, H - 130);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#f3d58d";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 125);
+        ctx.bezierCurveTo(W * 0.35, 35, W * 0.65, 35, W, 145);
+        ctx.stroke();
+
+        // Top-right serrated crimson & gold rosette badge
+        const rx = W - (isLand ? 165 : 130);
+        const ry = 178;
+        ctx.save();
+        ctx.fillStyle = "#d4af37";
+        for (const offset of [-18, 18]) {
+          ctx.beginPath();
+          ctx.moveTo(rx + offset - 14, ry + 32);
+          ctx.lineTo(rx + offset + 14, ry + 32);
+          ctx.lineTo(rx + offset + 18, ry + 96);
+          ctx.lineTo(rx + offset, ry + 82);
+          ctx.lineTo(rx + offset - 18, ry + 96);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.beginPath();
+        for (let i = 0; i < 48; i++) {
+          const ang = (i * Math.PI * 2) / 48;
+          const rad = i % 2 === 0 ? 54 : 47;
+          const px = rx + Math.cos(ang) * rad;
+          const py = ry + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "#b91c1c";
+        ctx.fill();
+        ctx.strokeStyle = "#f3d58d";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#fff8eb";
+        ctx.beginPath();
+        ctx.arc(rx, ry, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#991b1b";
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("OFFICIAL", rx, ry - 7);
+        ctx.fillText("HONOURS", rx, ry + 9);
+        ctx.restore();
+      } else if (tpl.layout === "imperial-crimson-curtain") {
+        // Scalloped crimson drapes + diamond gold trim + emerald serrated award seal
+        ctx.strokeStyle = "#991b1b";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(16, 16, W - 32, H - 32);
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(34, 34, W - 68, H - 68);
+
+        const drapes = [
+          [0, 0, 1, 1],
+          [W, 0, -1, 1],
+          [0, H, 1, -1],
+          [W, H, -1, -1],
+        ];
+        for (const [dx, dy, sx, sy] of drapes) {
+          ctx.save();
+          ctx.translate(dx, dy);
+          ctx.scale(sx, sy);
+          const dg = ctx.createLinearGradient(0, 0, 260, 180);
+          dg.addColorStop(0, "#7f1d1d");
+          dg.addColorStop(1, "#dc2626");
+          ctx.fillStyle = dg;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(310, 0);
+          ctx.bezierCurveTo(220, 60, 110, 100, 0, 220);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#f3d58d";
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (tpl.layout === "royal-banner-photo") {
+        // Bold crimson curved top header + gold/navy trim + bottom curved band
+        const hg = ctx.createLinearGradient(0, 0, 0, 210);
+        hg.addColorStop(0, "#7f1d1d");
+        hg.addColorStop(1, "#b91c1c");
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(W, 0);
+        ctx.lineTo(W, 205);
+        ctx.quadraticCurveTo(W / 2, 165, 0, 205);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#f3d58d";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 207);
+        ctx.quadraticCurveTo(W / 2, 167, W, 207);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, 215);
+        ctx.quadraticCurveTo(W / 2, 175, W, 215);
+        ctx.stroke();
+
+        ctx.fillStyle = "#991b1b";
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(W, H);
+        ctx.lineTo(W, H - 56);
+        ctx.quadraticCurveTo(W / 2, H - 30, 0, H - 56);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#f3d58d";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, H - 58);
+        ctx.quadraticCurveTo(W / 2, H - 32, W, H - 58);
+        ctx.stroke();
+      } else if (tpl.layout === "amber-gold-waves") {
+        // Amber-gold frame + sweeping navy & gold corner ribbons
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+
+        ctx.fillStyle = "#1e3a8a";
+        ctx.beginPath();
+        ctx.moveTo(W - 360, 0);
+        ctx.lineTo(W, 0);
+        ctx.lineTo(W, 140);
+        ctx.quadraticCurveTo(W - 160, 96, W - 360, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#1e3a8a";
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(360, H);
+        ctx.quadraticCurveTo(160, H - 96, 0, H - 140);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (tpl.layout === "forest-floral-border") {
+        // Amber outer frame + deep emerald geometric corner brackets + gold inner accents
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.strokeStyle = "#14532d";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+
+        const brackets = [
+          [26, 26, 1, 1],
+          [W - 26, 26, -1, 1],
+          [26, H - 26, 1, -1],
+          [W - 26, H - 26, -1, -1],
+        ];
+        for (const [bx, by, sx, sy] of brackets) {
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.scale(sx, sy);
+          ctx.fillStyle = "#14532d";
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(140, 0);
+          ctx.lineTo(96, 36);
+          ctx.lineTo(36, 36);
+          ctx.lineTo(36, 96);
+          ctx.lineTo(0, 140);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#f3d58d";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+        }
       } else {
         // minimal-swiss
         ctx.strokeStyle = tpl.primary;
@@ -1276,6 +2200,15 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         }
       }
 
+      let rightPhotoImg: HTMLImageElement | null = null;
+      if (activeRightPhoto) {
+        try {
+          rightPhotoImg = await loadImage(activeRightPhoto);
+        } catch {
+          rightPhotoImg = null;
+        }
+      }
+
       let sig1Img: HTMLImageElement | null = null;
       if (sig1Src) {
         try {
@@ -1286,11 +2219,11 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       }
 
       let qrCanvas: HTMLCanvasElement | null = null;
-      if (showQr && (verifyUrl.trim() || certId.trim())) {
+      if (showQr && (verifyUrl.trim() || activeCertId.trim())) {
         try {
           const QRCode = (await import("qrcode")).default;
           qrCanvas = document.createElement("canvas");
-          await QRCode.toCanvas(qrCanvas, verifyUrl.trim() || certId.trim(), {
+          await QRCode.toCanvas(qrCanvas, verifyUrl.trim() || activeCertId.trim(), {
             width: 112,
             margin: 1,
             color: {
@@ -1305,39 +2238,169 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
 
       const cx = tpl.layout === "modern-left" ? W / 2 + 28 : W / 2;
       const contentMaxW = isLand ? 1040 : 760;
+      const isHeaderDark =
+        tpl.layout === "academic-crest" || tpl.layout === "royal-banner-photo";
+      const isCeremonial =
+        tpl.layout === "crimson-gold-corners" ||
+        tpl.layout === "floral-blue-border" ||
+        tpl.layout === "navy-gold-curves" ||
+        tpl.layout === "emerald-gold-crest" ||
+        tpl.layout === "imperial-crimson-curtain" ||
+        tpl.layout === "royal-banner-photo" ||
+        tpl.layout === "amber-gold-waves" ||
+        tpl.layout === "forest-floral-border";
 
-      // Top Issuer Header
-      let y = tpl.layout === "academic-crest" ? 90 : isLand ? 105 : 130;
+      let y =
+        tpl.layout === "royal-banner-photo"
+          ? 76
+          : tpl.layout === "academic-crest"
+          ? 90
+          : isLand
+          ? 105
+          : 130;
 
       if (logoImg) {
-        const maxLogoH = 58;
-        const ratio = Math.min(maxLogoH / logoImg.height, 180 / logoImg.width);
-        const lw = logoImg.width * ratio;
-        const lh = logoImg.height * ratio;
-        ctx.drawImage(logoImg, cx - lw / 2, y - 34, lw, lh);
-        y += lh + 12;
+        if (isCeremonial) {
+          const lx = isLand ? 140 : 110;
+          const ly = tpl.layout === "royal-banner-photo" ? 104 : 155;
+          const r = 48;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx, ly, r, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(logoImg, lx - r, ly - r, r * 2, r * 2);
+          ctx.restore();
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(lx, ly, r, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          const maxLogoH = 58;
+          const ratio = Math.min(maxLogoH / logoImg.height, 180 / logoImg.width);
+          const lw = logoImg.width * ratio;
+          const lh = logoImg.height * ratio;
+          ctx.drawImage(logoImg, cx - lw / 2, y - 34, lw, lh);
+          y += lh + 12;
+        }
+      }
+
+      if (rightPhotoImg || tpl.layout === "royal-banner-photo") {
+        const px = W - (isLand ? 200 : 155);
+        const py = tpl.layout === "royal-banner-photo" ? 255 : 115;
+        const pw = 112;
+        const ph = 132;
+        if (rightPhotoImg) {
+          ctx.save();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(px - 4, py - 4, pw + 8, ph + 8);
+          ctx.strokeStyle = tpl.accent;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(px - 4, py - 4, pw + 8, ph + 8);
+          ctx.drawImage(rightPhotoImg, px, py, pw, ph);
+          ctx.restore();
+        } else if (tpl.layout === "royal-banner-photo") {
+          ctx.save();
+          ctx.fillStyle = "#f1f5f9";
+          ctx.fillRect(px, py, pw, ph);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px, py, pw, ph);
+          ctx.fillStyle = "#94a3b8";
+          ctx.beginPath();
+          ctx.arc(px + pw / 2, py + 48, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(px + pw / 2, py + 115, 34, Math.PI, 0);
+          ctx.fill();
+          ctx.restore();
+        }
       }
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle =
-        tpl.layout === "academic-crest" ? "#ffffff" : tpl.primary;
-      ctx.font = "bold 22px system-ui, -apple-system, sans-serif";
-      ctx.fillText((issuerName || "ORGANIZATION NAME").toUpperCase(), cx, y, contentMaxW);
+      ctx.fillStyle = isHeaderDark ? "#ffffff" : tpl.primary;
+      ctx.font = isCeremonial
+        ? "bold 36px system-ui, -apple-system, sans-serif"
+        : "bold 22px system-ui, -apple-system, sans-serif";
+      ctx.fillText((issuerName || "ORGANIZATION NAME").toUpperCase(), cx, y, contentMaxW - 220);
 
-      y += tpl.layout === "academic-crest" ? 84 : isLand ? 68 : 88;
+      if (isCeremonial && (issuerAddress.trim() || establishedYear.trim())) {
+        y += 34;
+        ctx.fillStyle = isHeaderDark ? "rgba(255,255,255,0.92)" : tpl.text;
+        ctx.font = "600 17px system-ui, sans-serif";
+        const subLine = [issuerAddress.trim(), establishedYear.trim()].filter(Boolean).join("  •  ");
+        ctx.fillText(subLine, cx, y, contentMaxW - 220);
+      }
 
-      // Certificate Heading
-      ctx.fillStyle = tpl.layout === "ornate-gold" || tpl.layout === "academic-crest" ? tpl.primary : tpl.text;
-      ctx.font = isLand
-        ? "bold 52px Georgia, 'Times New Roman', serif"
-        : "bold 46px Georgia, 'Times New Roman', serif";
-      ctx.fillText(heading || "CERTIFICATE OF COMPLETION", cx, y, contentMaxW);
+      y +=
+        tpl.layout === "royal-banner-photo"
+          ? 122
+          : tpl.layout === "academic-crest"
+          ? 84
+          : isCeremonial
+          ? 64
+          : isLand
+          ? 68
+          : 88;
 
-      // Decorative rule under heading
-      y += 38;
-      ctx.fillStyle = tpl.accent;
-      ctx.fillRect(cx - 110, y, 220, 3);
+      if (isCeremonial) {
+        const bannerW = Math.min(contentMaxW * 0.72, 640);
+        const bannerH = 58;
+        const bx = cx - bannerW / 2;
+        const by = y - bannerH / 2;
+        const bannerFill =
+          tpl.layout === "imperial-crimson-curtain"
+            ? "#0f4c5c"
+            : tpl.layout === "navy-gold-curves"
+            ? "#fff8eb"
+            : "#991b1b";
+        const bannerText =
+          tpl.layout === "navy-gold-curves"
+            ? "#b91c1c"
+            : "#fef08a";
+
+        ctx.fillStyle = tpl.layout === "navy-gold-curves" ? "#d4af37" : "#7f1d1d";
+        ctx.beginPath();
+        ctx.moveTo(bx - 32, by + 10);
+        ctx.lineTo(bx + 12, by + 10);
+        ctx.lineTo(bx + 12, by + bannerH + 8);
+        ctx.lineTo(bx - 32, by + bannerH + 8);
+        ctx.lineTo(bx - 16, by + bannerH / 2 + 9);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(bx + bannerW + 32, by + 10);
+        ctx.lineTo(bx + bannerW - 12, by + 10);
+        ctx.lineTo(bx + bannerW - 12, by + bannerH + 8);
+        ctx.lineTo(bx + bannerW + 32, by + bannerH + 8);
+        ctx.lineTo(bx + bannerW + 16, by + bannerH / 2 + 9);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = bannerFill;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bannerW, bannerH, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = bannerText;
+        ctx.font = "bold 28px Georgia, 'Times New Roman', serif";
+        ctx.fillText(activeHeading || "CERTIFICATE OF COMPLETION", cx, y + 1, bannerW - 32);
+      } else {
+        ctx.fillStyle = tpl.layout === "ornate-gold" || tpl.layout === "academic-crest" ? tpl.primary : tpl.text;
+        ctx.font = isLand
+          ? "bold 52px Georgia, 'Times New Roman', serif"
+          : "bold 46px Georgia, 'Times New Roman', serif";
+        ctx.fillText(activeHeading || "CERTIFICATE OF COMPLETION", cx, y, contentMaxW);
+
+        y += 38;
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(cx - 110, y, 220, 3);
+      }
 
       // Subtitle
       y += 40;
@@ -1351,10 +2414,10 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       ctx.font = isLand
         ? "italic bold 66px Georgia, 'Times New Roman', serif"
         : "italic bold 58px Georgia, 'Times New Roman', serif";
-      ctx.fillText(recipientName || "Recipient Name", cx, y, contentMaxW);
+      ctx.fillText(activeRecipient || "Recipient Name", cx, y, contentMaxW);
 
       // Underline under recipient name
-      const nameW = Math.min(ctx.measureText(recipientName || "Recipient Name").width + 80, contentMaxW * 0.78);
+      const nameW = Math.min(ctx.measureText(activeRecipient || "Recipient Name").width + 80, contentMaxW * 0.78);
       y += 44;
       ctx.strokeStyle = tpl.accent;
       ctx.lineWidth = 2;
@@ -1367,13 +2430,13 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       y += isLand ? 50 : 62;
       ctx.fillStyle = tpl.primary;
       ctx.font = "bold 30px system-ui, -apple-system, sans-serif";
-      ctx.fillText(courseName || "Course / Program Name", cx, y, contentMaxW);
+      ctx.fillText(activeCourse || "Course / Program Name", cx, y, contentMaxW);
 
       // Reason / Citation paragraph
       y += 44;
       ctx.fillStyle = tpl.muted;
       ctx.font = "400 19px system-ui, -apple-system, sans-serif";
-      const reasonLines = wrapText(ctx, reasonText || "", contentMaxW * 0.85);
+      const reasonLines = wrapText(ctx, activeReason || "", contentMaxW * 0.85);
       for (const line of reasonLines.slice(0, 3)) {
         ctx.fillText(line, cx, y);
         y += 28;
@@ -1381,10 +2444,10 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
 
       // Metadata Pill Row (Date, Duration, Grade, Cert ID)
       const metaItems: string[] = [];
-      if (completionDate.trim()) metaItems.push(`Date: ${completionDate.trim()}`);
-      if (duration.trim()) metaItems.push(`Duration: ${duration.trim()}`);
-      if (gradeScore.trim()) metaItems.push(`Grade: ${gradeScore.trim()}`);
-      if (certId.trim()) metaItems.push(`ID: ${certId.trim()}`);
+      if (activeDate.trim()) metaItems.push(`Date: ${activeDate.trim()}`);
+      if (activeDuration.trim()) metaItems.push(`Duration: ${activeDuration.trim()}`);
+      if (activeGrade.trim()) metaItems.push(`Grade: ${activeGrade.trim()}`);
+      if (activeCertId.trim()) metaItems.push(`ID: ${activeCertId.trim()}`);
 
       if (metaItems.length > 0) {
         const metaY = isLand ? H - 245 : H - 300;
@@ -1403,13 +2466,19 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         ctx.fillText(metaStr, cx, metaY + 1, pillW - 24);
       }
 
-      // Footer: Signatures + Seal + QR
+      // Footer: Signatures (1, 2, or 3) + Seal + QR
       const footerY = isLand ? H - 125 : H - 155;
-      const sigWidth = 230;
-      const leftSigX = showSecondSig ? cx - (isLand ? 310 : 215) : cx - (isLand ? 240 : 160);
-      const rightSigX = cx + (isLand ? 310 : 215);
+      const sigWidth = showThirdSig ? 200 : 230;
+      const leftSigX = showThirdSig
+        ? cx - (isLand ? 360 : 245)
+        : showSecondSig
+        ? cx - (isLand ? 310 : 215)
+        : cx - (isLand ? 240 : 160);
+      const midSigX = cx;
+      const rightSigX = showThirdSig
+        ? cx + (isLand ? 360 : 245)
+        : cx + (isLand ? 310 : 215);
 
-      // Signatory 1
       if (sig1Img) {
         const maxSigH = 44;
         const sr = Math.min(maxSigH / sig1Img.height, 140 / sig1Img.width);
@@ -1431,8 +2500,24 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       ctx.font = "500 13px system-ui, sans-serif";
       ctx.fillText(sig1Title || "Director", leftSigX, footerY + 42, sigWidth);
 
-      // Signatory 2 (optional)
       if (showSecondSig) {
+        const s2X = showThirdSig ? midSigX : rightSigX;
+        ctx.strokeStyle = tpl.muted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(s2X - sigWidth / 2, footerY);
+        ctx.lineTo(s2X + sigWidth / 2, footerY);
+        ctx.stroke();
+
+        ctx.fillStyle = tpl.text;
+        ctx.font = "bold 17px system-ui, sans-serif";
+        ctx.fillText(sig2Name || "Co-Signatory", s2X, footerY + 22, sigWidth);
+        ctx.fillStyle = tpl.muted;
+        ctx.font = "500 13px system-ui, sans-serif";
+        ctx.fillText(sig2Title || "Board Chairperson", s2X, footerY + 42, sigWidth);
+      }
+
+      if (showThirdSig) {
         ctx.strokeStyle = tpl.muted;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -1442,16 +2527,15 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
 
         ctx.fillStyle = tpl.text;
         ctx.font = "bold 17px system-ui, sans-serif";
-        ctx.fillText(sig2Name || "Co-Signatory", rightSigX, footerY + 22, sigWidth);
+        ctx.fillText(sig3Name || "Program Coordinator", rightSigX, footerY + 22, sigWidth);
         ctx.fillStyle = tpl.muted;
         ctx.font = "500 13px system-ui, sans-serif";
-        ctx.fillText(sig2Title || "Chief Executive Officer", rightSigX, footerY + 42, sigWidth);
+        ctx.fillText(sig3Title || "Coordinator", rightSigX, footerY + 42, sigWidth);
       }
 
-      // Center Seal
       if (sealStyle !== "none") {
-        const sx = cx;
-        const sy = footerY + 6;
+        const sx = showThirdSig ? W - (isLand ? 150 : 120) : cx;
+        const sy = showThirdSig ? (isLand ? H - 235 : H - 280) : footerY + 6;
         if (sealStyle === "gold-ribbon") {
           // Ribbons
           ctx.fillStyle = tpl.primary;
@@ -1539,6 +2623,8 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       orientation,
       sealStyle,
       issuerName,
+      issuerAddress,
+      establishedYear,
       heading,
       subtitle,
       recipientName,
@@ -1553,9 +2639,14 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
       sig2Name,
       sig2Title,
       showSecondSig,
+      sig3Name,
+      sig3Title,
+      showThirdSig,
       showQr,
       verifyUrl,
       logoSrc,
+      rightPhotoSrc,
+      resolveBulkPhotoSrc,
       sig1Src,
     ]
   );
@@ -1566,12 +2657,87 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
     if (!canvas) return;
     let cancelled = false;
     (async () => {
-      if (!cancelled) await drawCertificate(canvas, 1);
+      if (!cancelled) {
+        await drawCertificate(canvas, 1, mode === "bulk" ? activeBulkRecord : null);
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [drawCertificate]);
+  }, [drawCertificate, mode, activeBulkRecord]);
+
+  const handleBulkPdfExport = async () => {
+    if (bulkRecords.length === 0) {
+      onError?.("Add at least one row to the Excel/CSV list first.");
+      return;
+    }
+    setExporting(true);
+    onProcessing?.(true);
+    try {
+      const { jsPDF } = await import("jspdf");
+      const isLand = orientation === "landscape";
+      const pdfW = isLand ? 297 : 210;
+      const pdfH = isLand ? 210 : 297;
+      const doc = new jsPDF({
+        orientation: isLand ? "landscape" : "portrait",
+        unit: "mm",
+        format: "a4",
+      });
+      for (let i = 0; i < bulkRecords.length; i++) {
+        const off = document.createElement("canvas");
+        await drawCertificate(off, quality, bulkRecords[i]);
+        const imgData = off.toDataURL("image/png");
+        if (i > 0) doc.addPage("a4", isLand ? "landscape" : "portrait");
+        doc.addImage(imgData, "PNG", 0, 0, pdfW, pdfH, undefined, "FAST");
+      }
+      doc.save(`certificates-bulk-${bulkRecords.length}-${quality}x.pdf`);
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Bulk PDF export failed");
+    } finally {
+      setExporting(false);
+      onProcessing?.(false);
+    }
+  };
+
+  const handleBulkZipExport = async () => {
+    if (bulkRecords.length === 0) {
+      onError?.("Add at least one row to the Excel/CSV list first.");
+      return;
+    }
+    setExporting(true);
+    onProcessing?.(true);
+    try {
+      const JSZip = (await import("jszip")).default;
+      const zip = new JSZip();
+      const mime =
+        imageFormat === "png" ? "image/png" : imageFormat === "jpeg" ? "image/jpeg" : "image/webp";
+      const ext = imageFormat === "jpeg" ? "jpg" : imageFormat;
+      for (let i = 0; i < bulkRecords.length; i++) {
+        const rec = bulkRecords[i];
+        const off = document.createElement("canvas");
+        await drawCertificate(off, quality, rec);
+        const blob = await new Promise<Blob | null>((res) => off.toBlob(res, mime, 0.96));
+        if (blob) {
+          const safe = `${rec.certId || i + 1}-${rec.recipientName}`
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, "-");
+          zip.file(`${safe}.${ext}`, blob);
+        }
+      }
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `certificates-bulk-${bulkRecords.length}-${quality}x.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Bulk ZIP export failed");
+    } finally {
+      setExporting(false);
+      onProcessing?.(false);
+    }
+  };
 
   const handleExportImage = async () => {
     setExporting(true);
@@ -1630,6 +2796,7 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
 
   const categories = [
     "All",
+    "Premium Templates",
     "Classic & Academic",
     "Corporate & Executive",
     "Modern & Tech",
@@ -1676,6 +2843,26 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex rounded-lg bg-bg-base border border-border-base p-0.5">
+            <button
+              type="button"
+              onClick={() => setMode("single")}
+              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
+                mode === "single" ? "bg-[#087CF5] text-white" : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              Single
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("bulk")}
+              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
+                mode === "bulk" ? "bg-[#087CF5] text-white" : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              Bulk Excel ({bulkRecords.length})
+            </button>
+          </div>
           <button
             type="button"
             onClick={handleReset}
@@ -1723,6 +2910,104 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
               Selecting any certificate or award automatically sets its heading, citation, and a matching design template — or pick any of the {CERT_TEMPLATES.length} templates above.
             </p>
           </div>
+
+          {/* Bulk Excel / CSV Panel */}
+          {mode === "bulk" && (
+            <div className="p-4 rounded-xl bg-bg-surface border border-accent/30 tool-card-glow-2 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-text-primary">
+                  Bulk Excel / CSV Batch ({bulkRecords.length})
+                </h3>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleDownloadSampleExcel}
+                    className="px-2.5 py-1 rounded-md border border-accent/40 bg-accent/10 text-accent text-xs font-semibold hover:bg-accent/15 cursor-pointer"
+                  >
+                    Download Sample Excel
+                  </button>
+                  <label className="px-2.5 py-1 rounded-md border border-border-strong bg-bg-elevated text-xs font-semibold cursor-pointer hover:bg-bg-hover">
+                    Upload Excel / CSV
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls,.csv,.txt"
+                      onChange={handleBulkSheetUpload}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-border-base bg-bg-base/60 p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-text-primary">Photos</span>
+                  <span className="px-2 py-0.5 rounded-full bg-accent-subtle text-[11px] font-mono font-bold text-accent-ink">
+                    {matchedBulkPhotoCount}/{bulkRecords.length} matched
+                  </span>
+                  {bulkPhotoCount > 0 && (
+                    <span className="text-[11px] text-text-tertiary">({bulkPhotoCount} loaded)</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <label className="px-2 py-1 rounded-md border border-border-base bg-bg-surface text-[11px] font-semibold cursor-pointer hover:border-accent">
+                    Select Photo Folder
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      {...({ webkitdirectory: "", directory: "" } as Record<string, string>)}
+                      onChange={handleBulkPhotosUpload}
+                      className="sr-only"
+                    />
+                  </label>
+                  <label className="px-2 py-1 rounded-md border border-border-base bg-bg-surface text-[11px] font-semibold cursor-pointer hover:border-accent">
+                    Add Images
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleBulkPhotosUpload}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <textarea
+                rows={5}
+                value={bulkCsv}
+                onChange={(e) => {
+                  setBulkCsv(e.target.value);
+                  setBulkIndex(0);
+                }}
+                className="w-full rounded-lg border border-border-base bg-bg-base p-2.5 font-mono text-[11px] text-text-primary outline-none focus:border-[#087CF5]"
+              />
+
+              {bulkRecords.length > 0 && (
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    disabled={bulkIndex <= 0}
+                    onClick={() => setBulkIndex((i) => Math.max(0, i - 1))}
+                    className="px-2.5 py-1 rounded-md border border-border-base text-xs font-semibold disabled:opacity-40 cursor-pointer"
+                  >
+                    ← Prev
+                  </button>
+                  <span className="text-xs font-mono font-bold text-text-secondary truncate">
+                    {Math.min(bulkIndex + 1, bulkRecords.length)}/{bulkRecords.length}: {activeBulkRecord?.recipientName}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={bulkIndex >= bulkRecords.length - 1}
+                    onClick={() => setBulkIndex((i) => Math.min(bulkRecords.length - 1, i + 1))}
+                    className="px-2.5 py-1 rounded-md border border-border-base text-xs font-semibold disabled:opacity-40 cursor-pointer"
+                  >
+                    Next →
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Quick Style & Orientation */}
           <div className="p-4 rounded-xl bg-bg-surface border border-border-base space-y-3">
@@ -1777,6 +3062,26 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
+                <label className="block text-xs font-medium text-text-secondary mb-1">Location / Address</label>
+                <input
+                  type="text"
+                  value={issuerAddress}
+                  onChange={(e) => setIssuerAddress(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-bg-base border border-border-base text-sm text-text-primary focus:outline-hidden focus:border-[#087CF5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-text-secondary mb-1">Established Year</label>
+                <input
+                  type="text"
+                  value={establishedYear}
+                  onChange={(e) => setEstablishedYear(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-bg-base border border-border-base text-sm text-text-primary focus:outline-hidden focus:border-[#087CF5]"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
                 <label className="block text-xs font-medium text-text-secondary mb-1">Certificate Heading</label>
                 <input
                   type="text"
@@ -1808,6 +3113,26 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
                   <button
                     type="button"
                     onClick={() => setLogoSrc(null)}
+                    className="text-xs text-danger font-semibold hover:underline cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-text-secondary mb-1">Recipient Photo / Right Emblem (Optional)</label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e.target.files?.[0] || null, setRightPhotoSrc)}
+                  className="text-xs text-text-secondary file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#087CF5]/10 file:text-[#087CF5] hover:file:bg-[#087CF5]/20 cursor-pointer"
+                />
+                {rightPhotoSrc && (
+                  <button
+                    type="button"
+                    onClick={() => setRightPhotoSrc(null)}
                     className="text-xs text-danger font-semibold hover:underline cursor-pointer"
                   >
                     Remove
@@ -1976,6 +3301,39 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
               </div>
             )}
 
+            <label className="flex items-center gap-2 text-xs font-medium text-text-primary cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                checked={showThirdSig}
+                onChange={(e) => setShowThirdSig(e.target.checked)}
+                className="rounded border-border-base accent-[#087CF5]"
+              />
+              Include Third Signatory (3-Column Footer)
+            </label>
+
+            {showThirdSig && (
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-medium text-text-secondary mb-1">Signatory 3 Name</label>
+                  <input
+                    type="text"
+                    value={sig3Name}
+                    onChange={(e) => setSig3Name(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-bg-base border border-border-base text-sm text-text-primary focus:outline-hidden focus:border-[#087CF5]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-text-secondary mb-1">Signatory 3 Title</label>
+                  <input
+                    type="text"
+                    value={sig3Title}
+                    onChange={(e) => setSig3Title(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-bg-base border border-border-base text-sm text-text-primary focus:outline-hidden focus:border-[#087CF5]"
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="pt-1 space-y-2">
               <label className="flex items-center gap-2 text-xs font-medium text-text-primary cursor-pointer">
                 <input
@@ -2044,22 +3402,45 @@ export default function CertificateOfCompletionTool({ onProcessing, onError }: T
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={exporting}
-                  onClick={handleExportImage}
-                  className="px-3.5 py-2 rounded-lg text-xs font-semibold border border-border-base bg-bg-base text-text-primary hover:border-[#087CF5] transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  Download {imageFormat.toUpperCase()}
-                </button>
-                <button
-                  type="button"
-                  disabled={exporting}
-                  onClick={handleExportPdf}
-                  className="btn-primary px-4 py-2 text-xs cursor-pointer disabled:opacity-50"
-                >
-                  {exporting ? "Generating..." : "Download A4 PDF"}
-                </button>
+                {mode === "single" ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled={exporting}
+                      onClick={handleExportImage}
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold border border-border-base bg-bg-base text-text-primary hover:border-[#087CF5] transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      Download {imageFormat.toUpperCase()}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={exporting}
+                      onClick={handleExportPdf}
+                      className="btn-primary px-4 py-2 text-xs cursor-pointer disabled:opacity-50"
+                    >
+                      {exporting ? "Generating..." : "Download A4 PDF"}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      disabled={exporting || bulkRecords.length === 0}
+                      onClick={handleBulkZipExport}
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold border border-border-base bg-bg-base text-text-primary hover:border-[#087CF5] transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      ZIP ({imageFormat.toUpperCase()} × {bulkRecords.length})
+                    </button>
+                    <button
+                      type="button"
+                      disabled={exporting || bulkRecords.length === 0}
+                      onClick={handleBulkPdfExport}
+                      className="btn-primary px-4 py-2 text-xs cursor-pointer disabled:opacity-50"
+                    >
+                      {exporting ? "Generating Batch..." : `Download All (${bulkRecords.length}) — A4 PDF`}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
