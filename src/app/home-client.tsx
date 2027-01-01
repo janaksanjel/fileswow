@@ -350,23 +350,18 @@ function StudioHero() {
   };
 
   return (
-    <section className="relative glass-hero-bg py-8 sm:py-12 border-b border-border-base" aria-label="Workspace overview">
+    <section className="relative glass-hero-bg py-8 sm:py-11 border-b border-border-base" aria-label="Workspace overview">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Left: Frosted Glass Hero Intro + Spotlight Search */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-bg-surface backdrop-blur-md border border-[#cfe0f5] dark:border-border-base shadow-[var(--elevation-sm)] text-[12px] font-medium text-text-secondary mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#1e9be0] shadow-[0_0_0_3px_rgba(30,155,224,0.18)] inline-block" aria-hidden="true" />
-              <span>{ALL_TOOLS.length} Free Tools · 100% On-Device</span>
-            </div>
-
-            <h1 className="text-[clamp(2.25rem,4.7vw,3.45rem)] font-semibold tracking-[-0.035em] leading-[1.06] text-text-primary [text-wrap:balance] mb-4">
+            <h1 className="text-[clamp(2.2rem,4.5vw,3.35rem)] font-semibold tracking-[-0.035em] leading-[1.06] text-text-primary [text-wrap:balance] mb-3.5">
               Every file tool you need.{" "}
               <span className="text-accent-ink">Private by design.</span>
             </h1>
 
-            <p className="text-[16.5px] font-normal text-text-secondary max-w-[52ch] leading-relaxed mb-6">
-              Edit PDFs, write documents, create watermark-free invoices, and format code right in your browser. Nothing is ever uploaded.
+            <p className="text-[15.5px] font-normal text-text-secondary max-w-[46ch] leading-relaxed mb-5.5">
+              PDFs, docs, images, invoices, and dev tools — all in your browser with zero uploads.
             </p>
 
             {/* Frosted Glass Spotlight Search Capsule */}
@@ -453,112 +448,110 @@ function StudioHero() {
             </div>
           </div>
 
-          {/* Right: Individual Sponsor Slots (Apple Grouped Aesthetic) */}
-          <div className="lg:col-span-5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 px-1">
-              <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
-                Sponsor Slots · Available
-              </span>
-              <Link href="/contact" className="text-[12px] font-semibold text-accent-ink hover:underline">
-                Advertise ›
-              </Link>
-            </div>
-
-            {/* Tier 1: Top Featured Slot ($20/week) */}
-            <a
-              href={buildAdMailto("Top Featured Slot ($20/week)")}
-              className="group block p-4 rounded-[20px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
-            >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
-                  Sponsor Placeholder · Top
-                </span>
-                <span className="text-[11.5px] font-semibold text-accent-ink">
-                  $20/week · Open
-                </span>
+          {/* Right: Apple Liquid Glass Sponsor Widget */}
+          <div className="lg:col-span-5">
+            <div className="rounded-[26px] border border-white/80 dark:border-white/12 bg-white/75 dark:bg-bg-surface/90 backdrop-blur-2xl tool-card-glass shadow-[var(--elevation-lg)] overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-base/80">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]" aria-hidden="true" />
+                  <span className="text-[12px] font-semibold tracking-wide uppercase text-text-secondary">
+                    Sponsor Slots
+                  </span>
+                </div>
+                <Link href="/contact" className="text-[12px] font-semibold text-accent-ink hover:underline">
+                  Advertise ›
+                </Link>
               </div>
-              <span className="block text-[14.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
-                + Your Brand Here (Featured Slot)
-              </span>
-              <span className="block text-[12px] text-text-secondary mt-0.5 truncate">
-                Prime placement · zero tracking · $20/week →
-              </span>
-            </a>
 
-            {/* Tier 2: 2 Medium Placeholders ($10/week each) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {[
-                { tag: "Slot 02 · $10/week", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/week" },
-                { tag: "Slot 03 · $10/week", title: "+ Your Brand Here", desc: "Mid-tier slot · $10/week" },
-              ].map((slot) => (
+              <div className="p-4 space-y-2.5">
+                {/* Featured Slot */}
                 <a
-                  key={slot.tag}
-                  href={buildAdMailto(slot.tag)}
-                  className="group p-3.5 rounded-[18px] border border-dashed border-border-strong bg-bg-surface hover:border-accent hover:shadow-[var(--elevation-sm)] transition-all"
+                  href={buildAdMailto("Featured Sponsor ($20/week)")}
+                  className="glass-sheen group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[18px] border border-accent/25 bg-accent/[0.06] dark:bg-accent/[0.12] hover:border-accent/50 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
                 >
-                  <span className="block text-[11px] font-semibold text-accent-ink">
-                    {slot.tag}
-                  </span>
-                  <span className="block text-[13px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate mt-0.5">
-                    {slot.title}
-                  </span>
-                  <span className="block text-[11.5px] text-text-secondary truncate mt-0.5">
-                    {slot.desc}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-8 h-8 rounded-[11px] bg-white/85 dark:bg-white/10 border border-accent/20 text-accent-ink flex items-center justify-center text-[16px] font-medium shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                      +
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[13.5px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
+                        Featured Brand Slot
+                      </span>
+                      <span className="block text-[11.5px] text-text-secondary truncate">
+                        Prime hero placement · zero tracking
+                      </span>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#0b5ed7] text-white text-[11.5px] font-semibold shrink-0 shadow-[0_4px_12px_-2px_rgba(11,94,215,0.45)]">
+                    $20/wk
                   </span>
                 </a>
-              ))}
-            </div>
 
-            {/* Tier 3: 3 Small Placeholders ($5/week each) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {[
-                { tag: "Slot 04 · $5/week", title: "+ Ad Spot" },
-                { tag: "Slot 05 · $5/week", title: "+ Ad Spot" },
-                { tag: "Slot 06 · $5/week", title: "+ Book →" },
-              ].map((slot) => (
-                <a
-                  key={slot.tag}
-                  href={buildAdMailto(slot.tag)}
-                  className="group p-2.5 rounded-[14px] border border-dashed border-border-strong bg-bg-surface hover:border-accent transition-all text-center"
-                >
-                  <span className="block text-[10.5px] font-semibold text-accent-ink">
-                    {slot.tag}
-                  </span>
-                  <span className="block text-[11.5px] font-medium text-text-secondary group-hover:text-accent-ink transition-colors truncate mt-0.5">
-                    {slot.title}
-                  </span>
-                </a>
-              ))}
-            </div>
+                {/* Mid-tier 2 Slots */}
+                <div className="grid grid-cols-2 gap-2.5">
+                  {["Slot 02", "Slot 03"].map((slot) => (
+                    <a
+                      key={slot}
+                      href={buildAdMailto(`${slot} ($10/week)`)}
+                      className="glass-sheen group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[15px] border border-border-base bg-white/65 dark:bg-white/[0.04] hover:border-accent/45 hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all"
+                    >
+                      <span className="text-[12.5px] font-medium text-text-primary group-hover:text-accent-ink truncate">
+                        + {slot}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-accent-subtle text-[11px] font-semibold text-accent-ink shrink-0">
+                        $10/wk
+                      </span>
+                    </a>
+                  ))}
+                </div>
 
-            {/* Email Only Sponsor CTA Card */}
-            <a
-              href={buildAdMailto("Sponsor Slot (Top $20/week · Mid $10/week · Bottom $5/week)")}
-              className="group flex items-center gap-4 p-4 rounded-[20px] bg-bg-surface border border-border-base tool-card-glow-1 shadow-[var(--elevation-sm)] hover:border-accent/50 hover:shadow-[var(--elevation-md)] transition-all"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/janaksanjel.jpg"
-                alt="FilesWow Contact"
-                width={56}
-                height={56}
-                className="w-14 h-14 rounded-full object-cover object-top border border-border-base bg-white shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
-                  Want one of these slots?
-                </span>
-                <span className="block text-[17px] font-semibold tracking-tight leading-tight text-text-primary mt-0.5">
-                  Email Us
-                </span>
-                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-accent-ink group-hover:underline mt-0.5 truncate">
-                  fileswow.contact@gmail.com →
-                </span>
-                <span className="block text-[11.5px] text-text-secondary mt-0.5">
-                  Direct booking for sponsor slots
-                </span>
+                {/* Compact 3 Slots */}
+                <div className="grid grid-cols-3 gap-2">
+                  {["Slot 04", "Slot 05", "Slot 06"].map((slot) => (
+                    <a
+                      key={slot}
+                      href={buildAdMailto(`${slot} ($5/week)`)}
+                      className="group px-2.5 py-2 rounded-[13px] border border-border-base bg-white/55 dark:bg-white/[0.03] hover:border-accent/45 hover:-translate-y-0.5 transition-all text-center shadow-[var(--elevation-sm)]"
+                    >
+                      <span className="block text-[11.5px] font-medium text-text-secondary group-hover:text-accent-ink truncate">
+                        + {slot}
+                      </span>
+                      <span className="block text-[10.5px] font-semibold text-accent-ink">
+                        $5/wk
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </a>
+
+              {/* Clean Contact Footer */}
+              <a
+                href={buildAdMailto("Sponsor Slot Inquiry")}
+                className="group flex items-center justify-between gap-3 px-4.5 py-3 border-t border-border-base/80 bg-white/55 dark:bg-white/[0.03] hover:bg-white/80 dark:hover:bg-white/[0.06] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/janaksanjel.jpg"
+                    alt="FilesWow Contact"
+                    width={36}
+                    height={36}
+                    className="w-9 h-9 rounded-full object-cover object-top border border-border-base bg-white shrink-0 shadow-xs"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[12.5px] font-semibold text-text-primary truncate">
+                      Book a sponsor slot
+                    </span>
+                    <span className="block text-[11.5px] font-medium text-text-secondary truncate">
+                      fileswow.contact@gmail.com
+                    </span>
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-accent-subtle text-[12px] font-semibold text-accent-ink group-hover:bg-[#0b5ed7] group-hover:text-white transition-colors shrink-0">
+                  Email →
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -767,11 +760,14 @@ function QuickShortcutsSection() {
     <section className="border-b border-border-base bg-bg-base py-8 sm:py-10" aria-label="Quick tools">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <div className="flex items-baseline gap-2.5">
-            <h2 className="heading-md text-text-primary">Quick Tools</h2>
-            <span className="hidden sm:inline text-[12.5px] text-text-secondary">
-              Drag to reorder
-            </span>
+          <div>
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="heading-md text-text-primary">Quick Tools</h2>
+              <span className="hidden sm:inline text-[12.5px] text-text-tertiary">
+                Drag to reorder
+              </span>
+            </div>
+            <span className="accent-bar mt-1.5" aria-hidden="true" />
           </div>
 
           <div className="flex items-center gap-2">
@@ -782,7 +778,7 @@ function QuickShortcutsSection() {
                   setPickerQuery("");
                   setPickerOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 min-h-8 px-3 rounded-full text-[12.5px] font-semibold text-accent-ink bg-accent-subtle hover:bg-[rgba(0,122,255,0.18)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-8 px-3.5 rounded-full text-[12.5px] font-semibold text-accent-ink bg-accent-subtle hover:bg-[#0b5ed7] hover:text-white transition-colors cursor-pointer"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19" />
@@ -804,7 +800,7 @@ function QuickShortcutsSection() {
           </div>
         </div>
 
-        <div className="rounded-[22px] bg-bg-surface border border-border-base tool-card-glow-1 p-2.5 sm:p-3 shadow-[var(--elevation-sm)]">
+        <div className="rounded-[24px] bg-white/70 dark:bg-bg-surface/90 backdrop-blur-xl border border-white/80 dark:border-white/12 tool-card-glass p-3 sm:p-4 shadow-[var(--elevation-md)]">
           {displayShortcuts.length === 0 ? (
             <div className="py-8 text-center">
               <p className="text-[14px] text-text-secondary mb-3">No pinned tools yet.</p>
@@ -820,7 +816,7 @@ function QuickShortcutsSection() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-2.5">
               {displayShortcuts.map(({ tool, isPinned }) => {
                 const isOver = dragOverSlug === tool.slug && draggedSlug !== tool.slug;
                 return (
@@ -853,20 +849,20 @@ function QuickShortcutsSection() {
                       setDraggedSlug(null);
                       setDragOverSlug(null);
                     }}
-                    className={`group relative rounded-[14px] select-none transition-all ${
+                    className={`group relative rounded-[16px] select-none transition-all ${
                       isOver ? "ring-2 ring-accent bg-accent-subtle" : ""
                     } ${draggedSlug === tool.slug ? "opacity-40 scale-[0.97]" : ""}`}
                   >
                     <Link
                       href={`/tools/${tool.slug}`}
                       draggable={false}
-                      className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] hover:bg-bg-elevated/80 transition-colors cursor-grab active:cursor-grabbing select-none"
+                      className="glass-sheen flex items-center gap-2.5 px-2.5 py-2.5 rounded-[16px] border border-border-base/80 bg-white/75 dark:bg-white/[0.04] hover:border-accent/45 hover:bg-white dark:hover:bg-white/[0.08] hover:-translate-y-0.5 shadow-[var(--elevation-sm)] transition-all cursor-grab active:cursor-grabbing select-none"
                     >
-                      <span className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110">
-                        <ToolIcon name={tool.slug} size={38} />
+                      <span className="w-9 h-9 rounded-[11px] bg-bg-elevated/75 dark:bg-white/[0.06] border border-border-base/60 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105">
+                        <ToolIcon name={tool.slug} size={24} />
                       </span>
                       <span className="min-w-0 flex-1 pr-4">
-                        <span className="block text-[13.5px] font-medium text-text-primary group-hover:text-accent-ink transition-colors truncate">
+                        <span className="block text-[13px] font-semibold text-text-primary group-hover:text-accent-ink transition-colors truncate">
                           {tool.name}
                         </span>
                       </span>
